@@ -1,0 +1,34 @@
+import { request } from '../core/api';
+import type { BookingPayload, Business, DayAvailability, PublicAppointment, Slot } from '../core/types';
+
+/** İşletme vitrini (profil, galeri, berberler, hizmetler). */
+export function getBusiness(slug: string): Promise<Business> {
+  return request('GET', `/api/public/businesses/${encodeURIComponent(slug)}`);
+}
+
+/** Önümüzdeki günlerden hangilerinde boş saat var. */
+export function getDays(slug: string, serviceIds: number[], staffId: number | null, days = 14): Promise<DayAvailability[]> {
+  const q = new URLSearchParams({ serviceIds: serviceIds.join(','), days: String(days) });
+  if (staffId != null) q.set('staffId', String(staffId));
+  return request('GET', `/api/public/businesses/${encodeURIComponent(slug)}/availability/days?${q}`);
+}
+
+/** Seçilen gün için istek gönderilebilecek 30 dk'lık saatler. */
+export function getSlots(slug: string, serviceIds: number[], staffId: number | null, date: string): Promise<Slot[]> {
+  const q = new URLSearchParams({ serviceIds: serviceIds.join(','), date });
+  if (staffId != null) q.set('staffId', String(staffId));
+  return request('GET', `/api/public/businesses/${encodeURIComponent(slug)}/availability?${q}`);
+}
+
+/** Randevu isteği gönder (PENDING olarak oluşur, berber onaylar). */
+export function sendRequest(slug: string, payload: BookingPayload): Promise<PublicAppointment> {
+  return request('POST', `/api/public/businesses/${encodeURIComponent(slug)}/appointments`, payload);
+}
+
+export function getAppointment(token: string): Promise<PublicAppointment> {
+  return request('GET', `/api/public/appointments/${encodeURIComponent(token)}`);
+}
+
+export function cancelAppointment(token: string): Promise<PublicAppointment> {
+  return request('POST', `/api/public/appointments/${encodeURIComponent(token)}/cancel`);
+}

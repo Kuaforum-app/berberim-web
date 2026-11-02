@@ -1,0 +1,53 @@
+import { lazy, Suspense } from 'react';
+import { Route, Routes } from 'react-router-dom';
+
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { AppointmentPage } from './pages/AppointmentPage';
+import { BusinessPage } from './pages/BusinessPage';
+import { HomePage } from './pages/HomePage';
+import { InvitePage } from './pages/InvitePage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { DeleteAccountPage, PrivacyPage, TermsPage } from './pages/LegalPages';
+
+// Yönetici paneli ayrı parça olarak yüklenir (müşteri sayfası şişmesin)
+const AdminPage = lazy(() => import('./admin/AdminPage'));
+import { MyAppointmentsPage } from './pages/MyAppointmentsPage';
+
+/**
+ * Müşteri PWA'sı (giriş yok):
+ *  /b/:slug        İşletme sayfası (QR kod buraya açılır) + randevu isteği
+ *  /r/:token       Randevu isteğinin durumu / iptal
+ *  /randevularim   Bu cihazdan gönderilen istekler
+ *  /davet/:kod     Çalışan daveti (kodu ve uygulamada açma talimatını gösterir)
+ *  /gizlilik, /kullanim-kosullari, /hesap-silme  Yasal metinler
+ *  /yonetim       Platform yöneticisi paneli (bağlantı verilmez)
+ * İşletme ve berber yönetimi mobil uygulamadadır.
+ */
+export default function App() {
+  return (
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/b/:slug" element={<BusinessPage />} />
+        <Route path="/r/:token" element={<AppointmentPage />} />
+        <Route path="/randevularim" element={<MyAppointmentsPage />} />
+        <Route path="/davet/:code" element={<InvitePage />} />
+        <Route path="/gizlilik" element={<PrivacyPage />} />
+        <Route path="/kullanim-kosullari" element={<TermsPage />} />
+        <Route path="/hesap-silme" element={<DeleteAccountPage />} />
+        <Route
+          path="/yonetim"
+          element={
+            <Suspense fallback={<div className="container page muted">Yükleniyor…</div>}>
+              <AdminPage />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+      <Footer />
+    </>
+  );
+}

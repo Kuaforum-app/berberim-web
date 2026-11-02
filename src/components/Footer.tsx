@@ -1,0 +1,16 @@
+import { Link } from 'react-router-dom';
+
+/** Her sayfanın altında: yasal metin bağlantıları. */
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <Link to="/gizlilik">Gizlilik ve KVKK</Link>
+        <span aria-hidden="true">·</span>
+        <Link to="/kullanim-kosullari">Kullanım koşulları</Link>
+        <span aria-hidden="true">·</span>
+        <span>berberim</span>
+      </div>
+    </footer>
+  );
+}

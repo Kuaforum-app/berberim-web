@@ -1,0 +1,393 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
+import type { FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import { errorMessage, mediaUrl } from '../core/api';
+import { rememberContact, rememberToken, savedContact } from '../core/storage';
+import {
+  dayShort,
+  formatDuration,
+  formatPrice,
+  hm,
+  isValidPhone,
+  monthShort,
+  parseDate,
+} from '../core/types';
+import type { Business, DayAvailability, Slot } from '../core/types';
+import { getDays, getSlots, sendRequest } from '../services/publicService';
+import { PhoneInput } from './PhoneInput';
+import { Avatar, Button, Spinner } from './ui';
+
+type Step = 'services' | 'staff' | 'time' | 'contact';
+const STEPS: Step[] = ['services', 'staff', 'time', 'contact'];
+const STEP_TITLES: Record<Step, string> = {
+  services: 'Hizmet seç',
+  staff: 'Berber seç',
+  time: 'Gün ve saat',
+  contact: 'Bilgilerin',
+};
+
+/**
+ * Randevu isteği: hizmet -> berber (veya fark etmez) -> gün + 30 dk'lık saat -> ad/telefon.
+ * İstek berbere "onay bekliyor" olarak düşer; süreyi berber belirler.
+ */
+export function BookingSheet({
+  business,
+  initialStaffId,
+  onClose,
+}: {
+  business: Business;
+  initialStaffId: number | null;
+  onClose: () => void;
+}) {
+  const navigate = useNavigate();
+  const contact = savedContact();
+
+  const [step, setStep] = useState<Step>('services');
+  // Adım geçiş yönü: ileri sağdan, geri soldan kayar
+  const [dir, setDir] = useState<1 | -1>(1);
+  const [closing, setClosing] = useState(false);
+  const [serviceIds, setServiceIds] = useState<number[]>([]);
+  const [staffId, setStaffId] = useState<number | null>(initialStaffId);
+  const [days, setDays] = useState<DayAvailability[]>([]);
+  const [date, setDate] = useState<string | null>(null);
+  const [slots, setSlots] = useState<Slot[]>([]);
+  const [time, setTime] = useState<string | null>(null);
+  const [name, setName] = useState(contact?.name ?? '');
+  const [phone, setPhone] = useState(contact?.phone ?? '');
+  const [note, setNote] = useState('');
+  const [loadingDays, setLoadingDays] = useState(false);
+  const [loadingSlots, setLoadingSlots] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const selected = business.services.filter((s) => serviceIds.includes(s.id));
+  const totalPrice = selected.reduce((sum, s) => sum + s.price, 0);
+  const estimate = selected.reduce((sum, s) => sum + (s.durationMinutes ?? 0), 0);
+
+  /** Seçilen hizmetlerin hepsini yapabilen berberler. */
+  const eligibleStaff = useMemo(
+    () => business.staff.filter((st) => serviceIds.every((id) => st.serviceIds.includes(id))),
+    [business.staff, serviceIds],
+  );
+  const chosenStaff = business.staff.find((s) => s.id === staffId) ?? null;
+
+  // Önceden seçilen berber artık uygun değilse "fark etmez"e dön
+  useEffect(() => {
+    if (staffId != null && !eligibleStaff.some((s) => s.id === staffId)) setStaffId(null);
+  }, [eligibleStaff, staffId]);
+
+  // Gün listesi
+  useEffect(() => {
+    if (step !== 'time' || serviceIds.length === 0) return;
+    let active = true;
+    setLoadingDays(true);
+    getDays(business.slug, serviceIds, staffId, 14)
+      .then((list) => {
+        if (!active) return;
+        setDays(list);
+        const keep = date && list.some((d) => d.date === date && d.available);
+        if (!keep) setDate(list.find((d) => d.available)?.date ?? null);
+      })
+      .catch((e) => active && setError(errorMessage(e)))
+      .finally(() => active && setLoadingDays(false));
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, business.slug, serviceIds, staffId]);
+
+  // Seçilen günün saatleri
+  useEffect(() => {
+    if (step !== 'time' || !date) {
+      setSlots([]);
+      return;
+    }
+    let active = true;
+    setLoadingSlots(true);
+    setTime(null);
+    getSlots(business.slug, serviceIds, staffId, date)
+      .then((list) => active && setSlots(list))
+      .catch((e) => active && setError(errorMessage(e)))
+      .finally(() => active && setLoadingSlots(false));
+    return () => {
+      active = false;
+    };
+  }, [step, date, business.slug, serviceIds, staffId]);
+
+  /** Kapanış animasyonu bitince kapat. */
+  function close() {
+    if (closing) return;
+    setClosing(true);
+    window.setTimeout(onClose, reducedMotion() ? 0 : 220);
+  }
+
+  // Açıkken arka sayfa kaymasın; Esc ile kapansın
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const stepIndex = STEPS.indexOf(step);
+  const canNext =
+    (step === 'services' && serviceIds.length > 0) ||
+    step === 'staff' ||
+    (step === 'time' && date !== null && time !== null);
+
+  function go(delta: 1 | -1) {
+    setError(null);
+    const next = STEPS[stepIndex + delta];
+    if (next) {
+      setDir(delta);
+      setStep(next);
+    } else if (delta === -1) close();
+  }
+
+  function toggleService(id: number) {
+    setServiceIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (!date || !time) return;
+    if (name.trim().length < 3) return setError('Lütfen adınızı ve soyadınızı yazın.');
+    if (!isValidPhone(phone)) return setError('Geçerli bir cep telefonu girin (ör. 553 180 41 87).');
+    setSending(true);
+    setError(null);
+    try {
+      const res = await sendRequest(business.slug, {
+        staffId,
+        serviceIds,
+        startTime: `${date}T${hm(time)}:00`,
+        customerName: name.trim(),
+        customerPhone: phone.trim(),
+        note: note.trim() || undefined,
+      });
+      rememberToken(res.manageToken);
+      rememberContact({ name: name.trim(), phone: phone.trim() });
+      navigate(`/r/${res.manageToken}?yeni=1`);
+    } catch (err) {
+      setError(errorMessage(err));
+      // Saat dolduysa saat adımına dönüp listeyi yenile
+      if (/müsait değil/i.test(errorMessage(err))) {
+        setTime(null);
+        setDir(-1);
+        setStep('time');
+      }
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return createPortal(
+    <div className={`modal-overlay ${closing ? 'closing' : ''}`} onClick={close}>
+      <div className="modal sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Randevu iste">
+        <div className="sheet-head">
+          <button className="icon-btn" onClick={() => go(-1)} aria-label="Geri">
+            ←
+          </button>
+          <div style={{ flex: 1 }}>
+            <div className="muted" style={{ fontSize: 12, fontWeight: 700 }}>
+              ADIM {stepIndex + 1} / {STEPS.length}
+            </div>
+            <h2 style={{ fontSize: 20 }}>{STEP_TITLES[step]}</h2>
+          </div>
+          <button className="icon-btn" onClick={close} aria-label="Kapat">
+            ✕
+          </button>
+        </div>
+        <div className="progress">
+          <div style={{ width: `${((stepIndex + 1) / STEPS.length) * 100}%` }} />
+        </div>
+
+        <div className="sheet-body">
+          <div key={step} className={`step-pane ${dir > 0 ? 'from-right' : 'from-left'}`}>
+          {step === 'services' ? (
+            <div className="stack" style={{ gap: 8 }}>
+              {business.services.map((s) => {
+                const on = serviceIds.includes(s.id);
+                return (
+                  <button key={s.id} type="button" className={`pick ${on ? 'selected' : ''}`} onClick={() => toggleService(s.id)}>
+                    <span className={`check ${on ? 'on' : ''}`}>{on ? '✓' : ''}</span>
+                    <span style={{ flex: 1, textAlign: 'left' }}>
+                      <strong>{s.name}</strong>
+                      {s.description ? <span className="pick-sub">{s.description}</span> : null}
+                    </span>
+                    <span className="amount">{formatPrice(s.price)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {step === 'staff' ? (
+            <div className="stack" style={{ gap: 8 }}>
+              <button type="button" className={`pick ${staffId === null ? 'selected' : ''}`} onClick={() => setStaffId(null)}>
+                <div className="avatar avatar-any">★</div>
+                <span style={{ flex: 1, textAlign: 'left' }}>
+                  <strong>Fark etmez</strong>
+                  <span className="pick-sub">İşletme o saatte uygun olan berberi seçer</span>
+                </span>
+              </button>
+              {eligibleStaff.map((st) => (
+                <button key={st.id} type="button" className={`pick ${staffId === st.id ? 'selected' : ''}`} onClick={() => setStaffId(st.id)}>
+                  <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={44} />
+                  <span style={{ flex: 1, textAlign: 'left' }}>
+                    <strong>{st.fullName}</strong>
+                    <span className="pick-sub">
+                      {[st.title, st.experienceYears ? `${st.experienceYears} yıl deneyim` : null].filter(Boolean).join(' · ')}
+                    </span>
+                  </span>
+                </button>
+              ))}
+              {eligibleStaff.length === 0 ? (
+                <p className="muted">Seçtiğin hizmetlerin hepsini yapan bir berber yok; hizmet seçimini değiştir.</p>
+              ) : null}
+            </div>
+          ) : null}
+
+          {step === 'time' ? (
+            <div className="stack">
+              {loadingDays ? (
+                <div className="center" style={{ padding: 24 }}>
+                  <Spinner />
+                </div>
+              ) : (
+                <div className="days">
+                  {days.map((d) => {
+                    const dt = parseDate(d.date);
+                    return (
+                      <button
+                        key={d.date}
+                        type="button"
+                        className={`day ${date === d.date ? 'selected' : ''}`}
+                        disabled={!d.available}
+                        onClick={() => setDate(d.date)}
+                      >
+                        <span className="day-name">{dayShort(dt)}</span>
+                        <span className="day-num">{dt.getDate()}</span>
+                        <span className="day-month">{monthShort(dt)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {date ? (
+                loadingSlots ? (
+                  <div className="center" style={{ padding: 24 }}>
+                    <Spinner />
+                  </div>
+                ) : slots.length === 0 ? (
+                  <p className="muted">Bu gün için boş saat kalmadı, başka bir gün seç.</p>
+                ) : (
+                  <div className="slots">
+                    {slots.map((s, i) => (
+                      <button
+                        key={s.time}
+                        type="button"
+                        className={`slot-btn ${time === s.time ? 'selected' : ''}`}
+                        style={{ '--i': Math.min(i, 20) } as CSSProperties}
+                        onClick={() => setTime(s.time)}
+                      >
+                        {hm(s.time)}
+                      </button>
+                    ))}
+                  </div>
+                )
+              ) : !loadingDays ? (
+                <p className="muted">Önümüzdeki 2 hafta için boş gün bulunamadı.</p>
+              ) : null}
+              <p className="hint">
+                ⏱ Saat, isteğin başlangıç zamanıdır. Berber, isteğini onaylarken randevunun süresini belirler.
+              </p>
+            </div>
+          ) : null}
+
+          {step === 'contact' ? (
+            <form id="contact-form" className="stack" onSubmit={submit}>
+              <div className="summary">
+                <div className="spread">
+                  <span className="muted">Hizmet</span>
+                  <strong style={{ textAlign: 'right' }}>{selected.map((s) => s.name).join(', ')}</strong>
+                </div>
+                <div className="spread">
+                  <span className="muted">Berber</span>
+                  <strong>{chosenStaff?.fullName ?? 'Fark etmez (işletme seçecek)'}</strong>
+                </div>
+                <div className="spread">
+                  <span className="muted">Zaman</span>
+                  <strong>
+                    {date ? `${parseDate(date).getDate()} ${monthShort(parseDate(date))} ${dayShort(parseDate(date))}` : ''} · {time ? hm(time) : ''}
+                  </strong>
+                </div>
+                <div className="spread">
+                  <span className="muted">Ücret</span>
+                  <strong className="amount">{formatPrice(totalPrice)}</strong>
+                </div>
+              </div>
+              <div className="field">
+                <label htmlFor="bk-name">Ad soyad</label>
+                <input id="bk-name" className="input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ali Yılmaz" />
+              </div>
+              <div className="field">
+                <label htmlFor="bk-phone">Cep telefonu</label>
+                <PhoneInput id="bk-phone" value={phone} onChange={setPhone} />
+              </div>
+              <div className="field">
+                <label htmlFor="bk-note">Not (isteğe bağlı)</label>
+                <textarea id="bk-note" className="input" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Örn. sakal şekli, gecikebilirim…" />
+              </div>
+              <p className="small muted" style={{ margin: 0 }}>
+                İsteği gönderince adın ve telefonun randevun için <strong>{business.name}</strong> ile paylaşılır; reklam amacıyla kullanılmaz.{' '}
+                <a href="/gizlilik#aydinlatma" target="_blank" rel="noopener">
+                  Aydınlatma metni
+                </a>
+              </p>
+            </form>
+          ) : null}
+
+          </div>
+          {error ? <div className="form-error" style={{ marginTop: 12 }}>{error}</div> : null}
+        </div>
+
+        <div className="sheet-foot">
+          {step === 'services' && selected.length > 0 ? (
+            <div className="sheet-total">
+              <span>
+                {selected.length} hizmet{formatDuration(estimate) ? ` · ${formatDuration(estimate)}` : ''}
+              </span>
+              <strong>{formatPrice(totalPrice)}</strong>
+            </div>
+          ) : null}
+          {step === 'contact' ? (
+            // Farklı key: "Devam" tıklaması aynı düğmeyi submit'e çevirip formu erken göndermesin
+            <Button key="submit" type="submit" form="contact-form" className="btn-block" loading={sending}>
+              İsteği gönder
+            </Button>
+          ) : (
+            <Button key="next" type="button" className="btn-block" disabled={!canNext} onClick={() => go(1)}>
+              Devam
+            </Button>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function reducedMotion(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}

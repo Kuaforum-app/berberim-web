@@ -1,0 +1,189 @@
+import { isValidPhoneValue } from './phone';
+
+/**
+ * Backend'in müşteri (public) uçlarının döndürdüğü JSON şekilleri.
+ * Kaynak: backend API.md — "1. Müşteri PWA'sı".
+ */
+
+export type AppointmentStatus =
+  | 'PENDING'
+  | 'CONFIRMED'
+  | 'COMPLETED'
+  | 'CANCELED'
+  | 'REJECTED'
+  | 'NO_SHOW';
+
+export interface Service {
+  id: number;
+  name: string;
+  description: string | null;
+  price: number;
+  /** Tahmini süre (dk); asıl süreyi berber onaylarken belirler. */
+  durationMinutes: number | null;
+  active: boolean;
+  sortOrder: number;
+}
+
+export interface Staff {
+  id: number;
+  fullName: string;
+  title: string | null;
+  bio: string | null;
+  avatarUrl: string | null;
+  experienceYears: number | null;
+  certificates: string[];
+  portfolioImages: string[];
+  serviceIds: number[];
+}
+
+export interface Business {
+  name: string;
+  slug: string;
+  phoneNumber: string | null;
+  address: string | null;
+  bio: string | null;
+  avatarUrl: string | null;
+  coverImageUrl: string | null;
+  coverColor: string | null;
+  instagramUrl: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  galleryImages: string[];
+  videos: string[];
+  workStartTime: string;
+  workEndTime: string;
+  closedDays: number[];
+  bookingOpen: boolean;
+  services: Service[];
+  staff: Staff[];
+}
+
+export interface Slot {
+  /** "HH:mm:ss" veya "HH:mm" */
+  time: string;
+  staffIds: number[];
+}
+
+export interface DayAvailability {
+  date: string;
+  available: boolean;
+  freeSlotCount: number;
+}
+
+export interface BookingPayload {
+  staffId: number | null;
+  serviceIds: number[];
+  startTime: string;
+  customerName: string;
+  customerPhone: string;
+  note?: string;
+}
+
+export interface PublicAppointment {
+  manageToken: string;
+  businessName: string;
+  businessSlug: string;
+  businessAddress: string | null;
+  businessPhone: string | null;
+  /** "Fark etmez" seçildiyse işletme onaylayana kadar boş */
+  staffName: string | null;
+  staffAssigned: boolean;
+  serviceNames: string[];
+  startTime: string;
+  endTime: string;
+  totalPrice: number;
+  status: AppointmentStatus;
+  rejectReason: string | null;
+  cancellable: boolean;
+}
+
+/* ---------- Biçimlendirme yardımcıları ---------- */
+
+const STATUS_LABELS: Record<AppointmentStatus, string> = {
+  PENDING: 'Onay bekliyor',
+  CONFIRMED: 'Onaylandı',
+  COMPLETED: 'Tamamlandı',
+  CANCELED: 'İptal edildi',
+  REJECTED: 'Uygun değil',
+  NO_SHOW: 'Gelinmedi',
+};
+
+export function statusLabel(status: string): string {
+  return STATUS_LABELS[status as AppointmentStatus] ?? status;
+}
+
+export function statusClass(status: string): string {
+  return `badge-${status.toLowerCase()}`;
+}
+
+const DAY_SHORT = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+const DAY_LONG = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+/** "2026-11-05" -> Date (yerel saat, saat dilimi kayması olmadan) */
+export function parseDate(iso: string): Date {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+/** "2026-11-05T14:30:00" -> Date (yerel) */
+export function parseDateTime(iso: string): Date {
+  const [datePart, timePart = '00:00'] = iso.split('T');
+  const d = parseDate(datePart);
+  const [hh, mm] = timePart.split(':').map(Number);
+  d.setHours(hh, mm, 0, 0);
+  return d;
+}
+
+/** "HH:mm:ss" -> "HH:mm" */
+export function hm(time: string): string {
+  const t = time.slice(0, 5);
+  // Gece yarısına kadar açık: 23:59 olarak saklanır, 24:00 gösterilir
+  return t === '23:59' ? '24:00' : t;
+}
+
+/** Date -> "2026-11-05" */
+export function toIsoDate(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/** "2026-11-05T14:30:00" -> "5 Kasım Perşembe · 14:30" */
+export function formatLong(iso: string): string {
+  const d = parseDateTime(iso);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${DAY_LONG[d.getDay()]} · ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+export function dayShort(d: Date): string {
+  return DAY_SHORT[d.getDay()];
+}
+
+export function monthShort(d: Date): string {
+  return MONTHS[d.getMonth()].slice(0, 3);
+}
+
+/** Backend günleri 1=Pzt ... 7=Paz */
+export function closedDaysText(days: number[]): string | null {
+  if (!days || days.length === 0) return null;
+  const names = ['', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+  return [...days].sort((a, b) => a - b).map((d) => names[d]).join(', ');
+}
+
+export function formatPrice(n: number): string {
+  return `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(n)} ₺`;
+}
+
+export function formatDuration(minutes: number | null | undefined): string | null {
+  if (!minutes || minutes <= 0) return null;
+  if (minutes < 60) return `~${minutes} dk`;
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return m === 0 ? `~${h} sa` : `~${h} sa ${m} dk`;
+}
+
+/** Türkiye cep telefonu: 05XX XXX XX XX biçiminde girilmiş mi (backend ayrıca doğrular) */
+/** Cep telefonu geçerli mi (TR ya da ülke kodlu yabancı numara). */
+export function isValidPhone(raw: string): boolean {
+  return isValidPhoneValue(raw);
+}

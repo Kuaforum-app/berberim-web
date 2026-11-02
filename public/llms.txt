@@ -1,0 +1,24 @@
+# Berberim
+
+> Berberim, Türkiye'deki berber ve kuaförler için QR kodlu online randevu hizmetidir. Müşteri işletmenin QR kodunu okutur ya da linkine dokunur, hesap açmadan hizmet, berber, gün ve saat seçip randevu isteği gönderir; berber isteği mobil uygulamadan onaylar.
+
+Bu site müşteri tarafıdır. İşletme ve berber yönetimi Berberim mobil uygulamasındadır (Android).
+
+## Sayfalar
+
+- [Ana sayfa](/): Hizmetin kısa tanıtımı ve sık sorulan sorular.
+- İşletme sayfaları (`/b/{kisa-ad}`): Her işletmenin adresi, çalışma saatleri, hizmetleri ve fiyatları, ekibi, fotoğrafları ve boş saatleri. Yayındaki işletmelerin listesi: [sitemap.xml](/sitemap.xml)
+- [Gizlilik ve KVKK](/gizlilik): Hangi verilerin neden işlendiği.
+- [Kullanım koşulları](/kullanim-kosullari): İşletmeler için hizmet şartları.
+
+## Nasıl çalışır
+
+1. Müşteri işletme sayfasında "Randevu iste"ye dokunur.
+2. Hizmet(ler)i, berberi (ya da "farketmez"), günü ve boş saati seçer.
+3. Adını ve cep telefonunu yazar; üyelik veya şifre yoktur.
+4. İstek işletmeye gider; berber onaylar, reddeder ya da başka saat önerir. Müşteri SMS ve randevu sayfasından durumu görür, gerekirse iptal eder.
+
+## Notlar
+
+- Fiyatlar Türk lirasıdır (₺) ve işletmenin girdiği bilgilerdir.
+- Kişisel randevu sayfaları (`/r/...`) gizlidir ve dizine eklenmemelidir.
