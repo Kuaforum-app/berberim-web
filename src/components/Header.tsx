@@ -1,6 +1,7 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
 import { savedTokens } from '../core/storage';
+import { Icon } from './Icon';
 
 /** Sade üst çubuk: marka + "Randevularım" (bu cihazdan gönderilen istekler). */
 export function Header() {
@@ -12,7 +13,7 @@ export function Header() {
       <div className="container navbar-inner">
         <Link to="/" className="brand">
           <span className="brand-dot" aria-hidden="true">
-            ✂
+            <Icon name="scissors" size={16} />
           </span>
           berberim
         </Link>

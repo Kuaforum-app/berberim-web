@@ -5,11 +5,12 @@ import { BookingSheet } from '../components/BookingSheet';
 import { MediaViewer } from '../components/MediaViewer';
 import type { MediaItem } from '../components/MediaViewer';
 import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
-import { ApiError, errorMessage, mediaUrl } from '../core/api';
+import { ApiError, errorMessage, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
 import { DEFAULT_DESCRIPTION, useSeo } from '../core/seo';
 import { closedDaysText, formatDuration, formatPrice, hm } from '../core/types';
 import type { Business, Staff } from '../core/types';
 import { getBusiness } from '../services/publicService';
+import { Icon } from '../components/Icon';
 
 
 // Harita (Leaflet) sadece konumu olan işletmede ve ayrı parça olarak yüklenir: sayfa daha hızlı açılır
@@ -102,9 +103,9 @@ export function BusinessPage() {
     return (
       <div className="container narrow page">
         {error.notFound ? (
-          <EmptyState icon="🔎" title="İşletme bulunamadı" subtitle="Link hatalı olabilir ya da işletme sayfası şu an kapalı." />
+          <EmptyState icon={<Icon name="search" size={40} />} title="İşletme bulunamadı" subtitle="Link hatalı olabilir ya da işletme sayfası şu an kapalı." />
         ) : (
-          <EmptyState icon="📡" title="Sayfa yüklenemedi" subtitle={error.message} />
+          <EmptyState icon={<Icon name="wifiOff" size={40} />} title="Sayfa yüklenemedi" subtitle={error.message} />
         )}
       </div>
     );
@@ -128,9 +129,9 @@ export function BusinessPage() {
         className="cover"
         style={
           b.coverImageUrl
-            ? { backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.55)), url(${mediaUrl(b.coverImageUrl)})` }
+            ? { backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.55)), url(${thumbUrl(b.coverImageUrl, 800) ?? mediaUrl(b.coverImageUrl)})` }
             : b.coverColor
-              ? { background: `linear-gradient(135deg, ${b.coverColor} 0%, #0f5c40 120%)` }
+              ? { background: `linear-gradient(135deg, ${b.coverColor} 0%, #a8301b 120%)` }
               : undefined
         }
       />
@@ -139,10 +140,10 @@ export function BusinessPage() {
         <div className="biz-head">
           <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={88} />
           <h1 className="biz-name">{b.name}</h1>
-          {b.address ? <p className="muted">📍 {b.address}</p> : null}
+          {b.address ? <p className="muted with-icon"><Icon name="mapPin" size={16} />{b.address}</p> : null}
           <div className="chips">
             <span className="chip">
-              🕘 {hm(b.workStartTime)} – {hm(b.workEndTime)}
+              <Icon name="clock" size={14} /> {hm(b.workStartTime)} – {hm(b.workEndTime)}
             </span>
             {closed ? <span className="chip chip-muted">{closed} kapalı</span> : null}
           </div>
@@ -150,17 +151,17 @@ export function BusinessPage() {
           <div className="quick-actions">
             {b.phoneNumber ? (
               <a className="quick" href={`tel:${b.phoneNumber.replace(/\s/g, '')}`}>
-                <span>📞</span>Ara
+                <Icon name="phone" size={22} />Ara
               </a>
             ) : null}
             {mapsUrl ? (
               <a className="quick" href={mapsUrl} target="_blank" rel="noreferrer">
-                <span>🧭</span>Yol tarifi
+                <Icon name="navigation" size={22} />Yol tarifi
               </a>
             ) : null}
             {b.instagramUrl ? (
               <a className="quick" href={b.instagramUrl} target="_blank" rel="noreferrer">
-                <span>📷</span>Instagram
+                <Icon name="instagram" size={22} />Instagram
               </a>
             ) : null}
             <button
@@ -171,7 +172,7 @@ export function BusinessPage() {
                 else navigator.clipboard?.writeText(url);
               }}
             >
-              <span>🔗</span>Paylaş
+              <Icon name="share" size={22} />Paylaş
             </button>
           </div>
         </div>
@@ -194,7 +195,16 @@ export function BusinessPage() {
                       <span className="play-badge">▶</span>
                     </>
                   ) : (
-                    <img src={m.url} alt={`${b.name} – çalışma ${i + 1}`} loading="lazy" />
+                    <img
+                      src={thumbUrl(m.url, 480) ?? mediaUrl(m.url)}
+                      srcSet={imageSrcSet(m.url)}
+                      sizes="(max-width: 480px) 33vw, 160px"
+                      alt={`${b.name} – çalışma ${i + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={160}
+                      height={160}
+                    />
                   )}
                 </button>
               ))}
@@ -275,7 +285,7 @@ export function BusinessPage() {
                 </p>
               </div>
               <button className="icon-btn" onClick={() => setStaffDetail(null)} aria-label="Kapat">
-                ✕
+                <Icon name="x" />
               </button>
             </div>
             {staffDetail.bio ? <p style={{ marginBottom: 14, lineHeight: 1.5 }}>{staffDetail.bio}</p> : null}
@@ -283,7 +293,7 @@ export function BusinessPage() {
               <div className="chips" style={{ marginBottom: 14, justifyContent: 'flex-start' }}>
                 {staffDetail.certificates.map((c) => (
                   <span key={c} className="chip">
-                    🎓 {c}
+                    <Icon name="award" size={14} /> {c}
                   </span>
                 ))}
               </div>
@@ -298,7 +308,16 @@ export function BusinessPage() {
                       setViewer({ items: staffDetail.portfolioImages.map((x) => ({ url: mediaUrl(x)!, type: 'image' })), index: i })
                     }
                   >
-                    <img src={mediaUrl(u)} alt={`${staffDetail.fullName} – çalışma ${i + 1}`} loading="lazy" />
+                    <img
+                      src={thumbUrl(u ?? '', 480) ?? mediaUrl(u)}
+                      srcSet={imageSrcSet(u)}
+                      sizes="(max-width: 480px) 33vw, 160px"
+                      alt={`${staffDetail.fullName} – çalışma ${i + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={160}
+                      height={160}
+                    />
                   </button>
                 ))}
               </div>

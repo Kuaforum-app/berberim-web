@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 import { statusClass, statusLabel } from '../core/types';
+import { Icon } from './Icon';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -32,10 +33,10 @@ export function StatusBadge({ status }: { status: string }) {
   return <span className={`badge ${statusClass(status)}`}>{statusLabel(status)}</span>;
 }
 
-export function EmptyState({ icon, title, subtitle, children }: { icon: string; title: string; subtitle?: string; children?: ReactNode }) {
+export function EmptyState({ icon, title, subtitle, children }: { icon: ReactNode; title: string; subtitle?: string; children?: ReactNode }) {
   return (
     <div className="center">
-      <div className="empty-icon">{icon}</div>
+      <div className="empty-icon" aria-hidden="true">{icon}</div>
       <h3>{title}</h3>
       {subtitle ? <p className="muted">{subtitle}</p> : null}
       {children}
@@ -53,7 +54,7 @@ export function Avatar({ src, name, size = 56 }: { src?: string; name: string; s
     .join('');
   return (
     <div className="avatar" style={{ width: size, height: size, fontSize: size * 0.36 }}>
-      {src ? <img src={src} alt={name} /> : initials || '✂'}
+      {src ? <img src={src} alt={name} /> : initials || <Icon name="scissors" size={size * 0.4} />}
     </div>
   );
 }

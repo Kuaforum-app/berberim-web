@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { ApiError, errorMessage } from '../core/api';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import type { AdminBusiness, UpdateBusiness } from './adminApi';
 import { adminLogin, adminLogout, adminToken, createBusiness, listBusinesses, updateBusiness } from './adminApi';
 
@@ -226,10 +227,11 @@ function BusinessRow({ b, onChange }: { b: AdminBusiness; onChange: (b: AdminBus
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [date, setDate] = useState(b.subscriptionEndsAt ?? '');
+  /** window.confirm yerine uygulama içi onay (webview'larda tarayıcı diyaloğu bastırılıyor). */
+  const [pending, setPending] = useState<{ p: UpdateBusiness; question: string } | null>(null);
   const d = daysLeft(b);
 
-  async function apply(p: UpdateBusiness, question?: string) {
-    if (question && !window.confirm(question)) return;
+  async function run(p: UpdateBusiness) {
     setBusy(true);
     setError(null);
     try {
@@ -239,6 +241,14 @@ function BusinessRow({ b, onChange }: { b: AdminBusiness; onChange: (b: AdminBus
     } finally {
       setBusy(false);
     }
+  }
+
+  async function apply(p: UpdateBusiness, question?: string) {
+    if (question) {
+      setPending({ p, question });
+      return;
+    }
+    await run(p);
   }
 
   const state = !b.active
@@ -310,6 +320,21 @@ function BusinessRow({ b, onChange }: { b: AdminBusiness; onChange: (b: AdminBus
         </button>
       </div>
       {error ? <div className="form-error" style={{ marginTop: 8 }}>{error}</div> : null}
+
+      <ConfirmDialog
+        open={pending !== null}
+        danger={pending?.p.active === false}
+        busy={busy}
+        title="Emin misin?"
+        message={pending?.question}
+        confirmLabel="Onayla"
+        onCancel={() => setPending(null)}
+        onConfirm={async () => {
+          const p = pending?.p;
+          setPending(null);
+          if (p) await run(p);
+        }}
+      />
     </div>
   );
 }

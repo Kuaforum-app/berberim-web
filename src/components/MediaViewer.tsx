@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Icon } from './Icon';
 
 export interface MediaItem {
   url: string;
@@ -36,7 +37,7 @@ export function MediaViewer({
   return (
     <div className="viewer" onClick={onClose}>
       <button className="viewer-close" aria-label="Kapat" onClick={onClose}>
-        ✕
+        <Icon name="x" size={22} />
       </button>
       <div className="viewer-body" onClick={(e) => e.stopPropagation()}>
         {item.type === 'video' ? (

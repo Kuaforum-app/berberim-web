@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { errorMessage, mediaUrl } from '../core/api';
+import { ApiError, errorMessage, mediaUrl } from '../core/api';
 import { rememberContact, rememberToken, savedContact } from '../core/storage';
 import {
   dayShort,
@@ -19,6 +19,7 @@ import type { Business, DayAvailability, Slot } from '../core/types';
 import { getDays, getSlots, sendRequest } from '../services/publicService';
 import { PhoneInput } from './PhoneInput';
 import { Avatar, Button, Spinner } from './ui';
+import { Icon } from './Icon';
 
 type Step = 'services' | 'staff' | 'time' | 'contact';
 const STEPS: Step[] = ['services', 'staff', 'time', 'contact'];
@@ -179,8 +180,10 @@ export function BookingSheet({
       navigate(`/r/${res.manageToken}?yeni=1`);
     } catch (err) {
       setError(errorMessage(err));
-      // Saat dolduysa saat adımına dönüp listeyi yenile
-      if (/müsait değil/i.test(errorMessage(err))) {
+      // Saat dolduysa saat adımına dönüp listeyi yenile.
+      // Kararlı koda bakılır (SLOT_TAKEN); eski sunucular kod göndermediği için metin yedeği duruyor.
+      const slotTaken = (err instanceof ApiError && err.is('SLOT_TAKEN')) || /müsait değil/i.test(errorMessage(err));
+      if (slotTaken) {
         setTime(null);
         setDir(-1);
         setStep('time');
@@ -195,7 +198,7 @@ export function BookingSheet({
       <div className="modal sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Randevu iste">
         <div className="sheet-head">
           <button className="icon-btn" onClick={() => go(-1)} aria-label="Geri">
-            ←
+            <Icon name="arrowLeft" />
           </button>
           <div style={{ flex: 1 }}>
             <div className="muted" style={{ fontSize: 12, fontWeight: 700 }}>
@@ -204,7 +207,7 @@ export function BookingSheet({
             <h2 style={{ fontSize: 20 }}>{STEP_TITLES[step]}</h2>
           </div>
           <button className="icon-btn" onClick={close} aria-label="Kapat">
-            ✕
+            <Icon name="x" />
           </button>
         </div>
         <div className="progress">
@@ -219,7 +222,7 @@ export function BookingSheet({
                 const on = serviceIds.includes(s.id);
                 return (
                   <button key={s.id} type="button" className={`pick ${on ? 'selected' : ''}`} onClick={() => toggleService(s.id)}>
-                    <span className={`check ${on ? 'on' : ''}`}>{on ? '✓' : ''}</span>
+                    <span className={`check ${on ? 'on' : ''}`}>{on ? <Icon name="check" size={14} strokeWidth={3} /> : null}</span>
                     <span style={{ flex: 1, textAlign: 'left' }}>
                       <strong>{s.name}</strong>
                       {s.description ? <span className="pick-sub">{s.description}</span> : null}
@@ -234,7 +237,7 @@ export function BookingSheet({
           {step === 'staff' ? (
             <div className="stack" style={{ gap: 8 }}>
               <button type="button" className={`pick ${staffId === null ? 'selected' : ''}`} onClick={() => setStaffId(null)}>
-                <div className="avatar avatar-any">★</div>
+                <div className="avatar avatar-any"><Icon name="users" size={22} /></div>
                 <span style={{ flex: 1, textAlign: 'left' }}>
                   <strong>Fark etmez</strong>
                   <span className="pick-sub">İşletme o saatte uygun olan berberi seçer</span>

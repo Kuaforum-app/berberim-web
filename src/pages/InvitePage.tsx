@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { EmptyState, PageSpinner } from '../components/ui';
 import { errorMessage, mediaUrl, request } from '../core/api';
 import { useSeo } from '../core/seo';
+import { Icon } from '../components/Icon';
 
 interface InvitePreview {
   code: string;
@@ -46,7 +47,7 @@ export function InvitePage() {
   if (error) {
     return (
       <div className="container narrow page">
-        <EmptyState icon="🎟️" title="Davet geçersiz" subtitle={error} />
+        <EmptyState icon={<Icon name="ticket" size={40} />} title="Davet geçersiz" subtitle={error} />
       </div>
     );
   }
@@ -58,7 +59,7 @@ export function InvitePage() {
   return (
     <div className="container narrow page invite-page">
       <div className="invite-card">
-        {logo ? <img className="invite-logo" src={logo} alt="" /> : <div className="invite-logo invite-logo-empty">✂️</div>}
+        {logo ? <img className="invite-logo" src={logo} alt="" /> : <div className="invite-logo invite-logo-empty"><Icon name="scissors" size={28} /></div>}
         <p className="muted" style={{ margin: 0 }}>
           {invite.fullName ? `${invite.fullName.split(' ')[0]}, seni` : 'Seni'} ekibine davet ediyor
         </p>

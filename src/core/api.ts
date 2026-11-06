@@ -8,26 +8,50 @@ export const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? 'http:/
 
 export class ApiError extends Error {
   readonly status: number;
+  /** Sunucunun kararlı hata kodu (örn. SLOT_TAKEN). Metin yerine bunu kontrol edin. */
+  readonly errorCode?: string;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, errorCode?: string) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.errorCode = errorCode;
+  }
+
+  /** Kararlı kod eşleşiyor mu? Eski sunucular kodu göndermezse false döner. */
+  is(code: string): boolean {
+    return this.errorCode === code;
   }
 }
 
 type Method = 'GET' | 'POST';
 
+/** İstek en geç bu sürede yanıtlanmazsa iptal edilir. Sunucu yanıt vermezse buton sonsuza kadar beklemesin. */
+const TIMEOUT_MS = 15000;
+
 export async function request<T>(method: Method, path: string, body?: unknown): Promise<T> {
   let response: Response;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method,
       headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: ctrl.signal,
     });
-  } catch {
-    throw new ApiError('Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.', 0);
+  } catch (e) {
+    // İptal = zaman aşımı; diğer hatalar ağ/bağlantı hatası
+    const timedOut = e instanceof DOMException && e.name === 'AbortError';
+    throw new ApiError(
+      timedOut
+        ? 'Sunucu yanıt vermedi. Bağlantını kontrol edip tekrar dene.'
+        : 'Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.',
+      0,
+      timedOut ? 'TIMEOUT' : 'NETWORK',
+    );
+  } finally {
+    clearTimeout(timer);
   }
 
   const raw = await response.text();
@@ -41,11 +65,10 @@ export async function request<T>(method: Method, path: string, body?: unknown): 
   }
 
   if (!response.ok) {
-    const msg =
-      data && typeof data === 'object' && typeof (data as { message?: unknown }).message === 'string'
-        ? (data as { message: string }).message
-        : `İşlem tamamlanamadı (${response.status}).`;
-    throw new ApiError(msg, response.status);
+    const obj = data && typeof data === 'object' ? (data as { message?: unknown; errorCode?: unknown }) : null;
+    const msg = typeof obj?.message === 'string' ? obj.message : `İşlem tamamlanamadı (${response.status}).`;
+    const code = typeof obj?.errorCode === 'string' ? obj.errorCode : undefined;
+    throw new ApiError(msg, response.status, code);
   }
   return data as T;
 }
@@ -60,4 +83,33 @@ export function errorMessage(error: unknown): string {
 export function mediaUrl(url: string | null | undefined): string | undefined {
   if (!url) return undefined;
   return url.startsWith('/') ? `${API_BASE_URL}${url}` : url;
+}
+
+/** Küçük kopyası üretilebilen genişlikler (backend ThumbnailService beyaz listesiyle aynı). */
+const THUMB_WIDTHS = [160, 320, 480, 800] as const;
+
+/**
+ * `/uploads/3/uuid.jpg` → `/thumbs/3/uuid.jpg?w=480`.
+ * Mutlak adres de kabul edilir (`http://host/uploads/...`): çağıran taraf genelde mediaUrl'den
+ * geçmiş tam adres tutuyor. Yüklenen fotoğraf değilse (unsplash gibi dış URL) null döner.
+ */
+export function thumbUrl(url: string, width: number): string | null {
+  const i = url.indexOf('/uploads/');
+  if (i < 0) return null;
+  const rest = url.slice(i + '/uploads/'.length);
+  if (!/^\d+\/[A-Za-z0-9._-]+$/.test(rest)) return null;
+  return `${API_BASE_URL}/thumbs/${rest}?w=${width}`;
+}
+
+/**
+ * `srcset` metni: ekranına uygun genişliği tarayıcı seçer, yalnız bir dosya indirilir.
+ * Ölçüsü zaten küçük görsellerde ve dış URL'lerde null (düz `src` yeterli).
+ */
+export function imageSrcSet(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  const parts = THUMB_WIDTHS.map((w) => {
+    const u = thumbUrl(url, w);
+    return u ? `${u} ${w}w` : null;
+  }).filter((x): x is string => x !== null);
+  return parts.length > 0 ? parts.join(', ') : undefined;
 }

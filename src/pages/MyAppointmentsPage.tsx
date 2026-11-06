@@ -2,26 +2,40 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { EmptyState, PageSpinner, StatusBadge } from '../components/ui';
-import { ApiError } from '../core/api';
+import { ApiError, errorMessage } from '../core/api';
 import { forgetToken, savedTokens } from '../core/storage';
 import { formatLong, parseDateTime } from '../core/types';
 import type { PublicAppointment } from '../core/types';
 import { getAppointment } from '../services/publicService';
 import { useSeo } from '../core/seo';
+import { Icon } from '../components/Icon';
 
 /** Bu cihazdan gönderilen istekler ve randevular (hesap yok, token'lar cihazda saklı). */
 export function MyAppointmentsPage() {
   useSeo({ title: 'Randevularım · Berberim', noindex: true });
   const [items, setItems] = useState<PublicAppointment[] | null>(null);
+  /** Yüklenemeyen randevu sayısı: sessizce düşürmek yerine kullanıcıya söylenir. */
+  const [failed, setFailed] = useState(0);
+  const [firstError, setFirstError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let active = true;
     const tokens = savedTokens();
+    let missed = 0;
+    let firstMessage: string | null = null;
+
     Promise.all(
       tokens.map((t) =>
         getAppointment(t).catch((e) => {
-          // Silinmiş / geçersiz randevu: listeden çıkar
-          if (e instanceof ApiError && e.status === 404) forgetToken(t);
+          // Yalnız "böyle bir randevu yok" (404) listeden düşürülür ve token silinir.
+          // Ağ/zaman aşımı/5xx: kayıt gizlenmez, sayılır ve kullanıcıya bildirilir.
+          if (e instanceof ApiError && e.status === 404) {
+            forgetToken(t);
+          } else {
+            missed += 1;
+            if (!firstMessage) firstMessage = errorMessage(e);
+          }
           return null;
         }),
       ),
@@ -39,11 +53,13 @@ export function MyAppointmentsPage() {
         return fa === 0 ? da - db : db - da;
       });
       setItems(ok);
+      setFailed(missed);
+      setFirstError(firstMessage);
     });
     return () => {
       active = false;
     };
-  }, []);
+  }, [reloadKey]);
 
   if (!items) return <PageSpinner />;
 
@@ -52,12 +68,30 @@ export function MyAppointmentsPage() {
       <h1 className="page-title">Randevularım</h1>
       <p className="page-subtitle">Bu cihazdan gönderdiğin istekler ve randevular.</p>
 
-      {items.length === 0 ? (
+      {failed > 0 ? (
+        <div className="notice notice-warning" role="alert">
+          <Icon name="info" size={16} />
+          <span>
+            {failed === 1
+              ? '1 randevu yüklenemedi.'
+              : `${failed} randevu yüklenemedi.`}{' '}
+            {firstError ?? 'Bağlantını kontrol edip tekrar dene.'}
+          </span>
+          <button type="button" className="link-btn" onClick={() => setReloadKey((k) => k + 1)}>
+            Tekrar dene
+          </button>
+        </div>
+      ) : null}
+
+      {items.length === 0 && failed === 0 ? (
         <EmptyState
-          icon="📅"
+          icon={<Icon name="calendar" size={40} />}
           title="Henüz randevun yok"
           subtitle="Berberinin QR kodunu okut veya paylaştığı linki aç, oradan randevu iste."
         />
+      ) : items.length === 0 ? (
+        // Yükleme başarısız: "randevun yok" demek yanıltıcı olur (kayıtlar duruyor, sadece görülemedi).
+        <p className="muted">Bağlantı düzelince randevuların burada görünecek.</p>
       ) : (
         <div className="stack">
           {items.map((a) => (
