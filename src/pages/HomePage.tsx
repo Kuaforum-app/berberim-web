@@ -9,9 +9,9 @@ import { savedTokens } from '../core/storage';
 /** Sık sorulan sorular: sayfada görünür, Google'a da FAQPage olarak verilir. */
 const FAQ: { q: string; a: string }[] = [
   { q: 'Randevu almak için hesap açmam gerekiyor mu?', a: 'Hayır. Adını ve cep telefonunu yazman yeterli; şifre ya da üyelik yok.' },
-  { q: 'Randevum hemen kesinleşiyor mu?', a: 'İsteğin işletmeye gider, berber onaylayınca kesinleşir. Onaylandığında ya da başka saat önerildiğinde sana SMS gelir ve randevu sayfandan da görürsün.' },
+  { q: 'Randevum hemen kesinleşiyor mu?', a: 'İsteğin işletmeye gider, personel onaylayınca kesinleşir. Onaylandığında ya da başka saat önerildiğinde sana SMS gelir ve randevu sayfandan da görürsün.' },
   { q: 'Randevumu nasıl iptal ederim?', a: 'İstek gönderince açılan randevu sayfasından (SMS’teki linkten de ulaşırsın) “İptal et” ile iptal edebilirsin. Randevuya çok az kala iptal kapanabilir; o durumda işletmeyi ara.' },
-  { q: 'Berberimin sayfasını nasıl bulurum?', a: 'Dükkândaki QR kodu telefon kamerasıyla okut ya da işletmenin paylaştığı linke dokun. Kısa adını biliyorsan yukarıdaki kutuya yazabilirsin.' },
+  { q: 'İşletmenin sayfasını nasıl bulurum?', a: 'İşletmedeki QR kodu telefon kamerasıyla okut ya da işletmenin paylaştığı linke dokun. Kısa adını biliyorsan yukarıdaki kutuya yazabilirsin.' },
   { q: 'Telefon numaram ne için kullanılıyor?', a: 'Sadece randevunla ilgili bilgilendirme için (onay, değişiklik, hatırlatma). Reklam mesajı gönderilmez. Ayrıntılar Gizlilik ve KVKK sayfasında.' },
 ];
 
@@ -24,7 +24,7 @@ export function HomePage() {
   const [slug, setSlug] = useState('');
   const hasRequests = savedTokens().length > 0;
   useSeo({
-    title: 'Berberim · Online berber randevusu',
+    title: 'Berberim · Online randevu',
     description: DEFAULT_DESCRIPTION,
     path: '/',
     jsonLd: {
@@ -48,7 +48,7 @@ export function HomePage() {
     <div className="container narrow page">
       <div className="hero">
         <div className="hero-eyebrow">Online randevu</div>
-        <h1 className="hero-title">Berberinin sayfasını aç, randevunu iste.</h1>
+        <h1 className="hero-title">İşletmenin sayfasını aç, randevunu iste.</h1>
         <p className="hero-sub">
           İşletmenin QR kodunu telefonunun kamerasıyla okut ya da paylaştığı linke dokun. Hesap açmana gerek yok.
         </p>
@@ -59,7 +59,7 @@ export function HomePage() {
           İşletme kısa adı veya linki
         </label>
         <div className="row">
-          <input id="slug" className="input" style={{ flex: 1 }} placeholder="örn. usta-berber" value={slug} onChange={(e) => setSlug(e.target.value)} />
+          <input id="slug" className="input" style={{ flex: 1 }} placeholder="örn. guzellik-merkezi" value={slug} onChange={(e) => setSlug(e.target.value)} />
           <Button type="submit" disabled={!slug.trim()}>
             Aç
           </Button>

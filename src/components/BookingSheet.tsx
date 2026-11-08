@@ -25,14 +25,14 @@ type Step = 'services' | 'staff' | 'time' | 'contact';
 const STEPS: Step[] = ['services', 'staff', 'time', 'contact'];
 const STEP_TITLES: Record<Step, string> = {
   services: 'Hizmet seç',
-  staff: 'Berber seç',
+  staff: 'Personel seç',
   time: 'Gün ve saat',
   contact: 'Bilgilerin',
 };
 
 /**
- * Randevu isteği: hizmet -> berber (veya fark etmez) -> gün + 30 dk'lık saat -> ad/telefon.
- * İstek berbere "onay bekliyor" olarak düşer; süreyi berber belirler.
+ * Randevu isteği: hizmet -> personel (veya fark etmez) -> gün + 30 dk'lık saat -> ad/telefon.
+ * İstek personele "onay bekliyor" olarak düşer; süreyi personel belirler.
  */
 export function BookingSheet({
   business,
@@ -68,14 +68,14 @@ export function BookingSheet({
   const totalPrice = selected.reduce((sum, s) => sum + s.price, 0);
   const estimate = selected.reduce((sum, s) => sum + (s.durationMinutes ?? 0), 0);
 
-  /** Seçilen hizmetlerin hepsini yapabilen berberler. */
+  /** Seçilen hizmetlerin hepsini yapabilen personeller. */
   const eligibleStaff = useMemo(
     () => business.staff.filter((st) => serviceIds.every((id) => st.serviceIds.includes(id))),
     [business.staff, serviceIds],
   );
   const chosenStaff = business.staff.find((s) => s.id === staffId) ?? null;
 
-  // Önceden seçilen berber artık uygun değilse "fark etmez"e dön
+  // Önceden seçilen personel artık uygun değilse "fark etmez"e dön
   useEffect(() => {
     if (staffId != null && !eligibleStaff.some((s) => s.id === staffId)) setStaffId(null);
   }, [eligibleStaff, staffId]);
@@ -240,7 +240,7 @@ export function BookingSheet({
                 <div className="avatar avatar-any"><Icon name="users" size={22} /></div>
                 <span style={{ flex: 1, textAlign: 'left' }}>
                   <strong>Fark etmez</strong>
-                  <span className="pick-sub">İşletme o saatte uygun olan berberi seçer</span>
+                  <span className="pick-sub">İşletme o saatte uygun olan personeli seçer</span>
                 </span>
               </button>
               {eligibleStaff.map((st) => (
@@ -255,7 +255,7 @@ export function BookingSheet({
                 </button>
               ))}
               {eligibleStaff.length === 0 ? (
-                <p className="muted">Seçtiğin hizmetlerin hepsini yapan bir berber yok; hizmet seçimini değiştir.</p>
+                <p className="muted">Seçtiğin hizmetlerin hepsini yapan bir personel yok; hizmet seçimini değiştir.</p>
               ) : null}
             </div>
           ) : null}
@@ -313,7 +313,7 @@ export function BookingSheet({
                 <p className="muted">Önümüzdeki 2 hafta için boş gün bulunamadı.</p>
               ) : null}
               <p className="hint">
-                ⏱ Saat, isteğin başlangıç zamanıdır. Berber, isteğini onaylarken randevunun süresini belirler.
+                ⏱ Saat, isteğin başlangıç zamanıdır. Personel, isteğini onaylarken randevunun süresini belirler.
               </p>
             </div>
           ) : null}
@@ -326,7 +326,7 @@ export function BookingSheet({
                   <strong style={{ textAlign: 'right' }}>{selected.map((s) => s.name).join(', ')}</strong>
                 </div>
                 <div className="spread">
-                  <span className="muted">Berber</span>
+                  <span className="muted">Personel</span>
                   <strong>{chosenStaff?.fullName ?? 'Fark etmez (işletme seçecek)'}</strong>
                 </div>
                 <div className="spread">

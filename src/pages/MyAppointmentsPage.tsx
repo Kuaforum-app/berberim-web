@@ -87,7 +87,7 @@ export function MyAppointmentsPage() {
         <EmptyState
           icon={<Icon name="calendar" size={40} />}
           title="Henüz randevun yok"
-          subtitle="Berberinin QR kodunu okut veya paylaştığı linki aç, oradan randevu iste."
+          subtitle="İşletmenin QR kodunu okut veya paylaştığı linki aç, oradan randevu iste."
         />
       ) : items.length === 0 ? (
         // Yükleme başarısız: "randevun yok" demek yanıltıcı olur (kayıtlar duruyor, sadece görülemedi).
@@ -102,7 +102,7 @@ export function MyAppointmentsPage() {
               </div>
               <p className="muted small">{formatLong(a.startTime)}</p>
               <p className="small">
-                {a.serviceNames.join(', ')} · {a.staffName ?? 'Berberi işletme seçecek'}
+                {a.serviceNames.join(', ')} · {a.staffName ?? 'Personeli işletme seçecek'}
               </p>
             </Link>
           ))}

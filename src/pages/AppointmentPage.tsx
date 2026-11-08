@@ -66,7 +66,7 @@ export function AppointmentPage() {
     load();
   }, [load]);
 
-  // Berber onaylayınca sayfa kendiliğinden güncellensin.
+  // Personel onaylayınca sayfa kendiliğinden güncellensin.
   // Sekme gizliyken istek atılmaz (pilde ve veride boşa yük); görünür olunca hemen bir kez tazelenir.
   useEffect(() => {
     if (appt?.status !== 'PENDING') return;
@@ -143,7 +143,7 @@ export function AppointmentPage() {
         <h1>{hero.title}</h1>
         {appt.status === 'PENDING' ? (
           <p>
-            {appt.businessName} isteğini aldı. Berber onayladığında saat ve süre kesinleşecek; bu sayfa kendiliğinden
+            {appt.businessName} isteğini aldı. Personel onayladığında saat ve süre kesinleşecek; bu sayfa kendiliğinden
             güncellenir.
           </p>
         ) : null}
@@ -178,7 +178,7 @@ export function AppointmentPage() {
         </div>
         <div className="detail">
           <Icon name="user" size={18} />
-          {appt.staffName ?? 'Berberi işletme seçecek'}
+          {appt.staffName ?? 'Personeli işletme seçecek'}
         </div>
         <div className="detail">
           <Icon name="scissors" size={18} />
@@ -258,7 +258,7 @@ export function AppointmentPage() {
         title={appt.status === 'PENDING' ? 'İsteği iptal et?' : 'Randevuyu iptal et?'}
         message={
           appt.status === 'PENDING'
-            ? 'Berber bu isteği henüz onaylamadı. İptal edersen istek listeden kalkar.'
+            ? 'Personel bu isteği henüz onaylamadı. İptal edersen istek listeden kalkar.'
             : 'Bu randevu iptal edilecek ve saat başkalarına açılacak. Bu işlem geri alınamaz.'
         }
         confirmLabel={appt.status === 'PENDING' ? 'İsteği iptal et' : 'Randevuyu iptal et'}
