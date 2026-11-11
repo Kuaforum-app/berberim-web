@@ -5,24 +5,77 @@
    ============================================================ */
 
 :root {
-  --ink: #2b2b2b;
-  /* --green adı tarihsel: değer mercan kırmızısı. Yeni kodda --brand kullanın (aynı renk). */
-  --green: #cc4129;
-  --brand: #cc4129;
-  --brand-dark: #a8301b;
-  --green-dark: #a8301b;
-  --cream: #fff8f2;
-  --white: #ffffff;
-  --muted: #6b625c;
-  --border: #ede5df;
-  --accent: #ffd3a8;
-  --soft: #fce9e3;
+  color-scheme: light dark;
+
+  /* Tema: "Canlı ve modern" (10 Kasım 2026). Bütün renkler buradan gelir;
+     koyu mod aşağıdaki @media bloğunda aynı değişkenleri ezer. */
+  --ink: #14121f; /* ana metin */
+  --ink-2: #34304a; /* uzun metin (biyografi) */
+  --muted: #5e5a72; /* ikincil metin */
+  --brand: #5b3df5; /* ana renk: buton, seçili, bağlantı */
+  --brand-dark: #4a2ee8; /* basılı hal, yumuşak zemin üstünde metin */
+  --brand-2: #f0643a; /* geçişin turuncu ucu */
+  --on-brand: #ffffff; /* ana rengin üstündeki metin */
+  --on-gradient: #ffffff; /* geçişli ve renkli zeminlerin üstündeki metin: iki modda da beyaz */
+  --cream: #f7f6fd; /* sayfa zemini (adı tarihsel) */
+  --surface: #ffffff; /* kart, giriş alanı, buton zemini */
+  --border: #e3dff5;
+  --soft: #ece8ff; /* yumuşak mor zemin */
+  --accent: #ffd9c7; /* geçiş zemini üstünde vurgu */
   --danger: #9f1d35;
+  --danger-soft: #fbe9ec;
+  --danger-border: #ecc3cc;
   --warning: #8a6114;
-  --radius: 14px;
+  --warning-ink: #6e4f12;
+  --warning-soft: #f7eedb;
+  --warning-border: #ead9b2;
+  --neutral-soft: #eeedf3;
+  --overlay: rgba(14, 12, 26, 0.5);
+  --nav-bg: rgba(247, 246, 253, 0.88);
+  --hero-gradient: linear-gradient(140deg, #4a2ee8 0%, #8f37ee 55%, #f0643a 120%);
+  --shadow: 0 1px 2px rgba(20, 18, 31, 0.04), 0 6px 20px rgba(74, 46, 232, 0.07);
+  --shadow-hover: 0 10px 30px rgba(74, 46, 232, 0.14);
+  --radius: 16px;
   --radius-lg: 20px;
-  --shadow: 0 1px 2px rgba(43, 43, 43, 0.04), 0 4px 16px rgba(43, 43, 43, 0.06);
-  --font: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --radius-btn: 16px;
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* Eski adlar: mevcut kod kırılmasın diye yeni değerlere bağlı. Yeni kodda kullanmayın. */
+  --green: var(--brand);
+  --green-dark: var(--brand-dark);
+  --white: var(--surface);
+}
+
+/* Koyu mod: müşterinin telefonu koyu temadaysa sayfa da koyu açılır. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f2f0fa;
+    --ink-2: #d6d2e6;
+    --muted: #a9a4c2;
+    --brand: #8b75ff;
+    --brand-dark: #b9abff;
+    --brand-2: #ff7a52;
+    --on-brand: #12101c;
+    --cream: #0e0c18;
+    --surface: #1a1729;
+    --border: #2e2a48;
+    --soft: #2a2450;
+    --accent: #ffd9c7;
+    --danger: #ff8a9b;
+    --danger-soft: #3a1c26;
+    --danger-border: #5a2a36;
+    --warning: #e8c170;
+    --warning-ink: #f0d49a;
+    --warning-soft: #3a2f17;
+    --warning-border: #5a4820;
+    --neutral-soft: #262338;
+    --overlay: rgba(0, 0, 0, 0.6);
+    --nav-bg: rgba(14, 12, 24, 0.85);
+    --hero-gradient: linear-gradient(140deg, #3a22c8 0%, #7a2ed6 55%, #d9542c 120%);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
 }
 
 * {
@@ -48,8 +101,9 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 p {
@@ -131,7 +185,7 @@ button {
 /* ---------- Üst çubuk ---------- */
 
 .navbar {
-  background: rgba(255, 248, 242, 0.92);
+  background: var(--nav-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -150,8 +204,9 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 19px;
-  font-weight: 800;
+  font-size: 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.02em;
 }
@@ -160,11 +215,11 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 9px;
-  background: var(--green);
+  background: var(--hero-gradient);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--white);
+  color: var(--on-gradient);
   font-size: 15px;
 }
 
@@ -181,12 +236,12 @@ button {
 
 .nav-link.active {
   background: var(--green);
-  color: var(--white);
+  color: var(--on-brand);
 }
 
 .nav-count {
   background: var(--green);
-  color: var(--white);
+  color: var(--on-brand);
   border-radius: 999px;
   font-size: 11px;
   min-width: 18px;
@@ -198,7 +253,7 @@ button {
 }
 
 .nav-link.active .nav-count {
-  background: var(--white);
+  background: var(--on-brand);
   color: var(--green);
 }
 
@@ -210,7 +265,7 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 12px 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-btn);
   border: 1.5px solid transparent;
   font-size: 15px;
   font-weight: 700;
@@ -229,8 +284,9 @@ button {
 }
 
 .btn-primary {
-  background: var(--green);
-  color: var(--white);
+  background: var(--brand);
+  color: var(--on-brand);
+  box-shadow: 0 6px 18px rgba(91, 61, 245, 0.28);
 }
 
 .btn-primary:not(:disabled):hover {
@@ -238,7 +294,7 @@ button {
 }
 
 .btn-secondary {
-  background: var(--white);
+  background: var(--surface);
   color: var(--green);
   border-color: var(--green);
 }
@@ -251,7 +307,7 @@ button {
 .btn-danger {
   background: transparent;
   color: var(--danger);
-  border-color: #ecc3cc;
+  border-color: var(--danger-border);
 }
 
 .btn-block {
@@ -261,7 +317,7 @@ button {
 .btn-lg {
   padding: 15px 20px;
   font-size: 17px;
-  border-radius: 14px;
+  border-radius: 18px;
 }
 
 .icon-btn {
@@ -273,7 +329,7 @@ button {
   color: var(--ink);
   border-radius: 12px;
   border: none;
-  background: var(--white);
+  background: var(--surface);
   font-size: 17px;
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -297,7 +353,7 @@ button {
   padding: 13px 14px;
   border-radius: 12px;
   border: 1.5px solid var(--border);
-  background: var(--white);
+  background: var(--surface);
   font-size: 16px; /* iOS'ta yakınlaştırmayı önler */
   font-family: var(--font);
   color: var(--ink);
@@ -311,7 +367,7 @@ button {
 }
 
 .form-error {
-  background: #f8e6ea;
+  background: var(--danger-soft);
   color: var(--danger);
   border-radius: 10px;
   padding: 10px 14px;
@@ -321,7 +377,7 @@ button {
 /* ---------- Kart / rozet ---------- */
 
 .card {
-  background: var(--white);
+  background: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
   padding: 18px;
@@ -334,7 +390,7 @@ button {
 }
 
 .card-clickable:hover {
-  box-shadow: 0 6px 24px rgba(43, 43, 43, 0.1);
+  box-shadow: var(--shadow-hover);
 }
 
 .appt-card {
@@ -363,7 +419,7 @@ button {
 }
 
 .badge-pending {
-  background: #f5ecd8;
+  background: var(--warning-soft);
   color: var(--warning);
 }
 
@@ -374,13 +430,13 @@ button {
 
 .badge-canceled,
 .badge-rejected {
-  background: #f8e6ea;
+  background: var(--danger-soft);
   color: var(--danger);
 }
 
 .badge-completed,
 .badge-no_show {
-  background: #eceae6;
+  background: var(--neutral-soft);
   color: var(--muted);
 }
 
@@ -394,7 +450,7 @@ button {
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
-  border: 3px solid var(--white);
+  border: 3px solid var(--surface);
 }
 
 .avatar img {
@@ -407,7 +463,7 @@ button {
   width: 44px;
   height: 44px;
   background: var(--green);
-  color: var(--white);
+  color: var(--on-brand);
   font-size: 18px;
 }
 
@@ -418,8 +474,8 @@ button {
 }
 
 .notice {
-  background: #f5ecd8;
-  color: #6e4f12;
+  background: var(--warning-soft);
+  color: var(--warning-ink);
   border-radius: 12px;
   padding: 12px 14px;
   font-size: 14px;
@@ -434,7 +490,7 @@ button {
 .hint {
   color: var(--muted);
   font-size: 13px;
-  background: var(--white);
+  background: var(--surface);
   border-radius: 10px;
   padding: 10px 12px;
 }
@@ -447,10 +503,10 @@ button {
 /* ---------- Ana sayfa ---------- */
 
 .hero {
-  background: var(--ink);
+  background: var(--hero-gradient);
   border-radius: var(--radius-lg);
   padding: 28px 24px;
-  color: var(--white);
+  color: var(--on-gradient);
   margin-bottom: 18px;
 }
 
@@ -464,7 +520,7 @@ button {
 }
 
 .hero-title {
-  font-size: 28px;
+  font-size: 34px;
   line-height: 1.15;
   margin-bottom: 12px;
 }
@@ -481,8 +537,8 @@ button {
 }
 
 .cover {
-  height: 170px;
-  background: linear-gradient(135deg, #2b2b2b 0%, #a8301b 100%);
+  height: 190px;
+  background: var(--hero-gradient);
   background-size: cover;
   background-position: center;
 }
@@ -497,7 +553,7 @@ button {
 }
 
 .biz-name {
-  font-size: 26px;
+  font-size: 30px;
   margin-top: 6px;
 }
 
@@ -510,7 +566,7 @@ button {
 }
 
 .chip {
-  background: var(--white);
+  background: var(--surface);
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 13px;
@@ -535,7 +591,7 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  background: var(--white);
+  background: var(--surface);
   border: none;
   border-radius: 14px;
   padding: 10px 4px;
@@ -553,7 +609,7 @@ button {
 .bio {
   margin-top: 18px;
   line-height: 1.6;
-  color: #3a3a3a;
+  color: var(--ink-2);
 }
 
 .section {
@@ -616,7 +672,7 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  background: var(--white);
+  background: var(--surface);
   border: none;
   border-radius: 18px;
   padding: 16px 10px;
@@ -642,7 +698,7 @@ button {
 }
 
 .service-list {
-  background: var(--white);
+  background: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -678,7 +734,7 @@ button {
   right: 0;
   bottom: 0;
   padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, rgba(255, 248, 242, 0) 0%, var(--cream) 35%);
+  background: linear-gradient(180deg, transparent 0%, var(--cream) 35%);
   z-index: 30;
 }
 
@@ -687,7 +743,7 @@ button {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(20, 15, 12, 0.45);
+  background: var(--overlay);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -885,7 +941,7 @@ button {
   align-items: center;
   gap: 12px;
   width: 100%;
-  background: var(--white);
+  background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: 14px;
   padding: 12px 14px;
@@ -900,7 +956,7 @@ button {
 }
 
 .pick.selected {
-  box-shadow: 0 6px 18px rgba(204, 65, 41, 0.12);
+  box-shadow: 0 6px 18px rgba(91, 61, 245, 0.18);
   border-color: var(--green);
   background: var(--soft);
 }
@@ -921,7 +977,7 @@ button {
   align-items: center;
   justify-content: center;
   font-size: 14px;
-  color: var(--white);
+  color: var(--on-brand);
   flex-shrink: 0;
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
@@ -948,7 +1004,7 @@ button {
   padding: 10px 0;
   border-radius: 14px;
   border: 1.5px solid var(--border);
-  background: var(--white);
+  background: var(--surface);
   cursor: pointer;
   color: var(--ink);
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
@@ -967,7 +1023,7 @@ button {
 .day.selected {
   background: var(--green);
   border-color: var(--green);
-  color: var(--white);
+  color: var(--on-brand);
 }
 
 .day-name,
@@ -992,7 +1048,7 @@ button {
   padding: 11px 6px;
   border-radius: 12px;
   border: 1.5px solid var(--border);
-  background: var(--white);
+  background: var(--surface);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
@@ -1008,12 +1064,12 @@ button {
 
 .slot-btn.selected {
   background: var(--green);
-  color: var(--white);
+  color: var(--on-brand);
   border-color: var(--green);
 }
 
 .summary {
-  background: var(--white);
+  background: var(--surface);
   border-radius: 14px;
   padding: 14px;
   display: flex;
@@ -1029,7 +1085,7 @@ button {
   padding: 26px 22px;
   margin-bottom: 14px;
   text-align: center;
-  color: var(--white);
+  color: var(--on-gradient);
 }
 
 .status-hero h1 {
@@ -1051,7 +1107,7 @@ button {
 }
 
 .tone-confirmed {
-  background: linear-gradient(135deg, #1f9d6d, #a8301b);
+  background: var(--hero-gradient);
 }
 
 .tone-rejected,
@@ -1145,7 +1201,7 @@ button {
 .spinner {
   width: 22px;
   height: 22px;
-  border: 3px solid rgba(204, 65, 41, 0.2);
+  border: 3px solid var(--soft);
   border-top-color: var(--green);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -1154,7 +1210,7 @@ button {
 
 .spinner-light {
   border-color: rgba(255, 255, 255, 0.35);
-  border-top-color: var(--white);
+  border-top-color: var(--on-brand);
 }
 
 @keyframes spin {
@@ -1189,9 +1245,9 @@ button {
   font-size: 0.95rem;
 }
 .notice-warning {
-  background: #f5ecd8;
+  background: var(--warning-soft);
   color: var(--warning);
-  border: 1px solid #ead9b2;
+  border: 1px solid var(--warning-border);
 }
 .site-footer {
   padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
@@ -1203,6 +1259,9 @@ button {
   flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
+  /* Bağlantılar dokunma hedefi için 44px yüksekliğinde; hizalama olmadan aradaki
+     noktalar ve "berberim" satırın üstüne kaçıyordu. */
+  align-items: center;
 }
 .site-footer a {
   color: var(--muted);
@@ -1251,7 +1310,7 @@ button {
 }
 .chip-active {
   background: var(--ink);
-  color: var(--white);
+  color: var(--on-brand);
   border-color: var(--ink);
 }
 .admin-list {
@@ -1273,7 +1332,7 @@ button {
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #ecebe6;
+  background: var(--neutral-soft);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -1282,11 +1341,11 @@ button {
   color: var(--green-dark);
 }
 .tag-warn {
-  background: #f5ecd8;
+  background: var(--warning-soft);
   color: var(--warning);
 }
 .tag-danger {
-  background: #f8e6ea;
+  background: var(--danger-soft);
   color: var(--danger);
 }
 .text-danger {
@@ -1317,7 +1376,7 @@ button {
 .notice-ok {
   background: var(--soft);
   color: var(--green-dark);
-  border: 1px solid #f6cfc3;
+  border: 1px solid var(--border);
 }
 .admin-tools .chip {
   border: 1px solid var(--border);
@@ -1372,7 +1431,7 @@ button {
 /* ---------- Çalışan davet sayfası ---------- */
 
 .invite-card {
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 28px 22px;
@@ -1431,7 +1490,7 @@ button {
 .phone-input {
   display: flex;
   align-items: stretch;
-  background: var(--white);
+  background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
@@ -1477,7 +1536,7 @@ button {
 /* Harita yüklenirken yer tutucu */
 .map-placeholder {
   border-radius: 16px;
-  background: var(--border, #e7e3da);
+  background: var(--border);
 }
 
 /* Sık sorulan sorular */
@@ -1489,8 +1548,8 @@ button {
   margin: 0 0 12px;
 }
 .faq details {
-  background: #fff;
-  border: 1.5px solid var(--border, #e7e3da);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
   border-radius: 14px;
   padding: 14px 16px;
   margin-bottom: 10px;
@@ -1527,7 +1586,7 @@ button {
 }
 .faq p {
   margin: 0;
-  color: var(--muted, #6b6b6b);
+  color: var(--muted);
   line-height: 1.55;
 }
 
@@ -1650,4 +1709,10 @@ textarea:focus-visible,
 .select,
 textarea {
   min-height: 44px;
+}
+
+/* Sayfa hareketi (core/motion.ts): kütüphane inene kadar işaretli bölümler gizli bekler.
+   Sınıf yalnız hareket açıkken ve en fazla 2,5 sn eklenir; "hareketi azalt" ayarında hiç eklenmez. */
+html.motion-on [data-reveal] {
+  opacity: 0;
 }

@@ -163,7 +163,7 @@ export function AppointmentPage() {
 
       {isNew && appt.status === 'PENDING' ? (
         <div className="notice notice-soft">
-          <Icon name="info" size={16} /> Bu sayfanın bağlantısını kaybetme: "Randevularım" bölümünde de saklanıyor. İstersen kendine gönder.
+          <Icon name="info" size={16} /> Randevunun durumunu bu sayfadan takip et: kendiliğinden güncellenir ve "Randevularım" bölümünde de saklanıyor. Bağlantıyı kaybetme, istersen kendine gönder.
         </div>
       ) : null}
 

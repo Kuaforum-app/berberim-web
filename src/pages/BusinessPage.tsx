@@ -131,7 +131,7 @@ export function BusinessPage() {
           b.coverImageUrl
             ? { backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.55)), url(${thumbUrl(b.coverImageUrl, 800) ?? mediaUrl(b.coverImageUrl)})` }
             : b.coverColor
-              ? { background: `linear-gradient(135deg, ${b.coverColor} 0%, #a8301b 120%)` }
+              ? { background: `linear-gradient(135deg, ${b.coverColor} 0%, var(--brand-2) 120%)` }
               : undefined
         }
       />
