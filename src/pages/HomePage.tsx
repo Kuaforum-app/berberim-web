@@ -13,10 +13,10 @@ import { getBusinesses } from '../services/publicService';
 /** Sık sorulan sorular: sayfada görünür, Google'a da FAQPage olarak verilir. */
 const FAQ: { q: string; a: string }[] = [
   { q: 'Randevu almak için hesap açmam gerekiyor mu?', a: 'Hayır. Adını ve cep telefonunu yazman yeterli; şifre ya da üyelik yok.' },
-  { q: 'Randevum hemen kesinleşiyor mu?', a: 'İsteğin işletmeye gider, personel onaylayınca kesinleşir. Durumu istediğin an randevu sayfandan görebilirsin; sayfa kendiliğinden güncellenir. Ayrıca çoğu zaman SMS de gönderilir.' },
-  { q: 'Randevumu nasıl iptal ederim?', a: 'İstek gönderince açılan randevu sayfasından (SMS geldiyse oradaki linkten de ulaşırsın) “İptal et” ile iptal edebilirsin. Randevuya çok az kala iptal kapanabilir; o durumda işletmeyi ara.' },
+  { q: 'Randevum hemen kesinleşiyor mu?', a: 'İsteğin işletmeye gider, personel onaylayınca kesinleşir. Durumu istediğin an randevu sayfandan görebilirsin; sayfa kendiliğinden güncellenir. Sayfanın linkini kaydet, randevunu oradan takip edersin.' },
+  { q: 'Randevumu nasıl iptal ederim?', a: 'İstek gönderince açılan randevu sayfasından (ya da “Randevularım” bölümünden) “İptal et” ile iptal edebilirsin. Randevuya çok az kala iptal kapanabilir; o durumda işletmeyi ara.' },
   { q: 'İşletmenin sayfasını nasıl bulurum?', a: 'İşletmedeki QR kodu telefon kamerasıyla okut ya da işletmenin paylaştığı linke dokun. Kısa adını biliyorsan yukarıdaki kutuya yazabilirsin.' },
-  { q: 'Telefon numaram ne için kullanılıyor?', a: 'Sadece randevunla ilgili bilgilendirme için (onay, değişiklik, hatırlatma). Reklam mesajı gönderilmez. Ayrıntılar Gizlilik ve KVKK sayfasında.' },
+  { q: 'Telefon numaram ne için kullanılıyor?', a: 'Sadece randevun için: işletme seni tanısın ve gerekirse arayabilsin. Reklam mesajı gönderilmez. Ayrıntılar Gizlilik ve KVKK sayfasında.' },
 ];
 
 /**

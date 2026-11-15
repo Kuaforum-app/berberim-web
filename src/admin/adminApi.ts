@@ -20,7 +20,6 @@ export interface AdminBusiness {
   trial: boolean;
   createdAt: string;
   published: boolean;
-  smsEnabled: boolean;
   appointmentsLast30Days: number;
 }
 
@@ -30,7 +29,6 @@ export interface UpdateBusiness {
   active?: boolean;
   trial?: boolean;
   published?: boolean;
-  smsEnabled?: boolean;
 }
 
 export interface CreateBusiness {

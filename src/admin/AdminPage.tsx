@@ -9,7 +9,7 @@ import { adminLogin, adminLogout, adminToken, createBusiness, listBusinesses, up
 
 /**
  * Platform yöneticisi paneli (/yonetim): işletmeleri görür, ödeme gelince aboneliği uzatır,
- * durdurur/açar, sayfayı yayına alır/kaldırır, SMS'i açar/kapatır, elle işletme açar.
+ * durdurur/açar, sayfayı yayına alır/kaldırır, elle işletme açar.
  * Müşteri arayüzünden link verilmez; giriş ADMIN_EMAIL / ADMIN_PASSWORD ile.
  */
 export default function AdminPage() {
@@ -283,7 +283,6 @@ function BusinessRow({ b, onChange }: { b: AdminBusiness; onChange: (b: AdminBus
         <div className="admin-tags">
           <span className={`tag ${state.cls}`}>{state.text}</span>
           {!b.published ? <span className="tag tag-warn">Yayında değil</span> : null}
-          {!b.smsEnabled ? <span className="tag">SMS kapalı</span> : null}
         </div>
       </div>
 
@@ -314,9 +313,6 @@ function BusinessRow({ b, onChange }: { b: AdminBusiness; onChange: (b: AdminBus
         </button>
         <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => apply({ published: !b.published })}>
           {b.published ? 'Yayından kaldır' : 'Yayına al'}
-        </button>
-        <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => apply({ smsEnabled: !b.smsEnabled })}>
-          {b.smsEnabled ? 'SMS kapat' : 'SMS aç'}
         </button>
       </div>
       {error ? <div className="form-error" style={{ marginTop: 8 }}>{error}</div> : null}
