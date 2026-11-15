@@ -7,6 +7,7 @@ import { AppointmentPage } from './pages/AppointmentPage';
 import { BusinessPage } from './pages/BusinessPage';
 import { HomePage } from './pages/HomePage';
 import { InvitePage } from './pages/InvitePage';
+import { LandingPage } from './pages/LandingPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { DeleteAccountPage, PrivacyPage, TermsPage } from './pages/LegalPages';
 
@@ -16,10 +17,12 @@ import { MyAppointmentsPage } from './pages/MyAppointmentsPage';
 
 /**
  * Müşteri PWA'sı (giriş yok):
- *  /b/:slug        İşletme sayfası (QR kod buraya açılır) + randevu isteği
- *  /r/:token       Randevu isteğinin durumu / iptal
- *  /randevularim   Bu cihazdan gönderilen istekler
- *  /davet/:kod     Çalışan daveti (kodu ve uygulamada açma talimatını gösterir)
+ *  /              Tanıtım sayfası (işletme sahipleri için)
+ *  /ara           Müşteri arama sayfası (QR/linkle gelmeyenler)
+ *  /b/:slug       İşletme sayfası (QR kod buraya açılır) + randevu isteği
+ *  /r/:token      Randevu isteğinin durumu / iptal
+ *  /randevularim  Bu cihazdan gönderilen istekler
+ *  /davet/:kod    Çalışan daveti (kodu ve uygulamada açma talimatını gösterir)
  *  /gizlilik, /kullanim-kosullari, /hesap-silme  Yasal metinler
  *  /yonetim       Platform yöneticisi paneli (bağlantı verilmez)
  * İşletme ve berber yönetimi mobil uygulamadadır.
@@ -29,7 +32,8 @@ export default function App() {
     <>
       <Header />
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/ara" element={<HomePage />} />
         <Route path="/b/:slug" element={<BusinessPage />} />
         <Route path="/r/:token" element={<AppointmentPage />} />
         <Route path="/randevularim" element={<MyAppointmentsPage />} />

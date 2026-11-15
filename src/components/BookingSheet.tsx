@@ -30,6 +30,13 @@ const STEP_TITLES: Record<Step, string> = {
   contact: 'Bilgilerin',
 };
 
+const REASON_LABELS: Record<'FULL' | 'CLOSED' | 'ENDED' | 'UNAVAILABLE', string> = {
+  FULL: 'Dolu',
+  CLOSED: 'Kapalı',
+  ENDED: 'Mesai bitti',
+  UNAVAILABLE: 'Kapalı',
+};
+
 /**
  * Randevu isteği: hizmet -> personel (veya fark etmez) -> gün + 30 dk'lık saat -> ad/telefon.
  * İstek personele "onay bekliyor" olarak düşer; süreyi personel belirler.
@@ -37,20 +44,30 @@ const STEP_TITLES: Record<Step, string> = {
 export function BookingSheet({
   business,
   initialStaffId,
+  initialServiceIds,
   onClose,
 }: {
   business: Business;
   initialStaffId: number | null;
+  initialServiceIds?: number[];
   onClose: () => void;
 }) {
   const navigate = useNavigate();
   const contact = savedContact();
 
-  const [step, setStep] = useState<Step>('services');
+  // initialServiceIds geçerliyse onları filtrele, yoksa boş dizi
+  const validInitialServiceIds = useMemo(() => {
+    if (initialServiceIds && initialServiceIds.length > 0) {
+      return initialServiceIds.filter((id) => business.services.some((svc) => svc.id === id));
+    }
+    return [];
+  }, [business.services, initialServiceIds]);
+
+  const [step, setStep] = useState<Step>(() => (validInitialServiceIds.length > 0 ? 'time' : 'services'));
   // Adım geçiş yönü: ileri sağdan, geri soldan kayar
   const [dir, setDir] = useState<1 | -1>(1);
   const [closing, setClosing] = useState(false);
-  const [serviceIds, setServiceIds] = useState<number[]>([]);
+  const [serviceIds, setServiceIds] = useState<number[]>(validInitialServiceIds);
   const [staffId, setStaffId] = useState<number | null>(initialStaffId);
   const [days, setDays] = useState<DayAvailability[]>([]);
   const [date, setDate] = useState<string | null>(null);
@@ -281,6 +298,9 @@ export function BookingSheet({
                         <span className="day-name">{dayShort(dt)}</span>
                         <span className="day-num">{dt.getDate()}</span>
                         <span className="day-month">{monthShort(dt)}</span>
+                        {!d.available && d.reason ? (
+                          <span className="day-reason">{REASON_LABELS[d.reason]}</span>
+                        ) : null}
                       </button>
                     );
                   })}

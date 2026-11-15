@@ -1,4 +1,4 @@
-# Berberim — Müşteri PWA'sı
+# HadiBakıma — Müşteri PWA'sı
 
 Müşterinin işletmenin **QR kodunu okutunca veya linkine dokununca** açtığı web uygulaması.
 Hesap açmadan işletmenin profilini görür, beğenirse randevu isteği gönderir; berber
@@ -15,7 +15,8 @@ sadece müşteri tarafıdır.
 | `/b/{slug}` | İşletme sayfası (QR buraya açılır): kapak, galeri/videolar, ekip, hizmetler, konum, **Randevu iste** |
 | `/r/{token}` | Randevu isteğinin durumu: onay bekliyor / onaylandı / uygun değil; iptal, paylaş, ara |
 | `/randevularim` | Bu cihazdan gönderilen istekler (hesap yok, bağlantılar cihazda saklanır) |
-| `/` | Kısa adla işletme açma |
+| `/ara` | İşletme kısa adıyla açma |
+| `/` | Tanıtım sayfası (işletme sahipleri için) |
 
 Randevu isteği 4 adım: **hizmet → berber (veya fark etmez) → gün + 30 dk'lık saat → ad/telefon**.
 

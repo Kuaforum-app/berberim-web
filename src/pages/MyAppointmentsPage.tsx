@@ -12,7 +12,7 @@ import { Icon } from '../components/Icon';
 
 /** Bu cihazdan gönderilen istekler ve randevular (hesap yok, token'lar cihazda saklı). */
 export function MyAppointmentsPage() {
-  useSeo({ title: 'Randevularım · Berberim', noindex: true });
+  useSeo({ title: 'Randevularım · HadiBakıma', noindex: true });
   const [items, setItems] = useState<PublicAppointment[] | null>(null);
   /** Yüklenemeyen randevu sayısı: sessizce düşürmek yerine kullanıcıya söylenir. */
   const [failed, setFailed] = useState(0);

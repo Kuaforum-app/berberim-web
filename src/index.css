@@ -1,5 +1,5 @@
 /* ============================================================
-   Berberim — müşteri PWA'sı
+   HadiBakıma — müşteri PWA'sı
    Mobil uygulama ile aynı görsel dil: yeşil / krem / mürekkep.
    Önce telefon (QR ile açılır), sonra masaüstü.
    ============================================================ */
@@ -1015,9 +1015,17 @@ button {
 }
 
 .day:disabled {
-  opacity: 0.35;
   cursor: not-allowed;
   background: transparent;
+  color: var(--muted);
+  border-style: dashed;
+}
+
+.day-reason {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--muted);
 }
 
 .day.selected {

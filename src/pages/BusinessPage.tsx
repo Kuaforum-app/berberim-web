@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 
 import { BookingSheet } from '../components/BookingSheet';
 import { MediaViewer } from '../components/MediaViewer';
@@ -59,11 +59,15 @@ function salonJsonLd(b: Business): object {
  */
 export function BusinessPage() {
   const { slug = '' } = useParams();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [business, setBusiness] = useState<Business | null>(null);
   const [error, setError] = useState<{ notFound: boolean; message: string } | null>(null);
-  const [sheet, setSheet] = useState<{ staffId: number | null } | null>(null);
+  const [sheet, setSheet] = useState<{ staffId: number | null; serviceIds?: number[] } | null>(null);
   const [viewer, setViewer] = useState<{ items: MediaItem[]; index: number } | null>(null);
   const [staffDetail, setStaffDetail] = useState<Staff | null>(null);
+  const [paramsProcessed, setParamsProcessed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -79,6 +83,24 @@ export function BusinessPage() {
       active = false;
     };
   }, [slug]);
+
+  // URL parametrelerini işle (s ve p)
+  useEffect(() => {
+    if (business && !paramsProcessed) {
+      const sParam = searchParams.get('s');
+      const pParam = searchParams.get('p');
+      if (sParam) {
+        const serviceIds = sParam.split(',').map((id) => Number(id)).filter((id) => !isNaN(id));
+        const validServiceIds = serviceIds.filter((id) => business.services.some((svc) => svc.id === id));
+        if (validServiceIds.length > 0) {
+          const staffId = pParam ? Number(pParam) : null;
+          setSheet({ staffId, serviceIds: validServiceIds });
+          navigate(location.pathname, { replace: true });
+          setParamsProcessed(true);
+        }
+      }
+    }
+  }, [business, searchParams, location.pathname, navigate, paramsProcessed]);
 
   const media: MediaItem[] = useMemo(() => {
     if (!business) return [];
@@ -96,7 +118,7 @@ export function BusinessPage() {
           path: `/b/${business.slug}`,
           jsonLd: salonJsonLd(business),
         }
-      : { title: error?.notFound ? 'İşletme bulunamadı · Berberim' : 'Berberim · Online randevu', noindex: !!error },
+      : { title: error?.notFound ? 'İşletme bulunamadı · HadiBakıma' : 'HadiBakıma · Online randevu', noindex: !!error },
   );
 
   if (error) {
@@ -337,7 +359,7 @@ export function BusinessPage() {
         </div>
       ) : null}
 
-      {sheet ? <BookingSheet business={b} initialStaffId={sheet.staffId} onClose={() => setSheet(null)} /> : null}
+      {sheet ? <BookingSheet business={b} initialStaffId={sheet.staffId} initialServiceIds={sheet.serviceIds} onClose={() => setSheet(null)} /> : null}
 
       {viewer ? (
         <MediaViewer

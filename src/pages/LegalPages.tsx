@@ -13,7 +13,7 @@ import { useSeo } from '../core/seo';
 
 function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
   const { hash } = useLocation();
-  useSeo({ title: `${title} · Berberim`, description: `${title}: Berberim online randevu hizmeti.` });
+  useSeo({ title: `${title} · HadiBakıma`, description: `${title}: HadiBakıma online randevu hizmeti.` });
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
@@ -71,14 +71,14 @@ export function PrivacyPage() {
   return (
     <LegalLayout title="Gizlilik ve Aydınlatma Metni">
       <p>
-        Berberim, berber ve kişisel bakım işletmelerinin online randevu almasını sağlayan bir yazılım hizmetidir. Bu metin, hizmeti kullanırken
+        HadiBakıma, berber ve kişisel bakım işletmelerinin online randevu almasını sağlayan bir yazılım hizmetidir. Bu metin, hizmeti kullanırken
         kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında açıklar.
       </p>
 
       <h2>1. Kim sorumlu?</h2>
       <p>
         <strong>Randevu alan müşteriler için:</strong> Randevu isteği gönderdiğiniz işletme (sayfasında adı ve adresi yazan berber/kuaför)
-        <strong> veri sorumlusudur</strong>. Berberim platformunu işleten <Operator /> ise bu işletmeler adına sistemi barındıran ve çalıştıran
+        <strong> veri sorumlusudur</strong>. HadiBakıma platformunu işleten <Operator /> ise bu işletmeler adına sistemi barındıran ve çalıştıran
         <strong> veri işleyendir</strong>.
       </p>
       <p>
@@ -183,15 +183,15 @@ export function TermsPage() {
   return (
     <LegalLayout title="Kullanım Koşulları (İşletmeler)">
       <p>
-        Bu koşullar, Berberim uygulamasını kullanan işletmeler ("İşletme") ile platformu işleten <Operator /> ("Berberim") arasındaki ilişkiyi düzenler. Uygulamada hesap
+        Bu koşullar, HadiBakıma uygulamasını kullanan işletmeler ("İşletme") ile platformu işleten <Operator /> ("HadiBakıma") arasındaki ilişkiyi düzenler. Uygulamada hesap
         oluşturan İşletme bu koşulları kabul etmiş sayılır. Randevu alan müşteriler için hesap gerekmez; onlar için <Link to="/gizlilik#aydinlatma">aydınlatma metni</Link>{' '}
         geçerlidir.
       </p>
 
       <h2>1. Hizmet</h2>
       <p>
-        Berberim; işletme sayfası, QR kod/link ile online randevu isteği alma, isteği onaylama/reddetme, takvim, çalışan ve hizmet yönetimi ile bildirim özelliklerini
-        sunan bir yazılım hizmetidir. Berberim, İşletme ile müşterisi arasındaki hizmet ilişkisinin tarafı değildir.
+        HadiBakıma; işletme sayfası, QR kod/link ile online randevu isteği alma, isteği onaylama/reddetme, takvim, çalışan ve hizmet yönetimi ile bildirim özelliklerini
+        sunan bir yazılım hizmetidir. HadiBakıma, İşletme ile müşterisi arasındaki hizmet ilişkisinin tarafı değildir.
       </p>
 
       <h2>2. Hesap ve deneme süresi</h2>
@@ -213,13 +213,13 @@ export function TermsPage() {
           İşletme, yüklediği fotoğraf, video ve metinlerin kendisine ait olduğunu veya kullanma hakkına sahip olduğunu, görüntülerdeki kişilerin iznini aldığını kabul
           eder.
         </li>
-        <li>Yanıltıcı, hukuka aykırı, başkalarının haklarını ihlal eden içerik yüklenemez. Berberim bu tür içerikleri kaldırabilir, sayfayı yayından alabilir.</li>
-        <li>İşletme, içeriklerini hizmetin sunulması amacıyla (işletme sayfasında gösterilmesi, link önizlemesi) kullanma iznini Berberim'e verir.</li>
+        <li>Yanıltıcı, hukuka aykırı, başkalarının haklarını ihlal eden içerik yüklenemez. HadiBakıma bu tür içerikleri kaldırabilir, sayfayı yayından alabilir.</li>
+        <li>İşletme, içeriklerini hizmetin sunulması amacıyla (işletme sayfasında gösterilmesi, link önizlemesi) kullanma iznini HadiBakıma'ya verir.</li>
       </ul>
 
       <h2>5. Müşteri verileri</h2>
       <p>
-        Müşterilerin randevu verileri bakımından İşletme <strong>veri sorumlusu</strong>, Berberim <strong>veri işleyendir</strong>. Berberim bu verileri yalnızca
+        Müşterilerin randevu verileri bakımından İşletme <strong>veri sorumlusu</strong>, HadiBakıma <strong>veri işleyendir</strong>. HadiBakıma bu verileri yalnızca
         hizmeti sunmak için, İşletme'nin talimatı doğrultusunda işler ve <Link to="/gizlilik">Gizlilik ve Aydınlatma Metni</Link>'nde açıklanan güvenlik önlemlerini
         uygular. İşletme bu verileri yalnızca randevu amacıyla kullanır, izinsiz ticari ileti göndermez ve kendi KVKK yükümlülüklerini yerine getirir.
       </p>
@@ -232,9 +232,9 @@ export function TermsPage() {
 
       <h2>7. Hizmetin sürekliliği ve sorumluluk</h2>
       <ul>
-        <li>Berberim hizmeti kesintisiz sunmak için makul özeni gösterir; bakım, güncelleme veya üçüncü taraf hizmetlerinden kaynaklı kesintiler olabilir.</li>
+        <li>HadiBakıma hizmeti kesintisiz sunmak için makul özeni gösterir; bakım, güncelleme veya üçüncü taraf hizmetlerinden kaynaklı kesintiler olabilir.</li>
         <li>Bildirimlerin teslimi telefon, işletim sistemi ve internet bağlantısına bağlıdır; İşletme bekleyen istekleri uygulamadan da takip etmelidir.</li>
-        <li>Berberim'in sorumluluğu, kasıt ve ağır ihmal hâlleri saklı kalmak üzere, ilgili dönem için ödenen abonelik bedeliyle sınırlıdır.</li>
+        <li>HadiBakıma'nın sorumluluğu, kasıt ve ağır ihmal hâlleri saklı kalmak üzere, ilgili dönem için ödenen abonelik bedeliyle sınırlıdır.</li>
       </ul>
 
       <h2>8. Sona erme</h2>
@@ -263,13 +263,13 @@ export function DeleteAccountPage() {
   return (
     <LegalLayout title="Hesap silme">
       <p>
-        Berberim mobil uygulamasındaki işletme sahibi ve çalışan hesapları her zaman silinebilir. Müşteriler için hesap yoktur; randevu isteklerindeki bilgiler aşağıda
+        HadiBakıma mobil uygulamasındaki işletme sahibi ve çalışan hesapları her zaman silinebilir. Müşteriler için hesap yoktur; randevu isteklerindeki bilgiler aşağıda
         anlatıldığı gibi silinir.
       </p>
 
       <h2>Uygulamadan silme (önerilen)</h2>
       <ol>
-        <li>Berberim uygulamasını aç ve giriş yap.</li>
+        <li>HadiBakıma uygulamasını aç ve giriş yap.</li>
         <li>Sağ üstteki menüyü (☰) aç, en alttaki <strong>Hesabı sil</strong> bağlantısına dokun.</li>
         <li>Şifreni yaz (işletme sahibiysen onay için <strong>SİL</strong> yaz) ve <strong>Hesabımı kalıcı olarak sil</strong>e dokun.</li>
       </ol>

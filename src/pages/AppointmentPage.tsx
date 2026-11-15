@@ -23,7 +23,7 @@ const HERO: Record<AppointmentStatus, { icon: IconName; title: string; tone: str
 
 /** Müşterinin randevu linki: /r/{token}. Onay bekleyen istekte durumu kendiliğinden yeniler. */
 export function AppointmentPage() {
-  useSeo({ title: 'Randevum · Berberim', noindex: true });
+  useSeo({ title: 'Randevum · HadiBakıma', noindex: true });
   const { token = '' } = useParams();
   const [params] = useSearchParams();
   const isNew = params.get('yeni') === '1';
@@ -198,8 +198,8 @@ export function AppointmentPage() {
 
       <div className="stack" style={{ marginTop: 16 }}>
         {appt.status === 'REJECTED' || appt.status === 'CANCELED' ? (
-          <Link to={`/b/${appt.businessSlug}`} className="btn btn-primary btn-block">
-            Başka bir saat seç
+          <Link to={appt.rebookPath ?? `/b/${appt.businessSlug}`} className="btn btn-primary btn-block">
+            Başka saat seç
           </Link>
         ) : null}
         <div className="row">

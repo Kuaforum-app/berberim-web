@@ -1,8 +1,8 @@
-# Berberim
+# HadiBakıma
 
-> Berberim, Türkiye'deki berber ve kuaförler için QR kodlu online randevu hizmetidir. Müşteri işletmenin QR kodunu okutur ya da linkine dokunur, hesap açmadan hizmet, berber, gün ve saat seçip randevu isteği gönderir; berber isteği mobil uygulamadan onaylar.
+> HadiBakıma, Türkiye'deki berber ve kuaförler için QR kodlu online randevu hizmetidir. Müşteri işletmenin QR kodunu okutur ya da linkine dokunur, hesap açmadan hizmet, berber, gün ve saat seçip randevu isteği gönderir; berber isteği mobil uygulamadan onaylar.
 
-Bu site müşteri tarafıdır. İşletme ve berber yönetimi Berberim mobil uygulamasındadır (Android).
+Bu site müşteri tarafıdır. İşletme ve berber yönetimi HadiBakıma mobil uygulamasındadır (Android).
 
 ## Sayfalar
 

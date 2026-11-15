@@ -1,5 +1,10 @@
 import { request } from '../core/api';
-import type { BookingPayload, Business, DayAvailability, PublicAppointment, Slot } from '../core/types';
+import type { BookingPayload, Business, BusinessBrief, DayAvailability, PublicAppointment, Slot } from '../core/types';
+
+/** Ana sayfada listelenen yayındaki işletmeler. */
+export function getBusinesses(): Promise<BusinessBrief[]> {
+  return request('GET', '/api/public/businesses');
+}
 
 /** İşletme vitrini (profil, galeri, berberler, hizmetler). */
 export function getBusiness(slug: string): Promise<Business> {

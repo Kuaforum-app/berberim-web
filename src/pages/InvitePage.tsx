@@ -20,7 +20,7 @@ const display = (c: string) => (c.length === 6 ? `${c.slice(0, 3)}-${c.slice(3)}
  * uygulama yüklüyse "Uygulamada aç", değilse kodu görüp uygulamada elle girer.
  */
 export function InvitePage() {
-  useSeo({ title: 'Ekibe davet · Berberim', noindex: true });
+  useSeo({ title: 'Ekibe davet · HadiBakıma', noindex: true });
   const { code = '' } = useParams();
   const [invite, setInvite] = useState<InvitePreview | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -68,12 +68,12 @@ export function InvitePage() {
         <div className="invite-code" aria-label="Davet kodu">
           {shown}
         </div>
-        <a className="btn btn-primary btn-block btn-lg" href={`berberim://davet/${shown}`}>
-          Berberim uygulamasında aç
+        <a className="btn btn-primary btn-block btn-lg" href={`hadibakima://davet/${shown}`}>
+          HadiBakıma uygulamasında aç
         </a>
 
         <ol className="invite-steps">
-          <li>Berberim uygulamasını telefonuna yükle ve aç.</li>
+          <li>HadiBakıma uygulamasını telefonuna yükle ve aç.</li>
           <li>
             Giriş ekranında <strong>“Davet koduyla katıl”</strong>a dokun.
           </li>

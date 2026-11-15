@@ -1,0 +1,3 @@
+Tanitim sitesinin medyasi buraya:
+hero.mp4, hero.jpg, salon.jpg, tur-berber.jpg, tur-kuafor.jpg, tur-guzellik.jpg, tur-tirnak.jpg, tur-spa.jpg
+Dosya yoksa site patlamaz: hero CSS gradyanina, fotograflar bos cerceveye duser.

@@ -15,7 +15,7 @@ import { adminLogin, adminLogout, adminToken, createBusiness, listBusinesses, up
 export default function AdminPage() {
   const [loggedIn, setLoggedIn] = useState(!!adminToken());
   useEffect(() => {
-    document.title = 'Yönetim · Berberim';
+    document.title = 'Yönetim · HadiBakıma';
     const meta = document.createElement('meta');
     meta.name = 'robots';
     meta.content = 'noindex, nofollow';

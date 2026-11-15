@@ -1,11 +1,11 @@
 /*
- * Berberim service worker — sade ve güvenli:
+ * HadiBakıma service worker — sade ve güvenli:
  *  - Uygulama kabuğu (HTML/JS/CSS/ikonlar): önce ağ, olmazsa önbellek (çevrimdışı açılış).
  *  - API istekleri (/api/...) ve başka sitelere giden istekler önbelleğe ALINMAZ;
  *    randevu durumu her zaman canlı gelir.
  * Yeni sürüm yayınlarken CACHE adını değiştirmek eski önbelleği temizler.
  */
-const CACHE = 'berberim-shell-v1';
+const CACHE = 'hadibakima-shell-v1';
 const SHELL = ['/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {

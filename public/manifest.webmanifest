@@ -1,7 +1,7 @@
 {
-  "name": "Berberim · Online randevu",
-  "short_name": "Berberim",
-  "description": "Berberinin sayfasını aç, hesap açmadan randevu iste.",
+  "name": "HadiBakıma · Online randevu",
+  "short_name": "HadiBakıma",
+  "description": "HadiBakıma — Berber & Salon için online randevu sistemi. Müşterin QR okur, sen onaylarsın.",
   "lang": "tr",
   "start_url": "/randevularim",
   "scope": "/",

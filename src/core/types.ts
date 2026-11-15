@@ -58,6 +58,15 @@ export interface Business {
   staff: Staff[];
 }
 
+/** Ana sayfada listelenen yayındaki işletmeler için özet bilgi. */
+export interface BusinessBrief {
+  name: string;
+  slug: string;
+  avatarUrl: string | null;
+  coverImageUrl: string | null;
+  address: string | null;
+}
+
 export interface Slot {
   /** "HH:mm:ss" veya "HH:mm" */
   time: string;
@@ -68,6 +77,7 @@ export interface DayAvailability {
   date: string;
   available: boolean;
   freeSlotCount: number;
+  reason?: 'FULL' | 'CLOSED' | 'ENDED' | 'UNAVAILABLE' | null;
 }
 
 export interface BookingPayload {
@@ -89,6 +99,9 @@ export interface PublicAppointment {
   staffName: string | null;
   staffAssigned: boolean;
   serviceNames: string[];
+  serviceIds?: number[];
+  staffId?: number | null;
+  rebookPath?: string | null;
   startTime: string;
   endTime: string;
   totalPrice: number;

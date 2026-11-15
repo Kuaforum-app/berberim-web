@@ -15,7 +15,7 @@ export function Header() {
           <span className="brand-dot" aria-hidden="true">
             <Icon name="scissors" size={16} />
           </span>
-          berberim
+          HadiBakıma
         </Link>
         <NavLink to="/randevularim" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
           Randevularım{count > 0 ? <span className="nav-count">{count}</span> : null}

@@ -9,7 +9,7 @@ export function Footer() {
         <span aria-hidden="true">·</span>
         <Link to="/kullanim-kosullari">Kullanım koşulları</Link>
         <span aria-hidden="true">·</span>
-        <span>berberim</span>
+        <span>HadiBakıma</span>
       </div>
     </footer>
   );

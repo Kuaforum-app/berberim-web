@@ -4,6 +4,7 @@
  * Kurallar:
  * - Tek ritim: bütün hareketler aynı eğriyi (EASE) ve aynı süreyi (DURATION) kullanır.
  * - Her bölümde tek hareket: işaretli öğe (data-reveal) bir kez, hafifçe yukarı kayarak belirir.
+ * - Tanıtım sayfasında ayrıca: [data-count] sayaç, [data-hscroll] kaydırmaya sabitlenen yatay şerit.
  * - Yalnız tanıtım/karşılama sayfalarında çağrılır. Randevu akışına (işletme sayfası, randevu sayfası)
  *   EKLENMEZ: orada müşteri mobil veriyle tek iş yapmaya gelir, telefonun kendi kaydırması en iyisidir.
  * - Kütüphaneler ilk kullanımda indirilir (dinamik import); randevu sayfaları bu yükü taşımaz.
@@ -52,6 +53,44 @@ export function startPageMotion(root: HTMLElement): () => void {
             { autoAlpha: 0, y: 24 },
             { autoAlpha: 1, y: 0, duration: DURATION, ease: EASE, scrollTrigger: { trigger: el, start: 'top 90%', once: true } },
           );
+        });
+
+        gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
+          const hedef = Number(el.dataset.count);
+          if (Number.isNaN(hedef)) return;
+          const o = { v: 0 };
+          gsap.to(o, {
+            v: hedef,
+            duration: 1.6,
+            ease: EASE,
+            onStart: () => {
+              el.textContent = '0';
+            },
+            onUpdate: () => {
+              el.textContent = Math.round(o.v).toLocaleString('tr-TR');
+            },
+            scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          });
+        });
+
+        gsap.utils.toArray<HTMLElement>('[data-hscroll]').forEach((kap) => {
+          const track = kap.querySelector<HTMLElement>('[data-hscroll-track]');
+          if (!track) return;
+          const mesafe = () => Math.max(0, track.scrollWidth - kap.clientWidth);
+          if (mesafe() <= 0) return;
+          kap.classList.add('hscroll-on');
+          gsap.to(track, {
+            x: () => -mesafe(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: kap,
+              start: 'top top',
+              end: () => '+=' + mesafe(),
+              pin: true,
+              scrub: 1,
+              invalidateOnRefresh: true,
+            },
+          });
         });
       }, root);
       // Başlangıç durumunu artık GSAP tutuyor; CSS gizlemesi kalkabilir

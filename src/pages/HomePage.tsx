@@ -1,11 +1,14 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { Button } from '../components/ui';
+import { mediaUrl } from '../core/api';
 import { startPageMotion } from '../core/motion';
 import { DEFAULT_DESCRIPTION, useSeo } from '../core/seo';
 import { savedTokens } from '../core/storage';
+import type { BusinessBrief } from '../core/types';
+import { getBusinesses } from '../services/publicService';
 
 /** Sık sorulan sorular: sayfada görünür, Google'a da FAQPage olarak verilir. */
 const FAQ: { q: string; a: string }[] = [
@@ -23,12 +26,13 @@ const FAQ: { q: string; a: string }[] = [
 export function HomePage() {
   const navigate = useNavigate();
   const [slug, setSlug] = useState('');
+  const [businesses, setBusinesses] = useState<BusinessBrief[]>([]);
   const pageRef = useRef<HTMLDivElement>(null);
   // Yumuşak kaydırma + kaydırdıkça beliren bölümler (yalnız bu sayfada; bkz. core/motion.ts)
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
   const hasRequests = savedTokens().length > 0;
   useSeo({
-    title: 'Berberim · Online randevu',
+    title: 'HadiBakıma · Online randevu',
     description: DEFAULT_DESCRIPTION,
     path: '/',
     jsonLd: {
@@ -37,6 +41,21 @@ export function HomePage() {
       mainEntity: FAQ.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
     },
   });
+
+  // Anlaşmalı işletmeler: hata ya da boş liste durumunda bölüm hiç çizilmez.
+  useEffect(() => {
+    let alive = true;
+    getBusinesses()
+      .then((list) => {
+        if (alive) setBusinesses(list);
+      })
+      .catch(() => {
+        if (alive) setBusinesses([]);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   function go(e: FormEvent) {
     e.preventDefault();
@@ -74,6 +93,42 @@ export function HomePage() {
         <Link to="/randevularim" className="btn btn-secondary btn-block" style={{ marginTop: 16 }}>
           Randevularımı gör
         </Link>
+      ) : null}
+
+      {businesses.length > 0 ? (
+        <section className="stack" aria-labelledby="businesses-title" data-reveal>
+          <h2 id="businesses-title">Anlaşmalı işletmeler</h2>
+          {businesses.map((b) => (
+            <Link key={b.slug} to={`/b/${b.slug}`} className="card row" style={{ alignItems: 'center', gap: 12 }}>
+              {b.avatarUrl ? (
+                <img
+                  src={mediaUrl(b.avatarUrl)}
+                  alt=""
+                  style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                />
+              ) : (
+                <div
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                    flexShrink: 0,
+                  }}
+                >
+                  {b.name.charAt(0)}
+                </div>
+              )}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 700 }}>{b.name}</div>
+                {b.address ? <div className="small muted">{b.address}</div> : null}
+              </div>
+            </Link>
+          ))}
+        </section>
       ) : null}
 
       <section className="faq" aria-labelledby="faq-title" data-reveal>
