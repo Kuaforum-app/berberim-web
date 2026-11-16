@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { useSeo, SITE_NAME } from '../core/seo';
-import { startPageMotion, prefersReducedMotion } from '../core/motion';
+import { startPageMotion } from '../core/motion';
 import { useLayoutEffect, useRef } from 'react';
 import type { SyntheticEvent } from 'react';
 import './LandingPage.css';
@@ -18,9 +18,9 @@ const FAQ = [
   { q: 'Hangi işletmeler kullanabilir?', a: 'Kuaför, berber, güzellik salonu, tırnak stüdyosu, masaj ve spa; randevuyla çalışan her kişisel bakım işletmesi.' },
 ];
 
-/** Video kaynagi yoksa <video> tamamen kaldirilir; hero'nun CSS gradyani gorunur. */
-function hideBrokenMedia(e: SyntheticEvent<HTMLSourceElement>) {
-  e.currentTarget.parentElement?.remove();
+/** Hero fotografi yuklenemezse kaldirilir; hero'nun CSS gradyani gorunur. */
+function hideBrokenHero(e: SyntheticEvent<HTMLImageElement>) {
+  e.currentTarget.remove();
 }
 
 function hideBroken(e: SyntheticEvent<HTMLImageElement>) {
@@ -53,18 +53,17 @@ export function LandingPage() {
     <div className="lp" ref={pageRef}>
       {/* ===== HERO ===== */}
       <header className="lp-hero">
-        <video
+        <img
           className="lp-hero-media"
-          autoPlay={!prefersReducedMotion()}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/media/hero.jpg"
+          src="/media/hero.jpg"
+          srcSet="/media/hero-1280.jpg 1280w, /media/hero.jpg 2400w"
+          sizes="100vw"
+          alt=""
           aria-hidden="true"
-        >
-          <source src="/media/hero.mp4" type="video/mp4" onError={hideBrokenMedia} />
-        </video>
+          fetchPriority="high"
+          decoding="async"
+          onError={hideBrokenHero}
+        />
         <div className="lp-hero-shade" aria-hidden="true" />
         <div className="lp-hero-body">
           <p className="lp-eyebrow">Kişisel bakım işletmeleri için</p>
