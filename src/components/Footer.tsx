@@ -11,7 +11,7 @@ export function Footer() {
         <span aria-hidden="true">·</span>
         <Link to="/kullanim-kosullari">Kullanım koşulları</Link>
         <span aria-hidden="true">·</span>
-        <span>HadiBakıma</span>
+        <span>© {new Date().getFullYear()} HadiBakıma</span>
       </div>
     </footer>
   );

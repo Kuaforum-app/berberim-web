@@ -17,7 +17,8 @@ export interface SeoOptions {
 }
 
 export const SITE_NAME = 'HadiBakıma';
-export const DEFAULT_DESCRIPTION = "HadiBakıma — kişisel bakım işletmeleri için online randevu sistemi. Müşterin QR okur, sen onaylarsın.";
+export const DEFAULT_DESCRIPTION =
+  'HadiBakıma — kuaför, güzellik salonu, masaj ve spa için online randevu sistemi. Müşterin QR okur, sen onaylarsın.';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -49,6 +50,8 @@ export function useSeo({ title, description = DEFAULT_DESCRIPTION, path, noindex
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', url);
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
     setLink('canonical', url);
 
     let script: HTMLScriptElement | null = null;

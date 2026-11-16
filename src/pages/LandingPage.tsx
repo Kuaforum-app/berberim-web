@@ -45,17 +45,44 @@ export function LandingPage() {
   }, [hash]);
 
   useSeo({
-    title: `${SITE_NAME} — Kişisel bakım işletmeleri için online randevu`,
+    title: `${SITE_NAME} — Kuaför, güzellik salonu ve spa için online randevu`,
     description: "Müşterin QR kodunu okutup uygulama indirmeden randevu alsın. Sen telefonundan onayla. Kuaför, güzellik salonu, masaj ve spa için.",
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: FAQ.map((x) => ({
-        '@type': 'Question',
-        name: x.q,
-        acceptedAnswer: { '@type': 'Answer', text: x.a }
-      }))
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${window.location.origin}/#org`,
+          name: SITE_NAME,
+          url: `${window.location.origin}/`,
+          logo: `${window.location.origin}/icons/icon-512.png`,
+        },
+        {
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: `${window.location.origin}/`,
+          inLanguage: 'tr-TR',
+          publisher: { '@id': `${window.location.origin}/#org` },
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: `${SITE_NAME} İşletme`,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Android',
+          description: 'Kuaför, güzellik salonu, masaj ve spa işletmeleri için randevu, personel ve işletme profili yönetimi.',
+          url: CTA_HREF,
+          publisher: { '@id': `${window.location.origin}/#org` },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: FAQ.map((x) => ({
+            '@type': 'Question',
+            name: x.q,
+            acceptedAnswer: { '@type': 'Answer', text: x.a },
+          })),
+        },
+      ],
     }
   });
 
