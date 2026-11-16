@@ -250,6 +250,8 @@ export function LandingPage() {
                 </span>
               </div>
             </article>
+            {/* Bilgisayarda ızgaranın parçası (display: contents); telefonda yana kaydırılan şerit */}
+            <div className="lp-bento-row">
             <article className="lp-bento-card" data-reveal>
               <Icon name="phone" size={26} />
               <h3>Telefon susar.</h3>
@@ -275,6 +277,7 @@ export function LandingPage() {
               <h3>Yeni müşteri bulursun.</h3>
               <p>Sitemizdeki “Randevu al” listesinde türüne göre görünürsün; yakındaki müşteri seni bulur.</p>
             </article>
+            </div>
           </div>
           <p className="lp-note lp-gain-note">Adisyon, stok ve prim modülü bilerek yok. Randevu işini iyi yapan sade bir uygulama istedik.</p>
         </div>

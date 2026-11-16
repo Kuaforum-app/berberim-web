@@ -1150,6 +1150,9 @@ a.lp-type:focus-visible {
 }
 
 /* ===== KAZANC: bento ızgara ===== */
+.lp-bento-row {
+  display: contents;
+}
 .lp-gain .lp-in {
   display: block;
 }
@@ -1502,5 +1505,207 @@ a.lp-type:focus-visible {
   .lp > header,
   .lp > section {
     scroll-snap-align: start;
+  }
+}
+
+/* ===== Telefon: "İşletmeni yönet" ve "Sana ne kazandırır?" tek ekrana sığsın ===== */
+@media (max-width: 599px) {
+  /* Yönet: sekmeler 2x2 küçük kutu (alt yazı gizli), telefon çizimi küçülür, maddeler sıkılaşır */
+  .mg {
+    gap: 14px;
+  }
+  .mg-tabs {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mg-tab {
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .mg-tab.on {
+    box-shadow: none;
+  }
+  .mg-tab-icon {
+    flex-basis: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .mg-tab-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .mg-tab-title {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .mg-tab-sub {
+    display: none;
+  }
+  .mg-panel {
+    gap: 14px;
+    padding: 16px;
+  }
+  .mg-points {
+    gap: 8px;
+  }
+
+  /* Kazanç: küçük kartlar yana kaydırılan şerit (sağdaki kartın ucu görünür, kaydırılabildiği belli olsun) */
+  .lp-gain-head {
+    margin-bottom: 18px;
+  }
+  .lp-gain-stats {
+    margin-bottom: 14px;
+    padding: 14px 8px;
+  }
+  .lp-bento-hero {
+    padding: 20px;
+    gap: 14px;
+  }
+  .lp-bento-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 0 -20px;
+    padding: 0 20px 4px;
+    scroll-padding-inline: 20px;
+  }
+  .lp-bento-row::-webkit-scrollbar {
+    display: none;
+  }
+  .lp-bento-row .lp-bento-card {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    padding: 18px;
+  }
+  .lp-bento-card h3 {
+    margin-top: 10px;
+  }
+
+  /* Yönet: telefon çizimi solda küçük, maddeler sağda */
+  .mg-panel {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  .mg-phone {
+    zoom: 0.52;
+  }
+  .mg-points {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .mg-points li svg {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+  }
+}
+
+/* ===== Telefon: her bölüm tek ekrana sığsın (bölüm bölüm kaydırma bununla anlamlı) ===== */
+@media (max-width: 599px) {
+  .lp-light,
+  .lp-dark,
+  .lp-types {
+    padding: 40px 0;
+  }
+
+  /* Neden: iki yol kartı sıkılaşır */
+  .lp-path {
+    padding: 18px;
+  }
+  .lp-path-top {
+    margin-bottom: 12px;
+  }
+  .lp-path ol {
+    gap: 6px;
+  }
+  .lp-path li {
+    font-size: 15px;
+  }
+  .lp-path li::before {
+    flex-basis: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  /* Nasıl: telefon çizimi yalnız randevuları gösterecek kadar (boş alt kısım yok), adımlar sıkı */
+  .lp-nasil-grid {
+    gap: 24px;
+  }
+  .lp-phone {
+    width: 240px;
+    aspect-ratio: auto;
+    border-radius: 32px;
+    padding: 10px;
+  }
+  .lp-phone-screen {
+    border-radius: 24px;
+    padding: 14px 12px;
+    gap: 8px;
+  }
+  .lp-slot {
+    padding: 9px 12px;
+  }
+  .lp-steps {
+    gap: 16px;
+  }
+  .lp-steps li {
+    grid-template-columns: 40px 1fr;
+    gap: 2px 14px;
+  }
+  .lp-step-n {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+  .lp-steps li > h3 {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  .lp-steps li > p {
+    line-height: 1.45;
+  }
+
+  /* Randevu al: kartlar basık, üçü birden görünsün */
+  .lp-type-grid {
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .lp-type-grid .lp-type {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+@media (max-width: 599px) {
+  /* Kazanç: büyük kartta simge gizli (başlık yeterli), yazılar ve boşluklar sıkı */
+  .lp-bento-hero > div > svg.icon {
+    display: none;
+  }
+  .lp-bento-hero h3 {
+    margin-top: 0;
+    font-size: 21px;
+  }
+  .lp-bento-card p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .lp-bento-row .lp-bento-card {
+    padding: 16px;
+  }
+  .lp-bento-row .lp-bento-card h3 {
+    margin: 8px 0 4px;
+    font-size: 17px;
+  }
+  .lp-gain-stats {
+    padding: 10px 6px;
+  }
+  .lp-gain-stats dt {
+    font-size: 12px;
+  }
+  .lp-gain-note {
+    margin-top: 12px;
+    font-size: 13px;
   }
 }
