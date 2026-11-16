@@ -65,6 +65,9 @@ export interface BusinessBrief {
   avatarUrl: string | null;
   coverImageUrl: string | null;
   address: string | null;
+  /** İşletmenin paylaştığı konum; girilmemişse null. */
+  latitude: number | null;
+  longitude: number | null;
 }
 
 export interface Slot {

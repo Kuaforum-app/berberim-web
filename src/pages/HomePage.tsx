@@ -1,23 +1,30 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { Button } from '../components/ui';
 import { mediaUrl } from '../core/api';
 import { startPageMotion } from '../core/motion';
-import { DEFAULT_DESCRIPTION, useSeo } from '../core/seo';
+import { useSeo } from '../core/seo';
 import { savedTokens } from '../core/storage';
 import type { BusinessBrief } from '../core/types';
 import { getBusinesses } from '../services/publicService';
 
-/** Sık sorulan sorular: sayfada görünür, Google'a da FAQPage olarak verilir. */
-const FAQ: { q: string; a: string }[] = [
-  { q: 'Randevu almak için hesap açmam gerekiyor mu?', a: 'Hayır. Adını ve cep telefonunu yazman yeterli; şifre ya da üyelik yok.' },
-  { q: 'Randevum hemen kesinleşiyor mu?', a: 'İsteğin işletmeye gider, personel onaylayınca kesinleşir. Durumu istediğin an randevu sayfandan görebilirsin; sayfa kendiliğinden güncellenir. Sayfanın linkini kaydet, randevunu oradan takip edersin.' },
-  { q: 'Randevumu nasıl iptal ederim?', a: 'İstek gönderince açılan randevu sayfasından (ya da “Randevularım” bölümünden) “İptal et” ile iptal edebilirsin. Randevuya çok az kala iptal kapanabilir; o durumda işletmeyi ara.' },
-  { q: 'İşletmenin sayfasını nasıl bulurum?', a: 'İşletmedeki QR kodu telefon kamerasıyla okut ya da işletmenin paylaştığı linke dokun. Kısa adını biliyorsan yukarıdaki kutuya yazabilirsin.' },
-  { q: 'Telefon numaram ne için kullanılıyor?', a: 'Sadece randevun için: işletme seni tanısın ve gerekirse arayabilsin. Reklam mesajı gönderilmez. Ayrıntılar Gizlilik ve KVKK sayfasında.' },
-];
+// Harita kütüphanesi ağır: yalnız konumlu işletme varsa ve gerektiğinde yüklenir.
+const MapView = lazy(() => import('../components/MapView').then((m) => ({ default: m.MapView })));
+
+/** İki nokta arası kuş uçuşu mesafe (km). */
+function distanceKm(a: [number, number], b: [number, number]): number {
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const dLat = rad(b[0] - a[0]);
+  const dLng = rad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+function formatKm(km: number): string {
+  return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} km`;
+}
 
 /**
  * Doğrudan ana adrese gelenler için: müşteriler normalde QR / link ile /b/{slug} sayfasına gelir.
@@ -32,15 +39,40 @@ export function HomePage() {
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
   const hasRequests = savedTokens().length > 0;
   useSeo({
-    title: 'HadiBakıma · Online randevu',
-    description: DEFAULT_DESCRIPTION,
-    path: '/',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: FAQ.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
-    },
+    title: 'İşletmeler · HadiBakıma',
+    description: 'HadiBakıma ile online randevu alan işletmeler. Haritada yakınındakini bul, hesap açmadan randevu iste.',
+    path: '/ara',
   });
+
+  // "Yakınımdakiler": konum izni verilince liste mesafeye göre sıralanır.
+  const [me, setMe] = useState<[number, number] | null>(null);
+  const [locState, setLocState] = useState<'idle' | 'loading' | 'denied'>('idle');
+  function findNearby() {
+    if (!('geolocation' in navigator)) {
+      setLocState('denied');
+      return;
+    }
+    setLocState('loading');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setMe([pos.coords.latitude, pos.coords.longitude]);
+        setLocState('idle');
+      },
+      () => setLocState('denied'),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
+    );
+  }
+  const shown = useMemo(() => {
+    const withDist = businesses.map((b) => ({
+      b,
+      km: me && b.latitude != null && b.longitude != null ? distanceKm(me, [b.latitude, b.longitude]) : null,
+    }));
+    if (!me) return withDist;
+    return [...withDist].sort((x, y) => (x.km ?? Infinity) - (y.km ?? Infinity));
+  }, [businesses, me]);
+  const markers = businesses
+    .filter((b) => b.latitude != null && b.longitude != null)
+    .map((b) => ({ lat: b.latitude as number, lng: b.longitude as number, label: b.name }));
 
   // Anlaşmalı işletmeler: hata ya da boş liste durumunda bölüm hiç çizilmez.
   useEffect(() => {
@@ -97,8 +129,25 @@ export function HomePage() {
 
       {businesses.length > 0 ? (
         <section className="stack" aria-labelledby="businesses-title" data-reveal>
-          <h2 id="businesses-title">Anlaşmalı işletmeler</h2>
-          {businesses.map((b) => (
+          <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <h2 id="businesses-title" style={{ margin: 0 }}>Anlaşmalı işletmeler</h2>
+            {markers.length > 0 ? (
+              <button type="button" className="btn btn-secondary" onClick={findNearby} disabled={locState === 'loading'}>
+                {locState === 'loading' ? 'Konum alınıyor…' : me ? 'Yakınlığa göre sıralandı' : 'Yakınımdakiler'}
+              </button>
+            ) : null}
+          </div>
+          {locState === 'denied' ? (
+            <p className="small muted" role="status">Konumuna erişilemedi. Tarayıcı ayarlarından konum iznini açıp tekrar deneyebilirsin.</p>
+          ) : null}
+          {markers.length > 0 ? (
+            <Suspense fallback={<div className="card muted" style={{ height: 260 }}>Harita yükleniyor…</div>}>
+              <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+                <MapView markers={me ? [...markers, { lat: me[0], lng: me[1], label: 'Sen buradasın' }] : markers} height={260} />
+              </div>
+            </Suspense>
+          ) : null}
+          {shown.map(({ b, km }) => (
             <Link key={b.slug} to={`/b/${b.slug}`} className="card row" style={{ alignItems: 'center', gap: 12 }}>
               {b.avatarUrl ? (
                 <img
@@ -126,20 +175,12 @@ export function HomePage() {
                 <div style={{ fontWeight: 700 }}>{b.name}</div>
                 {b.address ? <div className="small muted">{b.address}</div> : null}
               </div>
+              {km != null ? <span className="small muted" style={{ flexShrink: 0 }}>{formatKm(km)}</span> : null}
             </Link>
           ))}
         </section>
       ) : null}
 
-      <section className="faq" aria-labelledby="faq-title" data-reveal>
-        <h2 id="faq-title">Sık sorulan sorular</h2>
-        {FAQ.map((x) => (
-          <details key={x.q}>
-            <summary>{x.q}</summary>
-            <p>{x.a}</p>
-          </details>
-        ))}
-      </section>
     </div>
   );
 }

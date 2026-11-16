@@ -9,12 +9,10 @@ import './LandingPage.css';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 
 const FAQ = [
-  { q: 'Müşterimin uygulama indirmesi gerekiyor mu?', a: 'Hayır. QR kodu okutması ya da linke dokunması yeterli.' },
   { q: 'Mevcut müşterilerimi aktarabilir miyim?', a: 'Elle randevu ekleyebilirsin; müşteri listesi geldikçe kendi oluşur.' },
   { q: 'İnternetim kesilirse?', a: 'Randevular sunucuda. Telefonun bağlanınca liste güncellenir.' },
   { q: 'Deneme bitince ne oluyor?', a: 'Vitrinin açık kalır, yeni randevu alınamaz. Eski randevularını görmeye devam edersin.' },
   { q: 'Taahhüt var mı?', a: 'Yok. İstediğin zaman bırakabilirsin.' },
-  { q: 'Hangi işletmeler kullanabilir?', a: 'Kuaför, güzellik salonu, masaj ve spa; randevuyla çalışan her kişisel bakım işletmesi.' },
 ];
 
 /** Hero fotografi yuklenemezse kaldirilir; hero'nun CSS gradyani gorunur. */
@@ -86,7 +84,7 @@ export function LandingPage() {
         <div className="lp-hero-body">
           <p className="lp-eyebrow">Kişisel bakım işletmeleri için</p>
           <h1 className="lp-hero-title">Müşterin uygulama indirmeden randevu alsın.</h1>
-          <p className="lp-hero-sub">Duvarına QR kodunu as. Müşterin telefonuyla okutsun, 30 saniyede randevu istesin. Hesap açmak, uygulama indirmek, şifre hatırlamak yok.</p>
+          <p className="lp-hero-sub">Duvarına QR kodunu as; müşterin telefonuyla okutup boş saatini kendisi seçsin.</p>
           <div className="lp-actions">
             <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">{CTA_TEXT}</a>
             <a className="btn btn-lg lp-ghost" href="#nasil">Nasıl çalışıyor?</a>
@@ -110,12 +108,8 @@ export function LandingPage() {
             <h2 className="lp-h2">Rakamlarla {SITE_NAME}</h2>
             <dl className="lp-stats">
               <div className="lp-stat" data-reveal>
-                <dt>Müşterinin ilk randevusuna kadar</dt>
+                <dt>Müşterinin ilk randevusu</dt>
                 <dd><span data-count="30">30</span><small>sn</small></dd>
-              </div>
-              <div className="lp-stat" data-reveal>
-                <dt>Müşteri hesap açmadan</dt>
-                <dd><span>QR</span><small>ile</small></dd>
               </div>
               <div className="lp-stat" data-reveal>
                 <dt>İşletmeni kurman</dt>
@@ -158,7 +152,7 @@ export function LandingPage() {
               <li data-reveal>
                 <span className="lp-step-n">3</span>
                 <h3>Sen onayla</h3>
-                <p>İstek telefonuna düşer. Süreyi sen belirlersin, onaylarsın. Müşterine WhatsApp'tan bilgi gider.</p>
+                <p>İstek telefonuna düşer, tek dokunuşla onaylarsın.</p>
               </li>
             </ol>
           </div>
@@ -169,7 +163,6 @@ export function LandingPage() {
       <section id="turler" className="lp-types">
         <div className="lp-in">
           <h2 className="lp-h2">Randevuyla çalışan her işletme için</h2>
-          <p className="lp-lead">Kaydır, kendini bul.</p>
         </div>
         <div className="lp-hscroll" data-hscroll>
           <div className="lp-track" data-hscroll-track>
@@ -197,8 +190,7 @@ export function LandingPage() {
         <div className="lp-in" data-reveal>
           <div>
           <h2 className="lp-h2">Müşteriyi uygulama indirmeye zorlamıyoruz.</h2>
-          <p className="lp-lead">Çoğu randevu uygulaması müşteriden hesap açmasını ister. İşletmene gelmek isteyen biri 40 MB uygulama indirip şifre belirlemez; telefonu eline alır, seni arar. Sen de müşteriyle ilgilenirken telefona koşarsın.</p>
-          <p className="lp-lead">{SITE_NAME}'da müşterin hiçbir şey indirmez. QR'ı okutur, saati seçer, adını yazar. Bitti.</p>
+          <p className="lp-lead">Çoğu randevu uygulaması müşteriden hesap açmasını ister. İşletmene gelmek isteyen biri 40 MB uygulama indirip şifre belirlemez; telefonu eline alır, seni arar.</p>
           </div>
           <table className="lp-compare">
             <thead>
@@ -207,7 +199,6 @@ export function LandingPage() {
             <tbody>
               <tr><td>Müşteri uygulama indirir mi</td><td>Evet</td><td className="lp-us">Hayır</td></tr>
               <tr><td>Hesap açması gerekir mi</td><td>Evet</td><td className="lp-us">Hayır</td></tr>
-              <tr><td>İlk randevuya kadar</td><td>Dakikalar</td><td className="lp-us">30 saniye</td></tr>
             </tbody>
           </table>
         </div>
@@ -264,7 +255,6 @@ export function LandingPage() {
       <section className="lp-dark lp-end">
         <div className="lp-in" data-reveal>
           <h2 className="lp-h2">Bugün kur, yarın randevu al.</h2>
-          <p className="lp-lead">Kaydolman 2 dakika. Hizmetlerini gir, QR kodunu indir, duvara as.</p>
           <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">{CTA_TEXT}</a>
           <Link to="/ara" className="lp-link">Müşteri gibi dene →</Link>
         </div>

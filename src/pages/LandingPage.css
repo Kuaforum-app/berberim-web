@@ -226,7 +226,7 @@
 
 @media (min-width: 600px) {
   .lp-stats {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -649,5 +649,21 @@
   .lp-fark .lp-in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: center;
+  }
+}
+
+/* Rakamlar: salon fotoğrafı yoksa boş kutu gösterme; rakamlar tek sütun ortada */
+#rakamlar .lp-photo.lp-photo-empty {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  #rakamlar .lp-in:has(.lp-photo-empty) {
+    grid-template-columns: 1fr;
+    max-width: 760px;
+    text-align: center;
+  }
+  #rakamlar .lp-in:has(.lp-photo-empty) .lp-stat dd {
+    justify-content: center;
   }
 }
