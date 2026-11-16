@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { useSeo, SITE_NAME } from '../core/seo';
-import { startPageMotion } from '../core/motion';
+import { startPageMotion, prefersReducedMotion } from '../core/motion';
 import { useLayoutEffect, useRef } from 'react';
 import type { SyntheticEvent } from 'react';
 import './LandingPage.css';
@@ -21,6 +21,11 @@ const FAQ = [
 /** Hero fotografi yuklenemezse kaldirilir; hero'nun CSS gradyani gorunur. */
 function hideBrokenHero(e: SyntheticEvent<HTMLImageElement>) {
   e.currentTarget.remove();
+}
+
+/** Video dosyasi yoksa yalniz <video> kaldirilir; altindaki fotograf gorunur. */
+function hideBrokenVideo(e: SyntheticEvent<HTMLSourceElement>) {
+  e.currentTarget.parentElement?.remove();
 }
 
 function hideBroken(e: SyntheticEvent<HTMLImageElement>) {
@@ -64,6 +69,12 @@ export function LandingPage() {
           decoding="async"
           onError={hideBrokenHero}
         />
+        {/* Video (varsa) fotografin ustunde oynar; hareket azaltma acik kullanicida hic yuklenmez. */}
+        {prefersReducedMotion() ? null : (
+          <video className="lp-hero-media" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+            <source src="/media/hero.mp4" type="video/mp4" onError={hideBrokenVideo} />
+          </video>
+        )}
         <div className="lp-hero-shade" aria-hidden="true" />
         <div className="lp-hero-body">
           <p className="lp-eyebrow">Kişisel bakım işletmeleri için</p>
