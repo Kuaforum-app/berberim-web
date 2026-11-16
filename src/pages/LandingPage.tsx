@@ -209,30 +209,58 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ===== KAZANC ===== */}
-      <section className="lp-light">
+      {/* ===== KAZANC: bento ızgara, ilk kart büyük ve canlı ===== */}
+      <section className="lp-light lp-gain">
         <div className="lp-in">
-          <div>
+          <div className="lp-gain-head" data-reveal>
             <h2 className="lp-h2">Sana ne kazandırır?</h2>
-            <p className="lp-note">Adisyon, stok ve prim modülü bilerek yok. Randevu işini iyi yapan sade bir uygulama istedik.</p>
+            <p className="lp-lead">Daha az telefon, daha dolu takvim, daha az boş koltuk.</p>
           </div>
-          <div className="lp-grid">
-            <article className="lp-card" data-reveal>
-              <Icon name="phone" size={28} />
+          <div className="lp-bento">
+            <article className="lp-bento-card lp-bento-hero" data-reveal>
+              <div>
+                <Icon name="clock" size={28} />
+                <h3>Sen kapalıyken de randevu gelir.</h3>
+                <p>Gece 23'te Instagram'da seni gören müşteri sabahı beklemez. İsteği bırakır, sen sabah tek dokunuşla onaylarsın.</p>
+              </div>
+              <div className="lp-notif" aria-hidden="true">
+                <span className="lp-notif-icon">H</span>
+                <span className="lp-notif-body">
+                  <span className="lp-notif-top">
+                    <b>Yeni randevu isteği</b>
+                    <small>23:14</small>
+                  </span>
+                  <span>Fön · Yarın 10:00 · Elif</span>
+                </span>
+              </div>
+            </article>
+            <article className="lp-bento-card" data-reveal>
+              <Icon name="phone" size={26} />
               <h3>Telefon susar.</h3>
-              <p>Randevular ekrana düşer, müşteriyle ilgilenirken telefona koşmazsın.</p>
+              <p>Randevular ekrana düşer; müşteriyle ilgilenirken telefona koşmazsın.</p>
             </article>
-            <article className="lp-card" data-reveal>
-              <Icon name="hourglass" size={28} />
+            <article className="lp-bento-card" data-reveal>
+              <Icon name="hourglass" size={26} />
               <h3>Süreyi sen belirlersin.</h3>
-              <p>Müşteri saat seçer, süreyi onaylarken sen yazarsın. Fön 30 dakika, masaj 1 saat; takvimin gerçeği yansıtır.</p>
+              <p>Fön 30 dakika, masaj 1 saat. Onaylarken yazarsın, takvimin gerçeği yansıtır.</p>
             </article>
-            <article className="lp-card" data-reveal>
-              <Icon name="check" size={28} />
+            <article className="lp-bento-card" data-reveal>
+              <Icon name="calendar" size={26} />
+              <h3>Çakışma biter.</h3>
+              <p>Dolu saate randevu düşmez; kapıdan gelen müşteriyi de iki dokunuşla takvime yazarsın.</p>
+            </article>
+            <article className="lp-bento-card" data-reveal>
+              <Icon name="check" size={26} />
               <h3>Gelmeyenler azalır.</h3>
-              <p>Müşterine onay ve hatırlatma mesajı WhatsApp'tan gider.</p>
+              <p>Onay mesajını tek dokunuşla WhatsApp'tan gönderirsin; müşteri saatini unutmaz.</p>
+            </article>
+            <article className="lp-bento-card" data-reveal>
+              <Icon name="search" size={26} />
+              <h3>Yeni müşteri bulursun.</h3>
+              <p>Sitemizdeki “Randevu al” listesinde türüne göre görünürsün; yakındaki müşteri seni bulur.</p>
             </article>
           </div>
+          <p className="lp-note lp-gain-note">Adisyon, stok ve prim modülü bilerek yok. Randevu işini iyi yapan sade bir uygulama istedik.</p>
         </div>
       </section>
 
