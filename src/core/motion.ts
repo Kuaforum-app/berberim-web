@@ -8,7 +8,8 @@
  * - Yalnız tanıtım/karşılama sayfalarında çağrılır. Randevu akışına (işletme sayfası, randevu sayfası)
  *   EKLENMEZ: orada müşteri mobil veriyle tek iş yapmaya gelir, telefonun kendi kaydırması en iyisidir.
  * - Kütüphaneler ilk kullanımda indirilir (dinamik import); randevu sayfaları bu yükü taşımaz.
- * - "Hareketi azalt" sistem ayarı açıksa hiçbir şey yapılmaz, içerik olduğu gibi görünür.
+ * - "Hareketi azalt" sistem ayarı açıksa kayma, yumuşak kaydırma ve sabitlenen şerit kapanır; bölümler
+ *   yalnız solarak belirir (yer değiştirmeyen solma bu ayarla uyumludur).
  */
 export const EASE = 'power3.out';
 export const DURATION = 0.7;
@@ -24,7 +25,7 @@ export function prefersReducedMotion(): boolean {
  * Dönen fonksiyon her şeyi geri alır (sayfadan çıkarken çağrılır).
  */
 export function startPageMotion(root: HTMLElement): () => void {
-  if (prefersReducedMotion()) return () => {};
+  const reduced = prefersReducedMotion();
 
   const html = document.documentElement;
   // Öğeler, kütüphane inene kadar CSS ile gizlenir (önce görünüp sonra kaybolma titremesi olmasın)
@@ -40,9 +41,10 @@ export function startPageMotion(root: HTMLElement): () => void {
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
 
-      const lenis = new Lenis();
-      lenis.on('scroll', ScrollTrigger.update);
-      const tick = (time: number) => lenis.raf(time * 1000);
+      // Yumuşak kaydırma yalnız hareket serbestken (kaydırmayı ele almak da bir harekettir)
+      const lenis = reduced ? null : new Lenis();
+      lenis?.on('scroll', ScrollTrigger.update);
+      const tick = (time: number) => lenis?.raf(time * 1000);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
 
@@ -50,7 +52,7 @@ export function startPageMotion(root: HTMLElement): () => void {
         gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
           gsap.fromTo(
             el,
-            { autoAlpha: 0, y: 24 },
+            { autoAlpha: 0, y: reduced ? 0 : 24 },
             { autoAlpha: 1, y: 0, duration: DURATION, ease: EASE, scrollTrigger: { trigger: el, start: 'top 90%', once: true } },
           );
         });
@@ -74,6 +76,7 @@ export function startPageMotion(root: HTMLElement): () => void {
         });
 
         gsap.utils.toArray<HTMLElement>('[data-hscroll]').forEach((kap) => {
+          if (reduced) return;
           const track = kap.querySelector<HTMLElement>('[data-hscroll-track]');
           if (!track) return;
           const mesafe = () => Math.max(0, track.scrollWidth - kap.clientWidth);
@@ -99,7 +102,7 @@ export function startPageMotion(root: HTMLElement): () => void {
       cleanup = () => {
         ctx.revert();
         gsap.ticker.remove(tick);
-        lenis.destroy();
+        lenis?.destroy();
       };
     })
     .catch(() => {

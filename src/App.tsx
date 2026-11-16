@@ -13,7 +13,6 @@ import { InvitePage } from './pages/InvitePage';
 import { LandingPage } from './pages/LandingPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { DeleteAccountPage, PrivacyPage, TermsPage } from './pages/LegalPages';
-import { prefersReducedMotion } from './core/motion';
 
 // Yönetici paneli ayrı parça olarak yüklenir (müşteri sayfası şişmesin)
 const AdminPage = lazy(() => import('./admin/AdminPage'));
@@ -65,7 +64,7 @@ export default function App() {
 /**
  * Sayfa geçişi: adres değişince yeni sayfa tarayıcının View Transitions özelliğiyle yumuşakça gelir
  * (eskisi solarak çıkar, yenisi hafif yükselerek girer; CSS: styles/layout.css "Sayfa geçişi").
- * Desteklemeyen tarayıcıda ve "hareketi azalt" açıkken sayfa eskisi gibi doğrudan açılır.
+ * Desteklemeyen tarayıcıda sayfa doğrudan açılır; "hareketi azalt" açıkken yalnız solarak geçer (kayma yok).
  * Yalnız #bölüm değişince (aynı sayfada kaydırma) geçiş yapılmaz.
  */
 function useTransitionLocation(): Location {
@@ -74,7 +73,7 @@ function useTransitionLocation(): Location {
   useEffect(() => {
     if (location.key === shown.key) return;
     const samePage = location.pathname === shown.pathname && location.search === shown.search;
-    if (samePage || prefersReducedMotion() || typeof document.startViewTransition !== 'function') {
+    if (samePage || typeof document.startViewTransition !== 'function') {
       // oxlint-disable-next-line react/set-state-in-effect -- gösterilen sayfa adresi izler; geçişi tarayıcı yürütür
       setShown(location);
       return;
