@@ -1,5 +1,7 @@
-import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import type { Location } from 'react-router-dom';
 
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -11,6 +13,7 @@ import { InvitePage } from './pages/InvitePage';
 import { LandingPage } from './pages/LandingPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { DeleteAccountPage, PrivacyPage, TermsPage } from './pages/LegalPages';
+import { prefersReducedMotion } from './core/motion';
 
 // Yönetici paneli ayrı parça olarak yüklenir (müşteri sayfası şişmesin)
 const AdminPage = lazy(() => import('./admin/AdminPage'));
@@ -29,10 +32,11 @@ import { MyAppointmentsPage } from './pages/MyAppointmentsPage';
  * İşletme ve berber yönetimi mobil uygulamadadır.
  */
 export default function App() {
+  const shown = useTransitionLocation();
   return (
     <>
       <Header />
-      <Routes>
+      <Routes location={shown}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/ara" element={<HomePage />} />
         <Route path="/b/:slug" element={<BusinessPage />} />
@@ -56,4 +60,28 @@ export default function App() {
       <Footer />
     </>
   );
+}
+
+/**
+ * Sayfa geçişi: adres değişince yeni sayfa tarayıcının View Transitions özelliğiyle yumuşakça gelir
+ * (eskisi solarak çıkar, yenisi hafif yükselerek girer; CSS: styles/layout.css "Sayfa geçişi").
+ * Desteklemeyen tarayıcıda ve "hareketi azalt" açıkken sayfa eskisi gibi doğrudan açılır.
+ * Yalnız #bölüm değişince (aynı sayfada kaydırma) geçiş yapılmaz.
+ */
+function useTransitionLocation(): Location {
+  const location = useLocation();
+  const [shown, setShown] = useState(location);
+  useEffect(() => {
+    if (location.key === shown.key) return;
+    const samePage = location.pathname === shown.pathname && location.search === shown.search;
+    if (samePage || prefersReducedMotion() || typeof document.startViewTransition !== 'function') {
+      // oxlint-disable-next-line react/set-state-in-effect -- gösterilen sayfa adresi izler; geçişi tarayıcı yürütür
+      setShown(location);
+      return;
+    }
+    document.startViewTransition(() => {
+      flushSync(() => setShown(location));
+    });
+  }, [location, shown]);
+  return shown;
 }
