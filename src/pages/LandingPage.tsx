@@ -424,7 +424,7 @@ export function LandingPage() {
         <div className="lp-in">
           <div className="lp-contact-head" data-reveal>
             <h2 className="lp-h2">Bize ulaşın</h2>
-            <p className="lp-lead">Kurulumda takıldın, bir sorun mu var ya da önce görmek mi istiyorsun? Yaz, sana dönelim.</p>
+            <p className="lp-lead">Kurulumda takıldın, bir sorun mu var ya da önce görmek mi istiyorsun? Yaz, sana dönelim. Aradığın cevap aşağıdaki sorularda da olabilir.</p>
           </div>
           <div className="lp-contact-grid">
             <a className="lp-contact-card" href={`mailto:${legal.email}`} data-reveal>
@@ -447,26 +447,23 @@ export function LandingPage() {
               <span className="lp-contact-sub">HadiBakıma'yı kim, neden yapıyor.</span>
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* ===== SSS: tamamı katlı; açılınca sorular, soruya dokununca cevabı ===== */}
-      <section className="lp-light lp-faq">
-        <div className="lp-in">
-          <details className="lp-faq-all">
-            <summary>
-              <span className="lp-faq-title">Sık sorulan sorular</span>
-              <span className="lp-faq-count">{FAQ.length} soru</span>
-            </summary>
-            <div className="lp-faq-list">
-              {FAQ.map((item, idx) => (
-                <details key={idx} name="sss">
-                  <summary>{item.q}</summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
-            </div>
-          </details>
+          {/* Sık sorulan sorular iletişimle aynı bölümde: önce cevabına bak, bulamazsan yaz */}
+          <div className="lp-faq" data-reveal>
+            <details className="lp-faq-all">
+              <summary>
+                <span className="lp-faq-title">Sık sorulan sorular</span>
+                <span className="lp-faq-count">{FAQ.length} soru</span>
+              </summary>
+              <div className="lp-faq-list">
+                {FAQ.map((item, idx) => (
+                  <details key={idx} name="sss">
+                    <summary>{item.q}</summary>
+                    <p>{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </details>
+          </div>
         </div>
       </section>
     </div>
