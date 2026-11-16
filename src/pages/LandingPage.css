@@ -3187,3 +3187,41 @@ a.lp-type:focus-visible {
     gap: 10px;
   }
 }
+
+/* =====================================================================
+   ZEMİN EŞİTLİĞİ: bütün bölümler aynı lacivert aileden (#0a1628 → #0e2038);
+   bölümleri ayıran şey renk farkı değil, her bölümün kendi hafif ışığı.
+   ===================================================================== */
+.lp-manage {
+  background:
+    radial-gradient(40% 55% at 70% 65%, rgba(40, 190, 190, 0.2), transparent 70%),
+    linear-gradient(180deg, #0c1c33, #0e2038);
+}
+
+.lp-randevu {
+  background:
+    radial-gradient(40% 50% at 15% 20%, rgba(40, 170, 190, 0.18), transparent 70%),
+    radial-gradient(35% 45% at 90% 85%, rgba(255, 120, 90, 0.1), transparent 70%),
+    linear-gradient(180deg, #0a1628, #0c1d33);
+}
+
+.lp-contact {
+  background:
+    radial-gradient(40% 60% at 85% 30%, rgba(40, 190, 190, 0.16), transparent 70%),
+    linear-gradient(180deg, #0c1d33, #0e2038);
+}
+
+.lp-faq {
+  background: linear-gradient(180deg, #0e2038, #0a1628);
+}
+
+.lp-faq .lp-faq-all,
+.lp-contact .lp-contact-card {
+  background: linear-gradient(180deg, rgba(40, 60, 85, 0.7), rgba(20, 34, 54, 0.7));
+  border-color: rgba(140, 200, 230, 0.16);
+}
+
+.lp-randevu .lp-h2,
+.lp-contact .lp-h2 {
+  color: #fff;
+}

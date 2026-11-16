@@ -5,7 +5,7 @@
    ============================================================ */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   /* Tema: "Canlı ve modern" (10 Kasım 2026). Bütün renkler buradan gelir;
      koyu mod aşağıdaki @media bloğunda aynı değişkenleri ezer. */
@@ -47,8 +47,9 @@
   --white: var(--surface);
 }
 
-/* Koyu mod: müşterinin telefonu koyu temadaysa sayfa da koyu açılır. */
-@media (prefers-color-scheme: dark) {
+/* Tek tema (16 Kasım 2026): site her cihazda koyu. Açık/koyu mod ayrımı yok;
+   aşağıdaki değerler yukarıdakileri her zaman ezer. */
+@media all {
   :root {
     --ink: #eef3f9;
     --ink-2: #d3dde9;
