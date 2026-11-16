@@ -3147,3 +3147,43 @@ a.lp-type:focus-visible {
     gap: 12px;
   }
 }
+
+/* Telefon: küçük kartlar yana kaydırılan şerit DEĞİL; 2 sütunlu kısa kutucuklar (simge + başlık),
+   hepsi tek ekranda görünür. Açıklamalar bilgisayarda görünür. */
+@media (max-width: 599px) {
+  .lp-bento-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    overflow: visible;
+    scroll-snap-type: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lp-bento-row .lp-bento-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .lp-bento-row .lp-bento-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .lp-bento-row .lp-bento-card > svg.icon:first-child {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+  }
+  .lp-bento-row .lp-bento-card h3 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .lp-bento-row .lp-bento-card p {
+    display: none;
+  }
+  .lp-bento {
+    gap: 10px;
+  }
+}
