@@ -143,24 +143,48 @@ export function LandingPage() {
                 <span className="lp-path-name">Çoğu randevu uygulaması</span>
                 <span className="lp-path-count">4 adım</span>
               </div>
-              <ol>
-                <li>Uygulamayı bul, indir</li>
-                <li>Hesap aç, şifre belirle</li>
-                <li>Telefonunu doğrula</li>
-                <li>Sonunda saat seç</li>
-              </ol>
+              <div className="lp-path-body">
+                <ol>
+                  <li>Uygulamayı bul, indir</li>
+                  <li>Hesap aç, şifre belirle</li>
+                  <li>Telefonunu doğrula</li>
+                  <li>Sonunda saat seç</li>
+                </ol>
+                {/* Süs: indirilmeyi bekleyen 40 MB uygulama */}
+                <div className="lp-dl" aria-hidden="true">
+                  <span className="lp-dl-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 4v10M7 10l5 5 5-5M5 19h14" />
+                    </svg>
+                    <svg className="lp-dl-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M5.6 5.6l12.8 12.8" />
+                    </svg>
+                  </span>
+                  <span className="lp-dl-bar"><span /></span>
+                  <span className="lp-dl-size">40MB</span>
+                </div>
+              </div>
               <p className="lp-path-end"><Icon name="x" size={18} /> Çoğu müşteri yarıda bırakır, seni arar.</p>
             </div>
             <div className="lp-path lp-path-new" data-reveal>
               <div className="lp-path-top">
                 <span className="lp-path-name">{SITE_NAME}</span>
-                <span className="lp-path-count">2 adım</span>
+                <span className="lp-path-count">Sadece 2 adım</span>
               </div>
               <ol>
                 <li>QR'ı okut ya da linke dokun</li>
                 <li>Saati seç, adını yaz</li>
               </ol>
-              <p className="lp-path-end"><Icon name="check" size={18} /> Randevu isteği telefonuna düşer.</p>
+              <p className="lp-path-end"><Icon name="check" size={18} /> Randevu isteği anında telefonuna düşer.</p>
+              {/* Süs: QR'lı telefon ve neon etiket */}
+              <div className="lp-qr-phone" aria-hidden="true">
+                <div className="lp-qr-screen">
+                  <span>{SITE_NAME}</span>
+                  <QrMock />
+                </div>
+              </div>
+              <span className="lp-2step-tag" aria-hidden="true">2 adımda<br />randevu!</span>
             </div>
           </div>
         </div>
@@ -288,9 +312,44 @@ export function LandingPage() {
 
       {/* ===== KAPANIS ===== */}
       <section className="lp-dark lp-end">
+        {/* Süsler: takvim, saatler, telefon, parıltılar (yalnız görsel) */}
+        <div className="lp-end-deco" aria-hidden="true">
+          <img className="lp-end-cal" src="/brand-mark.png" alt="" />
+          <span className="lp-end-clock c1"><Icon name="clock" size={22} /></span>
+          <span className="lp-end-clock c2"><Icon name="clock" size={32} /></span>
+          <div className="lp-end-phone">
+            <div className="lp-end-phone-screen" />
+            <div className="lp-end-card">
+              <b>Hadi<br />Bakıma</b>
+              <span className="lp-end-ring" />
+              <span className="lp-end-lines"><i /><i /></span>
+              <span className="lp-end-bar" />
+            </div>
+            <span className="lp-end-badge b1">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3a1.5 1.5 0 0 0-3 0v1.2A7 7 0 0 0 5 11v5l-2 2v1h18v-1z" /></svg>
+            </span>
+            <span className="lp-end-badge b2">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7z" /></svg>
+            </span>
+          </div>
+          <span className="lp-spark s1">✦</span>
+          <span className="lp-spark s2">✦</span>
+          <span className="lp-spark s3">✦</span>
+          <span className="lp-spark s4">✦</span>
+          <span className="lp-spark s5">✦</span>
+        </div>
         <div className="lp-in" data-reveal>
-          <h2 className="lp-h2">Bugün kur, yarın randevu al.</h2>
-          <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">{CTA_TEXT}</a>
+          <span className="lp-end-brand">
+            <img src="/brand-mark.png" alt="" width={40} height={40} />
+            <span><b>Hadi</b>Bakıma</span>
+          </span>
+          <h2 className="lp-h2">Bugün kur,<br />yarın randevu al.</h2>
+          <div className="lp-end-cta-row">
+            <a className="btn btn-lg lp-cta lp-end-btn" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">
+              {CTA_TEXT} <span aria-hidden="true">»</span>
+            </a>
+            <span className="lp-end-hint" aria-hidden="true">Hemen<br />başla</span>
+          </div>
           <Link to="/ara" className="lp-link">Müşteri gibi dene →</Link>
         </div>
       </section>
@@ -376,5 +435,36 @@ export function LandingPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+/** Süs amaçlı QR görünümü (okutulmaz); desen sabit, her açılışta aynı. */
+function QrMock() {
+  const n = 21;
+  const finder = (x: number, y: number) => {
+    const inBox = (ox: number, oy: number) => x >= ox && x < ox + 7 && y >= oy && y < oy + 7;
+    for (const [ox, oy] of [[0, 0], [n - 7, 0], [0, n - 7]] as const) {
+      if (inBox(ox, oy)) {
+        const dx = x - ox;
+        const dy = y - oy;
+        const ring = dx === 0 || dy === 0 || dx === 6 || dy === 6;
+        const core = dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4;
+        return ring || core ? 1 : 0;
+      }
+    }
+    return -1;
+  };
+  let d = '';
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      const f = finder(x, y);
+      const on = f === -1 ? (x * 7 + y * 13 + x * y * 3) % 5 < 2 : f === 1;
+      if (on) d += `M${x} ${y}h1v1h-1z`;
+    }
+  }
+  return (
+    <svg viewBox={`0 0 ${n} ${n}`} shapeRendering="crispEdges">
+      <path d={d} fill="#0b1a30" />
+    </svg>
   );
 }

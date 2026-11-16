@@ -1741,3 +1741,678 @@ a.lp-type:focus-visible {
     width: 100%;
   }
 }
+
+/* =====================================================================
+   NEDEN — tasarım örneğine göre: koyu zemin, buzlu "eski yol", neon "yeni yol"
+   (Bölüm iki temada da koyu kalır; tasarım koyu zemin için çizildi.)
+   ===================================================================== */
+.lp-fark {
+  background:
+    radial-gradient(60% 70% at 85% 35%, rgba(42, 160, 170, 0.22), transparent 70%),
+    linear-gradient(180deg, #0b1a30, #0f2442);
+  color: #f2f6fb;
+}
+
+.lp-fark .lp-h2 {
+  color: #fff;
+}
+
+.lp-fark .lp-lead {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.lp-fark .lp-paths {
+  margin-top: 8px;
+}
+
+.lp-fark .lp-path-old {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.lp-fark .lp-path-old .lp-path-name {
+  color: #e8eef5;
+}
+
+.lp-fark .lp-path-old .lp-path-count {
+  background: rgba(255, 255, 255, 0.12);
+  color: #dbe3ec;
+}
+
+.lp-fark .lp-path-old li {
+  color: #c9d3e0;
+}
+
+.lp-fark .lp-path-old li::before {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.lp-fark .lp-path-old .lp-path-end {
+  border-top-color: rgba(255, 255, 255, 0.16);
+  color: #ff7a6b;
+}
+
+.lp-path-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.lp-path-body ol {
+  flex: 1;
+}
+
+.lp-dl {
+  flex: 0 0 140px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #e6ecf3;
+}
+
+.lp-dl-box {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08);
+}
+
+.lp-dl-box > svg:first-child {
+  width: 38px;
+  height: 38px;
+}
+
+.lp-dl-no {
+  position: absolute;
+  right: -11px;
+  bottom: -11px;
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #13243d;
+  color: #ff4f4f;
+  filter: drop-shadow(0 0 6px rgba(255, 70, 70, 0.7));
+}
+
+.lp-dl-bar {
+  width: 100%;
+  height: 18px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.lp-dl-bar > span {
+  display: block;
+  width: 62%;
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg, #d3dce7 0 6px, transparent 6px 9px);
+}
+
+.lp-dl-size {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+/* Yeni yol: neon mercan çerçeve, turkuaz iç */
+.lp-fark .lp-path-new {
+  position: relative;
+  background: linear-gradient(155deg, #0f3552, #134d68 55%, #1a6876);
+  border: 2px solid #ff6b5e;
+  box-shadow:
+    0 0 0 1px rgba(255, 107, 94, 0.35),
+    0 0 30px rgba(255, 90, 80, 0.5),
+    inset 0 0 34px rgba(255, 107, 94, 0.14);
+}
+
+.lp-fark .lp-path-new .lp-path-top {
+  padding-right: 120px;
+  justify-content: flex-start;
+}
+
+.lp-fark .lp-path-new .lp-path-count {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lp-fark .lp-path-new ol {
+  padding-right: 130px;
+}
+
+.lp-fark .lp-path-new li {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.lp-qr-phone {
+  position: absolute;
+  top: -64px;
+  right: 22px;
+  width: 112px;
+  aspect-ratio: 9 / 18;
+  padding: 6px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #7d9cc4, #1d3557 70%);
+  box-shadow:
+    0 0 26px rgba(80, 220, 230, 0.45),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+  transform: rotate(-12deg);
+}
+
+.lp-qr-screen {
+  height: 100%;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #123250, #0b1d33);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.lp-qr-screen svg {
+  width: 74%;
+  padding: 4px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #4fe3e6, 0 0 14px rgba(79, 227, 230, 0.9);
+}
+
+.lp-2step-tag {
+  position: absolute;
+  top: -40px;
+  right: -16px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 2px solid #ff6b5e;
+  background: rgba(11, 26, 48, 0.88);
+  color: #ffc2b8;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(9deg);
+  text-shadow: 0 0 8px rgba(255, 107, 94, 0.9);
+  box-shadow:
+    0 0 18px rgba(255, 90, 80, 0.65),
+    inset 0 0 10px rgba(255, 90, 80, 0.35);
+}
+
+@media (max-width: 759px) {
+  .lp-fark .lp-paths {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 599px) {
+  .lp-dl {
+    flex-basis: 84px;
+    gap: 6px;
+  }
+  .lp-dl-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+  .lp-dl-box > svg:first-child {
+    width: 24px;
+    height: 24px;
+  }
+  .lp-dl-no {
+    width: 22px;
+    height: 22px;
+    right: -8px;
+    bottom: -8px;
+  }
+  .lp-dl-bar {
+    height: 12px;
+    padding: 2px;
+  }
+  .lp-dl-size {
+    font-size: 15px;
+  }
+  .lp-qr-phone {
+    top: -34px;
+    right: 14px;
+    width: 70px;
+    border-radius: 16px;
+    padding: 4px;
+  }
+  .lp-qr-screen {
+    border-radius: 12px;
+    font-size: 7px;
+    gap: 4px;
+  }
+  .lp-2step-tag {
+    top: -26px;
+    right: -6px;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+  }
+  .lp-fark .lp-path-new .lp-path-top {
+    padding-right: 76px;
+  }
+  .lp-fark .lp-path-new ol {
+    padding-right: 72px;
+  }
+  .lp-fark .lp-path-new li {
+    font-size: 16px;
+  }
+}
+
+/* =====================================================================
+   BUGÜN KUR — tasarım örneğine göre: kenarlarda turuncu/turkuaz ışık,
+   ortada parlak başlık ve mercan düğme, köşelerde takvim ve telefon
+   ===================================================================== */
+.lp-end {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(30% 55% at 0% 45%, rgba(255, 120, 60, 0.55), transparent 70%),
+    radial-gradient(30% 60% at 100% 50%, rgba(60, 230, 230, 0.45), transparent 70%),
+    linear-gradient(115deg, #0b1a33 0%, #0f2a48 50%, #125a6c 100%);
+  color: #fff;
+}
+
+.lp-end .lp-in {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-end-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  color: #fff;
+}
+
+.lp-end-brand img {
+  width: 40px;
+  height: 40px;
+  padding: 3px;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.lp-end-brand b {
+  color: var(--brand-2);
+}
+
+.lp-end .lp-h2 {
+  font-size: clamp(38px, 6.4vw, 80px);
+  line-height: 1.04;
+  color: #fff;
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.25),
+    0 0 34px rgba(140, 210, 255, 0.35);
+}
+
+.lp-end-cta-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
+}
+
+.lp-end .lp-end-btn {
+  margin: 0;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 40px;
+  font-size: 20px;
+  color: #fff;
+  background: linear-gradient(180deg, #ff8167, #f2573f);
+  box-shadow:
+    0 0 0 1px rgba(255, 170, 150, 0.6),
+    0 0 32px rgba(255, 100, 70, 0.6),
+    0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.lp-end .lp-end-btn:hover {
+  background: linear-gradient(180deg, #ff8f78, #f4664f);
+  box-shadow:
+    0 0 0 1px rgba(255, 190, 170, 0.7),
+    0 0 44px rgba(255, 110, 80, 0.75),
+    0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+.lp-end-btn > span {
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.lp-end-hint {
+  position: absolute;
+  left: calc(50% + 190px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffb08f;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.lp-end .lp-link {
+  margin-top: 24px;
+  font-size: 18px;
+  color: #9fd8ff;
+}
+
+.lp-end .lp-link:hover {
+  color: #fff;
+}
+
+/* Süsler */
+.lp-end-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lp-end-cal {
+  position: absolute;
+  left: 7%;
+  bottom: 12%;
+  width: clamp(90px, 13vw, 190px);
+  padding: 1.2%;
+  border-radius: 22%;
+  background: #fff;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 0 22px rgba(80, 220, 230, 0.5)) drop-shadow(0 16px 26px rgba(0, 0, 0, 0.4));
+  animation: lp-float 6s ease-in-out infinite;
+}
+
+.lp-end-clock {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #cbd9ee);
+  color: #1d3557;
+  box-shadow:
+    0 0 0 3px rgba(255, 130, 90, 0.65),
+    0 0 22px rgba(120, 220, 255, 0.6);
+  animation: lp-float 5s ease-in-out infinite;
+}
+
+.lp-end-clock.c1 {
+  left: 24%;
+  top: 30%;
+  width: 46px;
+  height: 46px;
+  animation-delay: -1.5s;
+}
+
+.lp-end-clock.c2 {
+  right: 22%;
+  top: 22%;
+  width: 70px;
+  height: 70px;
+  transform: rotate(-12deg);
+  animation-delay: -3s;
+}
+
+.lp-end-phone {
+  position: absolute;
+  right: 7%;
+  bottom: 9%;
+  width: clamp(80px, 11vw, 160px);
+  aspect-ratio: 9 / 18;
+  padding: 6px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #7d9cc4, #1d3557 70%);
+  transform: rotate(14deg);
+  box-shadow:
+    0 0 32px rgba(60, 230, 230, 0.5),
+    0 20px 40px rgba(0, 0, 0, 0.45);
+  animation: lp-float 7s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.lp-end-phone-screen {
+  height: 100%;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #1d5578, #0b1d33);
+}
+
+.lp-end-card {
+  position: absolute;
+  left: -22%;
+  top: 26%;
+  width: 124%;
+  padding: 10% 9%;
+  border-radius: 14px;
+  background: rgba(18, 42, 72, 0.94);
+  border: 2px solid #ff6b5e;
+  box-shadow: 0 0 18px rgba(255, 90, 80, 0.6);
+  transform: rotate(-8deg);
+  color: #fff;
+  font-size: clamp(8px, 0.95vw, 13px);
+  line-height: 1.05;
+}
+
+.lp-end-card b {
+  display: block;
+  font-weight: 800;
+}
+
+.lp-end-ring {
+  position: absolute;
+  right: 9%;
+  top: 14%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(#ff6b5e 0 22%, #4fe3e6 22% 100%);
+  -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%);
+  mask: radial-gradient(circle, transparent 52%, #000 54%);
+}
+
+.lp-end-lines {
+  display: grid;
+  gap: 4px;
+  margin-top: 10%;
+  width: 55%;
+}
+
+.lp-end-lines i {
+  height: 3px;
+  border-radius: 2px;
+  background: #4fe3e6;
+}
+
+.lp-end-lines i + i {
+  width: 70%;
+}
+
+.lp-end-bar {
+  display: block;
+  height: 8px;
+  margin-top: 10%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6ff0d6, #3fb8c9);
+}
+
+.lp-end-badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background: linear-gradient(180deg, #ff8167, #e04e38);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 100, 70, 0.6);
+}
+
+.lp-end-badge svg {
+  width: 60%;
+  height: 60%;
+}
+
+.lp-end-badge.b1 {
+  left: -30%;
+  bottom: 18%;
+  transform: rotate(-10deg);
+}
+
+.lp-end-badge.b2 {
+  right: -26%;
+  bottom: 10%;
+  transform: rotate(-4deg);
+}
+
+.lp-spark {
+  position: absolute;
+  color: #fff;
+  font-size: 18px;
+  text-shadow: 0 0 10px rgba(160, 230, 255, 0.95);
+  opacity: 0.85;
+  animation: lp-twinkle 3s ease-in-out infinite;
+}
+
+.lp-spark.s1 { left: 31%; top: 18%; }
+.lp-spark.s2 { left: 14%; top: 62%; font-size: 22px; animation-delay: -1s; }
+.lp-spark.s3 { right: 30%; top: 64%; font-size: 14px; animation-delay: -2s; }
+.lp-spark.s4 { right: 10%; top: 40%; animation-delay: -0.5s; }
+.lp-spark.s5 { left: 22%; bottom: 10%; font-size: 14px; animation-delay: -1.7s; }
+
+@keyframes lp-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes lp-twinkle {
+  0%,
+  100% {
+    opacity: 0.85;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.35;
+    scale: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-end-cal,
+  .lp-end-clock,
+  .lp-end-phone,
+  .lp-spark {
+    animation: none;
+  }
+}
+
+/* Orta genişlik: süsler yazıya binmesin */
+@media (max-width: 1100px) {
+  .lp-end-hint {
+    display: none;
+  }
+  .lp-end-clock.c1 {
+    left: 8%;
+    top: 14%;
+  }
+  .lp-end-clock.c2 {
+    right: 8%;
+    top: 12%;
+  }
+}
+
+@media (max-width: 599px) {
+  .lp-end-brand {
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+  .lp-end-brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .lp-end .lp-end-btn {
+    min-height: 58px;
+    padding: 0 30px;
+    font-size: 18px;
+  }
+  .lp-end-cal {
+    left: 5%;
+    bottom: 5%;
+    width: 78px;
+  }
+  .lp-end-phone {
+    right: 9%;
+    bottom: 4%;
+    width: 64px;
+    border-radius: 14px;
+    padding: 4px;
+  }
+  .lp-end-phone-screen {
+    border-radius: 11px;
+  }
+  .lp-end-card {
+    border-radius: 9px;
+    font-size: 7px;
+  }
+  .lp-end-clock.c1 {
+    width: 36px;
+    height: 36px;
+  }
+  .lp-end-clock.c1 svg {
+    width: 18px;
+    height: 18px;
+  }
+  .lp-end-clock.c2 {
+    width: 48px;
+    height: 48px;
+  }
+  .lp-end-clock.c2 svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Süs kartı ortalı yazı mirasından çıkar (halka ada binmesin) */
+.lp-end-card {
+  text-align: left;
+}
+
+@media (max-width: 599px) {
+  .lp-fark .lp-path-new .lp-path-top {
+    padding-right: 94px;
+  }
+  .lp-fark .lp-path-top {
+    margin-bottom: 8px;
+  }
+  .lp-fark .lp-path-end {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .lp-fark .lp-fark-head {
+    margin-bottom: 20px;
+  }
+}
