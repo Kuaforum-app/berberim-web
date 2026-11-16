@@ -19,8 +19,7 @@ export function AboutPage() {
     <div className="container narrow page legal">
       <h1 className="page-title">Hakkımızda</h1>
       <p>
-        HadiBakıma, kişisel bakım işletmelerinin randevusunu sadeleştirmek için yapıldı: kuaför, güzellik salonu,
-        tırnak stüdyosu, masaj ve spa. Randevuyla çalışan her işletme için.
+        HadiBakıma, kişisel bakım işletmelerinin randevusunu sadeleştirmek için yapıldı: kuaför, güzellik salonu, masaj ve spa. Randevuyla çalışan her işletme için.
       </p>
 
       <h2>Neden yaptık?</h2>

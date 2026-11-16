@@ -14,7 +14,7 @@ const FAQ = [
   { q: 'İnternetim kesilirse?', a: 'Randevular sunucuda. Telefonun bağlanınca liste güncellenir.' },
   { q: 'Deneme bitince ne oluyor?', a: 'Vitrinin açık kalır, yeni randevu alınamaz. Eski randevularını görmeye devam edersin.' },
   { q: 'Taahhüt var mı?', a: 'Yok. İstediğin zaman bırakabilirsin.' },
-  { q: 'Hangi işletmeler kullanabilir?', a: 'Kuaför, berber, güzellik salonu, tırnak stüdyosu, masaj ve spa; randevuyla çalışan her kişisel bakım işletmesi.' },
+  { q: 'Hangi işletmeler kullanabilir?', a: 'Kuaför, güzellik salonu, masaj ve spa; randevuyla çalışan her kişisel bakım işletmesi.' },
 ];
 
 /** Hero fotografi yuklenemezse kaldirilir; hero'nun CSS gradyani gorunur. */
@@ -114,8 +114,8 @@ export function LandingPage() {
                 <dd><span data-count="30">30</span><small>sn</small></dd>
               </div>
               <div className="lp-stat" data-reveal>
-                <dt>Müşterinin indirmesi gereken</dt>
-                <dd><span>0</span><small>uygulama</small></dd>
+                <dt>Müşteri hesap açmadan</dt>
+                <dd><span>QR</span><small>ile</small></dd>
               </div>
               <div className="lp-stat" data-reveal>
                 <dt>İşletmeni kurman</dt>
@@ -182,11 +182,6 @@ export function LandingPage() {
               <img src="/media/tur-guzellik.jpg" alt="Güzellik salonu" loading="lazy" onError={hideBroken} />
               <div className="lp-type-shade" />
               <h3>Güzellik salonu</h3>
-            </article>
-            <article className="lp-type">
-              <img src="/media/tur-tirnak.jpg" alt="Tırnak stüdyosu" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Tırnak stüdyosu</h3>
             </article>
             <article className="lp-type">
               <img src="/media/tur-spa.jpg" alt="Masaj ve spa" loading="lazy" onError={hideBroken} />
