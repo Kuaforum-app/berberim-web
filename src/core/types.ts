@@ -155,12 +155,6 @@ export function hm(time: string): string {
   return t === '23:59' ? '24:00' : t;
 }
 
-/** Date -> "2026-11-05" */
-export function toIsoDate(d: Date): string {
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-}
-
 /** "2026-11-05T14:30:00" -> "5 Kasım Perşembe · 14:30" */
 export function formatLong(iso: string): string {
   const d = parseDateTime(iso);
