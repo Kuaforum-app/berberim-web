@@ -294,27 +294,31 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ===== SSS ===== */}
-      <section className="lp-light lp-faq">
-        <div className="lp-in">
-          <h2 className="lp-h2">Sık sorulan sorular</h2>
-          <div>
-            {FAQ.map((item, idx) => (
-              <details key={idx} name="sss">
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ===== KAPANIS ===== */}
       <section className="lp-dark lp-end">
         <div className="lp-in" data-reveal>
           <h2 className="lp-h2">Bugün kur, yarın randevu al.</h2>
           <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">{CTA_TEXT}</a>
           <Link to="/ara" className="lp-link">Müşteri gibi dene →</Link>
+        </div>
+      </section>
+      {/* ===== SSS: tamamı katlı; açılınca sorular, soruya dokununca cevabı ===== */}
+      <section className="lp-light lp-faq">
+        <div className="lp-in">
+          <details className="lp-faq-all">
+            <summary>
+              <span className="lp-faq-title">Sık sorulan sorular</span>
+              <span className="lp-faq-count">{FAQ.length} soru</span>
+            </summary>
+            <div className="lp-faq-list">
+              {FAQ.map((item, idx) => (
+                <details key={idx} name="sss">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </details>
         </div>
       </section>
     </div>

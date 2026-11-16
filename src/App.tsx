@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import type { Location } from 'react-router-dom';
@@ -83,5 +83,11 @@ function useTransitionLocation(): Location {
       flushSync(() => setShown(location));
     });
   }, [location, shown]);
+  // Yeni sayfa en üstten açılır (#bölüm adresi varsa o sayfa kendisi kaydırır). Layout effect:
+  // geçişin yeni görüntüsü alınmadan önce çalışır, sayfa eski kaydırma konumunda görünmez.
+  useLayoutEffect(() => {
+    if (!shown.hash) window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown.pathname]);
   return shown;
 }

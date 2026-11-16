@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
+import { prefersReducedMotion } from '../core/motion';
 import { savedTokens } from '../core/storage';
 
 const CUSTOMER_PREFIXES = ['/ara', '/b/', '/r/', '/randevularim'];
@@ -18,6 +19,10 @@ function isCustomerPath(pathname: string): boolean {
  */
 export function Header() {
   const location = useLocation();
+  // Logo: ana sayfadaysan (bir bölüme kaymış olsan da) en üste kayar; başka sayfadan gelince sayfa zaten üstten açılır
+  const toTop = () => {
+    if (location.pathname === '/') window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  };
   const customer = isCustomerPath(location.pathname);
   const count = savedTokens().length;
 
@@ -43,7 +48,7 @@ export function Header() {
     return (
       <header className="navbar">
         <div className="container navbar-inner">
-          <Link to="/" className="brand">
+          <Link to="/" className="brand" onClick={toTop}>
             <span className="brand-dot" aria-hidden="true">
               <img src="/brand-mark.png" alt="" width={28} height={28} />
             </span>
@@ -64,7 +69,7 @@ export function Header() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <Link to="/" className="brand">
+        <Link to="/" className="brand" onClick={toTop}>
           <span className="brand-dot" aria-hidden="true">
             <img src="/brand-mark.png" alt="" width={28} height={28} />
           </span>

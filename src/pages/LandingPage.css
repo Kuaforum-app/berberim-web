@@ -518,7 +518,7 @@
   margin-left: 12px;
 }
 
-.lp-faq details[open] summary::after {
+.lp-faq details[open] > summary::after {
   content: "–";
 }
 
@@ -1161,7 +1161,7 @@ a.lp-type:focus-visible {
   font-size: 14px;
 }
 
-.lp-faq details[open] summary {
+.lp-faq details[open] > summary {
   color: var(--brand);
 }
 
@@ -1324,4 +1324,49 @@ a.lp-type:focus-visible {
   .lp-bento-card:hover {
     transform: none;
   }
+}
+
+/* ===== SSS: tek katlanır kutu ===== */
+.lp-faq .lp-in {
+  display: block;
+  max-width: 860px;
+}
+
+.lp-faq .lp-faq-all {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 6px 24px;
+}
+
+.lp-faq .lp-faq-all > summary {
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.lp-faq-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3vw, 26px);
+}
+
+.lp-faq-count {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.lp-faq .lp-faq-all > summary::after {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+}
+
+.lp-faq-list {
+  border-top: 1px solid var(--border);
+}
+
+.lp-faq-list details:last-child {
+  border-bottom: none;
 }
