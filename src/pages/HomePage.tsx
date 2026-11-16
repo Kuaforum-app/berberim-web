@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { Button } from '../components/ui';
 import { mediaUrl } from '../core/api';
-import { AUDIENCES, CATEGORIES, kindLabel, matchesFilter } from '../core/businessKind';
+import { CATEGORIES, GENDERS, kindLabel, matchesFilter } from '../core/businessKind';
 import { startPageMotion } from '../core/motion';
 import { useSeo } from '../core/seo';
 import { savedTokens } from '../core/storage';
@@ -28,8 +28,9 @@ function formatKm(km: number): string {
 }
 
 /**
- * "Randevu al": anlaşmalı işletmeler. Türe (kuaför / güzellik / masaj) ve kitleye (kadın / erkek) göre
- * süzülür; seçim adres çubuğunda durur (?tur=kuafor&kitle=kadin), ana sayfadaki kartlar buraya bağlanır.
+ * "Randevu al": üç adım. 1) Tür (kuaför / güzellik / masaj)  2) Cinsiyet (kadın / erkek / belirtmek
+ * istemiyorum)  3) Uygun işletmeler (harita + liste). Seçimler adres çubuğunda durur
+ * (?tur=kuafor&cinsiyet=kadin): geri tuşu bir adım geri götürür, ana sayfadaki kartlar 2. adıma açar.
  * QR'ı olmayan ama kısa adı bilen müşteri en alttaki kutudan açar.
  */
 export function HomePage() {
@@ -46,19 +47,20 @@ export function HomePage() {
     path: '/ara',
   });
 
-  // Filtreler adres çubuğunda: paylaşılabilir, geri tuşu çalışır
+  // Adımlar adres çubuğunda: paylaşılabilir, geri tuşu bir önceki adıma döner
   const [params, setParams] = useSearchParams();
-  const category = CATEGORIES.find((c) => c.slug === params.get('tur'))?.value ?? null;
-  const audience = AUDIENCES.find((a) => a.slug === params.get('kitle'))?.value ?? null;
-  function setFilter(key: 'tur' | 'kitle', value: string | null) {
-    const next = new URLSearchParams(params);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    setParams(next, { replace: true });
+  const cat = CATEGORIES.find((c) => c.slug === params.get('tur')) ?? null;
+  const gender = cat ? (GENDERS.find((g) => g.slug === params.get('cinsiyet')) ?? null) : null;
+  function choose(tur: string | null, cinsiyet: string | null) {
+    const next = new URLSearchParams();
+    if (tur) next.set('tur', tur);
+    if (tur && cinsiyet) next.set('cinsiyet', cinsiyet);
+    setParams(next);
+    window.scrollTo(0, 0);
   }
   const filtered = useMemo(
-    () => businesses.filter((b) => matchesFilter(b, category, audience)),
-    [businesses, category, audience],
+    () => (cat && gender ? businesses.filter((b) => matchesFilter(b, cat.value, gender.value)) : []),
+    [businesses, cat, gender],
   );
 
   // "Yakınımdakiler": konum izni verilince liste mesafeye göre sıralanır.
@@ -121,7 +123,7 @@ export function HomePage() {
       <div className="hero">
         <div className="hero-eyebrow">Online randevu</div>
         <h1 className="hero-title">Anlaşmalı işletmelerden randevu al.</h1>
-        <p className="hero-sub">Türünü seç, yakınındakini bul; hesap açmadan randevunu iste.</p>
+        <p className="hero-sub">İki soruda sana uygun işletmeleri bulalım; hesap açmadan randevunu iste.</p>
       </div>
 
       {hasRequests ? (
@@ -130,85 +132,105 @@ export function HomePage() {
         </Link>
       ) : null}
 
-      <section className="stack" aria-label="Anlaşmalı işletmeler">
-        <div className="filter-row" role="group" aria-label="İşletme türü">
-          <FilterChip label="Tümü" on={!category} onClick={() => setFilter('tur', null)} />
-          {CATEGORIES.map((c) => (
-            <FilterChip key={c.value} label={c.label} on={category === c.value} onClick={() => setFilter('tur', c.slug)} />
-          ))}
-        </div>
-        <div className="filter-row" role="group" aria-label="Kime hizmet veriyor">
-          <FilterChip label="Kadın ve erkek" on={!audience} onClick={() => setFilter('kitle', null)} />
-          {AUDIENCES.map((a) => (
-            <FilterChip key={a.value} label={a.label} on={audience === a.value} onClick={() => setFilter('kitle', a.slug)} />
-          ))}
-        </div>
-
-        {markers.length > 0 ? (
-          <>
-            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <span className="small muted">{filtered.length} işletme</span>
-              <button type="button" className="btn btn-secondary" onClick={findNearby} disabled={locState === 'loading'}>
-                {locState === 'loading' ? 'Konum alınıyor…' : me ? 'Yakınlığa göre sıralandı' : 'Yakınımdakiler'}
+      {!cat ? (
+        <section className="stack" aria-labelledby="step-title">
+          <h2 id="step-title" className="step-title">Ne için randevu almak istiyorsun?</h2>
+          <div className="kind-grid">
+            {CATEGORIES.map((c) => (
+              <button key={c.value} type="button" className="kind-card" onClick={() => choose(c.slug, null)}>
+                <img src={c.image} alt="" loading="lazy" />
+                <span className="kind-card-label">{c.label}</span>
               </button>
-            </div>
-            {locState === 'denied' ? (
-              <p className="small muted" role="status">Konumuna erişilemedi. Tarayıcı ayarlarından konum iznini açıp tekrar deneyebilirsin.</p>
-            ) : null}
-            <Suspense fallback={<div className="card muted" style={{ height: 260 }}>Harita yükleniyor…</div>}>
-              <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-                <MapView markers={me ? [...markers, { lat: me[0], lng: me[1], label: 'Sen buradasın' }] : markers} height={260} />
-              </div>
-            </Suspense>
-          </>
-        ) : null}
-
-        {shown.length === 0 ? (
-          <div className="card stack" style={{ textAlign: 'center' }}>
-            <p className="muted" style={{ margin: 0 }}>
-              {businesses.length === 0 ? 'Henüz listelenen işletme yok.' : 'Bu seçimde henüz anlaşmalı işletme yok.'}
-            </p>
-            {category || audience ? (
-              <button type="button" className="btn btn-secondary" onClick={() => setParams(new URLSearchParams(), { replace: true })}>
-                Filtreleri temizle
-              </button>
-            ) : null}
+            ))}
           </div>
-        ) : null}
+        </section>
+      ) : !gender ? (
+        <section className="stack" aria-labelledby="step-title">
+          <button type="button" className="step-back" onClick={() => choose(null, null)}>← {cat.label}</button>
+          <h2 id="step-title" className="step-title">Cinsiyetin?</h2>
+          <p className="muted" style={{ margin: 0 }}>Sana hizmet veren işletmeleri gösterelim.</p>
+          <div className="stack">
+            {GENDERS.map((g) => (
+              <button key={g.value} type="button" className="gender-btn" onClick={() => choose(cat.slug, g.slug)}>
+                {g.label}
+              </button>
+            ))}
+          </div>
+          <p className="small muted" style={{ margin: 0 }}>
+            “Belirtmek istemiyorum” dersen hem kadına hem erkeğe hizmet veren işletmeler görünür.
+          </p>
+        </section>
+      ) : (
+        <section className="stack" aria-labelledby="step-title">
+          <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <h2 id="step-title" className="step-title" style={{ margin: 0 }}>
+              {cat.label} · {gender.value === 'BELIRTMIYOR' ? 'Kadın ve erkek' : gender.label}
+            </h2>
+            <button type="button" className="step-back" onClick={() => choose(cat.slug, null)}>Değiştir</button>
+          </div>
 
-        {shown.map(({ b, km }) => (
-          <Link key={b.slug} to={`/b/${b.slug}`} className="card row" style={{ alignItems: 'center', gap: 12 }}>
-            {b.avatarUrl ? (
-              <img
-                src={mediaUrl(b.avatarUrl)}
-                alt=""
-                style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
-              />
-            ) : (
-              <div
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  flexShrink: 0,
-                }}
-              >
-                {b.name.charAt(0)}
+          {markers.length > 0 ? (
+            <>
+              <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                <span className="small muted">{filtered.length} işletme</span>
+                <button type="button" className="btn btn-secondary" onClick={findNearby} disabled={locState === 'loading'}>
+                  {locState === 'loading' ? 'Konum alınıyor…' : me ? 'Yakınlığa göre sıralandı' : 'Yakınımdakiler'}
+                </button>
               </div>
-            )}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700 }}>{b.name}</div>
-              {kindLabel(b.category, b.audience) ? <div className="small">{kindLabel(b.category, b.audience)}</div> : null}
-              {b.address ? <div className="small muted">{b.address}</div> : null}
+              {locState === 'denied' ? (
+                <p className="small muted" role="status">Konumuna erişilemedi. Tarayıcı ayarlarından konum iznini açıp tekrar deneyebilirsin.</p>
+              ) : null}
+              <Suspense fallback={<div className="card muted" style={{ height: 260 }}>Harita yükleniyor…</div>}>
+                <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+                  <MapView markers={me ? [...markers, { lat: me[0], lng: me[1], label: 'Sen buradasın' }] : markers} height={260} />
+                </div>
+              </Suspense>
+            </>
+          ) : null}
+
+          {shown.length === 0 ? (
+            <div className="card stack" style={{ textAlign: 'center' }}>
+              <p className="muted" style={{ margin: 0 }}>Bu seçimde henüz anlaşmalı işletme yok.</p>
+              <button type="button" className="btn btn-secondary" onClick={() => choose(null, null)}>
+                Başka bir tür seç
+              </button>
             </div>
-            {km != null ? <span className="small muted" style={{ flexShrink: 0 }}>{formatKm(km)}</span> : null}
-          </Link>
-        ))}
-      </section>
+          ) : null}
+
+          {shown.map(({ b, km }) => (
+            <Link key={b.slug} to={`/b/${b.slug}`} className="card row" style={{ alignItems: 'center', gap: 12 }}>
+              {b.avatarUrl ? (
+                <img
+                  src={mediaUrl(b.avatarUrl)}
+                  alt=""
+                  style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                />
+              ) : (
+                <div
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                    flexShrink: 0,
+                  }}
+                >
+                  {b.name.charAt(0)}
+                </div>
+              )}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 700 }}>{b.name}</div>
+                {kindLabel(b.category, b.audience) ? <div className="small">{kindLabel(b.category, b.audience)}</div> : null}
+                {b.address ? <div className="small muted">{b.address}</div> : null}
+              </div>
+              {km != null ? <span className="small muted" style={{ flexShrink: 0 }}>{formatKm(km)}</span> : null}
+            </Link>
+          ))}
+        </section>
+      )}
 
       <form className="card stack" onSubmit={go} style={{ marginTop: 24 }}>
         <label htmlFor="slug" style={{ fontWeight: 700 }}>
@@ -225,11 +247,3 @@ export function HomePage() {
   );
 }
 
-/** Filtre düğmesi: seçiliyken dolu; ekran okuyucuya aria-pressed ile bildirilir. */
-function FilterChip({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
-  return (
-    <button type="button" className={`filter-chip${on ? ' on' : ''}`} aria-pressed={on} onClick={onClick}>
-      {label}
-    </button>
-  );
-}

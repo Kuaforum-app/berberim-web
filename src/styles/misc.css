@@ -179,28 +179,93 @@ html.motion-on [data-reveal] {
   opacity: 0;
 }
 
-/* ---- Randevu al sayfası: tür / kitle filtreleri ---- */
-.filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+/* ---- Randevu al sayfası: adım adım seçim ---- */
+.step-title {
+  font-size: 20px;
+  margin: 0;
 }
-.filter-chip {
+.step-back {
+  align-self: flex-start;
   min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.kind-grid {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 600px) {
+  .kind-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.kind-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--hero-gradient);
+  cursor: pointer;
+}
+@media (min-width: 600px) {
+  .kind-card {
+    aspect-ratio: 3 / 4;
+  }
+}
+.kind-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.kind-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(6, 18, 34, 0.78) 100%);
+}
+.kind-card:hover img {
+  transform: scale(1.04);
+}
+.kind-card-label {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 1;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+}
+.gender-btn {
+  min-height: 56px;
+  padding: 0 20px;
+  border-radius: 14px;
   border: 1.5px solid var(--border);
   background: var(--surface);
   color: var(--ink);
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: 700;
+  font-size: 16px;
+  text-align: left;
   cursor: pointer;
 }
-.filter-chip:hover {
+.gender-btn:hover {
   border-color: var(--green);
 }
-.filter-chip.on {
-  background: var(--green);
-  border-color: var(--green);
-  color: var(--on-brand);
+@media (prefers-reduced-motion: reduce) {
+  .kind-card img {
+    transition: none;
+  }
 }
