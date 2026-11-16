@@ -8,7 +8,7 @@ Bu site müşteri tarafı ve tanıtım sayfasıdır. İşletme yönetimi (randev
 
 - [Ana sayfa](/): Hizmetin tanıtımı, özellikler ve sık sorulan sorular.
 - [Randevu al](/ara): Anlaşmalı işletmeler. Müşteri önce türü (kuaför, güzellik salonu, masaj ve spa), sonra cinsiyetini (kadın, erkek, belirtmek istemiyorum) seçer; ona hizmet veren işletmeler listelenir.
-- İşletme sayfaları (`/b/{kisa-ad}`): Her işletmenin adresi, haritada konumu, çalışma saatleri, hizmetleri ve fiyatları, ekibi, fotoğrafları ve boş saatleri. Yayındaki işletmelerin listesi: [sitemap.xml](/sitemap.xml)
+- İşletme sayfaları (`/b/{kisa-ad}`): Her işletmenin adresi, yol tarifi, çalışma saatleri, hizmetleri ve fiyatları, ekibi, fotoğrafları ve boş saatleri. Yayındaki işletmelerin listesi: [sitemap.xml](/sitemap.xml)
 - [Hakkımızda](/hakkimizda): Ürünün ayrıntılı anlatımı; müşteri ve işletme için neler sunduğu.
 - [Gizlilik ve KVKK](/gizlilik): Hangi verilerin neden işlendiği.
 - [Kullanım koşulları](/kullanim-kosullari): İşletmeler için hizmet şartları.

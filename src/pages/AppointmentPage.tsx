@@ -10,6 +10,8 @@ import type { AppointmentStatus, PublicAppointment } from '../core/types';
 import { cancelAppointment, getAppointment } from '../services/publicService';
 import { useSeo } from '../core/seo';
 import { Icon } from '../components/Icon';
+import { MapCard } from '../components/MapCard';
+import { directionsUrl } from '../core/maps';
 import type { IconName } from '../components/Icon';
 
 const HERO: Record<AppointmentStatus, { icon: IconName; title: string; tone: string }> = {
@@ -131,6 +133,7 @@ export function AppointmentPage() {
   if (!appt) return <PageSpinner />;
 
   const hero = HERO[appt.status];
+  const mapsHref = directionsUrl(appt.businessLatitude, appt.businessLongitude, appt.businessAddress);
   const time =
     appt.status === 'PENDING'
       ? `${formatLong(appt.startTime)} (istenen saat)`
@@ -195,6 +198,17 @@ export function AppointmentPage() {
           </div>
         ) : null}
       </div>
+
+      {/* Gidilecek randevuda (bekleyen/onaylı) harita kartı: dokununca telefonun harita uygulaması yol tarifi açar */}
+      {(appt.status === 'PENDING' || appt.status === 'CONFIRMED') && mapsHref ? (
+        appt.businessLatitude != null && appt.businessLongitude != null ? (
+          <MapCard lat={appt.businessLatitude} lng={appt.businessLongitude} href={mapsHref} label={appt.businessName} />
+        ) : (
+          <a className="btn btn-secondary btn-block" style={{ marginTop: 16 }} href={mapsHref} target="_blank" rel="noreferrer">
+            <Icon name="navigation" size={18} /> Yol tarifi al
+          </a>
+        )
+      ) : null}
 
       <div className="stack" style={{ marginTop: 16 }}>
         {appt.status === 'REJECTED' || appt.status === 'CANCELED' ? (

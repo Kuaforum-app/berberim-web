@@ -119,6 +119,9 @@ export interface PublicAppointment {
   status: AppointmentStatus;
   rejectReason: string | null;
   cancellable: boolean;
+  /** İşletmenin konumu (girilmediyse null): harita kartı ve yol tarifi */
+  businessLatitude?: number | null;
+  businessLongitude?: number | null;
 }
 
 /* ---------- Biçimlendirme yardımcıları ---------- */

@@ -12,6 +12,7 @@ import { closedDaysText, formatDuration, formatPrice, hm } from '../core/types';
 import type { Business, Staff } from '../core/types';
 import { getBusiness } from '../services/publicService';
 import { Icon } from '../components/Icon';
+import { directionsUrl } from '../core/maps';
 
 
 // Harita (Leaflet) sadece konumu olan işletmede ve ayrı parça olarak yüklenir: sayfa daha hızlı açılır
@@ -136,12 +137,7 @@ export function BusinessPage() {
 
   const b = business;
   const closed = closedDaysText(b.closedDays);
-  const mapsUrl =
-    b.latitude != null && b.longitude != null
-      ? `https://www.google.com/maps/dir/?api=1&destination=${b.latitude},${b.longitude}`
-      : b.address
-        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}`
-        : null;
+  const mapsUrl = directionsUrl(b.latitude, b.longitude, b.address);
   const canBook = b.bookingOpen && b.services.length > 0 && b.staff.length > 0;
 
   return (
