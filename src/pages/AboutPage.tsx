@@ -108,7 +108,7 @@ export function AboutPage() {
           Ayrıntılar <Link to="/gizlilik">gizlilik ve aydınlatma metninde</Link>.
         </li>
         <li>
-          <strong>Taahhüt yok.</strong> 14 gün ücretsiz deneyin; beğenmezseniz istediğiniz zaman bırakın. Deneme bitince
+          <strong>Taahhüt yok.</strong> 1 ay ücretsiz deneyin; etkisi ancak bir ayda tam görülür. beğenmezseniz istediğiniz zaman bırakın. Deneme bitince
           sayfanız açık kalır, eski randevularınızı görmeye devam edersiniz.
         </li>
       </ul>

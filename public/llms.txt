@@ -22,7 +22,7 @@ Bu site müşteri tarafı ve tanıtım sayfasıdır. İşletme yönetimi (randev
 
 ## İşletme için
 
-- 14 gün ücretsiz deneme, taahhüt yok.
+- 1 ay (30 gün) ücretsiz deneme, taahhüt yok.
 - Randevu isteklerini onaylama (süreyi işletme belirler), elle randevu ekleme, saat bloklama.
 - Personeli davet kodu ya da linkle ekleme; her personel kendi takvimini görür.
 - İşletme profili: fotoğraflar, adres ve konum, çalışma saatleri, hizmetler ve fiyatlar, işletme türü ve hizmet verilen kitle.

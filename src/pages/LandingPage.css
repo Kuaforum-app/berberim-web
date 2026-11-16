@@ -164,6 +164,8 @@
   align-items: center;
   justify-content: center;
   animation: lp-bob 2s ease-in-out infinite;
+  /* Tanıtım yazısının kutusu (z-index 1) okun üstüne binip tıklamayı yutuyordu */
+  z-index: 2;
 }
 
 .lp-scroll::before {

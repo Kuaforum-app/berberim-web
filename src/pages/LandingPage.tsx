@@ -120,7 +120,7 @@ export function LandingPage() {
             <Link className="btn btn-lg lp-ghost" to="#nasil">Nasıl çalışıyor?</Link>
           </div>
         </div>
-        <Link className="lp-scroll" to="#nasil" aria-label="Aşağı kaydır"><span aria-hidden="true">↓</span></Link>
+        <Link className="lp-scroll" to="#nasil" aria-label="Aşağı kaydır" />
       </header>
 
       {/* ===== NASIL ===== */}
