@@ -232,14 +232,30 @@ function StaffScreen() {
 }
 
 function ProfileScreen() {
+  // Uygulamadaki "Profil ve kapak fotoğrafı" önizlemesi: kapak üstte, yuvarlak profil fotoğrafı ortada üstüne biner
   return (
     <>
-      <div className="mg-cover" />
+      <div className="mg-cover">
+        <img src="/media/hero-1280.jpg" alt="" loading="lazy" />
+      </div>
       <div className="mg-prof">
-        <span className="mg-av big">IG</span>
+        <span className="mg-av big">
+          <img src="/media/tur-guzellik.jpg" alt="" loading="lazy" />
+        </span>
         <b>Işıltı Güzellik</b>
-        <small>Güzellik salonu · Kadın</small>
-        <small className="mg-muted">Bağdat Cad. No:210, Kadıköy</small>
+        <small>Müşterinin göreceği sayfanın üstü</small>
+      </div>
+      <div className="mg-pair">
+        <span>
+          <i className="mini-av"><img src="/media/tur-guzellik.jpg" alt="" loading="lazy" /></i>
+          <b>Profil fotoğrafı</b>
+          <em>✓</em>
+        </span>
+        <span>
+          <i className="mini-cover"><img src="/media/hero-1280.jpg" alt="" loading="lazy" /></i>
+          <b>Kapak fotoğrafı</b>
+          <em>✓</em>
+        </span>
       </div>
       <div className="mg-row slim">
         <span className="mg-grow">
@@ -248,7 +264,6 @@ function ProfileScreen() {
         </span>
         <span className="mg-pill">Açık</span>
       </div>
-      <div className="mg-btn">Randevu al</div>
     </>
   );
 }
