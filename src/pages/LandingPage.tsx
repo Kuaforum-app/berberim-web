@@ -1,13 +1,12 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { useSeo, SITE_NAME } from '../core/seo';
 import { startPageMotion, prefersReducedMotion } from '../core/motion';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { SyntheticEvent } from 'react';
 import './LandingPage.css';
 
-const CTA_HREF = 'https://play.google.com/store/apps/details?id=app.hadibakima.isletme'; // uygulama yayinlaninca calisir; kayit uygulamada
-const CTA_TEXT = '14 gün ücretsiz dene';
+import { CTA_HREF, CTA_TEXT } from '../core/cta';
 
 const FAQ = [
   { q: 'Müşterimin uygulama indirmesi gerekiyor mu?', a: 'Hayır. QR kodu okutması ya da linke dokunması yeterli.' },
@@ -38,6 +37,13 @@ export function LandingPage() {
   const pageRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
+
+  // Üst menüden "/#nasil", "/#turler" gibi gelinince (başka sayfadan da) o bölüme kaydır.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [hash]);
 
   useSeo({
     title: `${SITE_NAME} — Kişisel bakım işletmeleri için online randevu`,
@@ -160,7 +166,7 @@ export function LandingPage() {
       </section>
 
       {/* ===== KIMLER ===== */}
-      <section className="lp-types">
+      <section id="turler" className="lp-types">
         <div className="lp-in">
           <h2 className="lp-h2">Randevuyla çalışan her işletme için</h2>
           <p className="lp-lead">Kaydır, kendini bul.</p>

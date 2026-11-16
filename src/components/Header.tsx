@@ -1,12 +1,66 @@
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
+import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { savedTokens } from '../core/storage';
 
-/** Sade üst çubuk: marka + "Randevularım" (bu cihazdan gönderilen istekler). */
+const CUSTOMER_PREFIXES = ['/ara', '/b/', '/r/', '/randevularim'];
+
+function isCustomerPath(pathname: string): boolean {
+  return CUSTOMER_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+}
+
+/**
+ * İki modlu üst çubuk:
+ * - Müşteri modu (/ara, /b/, /r/, /randevularim): marka + "Randevularım" sayacı.
+ * - Tanıtım modu (diğer sayfalar): marka + bölüm bağlantıları + tek ana eylem (CTA).
+ *   Mobilde (<860px) bağlantılar hamburger menüde açılır.
+ */
 export function Header() {
-  // Sayfa değiştikçe yeniden çiz: yeni istek gönderilince sayaç güncellensin
-  useLocation();
+  const location = useLocation();
+  const customer = isCustomerPath(location.pathname);
   const count = savedTokens().length;
+
+  // Menü hangi adreste açıldıysa yalnız orada açık sayılır: sayfa (ya da #bölüm) değişince
+  // ayrıca bir efekt gerekmeden kendiliğinden kapanır.
+  const here = location.pathname + location.hash;
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === here;
+  const setOpen = (v: boolean | ((prev: boolean) => boolean)) =>
+    setOpenAt(((typeof v === 'function' ? v(open) : v) ? here : null));
+
+  // Escape ile kapat
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenAt(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  if (customer) {
+    return (
+      <header className="navbar">
+        <div className="container navbar-inner">
+          <Link to="/" className="brand">
+            <span className="brand-dot" aria-hidden="true">
+              <img src="/brand-mark.png" alt="" width={28} height={28} />
+            </span>
+            <span>
+              <span className="brand-hadi">Hadi</span>Bakıma
+            </span>
+          </Link>
+          <NavLink to="/randevularim" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            Randevularım{count > 0 ? <span className="nav-count">{count}</span> : null}
+          </NavLink>
+        </div>
+      </header>
+    );
+  }
+
+  const closeMenu = () => setOpen(false);
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
@@ -18,10 +72,63 @@ export function Header() {
             <span className="brand-hadi">Hadi</span>Bakıma
           </span>
         </Link>
-        <NavLink to="/randevularim" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-          Randevularım{count > 0 ? <span className="nav-count">{count}</span> : null}
-        </NavLink>
+        <nav className="nav-main" aria-label="Ana menü">
+          <Link to="/#nasil" className="nav-link">
+            Nasıl çalışır
+          </Link>
+          <Link to="/#turler" className="nav-link">
+            İşletme türleri
+          </Link>
+          <Link to="/ara" className={`nav-link${location.pathname === '/ara' ? ' active' : ''}`}>
+            İşletmeler
+          </Link>
+          <Link to="/hakkimizda" className={`nav-link${location.pathname === '/hakkimizda' ? ' active' : ''}`}>
+            Hakkımızda
+          </Link>
+        </nav>
+        <a className="btn btn-primary nav-cta" href={CTA_HREF} target="_blank" rel="noopener">
+          {CTA_TEXT}
+        </a>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="nav-drawer"
+          aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span className="nav-toggle-bar" />
+          <span className="nav-toggle-bar" />
+          <span className="nav-toggle-bar" />
+        </button>
       </div>
+      {open ? (
+        <div id="nav-drawer" className="nav-drawer">
+          <Link to="/#nasil" className="nav-link" onClick={closeMenu}>
+            Nasıl çalışır
+          </Link>
+          <Link to="/#turler" className="nav-link" onClick={closeMenu}>
+            İşletme türleri
+          </Link>
+          <Link
+            to="/ara"
+            className={`nav-link${location.pathname === '/ara' ? ' active' : ''}`}
+            onClick={closeMenu}
+          >
+            İşletmeler
+          </Link>
+          <Link
+            to="/hakkimizda"
+            className={`nav-link${location.pathname === '/hakkimizda' ? ' active' : ''}`}
+            onClick={closeMenu}
+          >
+            Hakkımızda
+          </Link>
+          <a className="btn btn-primary nav-cta" href={CTA_HREF} target="_blank" rel="noopener">
+            {CTA_TEXT}
+          </a>
+        </div>
+      ) : null}
     </header>
   );
 }

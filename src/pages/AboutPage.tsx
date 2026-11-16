@@ -11,19 +11,21 @@ export function AboutPage() {
     description: 'HadiBakıma, kişisel bakım işletmelerinin randevusunu sadeleştirmek için yapıldı. Müşteri uygulama indirmeden randevu ister, işletme telefonundan onaylar.',
     path: '/hakkimizda',
   });
-  useEffect(() => window.scrollTo(0, 0), []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div className="container narrow page legal">
       <h1 className="page-title">Hakkımızda</h1>
       <p>
-        HadiBakıma, kişisel bakım işletmelerinin randevusunu sadeleştirmek için yapıldı: berber, kuaför, güzellik salonu,
-        tırnak stüdyosu, masaj ve spa. Randevuyla çalışan her dükkân için.
+        HadiBakıma, kişisel bakım işletmelerinin randevusunu sadeleştirmek için yapıldı: kuaför, güzellik salonu,
+        tırnak stüdyosu, masaj ve spa. Randevuyla çalışan her işletme için.
       </p>
 
       <h2>Neden yaptık?</h2>
       <p>
-        Randevu çoğu dükkânda hâlâ telefonla, mesajla ya da deftere yazılarak alınıyor. Usta müşterinin saçını keserken
+        Randevu çoğu işletmede hâlâ telefonla, mesajla ya da deftere yazılarak alınıyor. Personel müşteriyle ilgilenirken
         telefona bakamıyor, arayan müşteri de cevap gelene kadar bekliyor. Mesajlar karışıyor, saatler çakışıyor.
       </p>
       <p>
@@ -33,7 +35,7 @@ export function AboutPage() {
 
       <h2>Nasıl çalışır?</h2>
       <ul>
-        <li>Müşteri dükkândaki QR kodu okutur ya da işletmenin linkine dokunur. Uygulama indirmez, hesap açmaz, şifre hatırlamaz.</li>
+        <li>Müşteri işletmedeki QR kodu okutur ya da işletmenin linkine dokunur. Uygulama indirmez, hesap açmaz, şifre hatırlamaz.</li>
         <li>Hizmeti ve saati seçer, adını ve telefonunu yazar. Hepsi yarım dakika sürer.</li>
         <li>İşletme isteği telefonundaki HadiBakıma uygulamasında görür, onaylar ya da reddeder.</li>
         <li>Müşteri randevusunun durumunu aynı linkten takip eder.</li>
