@@ -168,11 +168,6 @@ export function LandingPage() {
         <div className="lp-hscroll" data-hscroll>
           <div className="lp-track" data-hscroll-track>
             <article className="lp-type">
-              <img src="/media/tur-berber.jpg" alt="Berber" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Berber</h3>
-            </article>
-            <article className="lp-type">
               <img src="/media/tur-kuafor.jpg" alt="Kuaför" loading="lazy" onError={hideBroken} />
               <div className="lp-type-shade" />
               <h3>Kuaför</h3>
