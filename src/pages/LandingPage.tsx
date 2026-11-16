@@ -37,7 +37,7 @@ export function LandingPage() {
 
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
 
-  // Üst menüden "/#nasil", "/#turler" gibi gelinince (başka sayfadan da) o bölüme kaydır.
+  // Üst menüden "/#nasil", "/#randevu-al" gibi gelinince (başka sayfadan da) o bölüme kaydır.
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -160,44 +160,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ===== KIMLER ===== */}
-      <section id="turler" className="lp-types">
-        <div className="lp-in">
-          <h2 className="lp-h2">Randevuyla çalışan her işletme için</h2>
-          <p className="lp-lead">Bir türe dokun, o türdeki anlaşmalı işletmeleri gör.</p>
-        </div>
-        <div className="lp-hscroll" data-hscroll>
-          <div className="lp-track" data-hscroll-track>
-            <Link className="lp-type" to="/ara?tur=kuafor" aria-label="Kuaför işletmelerinden randevu al">
-              <img src="/media/tur-kuafor.jpg" alt="Kuaför" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Kuaför</h3>
-            </Link>
-            <Link className="lp-type" to="/ara?tur=guzellik" aria-label="Güzellik salonu işletmelerinden randevu al">
-              <img src="/media/tur-guzellik.jpg" alt="Güzellik salonu" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Güzellik salonu</h3>
-            </Link>
-            <Link className="lp-type" to="/ara?tur=masaj" aria-label="Masaj ve spa işletmelerinden randevu al">
-              <img src="/media/tur-spa.jpg" alt="Masaj ve spa" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Masaj ve spa</h3>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== MUSTERI: RANDEVU AL ===== */}
-      <section className="lp-book">
-        <div className="lp-in lp-book-in" data-reveal>
-          <div>
-            <h2 className="lp-h2">Randevu mu almak istiyorsun?</h2>
-            <p className="lp-lead">Anlaşmalı işletmelerimizden birini seç; kuaför, güzellik ya da masaj. Hesap açmadan randevunu iste.</p>
-          </div>
-          <Link to="/ara" className="btn btn-lg lp-cta lp-book-cta">Anlaşmalı işletmelerden randevu al</Link>
-        </div>
-      </section>
-
       {/* ===== FARK ===== */}
       <section className="lp-light lp-fark">
         <div className="lp-in">
@@ -274,13 +236,43 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* ===== RANDEVU AL (müşteri) ===== */}
+      <section id="randevu-al" className="lp-types lp-randevu">
+        <div className="lp-in">
+          <div data-reveal>
+            <h2 className="lp-h2">Randevu al</h2>
+            <p className="lp-lead">Anlaşmalı olduğumuz işletmelerden şimdi randevunu alabilirsin. Ne için randevu istediğini seç.</p>
+          </div>
+          <div className="lp-type-grid" data-reveal>
+            <Link className="lp-type" to="/ara?tur=kuafor" aria-label="Kuaför: randevu al">
+              <img src="/media/tur-kuafor.jpg" alt="" loading="lazy" onError={hideBroken} />
+              <div className="lp-type-shade" />
+              <h3>Kuaför</h3>
+              <span className="lp-type-go">Randevu al →</span>
+            </Link>
+            <Link className="lp-type" to="/ara?tur=guzellik" aria-label="Güzellik salonu: randevu al">
+              <img src="/media/tur-guzellik.jpg" alt="" loading="lazy" onError={hideBroken} />
+              <div className="lp-type-shade" />
+              <h3>Güzellik salonu</h3>
+              <span className="lp-type-go">Randevu al →</span>
+            </Link>
+            <Link className="lp-type" to="/ara?tur=masaj" aria-label="Masaj ve spa: randevu al">
+              <img src="/media/tur-spa.jpg" alt="" loading="lazy" onError={hideBroken} />
+              <div className="lp-type-shade" />
+              <h3>Masaj ve spa</h3>
+              <span className="lp-type-go">Randevu al →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ===== SSS ===== */}
       <section className="lp-light lp-faq">
         <div className="lp-in">
           <h2 className="lp-h2">Sık sorulan sorular</h2>
           <div>
             {FAQ.map((item, idx) => (
-              <details key={idx}>
+              <details key={idx} name="sss">
                 <summary>{item.q}</summary>
                 <p>{item.a}</p>
               </details>

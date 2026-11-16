@@ -638,34 +638,6 @@ a.lp-type:focus-visible {
   outline-offset: 3px;
 }
 
-/* Müşteri bandı: tanıtım sayfasından randevu almaya geçiş */
-.lp-book {
-  padding: clamp(36px, 6vw, 64px) 0;
-  background: var(--hero-gradient);
-  color: #fff;
-}
-
-.lp-book .lp-lead {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.lp-book-in {
-  display: grid;
-  gap: 24px;
-  align-items: center;
-}
-
-@media (min-width: 900px) {
-  .lp-book-in {
-    grid-template-columns: 1fr auto;
-    gap: 48px;
-  }
-}
-
-.lp-book .lp-h2 {
-  margin-bottom: 12px;
-}
-
 /* ===== FARK: iki yol (4 adım / 2 adım) ===== */
 .lp-fark .lp-in,
 .lp-manage .lp-in {
@@ -1142,4 +1114,53 @@ a.lp-type:focus-visible {
   .mg-tab {
     transition: none;
   }
+}
+
+/* ===== RANDEVU AL: üç tür, yan yana (telefonda alt alta) ===== */
+.lp-randevu .lp-in {
+  display: block;
+}
+
+.lp-type-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+@media (min-width: 760px) {
+  .lp-type-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+.lp-type-grid .lp-type {
+  width: auto;
+  aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 760px) {
+  .lp-type-grid .lp-type {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.lp-type-grid .lp-type h3 {
+  bottom: 52px;
+}
+
+.lp-type-go {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b2a4d;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.lp-faq details[open] summary {
+  color: var(--brand);
 }
