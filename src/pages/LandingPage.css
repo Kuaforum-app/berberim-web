@@ -606,22 +606,6 @@
   }
 }
 
-/* Rakamlar: salon fotoğrafı yoksa boş kutu gösterme; rakamlar tek sütun ortada */
-#rakamlar .lp-photo.lp-photo-empty {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  #rakamlar .lp-in:has(.lp-photo-empty) {
-    grid-template-columns: 1fr;
-    max-width: 760px;
-    text-align: center;
-  }
-  #rakamlar .lp-in:has(.lp-photo-empty) .lp-stat dd {
-    justify-content: center;
-  }
-}
-
 /* Sektör kartı artık bağlantı: o türdeki işletmelere gider */
 a.lp-type {
   display: block;
@@ -1443,15 +1427,66 @@ a.lp-type:focus-visible {
 
 /* ===== Bölüm zeminleri: art arda iki bölüm aynı renkte olmasın (giriş → gelişme → sonuç ritmi) ===== */
 .lp-fark,
-.lp-gain,
+.lp-manage,
 .lp-faq {
   background: var(--surface);
 }
-.lp-gain .lp-bento-card:not(.lp-bento-hero),
 .lp-fark .lp-path-old,
+.lp-manage .mg-tab:not(.on),
 .lp-faq .lp-faq-all {
   background: var(--cream);
 }
 .lp-end {
   background: var(--hero-gradient);
+}
+
+/* Tanıtım: müşteri kısayolu */
+.lp-hero-customer {
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.lp-hero-customer a {
+  color: #fff;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* Kazanç: rakam şeridi */
+.lp-gain-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 18px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: center;
+}
+
+.lp-gain-stats > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.lp-gain-stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 5vw, 40px);
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.lp-gain-stats small {
+  margin-left: 4px;
+  font-size: 0.45em;
+  color: var(--muted);
+}
+
+.lp-gain-stats dt {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
 }

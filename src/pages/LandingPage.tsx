@@ -119,9 +119,49 @@ export function LandingPage() {
             <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">{CTA_TEXT}</a>
             <Link className="btn btn-lg lp-ghost" to="#nasil">Nasıl çalışıyor?</Link>
           </div>
+          {/* Müşteri buraya yanlışlıkla geldiyse ilk saniyede kendi yoluna gitsin */}
+          <p className="lp-hero-customer">
+            Randevu almaya mı geldin? <Link to="/ara">Anlaşmalı işletmeler →</Link>
+          </p>
         </div>
-        <Link className="lp-scroll" to="#nasil" aria-label="Aşağı kaydır" />
+        <Link className="lp-scroll" to="#neden" aria-label="Aşağı kaydır" />
       </header>
+
+      {/* ===== FARK ===== */}
+      <section id="neden" className="lp-light lp-fark">
+        <div className="lp-in">
+          <div className="lp-fark-head" data-reveal>
+            <h2 className="lp-h2">Müşteriyi uygulama indirmeye zorlamıyoruz.</h2>
+            <p className="lp-lead">İşletmene gelmek isteyen biri 40 MB uygulama indirip şifre belirlemez; telefonu eline alır, seni arar.</p>
+          </div>
+          <div className="lp-paths">
+            <div className="lp-path lp-path-old" data-reveal>
+              <div className="lp-path-top">
+                <span className="lp-path-name">Çoğu randevu uygulaması</span>
+                <span className="lp-path-count">4 adım</span>
+              </div>
+              <ol>
+                <li>Uygulamayı bul, indir</li>
+                <li>Hesap aç, şifre belirle</li>
+                <li>Telefonunu doğrula</li>
+                <li>Sonunda saat seç</li>
+              </ol>
+              <p className="lp-path-end"><Icon name="x" size={18} /> Çoğu müşteri yarıda bırakır, seni arar.</p>
+            </div>
+            <div className="lp-path lp-path-new" data-reveal>
+              <div className="lp-path-top">
+                <span className="lp-path-name">{SITE_NAME}</span>
+                <span className="lp-path-count">2 adım</span>
+              </div>
+              <ol>
+                <li>QR'ı okut ya da linke dokun</li>
+                <li>Saati seç, adını yaz</li>
+              </ol>
+              <p className="lp-path-end"><Icon name="check" size={18} /> Randevu isteği telefonuna düşer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ===== NASIL ===== */}
       <section id="nasil" className="lp-light">
@@ -158,42 +198,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ===== FARK ===== */}
-      <section className="lp-light lp-fark">
-        <div className="lp-in">
-          <div className="lp-fark-head" data-reveal>
-            <h2 className="lp-h2">Müşteriyi uygulama indirmeye zorlamıyoruz.</h2>
-            <p className="lp-lead">İşletmene gelmek isteyen biri 40 MB uygulama indirip şifre belirlemez; telefonu eline alır, seni arar.</p>
-          </div>
-          <div className="lp-paths">
-            <div className="lp-path lp-path-old" data-reveal>
-              <div className="lp-path-top">
-                <span className="lp-path-name">Çoğu randevu uygulaması</span>
-                <span className="lp-path-count">4 adım</span>
-              </div>
-              <ol>
-                <li>Uygulamayı bul, indir</li>
-                <li>Hesap aç, şifre belirle</li>
-                <li>Telefonunu doğrula</li>
-                <li>Sonunda saat seç</li>
-              </ol>
-              <p className="lp-path-end"><Icon name="x" size={18} /> Çoğu müşteri yarıda bırakır, seni arar.</p>
-            </div>
-            <div className="lp-path lp-path-new" data-reveal>
-              <div className="lp-path-top">
-                <span className="lp-path-name">{SITE_NAME}</span>
-                <span className="lp-path-count">2 adım</span>
-              </div>
-              <ol>
-                <li>QR'ı okut ya da linke dokun</li>
-                <li>Saati seç, adını yaz</li>
-              </ol>
-              <p className="lp-path-end"><Icon name="check" size={18} /> Randevu isteği telefonuna düşer.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ===== YONETIM ===== */}
       <section id="yonetim" className="lp-light lp-manage">
         <div className="lp-in">
@@ -214,6 +218,20 @@ export function LandingPage() {
             <h2 className="lp-h2">Sana ne kazandırır?</h2>
             <p className="lp-lead">Daha az telefon, daha dolu takvim, daha az boş koltuk.</p>
           </div>
+          <dl className="lp-gain-stats" data-reveal>
+            <div>
+              <dd><span data-count="30">30</span><small>sn</small></dd>
+              <dt>Müşterinin ilk randevusu</dt>
+            </div>
+            <div>
+              <dd><span data-count="2">2</span><small>dk</small></dd>
+              <dt>İşletmeni kurman</dt>
+            </div>
+            <div>
+              <dd><span>7</span><small>/24</small></dd>
+              <dt>Randevu alınabilir</dt>
+            </div>
+          </dl>
           <div className="lp-bento">
             <article className="lp-bento-card lp-bento-hero" data-reveal>
               <div>
@@ -259,37 +277,6 @@ export function LandingPage() {
             </article>
           </div>
           <p className="lp-note lp-gain-note">Adisyon, stok ve prim modülü bilerek yok. Randevu işini iyi yapan sade bir uygulama istedik.</p>
-        </div>
-      </section>
-
-      {/* ===== RAKAMLAR ===== */}
-      <section id="rakamlar" className="lp-dark">
-        <div className="lp-in">
-          <figure className="lp-photo" data-reveal>
-            <img
-              src="/media/salon.jpg"
-              alt="Randevuyla çalışan bir kişisel bakım salonu"
-              loading="lazy"
-              onError={hideBroken}
-            />
-          </figure>
-          <div>
-            <h2 className="lp-h2">Rakamlarla {SITE_NAME}</h2>
-            <dl className="lp-stats">
-              <div className="lp-stat" data-reveal>
-                <dt>Müşterinin ilk randevusu</dt>
-                <dd><span data-count="30">30</span><small>sn</small></dd>
-              </div>
-              <div className="lp-stat" data-reveal>
-                <dt>İşletmeni kurman</dt>
-                <dd><span data-count="2">2</span><small>dk</small></dd>
-              </div>
-              <div className="lp-stat" data-reveal>
-                <dt>Randevu alınabilir</dt>
-                <dd><span>7</span><small>/24</small></dd>
-              </div>
-            </dl>
-          </div>
         </div>
       </section>
 
