@@ -232,37 +232,37 @@ function StaffScreen() {
 }
 
 function ProfileScreen() {
-  // Uygulamadaki "Profil ve kapak fotoğrafı" önizlemesi: kapak üstte, yuvarlak profil fotoğrafı ortada üstüne biner
+  // Müşterinin QR'ı okutunca gördüğü işletme sayfasının küçük hâli (/b/... sayfasıyla aynı düzen)
   return (
     <>
-      <div className="mg-cover">
-        <img src="/media/hero-1280.jpg" alt="" loading="lazy" />
-      </div>
+      <div className="mg-cover" />
       <div className="mg-prof">
         <span className="mg-av big">
-          <img src="/media/tur-guzellik.jpg" alt="" loading="lazy" />
+          <img src="/media/tur-kuafor.jpg" alt="" loading="lazy" />
         </span>
         <b>Işıltı Güzellik</b>
-        <small>Müşterinin göreceği sayfanın üstü</small>
-      </div>
-      <div className="mg-pair">
-        <span>
-          <i className="mini-av"><img src="/media/tur-guzellik.jpg" alt="" loading="lazy" /></i>
-          <b>Profil fotoğrafı</b>
-          <em>✓</em>
-        </span>
-        <span>
-          <i className="mini-cover"><img src="/media/hero-1280.jpg" alt="" loading="lazy" /></i>
-          <b>Kapak fotoğrafı</b>
-          <em>✓</em>
+        <small>Güzellik salonu · Kadın</small>
+        <small className="mg-addr">
+          <Icon name="compass" size={10} /> Bağdat Cad. No:210, Kadıköy
+        </small>
+        <span className="mg-hours">
+          <i>
+            <Icon name="clock" size={10} /> 09:00 – 20:00
+          </i>
+          <i>Pazar kapalı</i>
         </span>
       </div>
-      <div className="mg-row slim">
-        <span className="mg-grow">
-          <small>Bugün</small>
-          <b>09:00 – 20:00</b>
-        </span>
-        <span className="mg-pill">Açık</span>
+      <div className="mg-acts4">
+        <span><Icon name="phone" size={14} />Ara</span>
+        <span><Icon name="navigation" size={14} />Yol tarifi</span>
+        <span><Icon name="instagram" size={14} />Instagram</span>
+        <span><Icon name="share" size={14} />Paylaş</span>
+      </div>
+      <p className="mg-bio">Cilt bakımı, manikür ve fön; hijyene önem veren sakin bir salon.</p>
+      <div className="mg-s-sub">Çalışmalarımız</div>
+      <div className="mg-works">
+        <img src="/media/tur-guzellik.jpg" alt="" loading="lazy" />
+        <img src="/media/tur-kuafor.jpg" alt="" loading="lazy" />
       </div>
     </>
   );
