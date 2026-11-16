@@ -9,19 +9,19 @@
 
   /* Tema: "Canlı ve modern" (10 Kasım 2026). Bütün renkler buradan gelir;
      koyu mod aşağıdaki @media bloğunda aynı değişkenleri ezer. */
-  --ink: #14121f; /* ana metin */
-  --ink-2: #34304a; /* uzun metin (biyografi) */
-  --muted: #5e5a72; /* ikincil metin */
-  --brand: #5b3df5; /* ana renk: buton, seçili, bağlantı */
-  --brand-dark: #4a2ee8; /* basılı hal, yumuşak zemin üstünde metin */
-  --brand-2: #f0643a; /* geçişin turuncu ucu */
+  --ink: #0e1e33; /* ana metin */
+  --ink-2: #2e3e55; /* uzun metin (biyografi) */
+  --muted: #4e5d73; /* ikincil metin */
+  --brand: #12335c; /* ana renk (logodaki lacivert): buton, seçili, bağlantı */
+  --brand-dark: #0b2a4d; /* basılı hal, yumuşak zemin üstünde metin */
+  --brand-2: #e85d4c; /* ikinci renk: logodaki mercan ("Hadi") */
   --on-brand: #ffffff; /* ana rengin üstündeki metin */
   --on-gradient: #ffffff; /* geçişli ve renkli zeminlerin üstündeki metin: iki modda da beyaz */
-  --cream: #f7f6fd; /* sayfa zemini (adı tarihsel) */
+  --cream: #f5f8fa; /* sayfa zemini (adı tarihsel) */
   --surface: #ffffff; /* kart, giriş alanı, buton zemini */
-  --border: #e3dff5;
-  --soft: #ece8ff; /* yumuşak mor zemin */
-  --accent: #ffd9c7; /* geçiş zemini üstünde vurgu */
+  --border: #dce5ee;
+  --soft: #e3f5f1; /* yumuşak turkuaz zemin */
+  --accent: #ffd9cf; /* geçiş zemini üstünde vurgu */
   --danger: #9f1d35;
   --danger-soft: #fbe9ec;
   --danger-border: #ecc3cc;
@@ -29,12 +29,12 @@
   --warning-ink: #6e4f12;
   --warning-soft: #f7eedb;
   --warning-border: #ead9b2;
-  --neutral-soft: #eeedf3;
-  --overlay: rgba(14, 12, 26, 0.5);
-  --nav-bg: rgba(247, 246, 253, 0.88);
-  --hero-gradient: linear-gradient(140deg, #4a2ee8 0%, #8f37ee 55%, #f0643a 120%);
-  --shadow: 0 1px 2px rgba(20, 18, 31, 0.04), 0 6px 20px rgba(74, 46, 232, 0.07);
-  --shadow-hover: 0 10px 30px rgba(74, 46, 232, 0.14);
+  --neutral-soft: #ebf0f5;
+  --overlay: rgba(6, 18, 34, 0.5);
+  --nav-bg: rgba(245, 248, 250, 0.88);
+  --hero-gradient: linear-gradient(140deg, #0b2a4d 0%, #16506e 55%, #2a8c8c 120%);
+  --shadow: 0 1px 2px rgba(20, 18, 31, 0.04), 0 6px 20px rgba(11, 42, 77, 0.07);
+  --shadow-hover: 0 10px 30px rgba(11, 42, 77, 0.14);
   --radius: 16px;
   --radius-lg: 20px;
   --radius-btn: 16px;
@@ -50,18 +50,18 @@
 /* Koyu mod: müşterinin telefonu koyu temadaysa sayfa da koyu açılır. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #f2f0fa;
-    --ink-2: #d6d2e6;
-    --muted: #a9a4c2;
-    --brand: #8b75ff;
-    --brand-dark: #b9abff;
-    --brand-2: #ff7a52;
-    --on-brand: #12101c;
-    --cream: #0e0c18;
-    --surface: #1a1729;
-    --border: #2e2a48;
-    --soft: #2a2450;
-    --accent: #ffd9c7;
+    --ink: #eef3f9;
+    --ink-2: #d3dde9;
+    --muted: #9eb1c7;
+    --brand: #6fd6c2;
+    --brand-dark: #a8ebdd;
+    --brand-2: #ff8474;
+    --on-brand: #08213d;
+    --cream: #0a1524;
+    --surface: #13223a;
+    --border: #24364f;
+    --soft: #123b45;
+    --accent: #ffd3c8;
     --danger: #ff8a9b;
     --danger-soft: #3a1c26;
     --danger-border: #5a2a36;
@@ -69,10 +69,10 @@
     --warning-ink: #f0d49a;
     --warning-soft: #3a2f17;
     --warning-border: #5a4820;
-    --neutral-soft: #262338;
+    --neutral-soft: #1b2b42;
     --overlay: rgba(0, 0, 0, 0.6);
-    --nav-bg: rgba(14, 12, 24, 0.85);
-    --hero-gradient: linear-gradient(140deg, #3a22c8 0%, #7a2ed6 55%, #d9542c 120%);
+    --nav-bg: rgba(10, 21, 36, 0.85);
+    --hero-gradient: linear-gradient(140deg, #08213d 0%, #123f5a 55%, #1f6f70 120%);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.35);
     --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
@@ -212,15 +212,19 @@ button {
 }
 
 .brand-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  background: var(--hero-gradient);
+  /* Logo iki modda da beyaz kutuda: lacivert kısımları koyu zeminde kaybolur. */
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--on-gradient);
-  font-size: 15px;
+}
+
+.brand-hadi {
+  color: var(--brand-2);
 }
 
 .nav-link {
@@ -286,7 +290,7 @@ button {
 .btn-primary {
   background: var(--brand);
   color: var(--on-brand);
-  box-shadow: 0 6px 18px rgba(91, 61, 245, 0.28);
+  box-shadow: 0 6px 18px rgba(18, 51, 92, 0.28);
 }
 
 .btn-primary:not(:disabled):hover {
@@ -956,7 +960,7 @@ button {
 }
 
 .pick.selected {
-  box-shadow: 0 6px 18px rgba(91, 61, 245, 0.18);
+  box-shadow: 0 6px 18px rgba(18, 51, 92, 0.18);
   border-color: var(--green);
   background: var(--soft);
 }
