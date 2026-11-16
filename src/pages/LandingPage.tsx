@@ -69,8 +69,9 @@ export function LandingPage() {
           decoding="async"
           onError={hideBrokenHero}
         />
-        {/* Video (varsa) fotografin ustunde oynar; hareket azaltma acik kullanicida hic yuklenmez. */}
-        {prefersReducedMotion() ? null : (
+        {/* Video (varsa) fotografin ustunde oynar. Telefonda (dar ekran, mobil veri) ve hareket azaltma
+            acik kullanicida hic yuklenmez; fotograf kalir. */}
+        {prefersReducedMotion() || !window.matchMedia('(min-width: 768px)').matches ? null : (
           <video className="lp-hero-media" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
             <source src="/media/hero.mp4" type="video/mp4" onError={hideBrokenVideo} />
           </video>
