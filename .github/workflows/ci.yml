@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      # Uyarilar raporlanir; yalniz hata (ornegin kancalarin yanlis kullanimi) isi durdurur.
+      - run: npm run lint
+      - run: npm test
+      # tsc -b (tip kontrolu) + vite build
+      - run: npm run build
