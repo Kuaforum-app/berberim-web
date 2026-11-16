@@ -6,6 +6,9 @@ import App from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
 
+// Yenilemede (F5) tarayıcı eski kaydırma yerine dönmesin; sayfa en baştan açılır.
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>

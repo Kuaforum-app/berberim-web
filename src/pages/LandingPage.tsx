@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { useSeo, SITE_NAME } from '../core/seo';
 import { startPageMotion, prefersReducedMotion } from '../core/motion';
@@ -40,11 +40,14 @@ export function LandingPage() {
 
   // Üst menüden "/#nasil", "/#randevu-al" gibi gelinince (başka sayfadan da) o bölüme kaydır.
   // key: aynı #bölüme tekrar dokunulduğunda da (adres değişmese bile) yeniden kaydırır.
+  // Kaydırdıktan sonra #bölüm adresten silinir: sayfa yenilenince (F5) o bölüme değil en başa açılsın.
   const { hash, key } = useLocation();
+  const navigate = useNavigate();
   useEffect(() => {
     if (!hash) return;
     document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }, [hash, key]);
+    navigate({ hash: '' }, { replace: true, preventScrollReset: true });
+  }, [hash, key, navigate]);
 
   useSeo({
     title: `${SITE_NAME} — Kuaför, güzellik salonu ve spa için online randevu`,
