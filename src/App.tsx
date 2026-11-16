@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { AboutPage } from './pages/AboutPage';
 import { AppointmentPage } from './pages/AppointmentPage';
 import { BusinessPage } from './pages/BusinessPage';
 import { HomePage } from './pages/HomePage';
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="/r/:token" element={<AppointmentPage />} />
         <Route path="/randevularim" element={<MyAppointmentsPage />} />
         <Route path="/davet/:code" element={<InvitePage />} />
+        <Route path="/hakkimizda" element={<AboutPage />} />
         <Route path="/gizlilik" element={<PrivacyPage />} />
         <Route path="/kullanim-kosullari" element={<TermsPage />} />
         <Route path="/hesap-silme" element={<DeleteAccountPage />} />
