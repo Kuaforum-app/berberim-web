@@ -7,6 +7,7 @@ import type { SyntheticEvent } from 'react';
 import './LandingPage.css';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
+import { ManageShowcase } from './ManageShowcase';
 
 const FAQ = [
   { q: 'Mevcut müşterilerimi aktarabilir miyim?', a: 'Elle randevu ekleyebilirsin; müşteri listesi geldikçe kendi oluşur.' },
@@ -199,20 +200,50 @@ export function LandingPage() {
 
       {/* ===== FARK ===== */}
       <section className="lp-light lp-fark">
-        <div className="lp-in" data-reveal>
-          <div>
-          <h2 className="lp-h2">Müşteriyi uygulama indirmeye zorlamıyoruz.</h2>
-          <p className="lp-lead">Çoğu randevu uygulaması müşteriden hesap açmasını ister. İşletmene gelmek isteyen biri 40 MB uygulama indirip şifre belirlemez; telefonu eline alır, seni arar.</p>
+        <div className="lp-in">
+          <div className="lp-fark-head" data-reveal>
+            <h2 className="lp-h2">Müşteriyi uygulama indirmeye zorlamıyoruz.</h2>
+            <p className="lp-lead">İşletmene gelmek isteyen biri 40 MB uygulama indirip şifre belirlemez; telefonu eline alır, seni arar.</p>
           </div>
-          <table className="lp-compare">
-            <thead>
-              <tr><th></th><th>Diğerleri</th><th>{SITE_NAME}</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Müşteri uygulama indirir mi</td><td>Evet</td><td className="lp-us">Hayır</td></tr>
-              <tr><td>Hesap açması gerekir mi</td><td>Evet</td><td className="lp-us">Hayır</td></tr>
-            </tbody>
-          </table>
+          <div className="lp-paths">
+            <div className="lp-path lp-path-old" data-reveal>
+              <div className="lp-path-top">
+                <span className="lp-path-name">Çoğu randevu uygulaması</span>
+                <span className="lp-path-count">4 adım</span>
+              </div>
+              <ol>
+                <li>Uygulamayı bul, indir</li>
+                <li>Hesap aç, şifre belirle</li>
+                <li>Telefonunu doğrula</li>
+                <li>Sonunda saat seç</li>
+              </ol>
+              <p className="lp-path-end"><Icon name="x" size={18} /> Çoğu müşteri yarıda bırakır, seni arar.</p>
+            </div>
+            <div className="lp-path lp-path-new" data-reveal>
+              <div className="lp-path-top">
+                <span className="lp-path-name">{SITE_NAME}</span>
+                <span className="lp-path-count">2 adım</span>
+              </div>
+              <ol>
+                <li>QR'ı okut ya da linke dokun</li>
+                <li>Saati seç, adını yaz</li>
+              </ol>
+              <p className="lp-path-end"><Icon name="check" size={18} /> Randevu isteği telefonuna düşer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== YONETIM ===== */}
+      <section id="yonetim" className="lp-light lp-manage">
+        <div className="lp-in">
+          <div className="lp-manage-head" data-reveal>
+            <h2 className="lp-h2">İşletmeni tek yerden yönet.</h2>
+            <p className="lp-lead">Randevular, ekibin, profilin ve hizmetlerin aynı uygulamada. Bir bölüme dokun, nasıl göründüğüne bak.</p>
+          </div>
+          <div data-reveal>
+            <ManageShowcase />
+          </div>
         </div>
       </section>
 
@@ -233,11 +264,6 @@ export function LandingPage() {
               <Icon name="hourglass" size={28} />
               <h3>Süreyi sen belirlersin.</h3>
               <p>Müşteri saat seçer, süreyi onaylarken sen yazarsın. Fön 30 dakika, masaj 1 saat; takvimin gerçeği yansıtır.</p>
-            </article>
-            <article className="lp-card" data-reveal>
-              <Icon name="users" size={28} />
-              <h3>Çalışanların kendi takvimi.</h3>
-              <p>Davet kodu gönder, telefonundan katılsın. Herkes yalnız kendi randevusunu görür.</p>
             </article>
             <article className="lp-card" data-reveal>
               <Icon name="check" size={28} />

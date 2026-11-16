@@ -76,6 +76,9 @@ export function Header() {
           <Link to="/#nasil" className="nav-link">
             Nasıl çalışır
           </Link>
+          <Link to="/#yonetim" className="nav-link">
+            Özellikler
+          </Link>
           <Link to="/#turler" className="nav-link">
             İşletme türleri
           </Link>
@@ -106,6 +109,9 @@ export function Header() {
         <div id="nav-drawer" className="nav-drawer">
           <Link to="/#nasil" className="nav-link" onClick={closeMenu}>
             Nasıl çalışır
+          </Link>
+          <Link to="/#yonetim" className="nav-link" onClick={closeMenu}>
+            Özellikler
           </Link>
           <Link to="/#turler" className="nav-link" onClick={closeMenu}>
             İşletme türleri
