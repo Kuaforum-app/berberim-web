@@ -385,6 +385,12 @@ export function LandingPage() {
 
       {/* ===== RANDEVU AL (müşteri) ===== */}
       <section id="randevu-al" className="lp-types lp-randevu">
+        <div className="lp-randevu-deco" aria-hidden="true">
+          <span className="lp-spark s1">✦</span>
+          <span className="lp-spark s2">✦</span>
+          <span className="lp-spark s3">✦</span>
+          <span className="lp-spark s4">✦</span>
+        </div>
         <div className="lp-in">
           <div data-reveal>
             <h2 className="lp-h2">Randevu al</h2>
