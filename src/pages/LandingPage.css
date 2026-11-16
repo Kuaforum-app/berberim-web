@@ -3225,3 +3225,66 @@ a.lp-type:focus-visible {
 .lp-contact .lp-h2 {
   color: #fff;
 }
+
+/* =====================================================================
+   TEK PARÇA ZEMİN: bölümler kendi zeminini çizmez (aralarında çizgi oluşuyordu).
+   Sayfanın tamamında tek lacivert zemin + ekrana sabit, kaydırınca kaymayan
+   yumuşak ışık katmanı. Bölüme özel ışıklar bölümün kenarına değmeden söner.
+   ===================================================================== */
+.lp {
+  position: relative;
+  isolation: isolate;
+  background: #0b1a2e;
+}
+
+.lp::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(45% 40% at 88% 18%, rgba(40, 190, 190, 0.16), transparent 70%),
+    radial-gradient(50% 45% at 8% 82%, rgba(30, 150, 170, 0.15), transparent 70%),
+    radial-gradient(35% 30% at 50% 55%, rgba(255, 120, 90, 0.04), transparent 70%);
+}
+
+.lp > section {
+  background: transparent;
+}
+
+/* Tanıtım fotoğrafı alt kenarda zemine erir */
+.lp-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(180deg, rgba(11, 26, 46, 0), #0b1a2e);
+  pointer-events: none;
+}
+
+/* Bölüme özel ışıklar: kenarlardan uzak, tamamen içeride söner */
+.lp-how .lp-phone-stage::before {
+  content: '';
+  position: absolute;
+  inset: -30% -45%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(40, 200, 210, 0.35), transparent);
+  pointer-events: none;
+}
+
+.lp-end::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(28% 36% at 4% 50%, rgba(255, 120, 60, 0.42), transparent 100%),
+    radial-gradient(28% 36% at 96% 50%, rgba(60, 230, 230, 0.34), transparent 100%),
+    radial-gradient(40% 34% at 50% 50%, rgba(30, 110, 140, 0.35), transparent 100%);
+}
+.lp-how .lp-phone-stage::before {
+  inset: -8% -40%;
+}
