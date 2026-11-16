@@ -4,13 +4,26 @@ import { Icon } from '../components/Icon';
 import type { IconName } from '../components/Icon';
 
 /**
- * Ana sayfa "İşletmeni tek yerden yönet": işletme uygulamasının dört bölümü sekmelerle.
+ * Ana sayfa "İşletmeni tek yerden yönet": işletme uygulamasının beş bölümü sekmelerle.
  * Sağdaki telefon çizimi gerçek ekran görüntüsü değil, uygulamadaki ekranların sade bir taslağı
  * (resim yüklemez, mobil veriyi yormaz). Metinler uygulamadaki gerçek özelliklerden alınmıştır.
  */
 type Tab = { id: string; icon: IconName; title: string; sub: string; points: string[]; screen: () => ReactElement };
 
 const TABS: Tab[] = [
+  {
+    id: 'randevu',
+    icon: 'calendar',
+    title: 'Randevu yönetimi',
+    sub: 'Gelen isteği tek dokunuşla onayla.',
+    points: [
+      'Yeni istek bildirimle gelir; onayla, reddet ya da başka saat öner.',
+      'Süreyi onaylarken sen belirlersin, takvim ona göre dolar.',
+      'Kapıdan gelen müşteriyi isim yazmadan iki dokunuşla eklersin.',
+      "Onay mesajını WhatsApp'tan tek dokunuşla gönderirsin.",
+    ],
+    screen: RequestsScreen,
+  },
   {
     id: 'personel',
     icon: 'users',
@@ -56,7 +69,7 @@ const TABS: Tab[] = [
     sub: 'Günün, haftan ve ayın tek ekranda.',
     points: [
       'Bugünün randevuları açılışta karşına çıkar.',
-      'Saat blokla, mesaiyi erken bitir, elle randevu ekle.',
+      'Saat blokla, mesaiyi erken bitir; boş saatlerin hep doğru görünür.',
       'Ciro, doluluk ve gelmeyen sayısı; en çok yapılan hizmetler.',
     ],
     screen: StatsScreen,
@@ -108,7 +121,9 @@ export function ManageShowcase() {
       </div>
 
       <div className="mg-panel" id="mg-panel" role="tabpanel" aria-labelledby={`mg-tab-${tab.id}`}>
-        {/* Süsler: davet zarfı, aç/kapa düğmesi, onaylı takvim (yalnız görsel) */}
+        {/* Süsler (yalnız Personel sekmesinde): davet zarfı, aç/kapa düğmesi, onaylı takvim */}
+        {tab.id === 'personel' && (
+          <>
         <span className="mg-deco mg-env" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
             <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
@@ -122,6 +137,8 @@ export function ManageShowcase() {
         <span className="mg-deco mg-cal" aria-hidden="true">
           <Icon name="check" size={26} />
         </span>
+          </>
+        )}
         <div className="mg-phone" aria-hidden="true">
           <div className="mg-notch" />
           <div className="mg-screen" key={tab.id}>
@@ -142,6 +159,52 @@ export function ManageShowcase() {
 }
 
 /* ---- Telefon içi taslak ekranlar (yalnız görsel) ---- */
+
+function RequestsScreen() {
+  return (
+    <>
+      <div className="mg-s-title">
+        Randevu istekleri <span className="mg-new">2 yeni</span>
+      </div>
+      <div className="mg-req">
+        <div className="mg-req-top">
+          <span className="mg-av">EK</span>
+          <span className="mg-grow">
+            <b>Elif K.</b>
+            <small>Fön · Yarın 10:00</small>
+          </span>
+        </div>
+        <div className="mg-chips">
+          <span>30 dk</span>
+          <span className="on">45 dk</span>
+          <span>60 dk</span>
+        </div>
+        <div className="mg-acts">
+          <span className="no">Reddet</span>
+          <span className="alt">Başka saat</span>
+          <span className="yes">Onayla</span>
+        </div>
+      </div>
+      <div className="mg-row">
+        <span className="mg-av">AY</span>
+        <span className="mg-grow">
+          <b>Ali Y.</b>
+          <small>Saç kesimi · Bugün 14:30</small>
+        </span>
+        <span className="mg-pill wait">Bekliyor</span>
+      </div>
+      <div className="mg-row">
+        <span className="mg-av">MD</span>
+        <span className="mg-grow">
+          <b>Merve D.</b>
+          <small>Manikür · Bugün 16:00</small>
+        </span>
+        <span className="mg-pill">Onaylı</span>
+      </div>
+      <div className="mg-btn ghost">+ Elle randevu ekle</div>
+    </>
+  );
+}
 
 function StaffScreen() {
   const rows: [string, string, string, string][] = [
