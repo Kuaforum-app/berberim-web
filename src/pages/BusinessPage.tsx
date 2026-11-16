@@ -242,7 +242,7 @@ export function BusinessPage() {
                 <button key={st.id} className="staff-card" onClick={() => setStaffDetail(st)}>
                   <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={64} />
                   <strong>{st.fullName}</strong>
-                  <span className="muted">{st.title ?? 'Berber'}</span>
+                  <span className="muted">{st.title ?? 'Personel'}</span>
                   {st.experienceYears ? <span className="staff-exp">{st.experienceYears} yıl</span> : null}
                 </button>
               ))}

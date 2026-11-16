@@ -47,7 +47,7 @@ export function LandingPage() {
 
   useSeo({
     title: `${SITE_NAME} — Kişisel bakım işletmeleri için online randevu`,
-    description: "Müşterin QR kodunu okutup uygulama indirmeden randevu alsın. Sen telefonundan onayla. Berber, kuaför, güzellik salonu ve spa için.",
+    description: "Müşterin QR kodunu okutup uygulama indirmeden randevu alsın. Sen telefonundan onayla. Kuaför, güzellik salonu, masaj ve spa için.",
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',

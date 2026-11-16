@@ -17,7 +17,7 @@ export interface SeoOptions {
 }
 
 export const SITE_NAME = 'HadiBakıma';
-export const DEFAULT_DESCRIPTION = "HadiBakıma — Berber & Salon için online randevu sistemi. Müşterin QR okur, sen onaylarsın.";
+export const DEFAULT_DESCRIPTION = "HadiBakıma — kişisel bakım işletmeleri için online randevu sistemi. Müşterin QR okur, sen onaylarsın.";
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);

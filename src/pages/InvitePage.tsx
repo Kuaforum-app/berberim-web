@@ -16,7 +16,7 @@ interface InvitePreview {
 const display = (c: string) => (c.length === 6 ? `${c.slice(0, 3)}-${c.slice(3)}` : c);
 
 /**
- * Sahibin paylaştığı davet linki (/davet/K7M-42P). Berber telefonunda açar:
+ * Sahibin paylaştığı davet linki (/davet/K7M-42P). Personel telefonunda açar:
  * uygulama yüklüyse "Uygulamada aç", değilse kodu görüp uygulamada elle girer.
  */
 export function InvitePage() {
