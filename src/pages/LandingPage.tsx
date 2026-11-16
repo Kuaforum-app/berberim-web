@@ -193,11 +193,13 @@ export function LandingPage() {
       </section>
 
       {/* ===== FARK ===== */}
-      <section className="lp-light">
+      <section className="lp-light lp-fark">
         <div className="lp-in" data-reveal>
+          <div>
           <h2 className="lp-h2">Müşteriyi uygulama indirmeye zorlamıyoruz.</h2>
-          <p className="lp-lead">Çoğu randevu uygulaması müşteriden hesap açmasını ister. Kuaförüne gitmek isteyen biri 40 MB uygulama indirip şifre belirlemez; telefonu eline alır, seni arar. Sen de kesim yaparken telefona koşarsın.</p>
+          <p className="lp-lead">Çoğu randevu uygulaması müşteriden hesap açmasını ister. İşletmene gelmek isteyen biri 40 MB uygulama indirip şifre belirlemez; telefonu eline alır, seni arar. Sen de müşteriyle ilgilenirken telefona koşarsın.</p>
           <p className="lp-lead">{SITE_NAME}'da müşterin hiçbir şey indirmez. QR'ı okutur, saati seçer, adını yazar. Bitti.</p>
+          </div>
           <table className="lp-compare">
             <thead>
               <tr><th></th><th>Diğerleri</th><th>{SITE_NAME}</th></tr>
@@ -214,17 +216,20 @@ export function LandingPage() {
       {/* ===== KAZANC ===== */}
       <section className="lp-light">
         <div className="lp-in">
-          <h2 className="lp-h2">Sana ne kazandırır?</h2>
+          <div>
+            <h2 className="lp-h2">Sana ne kazandırır?</h2>
+            <p className="lp-note">Adisyon, stok ve prim modülü bilerek yok. Randevu işini iyi yapan sade bir uygulama istedik.</p>
+          </div>
           <div className="lp-grid">
             <article className="lp-card" data-reveal>
               <Icon name="phone" size={28} />
               <h3>Telefon susar.</h3>
-              <p>Randevular ekrana düşer, kesim yaparken telefona koşmazsın.</p>
+              <p>Randevular ekrana düşer, müşteriyle ilgilenirken telefona koşmazsın.</p>
             </article>
             <article className="lp-card" data-reveal>
               <Icon name="hourglass" size={28} />
               <h3>Süreyi sen belirlersin.</h3>
-              <p>Müşteri saat seçer, süreyi onaylarken sen yazarsın. Fön 30 dakika, boya 2 saat; takvimin gerçeği yansıtır.</p>
+              <p>Müşteri saat seçer, süreyi onaylarken sen yazarsın. Fön 30 dakika, masaj 1 saat; takvimin gerçeği yansıtır.</p>
             </article>
             <article className="lp-card" data-reveal>
               <Icon name="users" size={28} />
@@ -237,7 +242,6 @@ export function LandingPage() {
               <p>Müşterine onay ve hatırlatma mesajı WhatsApp'tan gider.</p>
             </article>
           </div>
-          <p className="lp-note">Adisyon, stok ve prim modülü bilerek yok. Randevu işini iyi yapan sade bir uygulama istedik.</p>
         </div>
       </section>
 
@@ -245,12 +249,14 @@ export function LandingPage() {
       <section className="lp-light lp-faq">
         <div className="lp-in">
           <h2 className="lp-h2">Sık sorulan sorular</h2>
-          {FAQ.map((item, idx) => (
-            <details key={idx}>
-              <summary>{item.q}</summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
+          <div>
+            {FAQ.map((item, idx) => (
+              <details key={idx}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
