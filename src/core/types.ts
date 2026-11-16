@@ -36,6 +36,10 @@ export interface Staff {
   serviceIds: number[];
 }
 
+/** İşletme türü ve kitlesi (backend ile aynı değerler). */
+export type BusinessCategory = 'KUAFOR' | 'GUZELLIK' | 'MASAJ_SPA';
+export type BusinessAudience = 'KADIN' | 'ERKEK' | 'KARMA';
+
 export interface Business {
   name: string;
   slug: string;
@@ -48,6 +52,8 @@ export interface Business {
   instagramUrl: string | null;
   latitude: number | null;
   longitude: number | null;
+  category: BusinessCategory | null;
+  audience: BusinessAudience | null;
   galleryImages: string[];
   videos: string[];
   workStartTime: string;
@@ -68,6 +74,8 @@ export interface BusinessBrief {
   /** İşletmenin paylaştığı konum; girilmemişse null. */
   latitude: number | null;
   longitude: number | null;
+  category: BusinessCategory | null;
+  audience: BusinessAudience | null;
 }
 
 export interface Slot {

@@ -80,7 +80,7 @@ export function Header() {
             İşletme türleri
           </Link>
           <Link to="/ara" className={`nav-link${location.pathname === '/ara' ? ' active' : ''}`}>
-            İşletmeler
+            Randevu al
           </Link>
           <Link to="/hakkimizda" className={`nav-link${location.pathname === '/hakkimizda' ? ' active' : ''}`}>
             Hakkımızda
@@ -115,7 +115,7 @@ export function Header() {
             className={`nav-link${location.pathname === '/ara' ? ' active' : ''}`}
             onClick={closeMenu}
           >
-            İşletmeler
+            Randevu al
           </Link>
           <Link
             to="/hakkimizda"

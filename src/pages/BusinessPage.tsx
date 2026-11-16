@@ -6,6 +6,7 @@ import { MediaViewer } from '../components/MediaViewer';
 import type { MediaItem } from '../components/MediaViewer';
 import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
 import { ApiError, errorMessage, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
+import { kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, useSeo } from '../core/seo';
 import { closedDaysText, formatDuration, formatPrice, hm } from '../core/types';
 import type { Business, Staff } from '../core/types';
@@ -162,6 +163,7 @@ export function BusinessPage() {
         <div className="biz-head">
           <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={88} />
           <h1 className="biz-name">{b.name}</h1>
+          {kindLabel(b.category, b.audience) ? <p className="muted" style={{ margin: 0 }}>{kindLabel(b.category, b.audience)}</p> : null}
           {b.address ? <p className="muted with-icon"><Icon name="mapPin" size={16} />{b.address}</p> : null}
           <div className="chips">
             <span className="chip">

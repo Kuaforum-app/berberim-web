@@ -163,25 +163,37 @@ export function LandingPage() {
       <section id="turler" className="lp-types">
         <div className="lp-in">
           <h2 className="lp-h2">Randevuyla çalışan her işletme için</h2>
+          <p className="lp-lead">Bir türe dokun, o türdeki anlaşmalı işletmeleri gör.</p>
         </div>
         <div className="lp-hscroll" data-hscroll>
           <div className="lp-track" data-hscroll-track>
-            <article className="lp-type">
+            <Link className="lp-type" to="/ara?tur=kuafor" aria-label="Kuaför işletmelerinden randevu al">
               <img src="/media/tur-kuafor.jpg" alt="Kuaför" loading="lazy" onError={hideBroken} />
               <div className="lp-type-shade" />
               <h3>Kuaför</h3>
-            </article>
-            <article className="lp-type">
+            </Link>
+            <Link className="lp-type" to="/ara?tur=guzellik" aria-label="Güzellik salonu işletmelerinden randevu al">
               <img src="/media/tur-guzellik.jpg" alt="Güzellik salonu" loading="lazy" onError={hideBroken} />
               <div className="lp-type-shade" />
               <h3>Güzellik salonu</h3>
-            </article>
-            <article className="lp-type">
+            </Link>
+            <Link className="lp-type" to="/ara?tur=masaj" aria-label="Masaj ve spa işletmelerinden randevu al">
               <img src="/media/tur-spa.jpg" alt="Masaj ve spa" loading="lazy" onError={hideBroken} />
               <div className="lp-type-shade" />
               <h3>Masaj ve spa</h3>
-            </article>
+            </Link>
           </div>
+        </div>
+      </section>
+
+      {/* ===== MUSTERI: RANDEVU AL ===== */}
+      <section className="lp-book">
+        <div className="lp-in lp-book-in" data-reveal>
+          <div>
+            <h2 className="lp-h2">Randevu mu almak istiyorsun?</h2>
+            <p className="lp-lead">Anlaşmalı işletmelerimizden birini seç; kuaför, güzellik ya da masaj. Hesap açmadan randevunu iste.</p>
+          </div>
+          <Link to="/ara" className="btn btn-lg lp-cta lp-book-cta">Anlaşmalı işletmelerden randevu al</Link>
         </div>
       </section>
 

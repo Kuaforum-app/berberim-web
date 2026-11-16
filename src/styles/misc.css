@@ -178,3 +178,29 @@ textarea {
 html.motion-on [data-reveal] {
   opacity: 0;
 }
+
+/* ---- Randevu al sayfası: tür / kitle filtreleri ---- */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.filter-chip:hover {
+  border-color: var(--green);
+}
+.filter-chip.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--on-brand);
+}

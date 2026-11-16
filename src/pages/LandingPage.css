@@ -667,3 +667,47 @@
     justify-content: center;
   }
 }
+
+/* Sektör kartı artık bağlantı: o türdeki işletmelere gider */
+a.lp-type {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.lp-type:hover img {
+  transform: scale(1.04);
+}
+
+a.lp-type:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* Müşteri bandı: tanıtım sayfasından randevu almaya geçiş */
+.lp-book {
+  padding: clamp(36px, 6vw, 64px) 0;
+  background: var(--hero-gradient);
+  color: #fff;
+}
+
+.lp-book .lp-lead {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.lp-book-in {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .lp-book-in {
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+  }
+}
+
+.lp-book .lp-h2 {
+  margin-bottom: 12px;
+}
