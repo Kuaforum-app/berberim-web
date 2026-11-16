@@ -1709,3 +1709,20 @@ a.lp-type:focus-visible {
     font-size: 13px;
   }
 }
+
+/* Telefonda tarayıcının adres çubuğu da yer kaplar: bölümler ~720px'e sığsın */
+@media (max-width: 599px) {
+  .lp-type-grid .lp-type {
+    aspect-ratio: 16 / 5.5;
+  }
+  .lp-type-grid .lp-type h3 {
+    bottom: 48px;
+    font-size: 20px;
+  }
+  .lp-gain-note {
+    display: none;
+  }
+  .lp-gain-head .lp-lead {
+    margin-bottom: 0;
+  }
+}
