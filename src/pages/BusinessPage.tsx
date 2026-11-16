@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 
 import { BookingSheet } from '../components/BookingSheet';
@@ -7,7 +7,7 @@ import type { MediaItem } from '../components/MediaViewer';
 import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
 import { ApiError, errorMessage, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
 import { kindLabel } from '../core/businessKind';
-import { DEFAULT_DESCRIPTION, useSeo } from '../core/seo';
+import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { closedDaysText, formatDuration, formatPrice, hm } from '../core/types';
 import type { Business, Staff } from '../core/types';
 import { getBusiness } from '../services/publicService';
@@ -15,7 +15,6 @@ import { Icon } from '../components/Icon';
 
 
 // Harita (Leaflet) sadece konumu olan işletmede ve ayrı parça olarak yüklenir: sayfa daha hızlı açılır
-const MapView = lazy(() => import('../components/MapView').then((m) => ({ default: m.MapView })));
 
 /** Arama sonucunda görünen kısa açıklama. */
 function describe(b: Business): string {
@@ -272,16 +271,7 @@ export function BusinessPage() {
           )}
         </section>
 
-        {b.latitude != null && b.longitude != null ? (
-          <section className="section">
-            <h2 className="section-title">Konum</h2>
-            <Suspense fallback={<div className="map-placeholder" style={{ height: 200 }} aria-hidden="true" />}>
-              <MapView markers={[{ lat: b.latitude, lng: b.longitude, label: b.name }]} height={200} />
-            </Suspense>
-          </section>
-        ) : null}
-
-        <p className="powered">berberim ile online randevu</p>
+        <p className="powered">{SITE_NAME} ile online randevu</p>
       </div>
 
       {/* Mobilde altta sabit buton */}

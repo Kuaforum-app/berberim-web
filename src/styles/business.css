@@ -236,3 +236,8 @@
   z-index: 30;
 }
 
+
+/* Sabit "Randevu iste" düğmesi varken alt bilgi bağlantıları düğmenin altında kalmasın */
+body:has(.cta-bar) .site-footer {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
