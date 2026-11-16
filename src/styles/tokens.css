@@ -1,0 +1,121 @@
+/* ============================================================
+   HadiBakıma — müşteri PWA'sı
+   Mobil uygulama ile aynı görsel dil: yeşil / krem / mürekkep.
+   Önce telefon (QR ile açılır), sonra masaüstü.
+   ============================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Tema: "Canlı ve modern" (10 Kasım 2026). Bütün renkler buradan gelir;
+     koyu mod aşağıdaki @media bloğunda aynı değişkenleri ezer. */
+  --ink: #0e1e33; /* ana metin */
+  --ink-2: #2e3e55; /* uzun metin (biyografi) */
+  --muted: #4e5d73; /* ikincil metin */
+  --brand: #12335c; /* ana renk (logodaki lacivert): buton, seçili, bağlantı */
+  --brand-dark: #0b2a4d; /* basılı hal, yumuşak zemin üstünde metin */
+  --brand-2: #e85d4c; /* ikinci renk: logodaki mercan ("Hadi") */
+  --on-brand: #ffffff; /* ana rengin üstündeki metin */
+  --on-gradient: #ffffff; /* geçişli ve renkli zeminlerin üstündeki metin: iki modda da beyaz */
+  --cream: #f5f8fa; /* sayfa zemini (adı tarihsel) */
+  --surface: #ffffff; /* kart, giriş alanı, buton zemini */
+  --border: #dce5ee;
+  --soft: #e3f5f1; /* yumuşak turkuaz zemin */
+  --accent: #ffd9cf; /* geçiş zemini üstünde vurgu */
+  --danger: #9f1d35;
+  --danger-soft: #fbe9ec;
+  --danger-border: #ecc3cc;
+  --warning: #8a6114;
+  --warning-ink: #6e4f12;
+  --warning-soft: #f7eedb;
+  --warning-border: #ead9b2;
+  --neutral-soft: #ebf0f5;
+  --overlay: rgba(6, 18, 34, 0.5);
+  --nav-bg: rgba(245, 248, 250, 0.88);
+  --hero-gradient: linear-gradient(140deg, #0b2a4d 0%, #16506e 55%, #2a8c8c 120%);
+  --shadow: 0 1px 2px rgba(20, 18, 31, 0.04), 0 6px 20px rgba(11, 42, 77, 0.07);
+  --shadow-hover: 0 10px 30px rgba(11, 42, 77, 0.14);
+  --radius: 16px;
+  --radius-lg: 20px;
+  --radius-btn: 16px;
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* Eski adlar: mevcut kod kırılmasın diye yeni değerlere bağlı. Yeni kodda kullanmayın. */
+  --green: var(--brand);
+  --green-dark: var(--brand-dark);
+  --white: var(--surface);
+}
+
+/* Koyu mod: müşterinin telefonu koyu temadaysa sayfa da koyu açılır. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eef3f9;
+    --ink-2: #d3dde9;
+    --muted: #9eb1c7;
+    --brand: #6fd6c2;
+    --brand-dark: #a8ebdd;
+    --brand-2: #ff8474;
+    --on-brand: #08213d;
+    --cream: #0a1524;
+    --surface: #13223a;
+    --border: #24364f;
+    --soft: #123b45;
+    --accent: #ffd3c8;
+    --danger: #ff8a9b;
+    --danger-soft: #3a1c26;
+    --danger-border: #5a2a36;
+    --warning: #e8c170;
+    --warning-ink: #f0d49a;
+    --warning-soft: #3a2f17;
+    --warning-border: #5a4820;
+    --neutral-soft: #1b2b42;
+    --overlay: rgba(0, 0, 0, 0.6);
+    --nav-bg: rgba(10, 21, 36, 0.85);
+    --hero-gradient: linear-gradient(140deg, #08213d 0%, #123f5a 55%, #1f6f70 120%);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font);
+}
+
