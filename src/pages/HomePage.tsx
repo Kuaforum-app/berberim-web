@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -12,7 +12,6 @@ import type { BusinessBrief } from '../core/types';
 import { getBusinesses } from '../services/publicService';
 
 // Harita kütüphanesi ağır: yalnız konumlu işletme varsa ve gerektiğinde yüklenir.
-const MapView = lazy(() => import('../components/MapView').then((m) => ({ default: m.MapView })));
 
 /** İki nokta arası kuş uçuşu mesafe (km). */
 function distanceKm(a: [number, number], b: [number, number]): number {
@@ -29,7 +28,7 @@ function formatKm(km: number): string {
 
 /**
  * "Randevu al": üç adım. 1) Tür (kuaför / güzellik / masaj)  2) Cinsiyet (kadın / erkek / belirtmek
- * istemiyorum)  3) Uygun işletmeler (harita + liste). Seçimler adres çubuğunda durur
+ * istemiyorum)  3) Uygun işletmeler (liste, istenirse yakınlığa göre). Seçimler adres çubuğunda durur
  * (?tur=kuafor&cinsiyet=kadin): geri tuşu bir adım geri götürür, ana sayfadaki kartlar 2. adıma açar.
  * QR'ı olmayan ama kısa adı bilen müşteri en alttaki kutudan açar.
  */
@@ -89,9 +88,7 @@ export function HomePage() {
     if (!me) return withDist;
     return [...withDist].sort((x, y) => (x.km ?? Infinity) - (y.km ?? Infinity));
   }, [filtered, me]);
-  const markers = filtered
-    .filter((b) => b.latitude != null && b.longitude != null)
-    .map((b) => ({ lat: b.latitude as number, lng: b.longitude as number, label: b.name }));
+  const hasCoords = filtered.some((b) => b.latitude != null && b.longitude != null);
 
   // Anlaşmalı işletmeler: hata ya da boş liste durumunda bölüm hiç çizilmez.
   useEffect(() => {
@@ -169,22 +166,19 @@ export function HomePage() {
             <button type="button" className="step-back" onClick={() => choose(cat.slug, null)}>Değiştir</button>
           </div>
 
-          {markers.length > 0 ? (
+          {shown.length > 0 ? (
             <>
               <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
                 <span className="small muted">{filtered.length} işletme</span>
-                <button type="button" className="btn btn-secondary" onClick={findNearby} disabled={locState === 'loading'}>
-                  {locState === 'loading' ? 'Konum alınıyor…' : me ? 'Yakınlığa göre sıralandı' : 'Yakınımdakiler'}
-                </button>
+                {hasCoords ? (
+                  <button type="button" className="btn btn-secondary" onClick={findNearby} disabled={locState === 'loading'}>
+                    {locState === 'loading' ? 'Konum alınıyor…' : me ? 'Yakınlığa göre sıralandı' : 'Yakınımdakiler'}
+                  </button>
+                ) : null}
               </div>
               {locState === 'denied' ? (
                 <p className="small muted" role="status">Konumuna erişilemedi. Tarayıcı ayarlarından konum iznini açıp tekrar deneyebilirsin.</p>
               ) : null}
-              <Suspense fallback={<div className="card muted" style={{ height: 260 }}>Harita yükleniyor…</div>}>
-                <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-                  <MapView markers={me ? [...markers, { lat: me[0], lng: me[1], label: 'Sen buradasın' }] : markers} height={260} />
-                </div>
-              </Suspense>
             </>
           ) : null}
 
