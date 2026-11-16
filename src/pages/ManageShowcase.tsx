@@ -108,6 +108,20 @@ export function ManageShowcase() {
       </div>
 
       <div className="mg-panel" id="mg-panel" role="tabpanel" aria-labelledby={`mg-tab-${tab.id}`}>
+        {/* Süsler: davet zarfı, aç/kapa düğmesi, onaylı takvim (yalnız görsel) */}
+        <span className="mg-deco mg-env" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+            <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+          </svg>
+        </span>
+        <span className="mg-deco mg-toggle" aria-hidden="true">
+          <i />
+          <b>×</b>
+        </span>
+        <span className="mg-deco mg-cal" aria-hidden="true">
+          <Icon name="check" size={26} />
+        </span>
         <div className="mg-phone" aria-hidden="true">
           <div className="mg-notch" />
           <div className="mg-screen" key={tab.id}>

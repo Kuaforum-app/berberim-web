@@ -2416,3 +2416,734 @@ a.lp-type:focus-visible {
     margin-bottom: 20px;
   }
 }
+
+/* =====================================================================
+   GECE BÖLÜMLERİ: tasarım örnekleri koyu zemin için çizildi; bu bölümler
+   açık temada da koyu kalır (renk değişkenleri yerelde koyu değerlere döner).
+   ===================================================================== */
+.lp-night {
+  --ink: #eef3f9;
+  --ink-2: #d3dde9;
+  --muted: #9eb1c7;
+  --brand: #6fd6c2;
+  --brand-dark: #a8ebdd;
+  --brand-2: #ff8474;
+  --on-brand: #08213d;
+  --cream: #0a1524;
+  --surface: #13223a;
+  --border: #24364f;
+  --soft: #123b45;
+  --neutral-soft: #1b2c45;
+  --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.4);
+  color: var(--ink);
+}
+
+/* ===== NASIL: turkuaz ışık, eğik cam telefon, parlayan küre numaralar ===== */
+.lp-how {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(45% 60% at 48% 45%, rgba(40, 190, 200, 0.35), transparent 70%),
+    radial-gradient(60% 80% at 10% 10%, rgba(30, 120, 150, 0.35), transparent 70%),
+    linear-gradient(180deg, #0a1a30, #0b2238);
+}
+
+.lp-how .lp-h2 {
+  color: #fff;
+  font-size: clamp(30px, 4.6vw, 52px);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25), 0 0 30px rgba(120, 220, 255, 0.25);
+}
+
+.lp-phone-stage {
+  position: relative;
+  perspective: 1200px;
+}
+
+.lp-how .lp-phone {
+  position: relative;
+  background: linear-gradient(150deg, #cfe6f5, #7fa6c4 40%, #4c7597);
+  padding: 9px;
+  box-shadow:
+    0 0 60px rgba(60, 220, 230, 0.35),
+    0 30px 60px rgba(0, 0, 0, 0.5);
+  transform: rotateY(-16deg) rotateX(6deg) rotate(4deg);
+}
+
+.lp-how .lp-phone-screen {
+  background: linear-gradient(180deg, #13304a, #0b1d33 60%);
+  color: #fff;
+}
+
+.lp-how .lp-phone-header span {
+  font-style: italic;
+  color: #cfe2f2;
+}
+
+.lp-how .lp-slot {
+  color: #e8f2fa;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+}
+
+.lp-how .lp-slot-new {
+  color: #06303a;
+  background: linear-gradient(90deg, #6ff0d6, #3fd8b0);
+  border-color: transparent;
+  box-shadow: 0 0 26px rgba(80, 240, 200, 0.7);
+}
+
+.lp-dust {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: rgba(190, 240, 255, 0.75);
+  box-shadow: 0 0 8px rgba(120, 230, 255, 0.9);
+  transform: rotate(35deg);
+  animation: lp-twinkle 3.5s ease-in-out infinite;
+}
+
+.lp-dust.d0 { left: -6%; top: 22%; }
+.lp-dust.d1 { left: -12%; top: 48%; width: 4px; height: 4px; animation-delay: -1s; }
+.lp-dust.d2 { left: -2%; top: 70%; animation-delay: -2s; }
+.lp-dust.d3 { left: -16%; top: 34%; width: 3px; height: 3px; animation-delay: -0.4s; }
+.lp-dust.d4 { left: -8%; top: 84%; width: 4px; height: 4px; animation-delay: -2.6s; }
+.lp-dust.d5 { right: -8%; top: 18%; animation-delay: -1.4s; }
+.lp-dust.d6 { right: -14%; top: 40%; width: 4px; height: 4px; animation-delay: -0.8s; }
+.lp-dust.d7 { right: -4%; top: 62%; animation-delay: -2.2s; }
+.lp-dust.d8 { right: -12%; top: 78%; width: 3px; height: 3px; animation-delay: -3s; }
+.lp-dust.d9 { right: -18%; top: 54%; width: 5px; height: 5px; animation-delay: -1.8s; }
+.lp-dust.d10 { left: -20%; top: 60%; width: 3px; height: 3px; border-radius: 50%; animation-delay: -0.2s; }
+.lp-dust.d11 { right: -22%; top: 28%; width: 3px; height: 3px; border-radius: 50%; animation-delay: -2.9s; }
+.lp-dust.d12 { left: 4%; top: 6%; width: 3px; height: 3px; border-radius: 50%; animation-delay: -1.2s; }
+.lp-dust.d13 { right: 2%; top: 92%; width: 4px; height: 4px; border-radius: 50%; animation-delay: -0.6s; }
+
+.lp-how .lp-step-n {
+  background: radial-gradient(circle at 35% 30%, #7fe3ff, #1d8fd0 45%, #0b4a7a 80%);
+  color: #fff;
+  box-shadow:
+    0 0 0 2px rgba(120, 220, 255, 0.35),
+    0 0 24px rgba(60, 180, 255, 0.65);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.lp-how .lp-steps li {
+  position: relative;
+  padding-right: 96px;
+}
+
+.lp-how .lp-steps li > h3 {
+  color: #fff;
+  font-size: 22px;
+}
+
+.lp-how .lp-steps li > p {
+  color: #c9d8e6;
+}
+
+.lp-step-art {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+}
+
+.art-qr svg {
+  width: 62px;
+  height: 62px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #eaf6ff;
+  box-shadow: 0 0 0 2px rgba(120, 220, 255, 0.6), 0 0 20px rgba(80, 200, 255, 0.6);
+  transform: rotate(-8deg);
+}
+
+.lp-ig {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 30% 110%, #fdcb52 0 25%, #fd5949 45%, #d6249f 65%, #285aeb 95%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.lp-ig::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+}
+
+.lp-ig::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.art-scan i {
+  position: relative;
+  width: 44px;
+  height: 62px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #7c74d9, #3d3a8f);
+  box-shadow: 0 0 22px rgba(140, 200, 255, 0.55);
+  transform: rotate(-14deg);
+}
+
+.art-scan i::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #d9f3ff, #8fd4ff);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.art-scan i::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 36px;
+  height: 28px;
+  margin-left: -2px;
+  translate: 0 -50%;
+  background: linear-gradient(90deg, rgba(160, 230, 255, 0.55), transparent);
+  clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%);
+}
+
+.art-ok {
+  color: #fff;
+}
+
+.art-ok svg {
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6be58e, #1fa055);
+  box-shadow: 0 0 0 5px rgba(120, 220, 230, 0.25), 0 0 20px rgba(80, 230, 150, 0.6);
+}
+
+.art-ok i {
+  position: absolute;
+  right: -2px;
+  top: 2px;
+  padding: 2px 7px 4px;
+  border-radius: 10px 10px 10px 2px;
+  background: linear-gradient(180deg, #b6a8ff, #7a6be0);
+  color: #fff;
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== YÖNET: koyu zemin, ışıklı seçili sekme, koyu uygulama ekranı, süsler ===== */
+.lp-manage {
+  background:
+    radial-gradient(40% 55% at 70% 65%, rgba(40, 190, 190, 0.22), transparent 70%),
+    linear-gradient(180deg, #13213a, #15253f);
+}
+
+.lp-manage .lp-h2 {
+  color: #fff;
+}
+
+.lp-hl {
+  color: #ff7a5c;
+  text-shadow: 0 0 18px rgba(255, 110, 80, 0.55);
+}
+
+.lp-manage .mg-tab {
+  background: linear-gradient(180deg, rgba(60, 170, 180, 0.12), rgba(60, 170, 180, 0.05));
+  border: 1px solid rgba(110, 220, 220, 0.16);
+}
+
+.lp-manage .mg-tab:not(.on) {
+  background: linear-gradient(180deg, rgba(60, 170, 180, 0.12), rgba(60, 170, 180, 0.05));
+}
+
+.lp-manage .mg-tab.on {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#173049, #173049) padding-box,
+    linear-gradient(90deg, #4fe3e6, #ff6b5e) border-box;
+  box-shadow:
+    -8px 0 26px rgba(79, 227, 230, 0.35),
+    8px 0 26px rgba(255, 107, 94, 0.35);
+}
+
+.lp-manage .mg-tab-icon {
+  background: rgba(255, 255, 255, 0.06);
+  color: #7fe8d6;
+}
+
+.lp-manage .mg-tab.on .mg-tab-icon {
+  background: linear-gradient(160deg, #8ff5df, #2fb8a8);
+  color: #073640;
+  box-shadow: 0 0 14px rgba(110, 240, 214, 0.55);
+}
+
+.lp-manage .mg-panel {
+  position: relative;
+  background:
+    radial-gradient(55% 60% at 35% 55%, rgba(60, 220, 210, 0.35), transparent 75%),
+    linear-gradient(160deg, rgba(40, 120, 140, 0.55), rgba(30, 110, 120, 0.7));
+  border: 1px solid rgba(120, 230, 230, 0.15);
+}
+
+.lp-manage .mg-phone {
+  background: #0b1424;
+  box-shadow:
+    0 0 50px rgba(70, 230, 220, 0.45),
+    0 24px 50px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+}
+
+.lp-manage .mg-notch {
+  background: #0b1424;
+}
+
+/* Telefon ekranı koyu tema (tasarımdaki gibi) */
+.lp-manage .mg-screen {
+  background: linear-gradient(180deg, #13243a, #0e1c30);
+  color: #f2f6fb;
+}
+
+.lp-manage .mg-row,
+.lp-manage .mg-tiles span,
+.lp-manage .mg-bars {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.lp-manage .mg-grow small,
+.lp-manage .mg-prof small,
+.lp-manage .mg-tiles small,
+.lp-manage .mg-s-sub {
+  color: #9fb2c8;
+}
+
+.lp-manage .mg-av {
+  color: #1d2240;
+  background: linear-gradient(160deg, #f6d2c8, #d99a8a);
+}
+
+.lp-manage .mg-row:nth-of-type(3) .mg-av {
+  background: linear-gradient(160deg, #c9c2f7, #8b7fe0);
+}
+
+.lp-manage .mg-row:nth-of-type(4) .mg-av {
+  background: linear-gradient(160deg, #f9c4cf, #e07f96);
+}
+
+.lp-manage .mg-row:nth-of-type(5) .mg-av {
+  background: linear-gradient(160deg, #ffe08a, #e0a93c);
+}
+
+.lp-manage .mg-av.big {
+  background: #12335c;
+  color: #fff;
+  border-color: #13243a;
+}
+
+.lp-manage .mg-pill {
+  background: #3ee08f;
+  color: #053a22;
+  box-shadow: 0 0 10px rgba(62, 224, 143, 0.5);
+}
+
+.lp-manage .mg-pill.wait {
+  background: #f7d27a;
+  color: #4d3600;
+  box-shadow: 0 0 10px rgba(247, 210, 122, 0.45);
+}
+
+.lp-manage .mg-price {
+  color: #7fe8d6;
+}
+
+.lp-manage .mg-btn {
+  background: #1b3f6e;
+}
+
+.lp-manage .mg-btn.ghost {
+  background: transparent;
+  color: #cfe2f2;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.lp-manage .mg-points li svg {
+  color: #fff;
+}
+
+/* Panel süsleri */
+.mg-deco {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mg-env {
+  top: -26px;
+  left: calc(24px + 210px);
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #5f7893, #2a3e57);
+  color: #8ff5df;
+  box-shadow: 0 0 22px rgba(110, 240, 214, 0.35), 0 12px 24px rgba(0, 0, 0, 0.4);
+  transform: rotate(14deg);
+}
+
+.mg-env svg {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 6px rgba(110, 240, 214, 0.8));
+}
+
+.mg-toggle {
+  left: 4px;
+  bottom: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 86px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transform: rotate(-8deg);
+}
+
+.mg-toggle i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #8ff5df;
+  box-shadow: 0 0 14px rgba(143, 245, 223, 0.8);
+}
+
+.mg-toggle b {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #6b2a3a;
+  color: #ff8a9b;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.mg-cal {
+  left: calc(24px + 200px);
+  bottom: 30px;
+  width: 64px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  padding-top: 8px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2c5c8f 0 22%, #3f5f80 22%);
+  color: #7ff5b0;
+  box-shadow: 0 0 22px rgba(110, 240, 214, 0.3), 0 12px 24px rgba(0, 0, 0, 0.4);
+  transform: rotate(12deg);
+}
+
+.mg-cal::before,
+.mg-cal::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 6px;
+  height: 14px;
+  border-radius: 3px;
+  background: #8ff5df;
+}
+
+.mg-cal::before {
+  left: 16px;
+}
+
+.mg-cal::after {
+  right: 16px;
+}
+
+.mg-cal svg {
+  filter: drop-shadow(0 0 6px rgba(127, 245, 176, 0.9));
+}
+
+@media (max-width: 599px) {
+  .mg-deco {
+    display: none;
+  }
+}
+
+/* ===== KAZANÇ: buzlu rakam şeridi, turkuaz cam büyük kart, koyu cam kartlar ===== */
+.lp-gain {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(35% 50% at 92% 20%, rgba(40, 190, 190, 0.3), transparent 70%),
+    radial-gradient(35% 50% at 6% 80%, rgba(30, 150, 160, 0.3), transparent 70%),
+    linear-gradient(180deg, #0a1628, #0c1d33);
+}
+
+.lp-gain .lp-in {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-gain .lp-h2 {
+  color: #fff;
+}
+
+.lp-gain-blocks i {
+  position: absolute;
+  border-radius: 6px;
+  background: linear-gradient(160deg, rgba(60, 200, 200, 0.45), rgba(20, 70, 90, 0.2));
+  border: 1px solid rgba(120, 230, 230, 0.25);
+  box-shadow: 0 0 30px rgba(60, 200, 200, 0.2);
+}
+
+.lp-gain-blocks .b1 { left: -30px; top: 48%; width: 140px; height: 90px; transform: skewY(-18deg) rotate(-6deg); }
+.lp-gain-blocks .b2 { left: 40px; top: 72%; width: 70px; height: 60px; transform: skewY(-18deg); opacity: 0.7; }
+.lp-gain-blocks .b3 { right: 30px; top: 6%; width: 90px; height: 220px; transform: skewY(14deg); opacity: 0.6; }
+.lp-gain-blocks .b4 { right: -20px; top: 44%; width: 110px; height: 70px; transform: skewY(14deg) rotate(6deg); opacity: 0.7; }
+
+@media (max-width: 1100px) {
+  .lp-gain-blocks {
+    display: none;
+  }
+}
+
+.lp-gain .lp-gain-stats {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.lp-gain .lp-gain-stats > div + div {
+  border-left-color: rgba(255, 255, 255, 0.25);
+}
+
+.lp-gain .lp-gain-stats dd {
+  color: #fff;
+}
+
+.lp-gain .lp-gain-stats small,
+.lp-gain .lp-gain-stats dt {
+  color: #e4edf6;
+}
+
+.lp-gain .lp-bento-card:not(.lp-bento-hero) {
+  background: linear-gradient(180deg, rgba(40, 60, 85, 0.75), rgba(20, 34, 54, 0.75));
+  border: 1px solid rgba(140, 200, 230, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+.lp-gain .lp-bento-card > svg.icon:first-child {
+  color: #4fe3b0;
+  filter: drop-shadow(0 0 8px rgba(79, 227, 176, 0.7));
+}
+
+.lp-gain .lp-bento-card h3 {
+  color: #fff;
+}
+
+.lp-gain .lp-bento-card p {
+  color: #cdd9e6;
+}
+
+.lp-gain .lp-bento-hero {
+  position: relative;
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(120, 240, 240, 0.25), transparent 70%),
+    linear-gradient(160deg, #0f5a63, #0e4a58 50%, #10606a);
+  border: 1px solid rgba(140, 240, 240, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(79, 227, 230, 0.15),
+    0 0 40px rgba(60, 220, 220, 0.25),
+    inset 0 1px 0 rgba(200, 255, 255, 0.5);
+}
+
+.lp-gain .lp-bento-hero svg.icon {
+  color: #6ff0a0;
+  filter: drop-shadow(0 0 8px rgba(110, 240, 160, 0.8));
+}
+
+.lp-gain .lp-notif {
+  position: relative;
+  background: linear-gradient(180deg, #f4f7fb, #d8e1ec);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.lp-notif-deco {
+  position: absolute;
+  left: 100%;
+  top: -54px;
+  width: 120px;
+  height: 90px;
+  pointer-events: none;
+}
+
+.lp-notif-deco i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 36px;
+  font-style: normal;
+  border-radius: 10px 10px 10px 3px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.lp-notif-deco .ok {
+  left: -40px;
+  top: 6px;
+  background: linear-gradient(160deg, #8ff5df, #3fc4a6);
+  color: #fff;
+  transform: rotate(-8deg);
+}
+
+.lp-notif-deco .chat {
+  left: 4px;
+  top: 22px;
+  background: linear-gradient(160deg, #a9b6c6, #6c7c90);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transform: rotate(10deg);
+}
+
+.lp-notif-deco b {
+  position: absolute;
+  color: #ffe9a8;
+  text-shadow: 0 0 8px rgba(255, 220, 120, 0.9);
+  font-size: 16px;
+}
+
+.lp-notif-deco .sp1 { left: -8px; top: -10px; }
+.lp-notif-deco .sp2 { left: 0; top: 108px; font-size: 13px; }
+.lp-notif-deco .sp3 { left: -560px; top: 70px; font-size: 18px; }
+
+@media (max-width: 699px) {
+  .lp-notif-deco {
+    display: none;
+  }
+}
+
+.lp-gain .lp-gain-note {
+  text-align: center;
+  color: #9fb2c8;
+}
+
+/* Telefon: Nasıl bölümünün süsleri küçülür */
+@media (max-width: 599px) {
+  .lp-how .lp-phone {
+    transform: rotateY(-12deg) rotate(3deg);
+  }
+  .lp-how .lp-steps li {
+    padding-right: 54px;
+  }
+  .lp-how .lp-steps li > h3 {
+    font-size: 18px;
+  }
+  .lp-step-art {
+    width: 46px;
+    height: 46px;
+    top: -2px;
+  }
+  .art-qr svg {
+    width: 40px;
+    height: 40px;
+    padding: 3px;
+    border-radius: 7px;
+  }
+  .lp-ig {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+  }
+  .lp-ig::before {
+    inset: 4px;
+    border-radius: 4px;
+    border-width: 1.5px;
+  }
+  .lp-ig::after {
+    width: 4px;
+    height: 4px;
+    border-width: 1.5px;
+  }
+  .art-scan i {
+    width: 28px;
+    height: 40px;
+    border-radius: 7px;
+  }
+  .art-scan i::after {
+    width: 18px;
+    height: 16px;
+  }
+  .art-ok svg {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+  }
+  .art-ok i {
+    font-size: 9px;
+    padding: 1px 5px 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-dust {
+    animation: none;
+  }
+}
+
+/* Süs yerleri: telefondaki düğmeye binmesin */
+.mg-toggle {
+  bottom: 120px;
+}
+.mg-cal {
+  left: calc(24px + 228px);
+  bottom: 96px;
+}
+.lp-notif-deco .sp3 {
+  display: none;
+}
+.mg-cal {
+  left: calc(24px + 170px);
+}
+@media (max-width: 599px) {
+  .lp-how .lp-h2 {
+    margin-bottom: 14px;
+  }
+  .lp-how .lp-nasil-grid {
+    gap: 18px;
+  }
+  .lp-how .lp-steps {
+    gap: 12px;
+  }
+}

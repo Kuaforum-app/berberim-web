@@ -131,7 +131,7 @@ export function LandingPage() {
       </header>
 
       {/* ===== FARK ===== */}
-      <section id="neden" className="lp-light lp-fark">
+      <section id="neden" className="lp-light lp-night lp-fark">
         <div className="lp-in">
           <div className="lp-fark-head" data-reveal>
             <h2 className="lp-h2">Müşteriyi uygulama indirmeye zorlamıyoruz.</h2>
@@ -191,11 +191,15 @@ export function LandingPage() {
       </section>
 
       {/* ===== NASIL ===== */}
-      <section id="nasil" className="lp-light">
+      <section id="nasil" className="lp-light lp-night lp-how">
         <div className="lp-in">
           <h2 className="lp-h2">Üç adımda online randevu</h2>
           <div className="lp-nasil-grid">
-            <div className="lp-phone" data-reveal aria-hidden="true">
+            <div className="lp-phone-stage" data-reveal aria-hidden="true">
+              {Array.from({ length: 14 }, (_, i) => (
+                <span key={i} className={`lp-dust d${i}`} />
+              ))}
+              <div className="lp-phone">
               <div className="lp-phone-screen">
                 <div className="lp-phone-header"><b>Bugün</b><span>6 randevu</span></div>
                 <div className="lp-slot">10:00 · Saç kesimi</div>
@@ -203,20 +207,32 @@ export function LandingPage() {
                 <div className="lp-slot lp-slot-new">14:30 · Fön<em>Yeni istek</em></div>
                 <div className="lp-slot">16:00 · Boya</div>
               </div>
+              </div>
             </div>
             <ol className="lp-steps">
               <li data-reveal>
                 <span className="lp-step-n">1</span>
+                <span className="lp-step-art art-qr" aria-hidden="true">
+                  <QrMock />
+                  <i className="lp-ig" />
+                </span>
                 <h3>QR kodunu as</h3>
                 <p>Uygulamadan kendi QR kodunu indir, duvara as ya da Instagram'a koy.</p>
               </li>
               <li data-reveal>
                 <span className="lp-step-n">2</span>
+                <span className="lp-step-art art-scan" aria-hidden="true">
+                  <i />
+                </span>
                 <h3>Müşterin okutsun</h3>
                 <p>Kamerayı tutması yeterli. İşletme sayfan açılır: hizmetlerin, fiyatların, fotoğrafların, boş saatlerin.</p>
               </li>
               <li data-reveal>
                 <span className="lp-step-n">3</span>
+                <span className="lp-step-art art-ok" aria-hidden="true">
+                  <Icon name="check" size={22} />
+                  <i>•••</i>
+                </span>
                 <h3>Sen onayla</h3>
                 <p>İstek telefonuna düşer, tek dokunuşla onaylarsın.</p>
               </li>
@@ -226,10 +242,10 @@ export function LandingPage() {
       </section>
 
       {/* ===== YONETIM ===== */}
-      <section id="yonetim" className="lp-light lp-manage">
+      <section id="yonetim" className="lp-light lp-night lp-manage">
         <div className="lp-in">
           <div className="lp-manage-head" data-reveal>
-            <h2 className="lp-h2">İşletmeni tek yerden yönet.</h2>
+            <h2 className="lp-h2">İşletmeni tek yerden <span className="lp-hl">yönet.</span></h2>
             <p className="lp-lead">Randevular, ekibin, profilin ve hizmetlerin aynı uygulamada. Bir bölüme dokun, nasıl göründüğüne bak.</p>
           </div>
           <div data-reveal>
@@ -239,7 +255,13 @@ export function LandingPage() {
       </section>
 
       {/* ===== KAZANC: bento ızgara, ilk kart büyük ve canlı ===== */}
-      <section className="lp-light lp-gain">
+      <section className="lp-light lp-night lp-gain">
+        <div className="lp-gain-blocks" aria-hidden="true">
+          <i className="b1" />
+          <i className="b2" />
+          <i className="b3" />
+          <i className="b4" />
+        </div>
         <div className="lp-in">
           <div className="lp-gain-head" data-reveal>
             <h2 className="lp-h2">Sana ne kazandırır?</h2>
@@ -274,6 +296,13 @@ export function LandingPage() {
                     <small>23:14</small>
                   </span>
                   <span>Fön · Yarın 10:00 · Elif</span>
+                </span>
+                <span className="lp-notif-deco" aria-hidden="true">
+                  <i className="ok"><Icon name="check" size={16} /></i>
+                  <i className="chat">•••</i>
+                  <b className="sp1">✦</b>
+                  <b className="sp2">✦</b>
+                  <b className="sp3">✦</b>
                 </span>
               </div>
             </article>
