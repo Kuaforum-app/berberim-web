@@ -1490,3 +1490,17 @@ a.lp-type:focus-visible {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* Telefon/tablet: bölüm başına yakın bırakılan kaydırma o bölüme oturur (yumuşak yapışma).
+   "proximity": uzun bölümün ortasındayken zorlamaz, okumaya devam edilir.
+   Bilgisayarda kapalı: orada yumuşak kaydırma (Lenis) var, ikisi çakışır. */
+@media (max-width: 1023px) {
+  html:has(.lp) {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 56px; /* sabit üst menünün altına otursun */
+  }
+  .lp > header,
+  .lp > section {
+    scroll-snap-align: start;
+  }
+}
