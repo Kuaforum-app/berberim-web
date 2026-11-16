@@ -1503,7 +1503,7 @@ a.lp-type:focus-visible {
     scroll-padding-top: 56px; /* sabit üst menünün altına otursun */
   }
   .lp > header,
-  .lp > section {
+  .lp > section:not(.lp-faq) {
     scroll-snap-align: start;
   }
 }
@@ -1724,5 +1724,20 @@ a.lp-type:focus-visible {
   }
   .lp-gain-head .lp-lead {
     margin-bottom: 0;
+  }
+}
+
+/* Telefon: her bölüm bir ekran boyunda, içerik ortada. Kısa bölüm (ör. "Bugün kur") ekranı tek başına
+   doldurur; kaydırınca ekranda iki bölümün yarısı değil, tek bölüm görünür.
+   svh: adres çubuğu açıkken kalan yükseklik. 56px: üst menü. */
+@media (max-width: 599px) {
+  .lp > section:not(.lp-faq) {
+    min-height: calc(100svh - 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .lp > section > .lp-in {
+    width: 100%;
   }
 }
