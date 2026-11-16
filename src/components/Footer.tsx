@@ -7,6 +7,8 @@ export function Footer() {
       <div className="container">
         <Link to="/hakkimizda">Hakkımızda</Link>
         <span aria-hidden="true">·</span>
+        <Link to="/#iletisim">İletişim</Link>
+        <span aria-hidden="true">·</span>
         <Link to="/gizlilik">Gizlilik ve KVKK</Link>
         <span aria-hidden="true">·</span>
         <Link to="/kullanim-kosullari">Kullanım koşulları</Link>

@@ -7,6 +7,7 @@ import type { SyntheticEvent } from 'react';
 import './LandingPage.css';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
+import { legal } from '../core/legal';
 import { ManageShowcase } from './ManageShowcase';
 
 const FAQ = [
@@ -38,11 +39,12 @@ export function LandingPage() {
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
 
   // Üst menüden "/#nasil", "/#randevu-al" gibi gelinince (başka sayfadan da) o bölüme kaydır.
-  const { hash } = useLocation();
+  // key: aynı #bölüme tekrar dokunulduğunda da (adres değişmese bile) yeniden kaydırır.
+  const { hash, key } = useLocation();
   useEffect(() => {
     if (!hash) return;
     document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }, [hash]);
+  }, [hash, key]);
 
   useSeo({
     title: `${SITE_NAME} — Kuaför, güzellik salonu ve spa için online randevu`,
@@ -115,42 +117,11 @@ export function LandingPage() {
           <p className="lp-hero-sub">Duvarına QR kodunu as; müşterin telefonuyla okutup boş saatini kendisi seçsin.</p>
           <div className="lp-actions">
             <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">{CTA_TEXT}</a>
-            <a className="btn btn-lg lp-ghost" href="#nasil">Nasıl çalışıyor?</a>
+            <Link className="btn btn-lg lp-ghost" to="#nasil">Nasıl çalışıyor?</Link>
           </div>
         </div>
-        <a className="lp-scroll" href="#rakamlar" aria-label="Aşağı kaydır"><span aria-hidden="true">↓</span></a>
+        <Link className="lp-scroll" to="#nasil" aria-label="Aşağı kaydır"><span aria-hidden="true">↓</span></Link>
       </header>
-
-      {/* ===== RAKAMLAR ===== */}
-      <section id="rakamlar" className="lp-dark">
-        <div className="lp-in">
-          <figure className="lp-photo" data-reveal>
-            <img
-              src="/media/salon.jpg"
-              alt="Randevuyla çalışan bir kişisel bakım salonu"
-              loading="lazy"
-              onError={hideBroken}
-            />
-          </figure>
-          <div>
-            <h2 className="lp-h2">Rakamlarla {SITE_NAME}</h2>
-            <dl className="lp-stats">
-              <div className="lp-stat" data-reveal>
-                <dt>Müşterinin ilk randevusu</dt>
-                <dd><span data-count="30">30</span><small>sn</small></dd>
-              </div>
-              <div className="lp-stat" data-reveal>
-                <dt>İşletmeni kurman</dt>
-                <dd><span data-count="2">2</span><small>dk</small></dd>
-              </div>
-              <div className="lp-stat" data-reveal>
-                <dt>Randevu alınabilir</dt>
-                <dd><span>7</span><small>/24</small></dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
 
       {/* ===== NASIL ===== */}
       <section id="nasil" className="lp-light">
@@ -291,6 +262,46 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* ===== RAKAMLAR ===== */}
+      <section id="rakamlar" className="lp-dark">
+        <div className="lp-in">
+          <figure className="lp-photo" data-reveal>
+            <img
+              src="/media/salon.jpg"
+              alt="Randevuyla çalışan bir kişisel bakım salonu"
+              loading="lazy"
+              onError={hideBroken}
+            />
+          </figure>
+          <div>
+            <h2 className="lp-h2">Rakamlarla {SITE_NAME}</h2>
+            <dl className="lp-stats">
+              <div className="lp-stat" data-reveal>
+                <dt>Müşterinin ilk randevusu</dt>
+                <dd><span data-count="30">30</span><small>sn</small></dd>
+              </div>
+              <div className="lp-stat" data-reveal>
+                <dt>İşletmeni kurman</dt>
+                <dd><span data-count="2">2</span><small>dk</small></dd>
+              </div>
+              <div className="lp-stat" data-reveal>
+                <dt>Randevu alınabilir</dt>
+                <dd><span>7</span><small>/24</small></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== KAPANIS ===== */}
+      <section className="lp-dark lp-end">
+        <div className="lp-in" data-reveal>
+          <h2 className="lp-h2">Bugün kur, yarın randevu al.</h2>
+          <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">{CTA_TEXT}</a>
+          <Link to="/ara" className="lp-link">Müşteri gibi dene →</Link>
+        </div>
+      </section>
+
       {/* ===== RANDEVU AL (müşteri) ===== */}
       <section id="randevu-al" className="lp-types lp-randevu">
         <div className="lp-in">
@@ -321,14 +332,37 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ===== KAPANIS ===== */}
-      <section className="lp-dark lp-end">
-        <div className="lp-in" data-reveal>
-          <h2 className="lp-h2">Bugün kur, yarın randevu al.</h2>
-          <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">{CTA_TEXT}</a>
-          <Link to="/ara" className="lp-link">Müşteri gibi dene →</Link>
+      {/* ===== ILETISIM ===== */}
+      <section id="iletisim" className="lp-light lp-contact">
+        <div className="lp-in">
+          <div className="lp-contact-head" data-reveal>
+            <h2 className="lp-h2">Bize ulaşın</h2>
+            <p className="lp-lead">Kurulumda takıldın, bir sorun mu var ya da önce görmek mi istiyorsun? Yaz, sana dönelim.</p>
+          </div>
+          <div className="lp-contact-grid">
+            <a className="lp-contact-card" href={`mailto:${legal.email}`} data-reveal>
+              <Icon name="info" size={26} />
+              <span className="lp-contact-title">E-posta</span>
+              <span className="lp-contact-sub">{legal.email}</span>
+            </a>
+            <a
+              className="lp-contact-card"
+              href={`mailto:${legal.email}?subject=${encodeURIComponent('HadiBakıma tanıtım isteği')}&body=${encodeURIComponent('Merhaba,\n\nİşletme adı:\nİşletme türü (kuaför / güzellik / masaj ve spa):\nŞehir:\nTelefon:\n\nHadiBakıma\'yı görmek istiyorum.')}`}
+              data-reveal
+            >
+              <Icon name="calendar" size={26} />
+              <span className="lp-contact-title">Tanıtım iste</span>
+              <span className="lp-contact-sub">İşletmene uygun mu, birlikte bakalım.</span>
+            </a>
+            <Link className="lp-contact-card" to="/hakkimizda" data-reveal>
+              <Icon name="users" size={26} />
+              <span className="lp-contact-title">Biz kimiz?</span>
+              <span className="lp-contact-sub">HadiBakıma'yı kim, neden yapıyor.</span>
+            </Link>
+          </div>
         </div>
       </section>
+
       {/* ===== SSS: tamamı katlı; açılınca sorular, soruya dokununca cevabı ===== */}
       <section className="lp-light lp-faq">
         <div className="lp-in">

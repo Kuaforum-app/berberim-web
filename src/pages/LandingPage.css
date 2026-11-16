@@ -1372,3 +1372,84 @@ a.lp-type:focus-visible {
     transition: none;
   }
 }
+
+/* ===== ILETISIM ===== */
+.lp-contact .lp-in {
+  display: block;
+}
+
+.lp-contact-head {
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+
+.lp-contact-grid {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .lp-contact-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+.lp-contact-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 44px;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.lp-contact-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand);
+  box-shadow: var(--shadow-hover);
+}
+
+.lp-contact-card svg.icon {
+  color: var(--brand);
+  margin-bottom: 6px;
+}
+
+.lp-contact-title {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.lp-contact-sub {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-contact-card {
+    transition: none;
+  }
+  .lp-contact-card:hover {
+    transform: none;
+  }
+}
+
+/* ===== Bölüm zeminleri: art arda iki bölüm aynı renkte olmasın (giriş → gelişme → sonuç ritmi) ===== */
+.lp-fark,
+.lp-gain,
+.lp-faq {
+  background: var(--surface);
+}
+.lp-gain .lp-bento-card:not(.lp-bento-hero),
+.lp-fark .lp-path-old,
+.lp-faq .lp-faq-all {
+  background: var(--cream);
+}
+.lp-end {
+  background: var(--hero-gradient);
+}
