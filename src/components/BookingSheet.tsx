@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ApiError, errorMessage, mediaUrl } from '../core/api';
-import { comboConflict } from '../core/combo';
+import { comboConflict, isPackage } from '../core/combo';
 import { rememberContact, rememberToken, savedContact } from '../core/storage';
 import {
   dayShort,
@@ -236,13 +236,18 @@ export function BookingSheet({
           <div key={step} className={`step-pane ${dir > 0 ? 'from-right' : 'from-left'}`}>
           {step === 'services' ? (
             <div className="stack" style={{ gap: 8 }}>
-              {business.services.map((s) => {
+              {[...business.services]
+                // Önce tek işlemler, sonra paketler; paket bölümünün başına başlık konur
+                .sort((a, b) => Number(isPackage(a)) - Number(isPackage(b)))
+                .map((s, i, arr) => {
+                const pkgHead = isPackage(s) && (i === 0 || !isPackage(arr[i - 1]));
                 const on = serviceIds.includes(s.id);
                 // Kombo ("Saç + Sakal") ile içindeki hizmet birlikte seçilemez (sunucu 400 verir)
                 const blocked = comboConflict(business.services, serviceIds, s.id);
                 return (
+                  <Fragment key={s.id}>
+                  {pkgHead ? <div className="pick-group">Paketler</div> : null}
                   <button
-                    key={s.id}
                     type="button"
                     className={`pick ${on ? 'selected' : ''} ${blocked ? 'pick-blocked' : ''}`}
                     disabled={blocked}
@@ -253,12 +258,15 @@ export function BookingSheet({
                       <strong>{s.name}</strong>
                       {blocked ? (
                         <span className="pick-sub">Seçtiğin hizmet bunu zaten içeriyor.</span>
+                      ) : isPackage(s) ? (
+                        <span className="pick-sub">{(s.includesServiceIds ?? []).map((id) => business.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ')}</span>
                       ) : s.description ? (
                         <span className="pick-sub">{s.description}</span>
                       ) : null}
                     </span>
                     <span className="amount">{formatPrice(s.price)}</span>
                   </button>
+                  </Fragment>
                 );
               })}
             </div>
