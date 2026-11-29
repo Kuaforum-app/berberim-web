@@ -6,6 +6,10 @@ import { ApiError, errorMessage } from '../core/api';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import type { AdminBusiness, UpdateBusiness } from './adminApi';
 import { adminLogin, adminLogout, adminToken, createBusiness, listBusinesses, updateBusiness } from './adminApi';
+import { AdminOverview } from './AdminOverview';
+import { AdminPayments } from './AdminPayments';
+import { AdminAudit } from './AdminAudit';
+import { AdminBusinessDetail } from './AdminBusinessDetail';
 
 /**
  * Platform yöneticisi paneli (/yonetim): işletmeleri görür, ödeme gelince aboneliği uzatır,
@@ -107,12 +111,27 @@ function matches(b: AdminBusiness, f: Filter): boolean {
   }
 }
 
+function sonGorulmeMetin(iso: string | null | undefined): { text: string; danger: boolean } {
+  if (!iso) return { text: 'hiç', danger: true };
+  const d = new Date(iso);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const that = new Date(d);
+  that.setHours(0, 0, 0, 0);
+  const diff = Math.round((today.getTime() - that.getTime()) / 86400000);
+  if (diff === 0) return { text: 'bugün', danger: false };
+  if (diff > 0 && diff < 14) return { text: `${diff} gün önce`, danger: false };
+  return { text: `${diff} gün önce`, danger: true };
+}
+
 function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   const [list, setList] = useState<AdminBusiness[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [showNew, setShowNew] = useState(false);
+  const [tab, setTab] = useState<'ozet' | 'isletmeler' | 'odemeler' | 'kayit'>('ozet');
+  const [detail, setDetail] = useState<AdminBusiness | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -157,7 +176,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
           Yönetim
         </h1>
         <div className="row">
-          <button className="btn btn-secondary" type="button" onClick={() => setShowNew((v) => !v)}>
+          <button className="btn btn-secondary" type="button" onClick={() => { setShowNew((v) => !v); setTab('isletmeler'); }}>
             {showNew ? 'Kapat' : '+ Yeni işletme'}
           </button>
           <button
@@ -173,43 +192,60 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
         </div>
       </div>
 
-      {showNew ? (
-        <NewBusiness
-          onCreated={(b) => {
-            setList((l) => (l ? [b, ...l] : [b]));
-            setShowNew(false);
-          }}
-        />
-      ) : null}
-
-      <div className="admin-stats">
-        <Stat label="İşletme" value={stats.total} />
-        <Stat label="Ücretli aktif" value={stats.paid} />
-        <Stat label="Denemede" value={stats.trial} />
-        <Stat label="14 günde bitiyor" value={stats.ending} warn={stats.ending > 0} />
-        <Stat label="Süresi doldu" value={stats.expired} warn={stats.expired > 0} />
+      <div className="admin-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'ozet'} className={'chip' + (tab === 'ozet' ? ' chip-active' : '')} onClick={() => setTab('ozet')}>Özet</button>
+        <button type="button" role="tab" aria-selected={tab === 'isletmeler'} className={'chip' + (tab === 'isletmeler' ? ' chip-active' : '')} onClick={() => setTab('isletmeler')}>İşletmeler</button>
+        <button type="button" role="tab" aria-selected={tab === 'odemeler'} className={'chip' + (tab === 'odemeler' ? ' chip-active' : '')} onClick={() => setTab('odemeler')}>Ödemeler</button>
+        <button type="button" role="tab" aria-selected={tab === 'kayit'} className={'chip' + (tab === 'kayit' ? ' chip-active' : '')} onClick={() => setTab('kayit')}>İşlem kaydı</button>
       </div>
 
-      <div className="admin-tools">
-        <input className="input" placeholder="Ara: işletme, kısa ad, sahip, e-posta, telefon" value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="chips">
-          {FILTERS.map((f) => (
-            <button key={f.key} type="button" className={`chip ${filter === f.key ? 'chip-active' : ''}`} onClick={() => setFilter(f.key)}>
-              {f.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      {tab === 'ozet' && <AdminOverview onOpen={setDetail} />}
+      {tab === 'odemeler' && <AdminPayments />}
+      {tab === 'kayit' && <AdminAudit />}
 
-      {error ? <div className="form-error">{error}</div> : null}
-      {list === null && !error ? <p className="muted">Yükleniyor…</p> : null}
-      {list !== null && shown.length === 0 ? <p className="muted">Bu filtrede işletme yok.</p> : null}
+      {tab === 'isletmeler' && (
+        <>
+          {showNew ? (
+            <NewBusiness
+              onCreated={(b) => {
+                setList((l) => (l ? [b, ...l] : [b]));
+                setShowNew(false);
+              }}
+            />
+          ) : null}
 
-      <div className="admin-list">
-        {shown.map((b) => (
-          <BusinessRow key={b.id} b={b} onChange={replace} />
-        ))}
-      </div>
+          <div className="admin-stats">
+            <Stat label="İşletme" value={stats.total} />
+            <Stat label="Ücretli aktif" value={stats.paid} />
+            <Stat label="Denemede" value={stats.trial} />
+            <Stat label="14 günde bitiyor" value={stats.ending} warn={stats.ending > 0} />
+            <Stat label="Süresi doldu" value={stats.expired} warn={stats.expired > 0} />
+          </div>
+
+          <div className="admin-tools">
+            <input className="input" placeholder="Ara: işletme, kısa ad, sahip, e-posta, telefon" value={q} onChange={(e) => setQ(e.target.value)} />
+            <div className="chips">
+              {FILTERS.map((f) => (
+                <button key={f.key} type="button" className={`chip ${filter === f.key ? 'chip-active' : ''}`} onClick={() => setFilter(f.key)}>
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {error ? <div className="form-error">{error}</div> : null}
+          {list === null && !error ? <p className="muted">Yükleniyor…</p> : null}
+          {list !== null && shown.length === 0 ? <p className="muted">Bu filtrede işletme yok.</p> : null}
+
+          <div className="admin-list">
+            {shown.map((b) => (
+              <BusinessRow key={b.id} b={b} onChange={replace} onOpen={setDetail} />
+            ))}
+          </div>
+        </>
+      )}
+
+      {detail ? <AdminBusinessDetail key={detail.id} b={detail} onClose={() => setDetail(null)} onChange={(nb) => { replace(nb); setDetail(nb); }} /> : null}
     </div>
   );
 }
@@ -223,7 +259,7 @@ function Stat({ label, value, warn }: { label: string; value: number; warn?: boo
   );
 }
 
-function BusinessRow({ b, onChange }: { b: AdminBusiness; onChange: (b: AdminBusiness) => void }) {
+function BusinessRow({ b, onChange, onOpen }: { b: AdminBusiness; onChange: (b: AdminBusiness) => void; onOpen: (b: AdminBusiness) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [date, setDate] = useState(b.subscriptionEndsAt ?? '');
@@ -259,6 +295,8 @@ function BusinessRow({ b, onChange }: { b: AdminBusiness; onChange: (b: AdminBus
         ? { text: 'Deneme', cls: 'tag-warn' }
         : { text: 'Ücretli', cls: 'tag-ok' };
 
+  const sg = sonGorulmeMetin(b.lastSeenAt);
+
   return (
     <div className="card admin-row">
       <div className="spread" style={{ alignItems: 'flex-start', gap: 12 }}>
@@ -277,12 +315,13 @@ function BusinessRow({ b, onChange }: { b: AdminBusiness; onChange: (b: AdminBus
             ) : null}
           </div>
           <div className="small muted">
-            {b.staffCount} çalışan · son 30 günde {b.appointmentsLast30Days} randevu · kayıt {b.createdAt.slice(0, 10)}
+            {b.staffCount} çalışan · son 30 günde {b.appointmentsLast30Days} randevu · kayıt {b.createdAt.slice(0, 10)} · son görülme {sg.danger ? <span className="text-danger">{sg.text}</span> : sg.text}
           </div>
         </div>
         <div className="admin-tags">
           <span className={`tag ${state.cls}`}>{state.text}</span>
           {!b.published ? <span className="tag tag-warn">Yayında değil</span> : null}
+          {b.followUpOn && <span className="tag tag-warn">Ara: {b.followUpOn.slice(8, 10)}.{b.followUpOn.slice(5, 7)}</span>}
         </div>
       </div>
 
@@ -314,6 +353,7 @@ function BusinessRow({ b, onChange }: { b: AdminBusiness; onChange: (b: AdminBus
         <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => apply({ published: !b.published })}>
           {b.published ? 'Yayından kaldır' : 'Yayına al'}
         </button>
+        <button className="btn btn-secondary" type="button" onClick={() => onOpen(b)}>Detay</button>
       </div>
       {error ? <div className="form-error" style={{ marginTop: 8 }}>{error}</div> : null}
 

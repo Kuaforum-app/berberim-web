@@ -22,6 +22,8 @@ export interface Service {
   durationMinutes: number | null;
   active: boolean;
   sortOrder: number;
+  /** Kombo hizmetin içindeki hizmetler (ör. "Saç + Sakal" → [Saç, Sakal]); kombo değilse [] (eski sunucuda yok). */
+  includesServiceIds?: number[];
 }
 
 export interface Staff {

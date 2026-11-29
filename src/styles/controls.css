@@ -102,6 +102,13 @@
   resize: vertical;
 }
 
+/* Tarayıcının varsayılan gri ipucu koyu zeminde okunmuyordu (3.4:1). */
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
 .input:focus {
   outline: none;
   border-color: var(--green);

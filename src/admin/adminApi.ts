@@ -21,6 +21,10 @@ export interface AdminBusiness {
   createdAt: string;
   published: boolean;
   appointmentsLast30Days: number;
+  /** Yöneticinin "tekrar ara" tarihi (yyyy-MM-dd), yoksa null. */
+  followUpOn?: string | null;
+  /** İşletmeden birinin son girişi / uygulamayı açması (ISO tarih-saat), hiç yoksa null. */
+  lastSeenAt?: string | null;
 }
 
 export interface UpdateBusiness {
@@ -29,6 +33,83 @@ export interface UpdateBusiness {
   active?: boolean;
   trial?: boolean;
   published?: boolean;
+  /** Tekrar ara tarihi (yyyy-MM-dd). */
+  followUpOn?: string;
+  /** true: takip tarihini siler. */
+  clearFollowUp?: boolean;
+}
+
+export interface AdminOverview {
+  totalBusinesses: number;
+  activeTrials: number;
+  paying: number;
+  trialsEndingIn7Days: number;
+  expired: number;
+  stopped: number;
+  newLast7Days: number;
+  usedLast30Days: number;
+  /** TL */
+  revenueThisMonth: number;
+  revenueLastMonth: number;
+  /** Takip tarihi bugün ya da geçmiş olanlar, tarihe göre sıralı. */
+  followUpsDue: AdminBusiness[];
+}
+
+export type PaymentMethod = 'HAVALE' | 'NAKIT' | 'KART' | 'DIGER';
+export const PAYMENT_METHODS: { value: PaymentMethod; label: string }[] = [
+  { value: 'HAVALE', label: 'Havale / EFT' },
+  { value: 'NAKIT', label: 'Nakit' },
+  { value: 'KART', label: 'Kart' },
+  { value: 'DIGER', label: 'Diğer' },
+];
+
+export interface Payment {
+  id: number;
+  businessId: number | null;
+  businessName: string;
+  amount: number;
+  /** yyyy-MM-dd */
+  paidOn: string;
+  method: PaymentMethod;
+  note: string | null;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface AddPayment {
+  amount: number;
+  paidOn: string;
+  method: PaymentMethod;
+  note?: string | null;
+  /** Verilirse abonelik bu kadar yıl uzar (ayrı PATCH gerekmez). */
+  extendYears?: number;
+}
+
+export interface Note {
+  id: number;
+  text: string;
+  createdBy: string;
+  createdAt: string;
+}
+
+export type AuditAction = 'ISLETME_ACILDI' | 'ABONELIK_GUNCELLENDI' | 'ODEME_EKLENDI' | 'ODEME_SILINDI' | 'NOT_EKLENDI' | 'NOT_SILINDI';
+export const AUDIT_LABELS: Record<string, string> = {
+  ISLETME_ACILDI: 'İşletme açıldı',
+  ABONELIK_GUNCELLENDI: 'Abonelik güncellendi',
+  ODEME_EKLENDI: 'Ödeme eklendi',
+  ODEME_SILINDI: 'Ödeme silindi',
+  NOT_EKLENDI: 'Not eklendi',
+  NOT_SILINDI: 'Not silindi',
+};
+
+export interface AuditEntry {
+  id: number;
+  actor: string;
+  businessId: number | null;
+  businessName: string | null;
+  action: AuditAction | string;
+  detail: string | null;
+  createdAt: string;
 }
 
 export interface CreateBusiness {
@@ -58,7 +139,7 @@ function setToken(t: string | null) {
   }
 }
 
-async function call<T>(method: 'GET' | 'POST' | 'PATCH', path: string, body?: unknown, auth = true): Promise<T> {
+async function call<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown, auth = true): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const token = adminToken();
@@ -91,3 +172,18 @@ export function adminLogout() {
 export const listBusinesses = () => call<AdminBusiness[]>('GET', '/api/admin/businesses');
 export const updateBusiness = (id: number, p: UpdateBusiness) => call<AdminBusiness>('PATCH', `/api/admin/businesses/${id}`, p);
 export const createBusiness = (p: CreateBusiness) => call<AdminBusiness>('POST', '/api/admin/businesses', p);
+export const getOverview = () => call<AdminOverview>('GET', '/api/admin/overview');
+export const listPayments = (businessId: number) => call<Payment[]>('GET', `/api/admin/businesses/${businessId}/payments`);
+export const addPayment = (businessId: number, p: AddPayment) => call<Payment>('POST', `/api/admin/businesses/${businessId}/payments`, p);
+export const allPayments = (from?: string, to?: string) => {
+  const q = new URLSearchParams();
+  if (from) q.set('from', from);
+  if (to) q.set('to', to);
+  const qs = q.toString();
+  return call<Payment[]>('GET', `/api/admin/payments${qs ? `?${qs}` : ''}`);
+};
+export const deletePayment = (paymentId: number) => call<void>('DELETE', `/api/admin/payments/${paymentId}`);
+export const listNotes = (businessId: number) => call<Note[]>('GET', `/api/admin/businesses/${businessId}/notes`);
+export const addNote = (businessId: number, text: string) => call<Note>('POST', `/api/admin/businesses/${businessId}/notes`, { text });
+export const deleteNote = (noteId: number) => call<void>('DELETE', `/api/admin/notes/${noteId}`);
+export const listAudit = (limit = 100) => call<AuditEntry[]>('GET', `/api/admin/audit?limit=${limit}`);

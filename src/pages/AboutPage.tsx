@@ -66,7 +66,7 @@ export function AboutPage() {
         <li>Gelen randevu istekleri uygulamaya düşer; onaylarken hizmetin süresini sen belirlersin, takvim gerçeği yansıtır.</li>
         <li>Bugünün randevuları açılışta karşına çıkar. Takvimde günü kendin ya da bütün ekip için görürsün; randevuyu başka saate taşır, “tamamlandı” ya da “gelmedi” diye işaretlersin.</li>
         <li>Telefonla ya da kapıdan gelen müşteriyi elle eklersin; mola, toplantı gibi saatleri bloklarsın, mesaiyi erken bitirebilirsin.</li>
-        <li>Onay mesajını tek dokunuşla WhatsApp ya da SMS ile müşteriye gönderirsin.</li>
+        <li>Onay mesajını tek dokunuşla WhatsApp’tan müşteriye gönderirsin.</li>
       </ul>
       <h3>Personel yönetimi</h3>
       <ul>

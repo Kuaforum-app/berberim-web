@@ -5,6 +5,7 @@ import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ApiError, errorMessage, mediaUrl } from '../core/api';
+import { comboConflict } from '../core/combo';
 import { rememberContact, rememberToken, savedContact } from '../core/storage';
 import {
   dayShort,
@@ -237,12 +238,24 @@ export function BookingSheet({
             <div className="stack" style={{ gap: 8 }}>
               {business.services.map((s) => {
                 const on = serviceIds.includes(s.id);
+                // Kombo ("Saç + Sakal") ile içindeki hizmet birlikte seçilemez (sunucu 400 verir)
+                const blocked = comboConflict(business.services, serviceIds, s.id);
                 return (
-                  <button key={s.id} type="button" className={`pick ${on ? 'selected' : ''}`} onClick={() => toggleService(s.id)}>
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={`pick ${on ? 'selected' : ''} ${blocked ? 'pick-blocked' : ''}`}
+                    disabled={blocked}
+                    onClick={() => toggleService(s.id)}
+                  >
                     <span className={`check ${on ? 'on' : ''}`}>{on ? <Icon name="check" size={14} strokeWidth={3} /> : null}</span>
                     <span style={{ flex: 1, textAlign: 'left' }}>
                       <strong>{s.name}</strong>
-                      {s.description ? <span className="pick-sub">{s.description}</span> : null}
+                      {blocked ? (
+                        <span className="pick-sub">Seçtiğin hizmet bunu zaten içeriyor.</span>
+                      ) : s.description ? (
+                        <span className="pick-sub">{s.description}</span>
+                      ) : null}
                     </span>
                     <span className="amount">{formatPrice(s.price)}</span>
                   </button>

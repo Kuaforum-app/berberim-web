@@ -400,3 +400,9 @@
   flex-shrink: 0;
 }
 
+
+/* Kombo ile içindeki hizmet birlikte seçilemez: seçilemeyen satır soluk */
+.pick-blocked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
