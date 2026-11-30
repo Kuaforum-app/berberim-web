@@ -5,7 +5,7 @@ import { BookingSheet } from '../components/BookingSheet';
 import { MediaViewer } from '../components/MediaViewer';
 import type { MediaItem } from '../components/MediaViewer';
 import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
-import { ApiError, errorMessage, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
+import { ApiError, errorMessage, fallbackToOriginal, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
 import { CATEGORIES, kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { closedDaysText, formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
@@ -208,6 +208,7 @@ export function BusinessPage() {
                     <img
                       src={thumbUrl(m.url, 480) ?? mediaUrl(m.url)}
                       srcSet={imageSrcSet(m.url)}
+                      onError={fallbackToOriginal(m.url)}
                       sizes="(max-width: 480px) 33vw, 160px"
                       alt={`${b.name} – çalışma ${i + 1}`}
                       loading="lazy"
@@ -312,6 +313,7 @@ export function BusinessPage() {
                     <img
                       src={thumbUrl(u ?? '', 480) ?? mediaUrl(u)}
                       srcSet={imageSrcSet(u)}
+                      onError={fallbackToOriginal(u)}
                       sizes="(max-width: 480px) 33vw, 160px"
                       alt={`${staffDetail.fullName} – çalışma ${i + 1}`}
                       loading="lazy"
@@ -358,6 +360,7 @@ export function BusinessPage() {
  */
 function coverBackground(b: Business): string {
   const own = b.coverImageUrl ?? b.galleryImages[0] ?? null;
-  const url = own ? (thumbUrl(own, 800) ?? mediaUrl(own)) : (CATEGORIES.find((c) => c.value === b.category) ?? CATEGORIES[0]).image;
+  // Orijinal dosya: CSS arka planında küçük kopya yüklenmezse yedeğe düşmenin yolu yok.
+  const url = own ? mediaUrl(own) : (CATEGORIES.find((c) => c.value === b.category) ?? CATEGORIES[0]).image;
   return `linear-gradient(180deg, rgba(14,30,51,0.15), rgba(14,30,51,0.6)), url(${url})`;
 }

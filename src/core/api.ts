@@ -102,6 +102,21 @@ export function thumbUrl(url: string, width: number): string | null {
 }
 
 /**
+ * Küçük kopya gelmezse (sunucuda /thumbs yönlendirmesi yoksa) orijinal fotoğrafa düşer.
+ * Kullanım: <img onError={fallbackToOriginal(url)} …>
+ */
+export function fallbackToOriginal(url: string | null | undefined) {
+  return (e: { currentTarget: HTMLImageElement }) => {
+    const img = e.currentTarget;
+    const original = mediaUrl(url);
+    if (!original || img.dataset.fallback) return;
+    img.dataset.fallback = '1';
+    img.removeAttribute('srcset');
+    img.src = original;
+  };
+}
+
+/**
  * `srcset` metni: ekranına uygun genişliği tarayıcı seçer, yalnız bir dosya indirilir.
  * Ölçüsü zaten küçük görsellerde ve dış URL'lerde null (düz `src` yeterli).
  */
