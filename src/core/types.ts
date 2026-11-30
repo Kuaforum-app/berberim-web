@@ -193,7 +193,9 @@ export function closedDaysText(days: number[]): string | null {
   return [...days].sort((a, b) => a - b).map((d) => names[d]).join(', ');
 }
 
+/** Fiyat girilmemiş (0) hizmette "0 ₺" yerine müşteriye "Fiyat sorunuz" gösterilir. */
 export function formatPrice(n: number): string {
+  if (!n || n <= 0) return 'Fiyat sorunuz';
   return `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(n)} ₺`;
 }
 

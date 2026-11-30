@@ -354,7 +354,7 @@ export function BookingSheet({
                 <p className="muted">Önümüzdeki 2 hafta için boş gün bulunamadı.</p>
               ) : null}
               <p className="hint">
-                ⏱ Saat, isteğin başlangıç zamanıdır. Personel, isteğini onaylarken randevunun süresini belirler.
+                ⏱ Saat, randevunun başlangıcıdır.{formatDuration(estimate) ? ` Seçtiğin hizmetler için yaklaşık ${formatDuration(estimate)} yer ayrılır.` : ''}
               </p>
             </div>
           ) : null}
