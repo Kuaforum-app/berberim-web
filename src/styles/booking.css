@@ -306,6 +306,25 @@
   font-weight: 800;
 }
 
+.slot-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slot-group-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.slot-group-title span {
+  margin-left: 4px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
 .slots {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));

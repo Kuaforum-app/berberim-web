@@ -336,17 +336,27 @@ export function BookingSheet({
                 ) : slots.length === 0 ? (
                   <p className="muted">Bu gün için boş saat kalmadı, başka bir gün seç.</p>
                 ) : (
-                  <div className="slots">
-                    {slots.map((s, i) => (
-                      <button
-                        key={s.time}
-                        type="button"
-                        className={`slot-btn ${time === s.time ? 'selected' : ''}`}
-                        style={{ '--i': Math.min(i, 20) } as CSSProperties}
-                        onClick={() => setTime(s.time)}
-                      >
-                        {hm(s.time)}
-                      </button>
+                  <div className="slot-groups">
+                    {groupSlots(slots).map((g) => (
+                      <section key={g.label} className="slot-group" aria-label={`${g.label}, ${g.items.length} boş saat`}>
+                        <h3 className="slot-group-title">
+                          {g.label} <span>{g.items.length}</span>
+                        </h3>
+                        <div className="slots">
+                          {g.items.map(({ slot: s, index: i }) => (
+                            <button
+                              key={s.time}
+                              type="button"
+                              className={`slot-btn ${time === s.time ? 'selected' : ''}`}
+                              style={{ '--i': Math.min(i, 20) } as CSSProperties}
+                              aria-pressed={time === s.time}
+                              onClick={() => setTime(s.time)}
+                            >
+                              {hm(s.time)}
+                            </button>
+                          ))}
+                        </div>
+                      </section>
                     ))}
                   </div>
                 )
@@ -434,4 +444,18 @@ export function BookingSheet({
 
 function reducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** Saatleri Sabah (12:00 öncesi), Öğleden sonra (12:00–17:00), Akşam (17:00 ve sonrası) diye ayırır; boş grup gösterilmez. */
+function groupSlots(slots: Slot[]): { label: string; items: { slot: Slot; index: number }[] }[] {
+  const groups = [
+    { label: 'Sabah', until: 12, items: [] as { slot: Slot; index: number }[] },
+    { label: 'Öğleden sonra', until: 17, items: [] as { slot: Slot; index: number }[] },
+    { label: 'Akşam', until: 24, items: [] as { slot: Slot; index: number }[] },
+  ];
+  slots.forEach((slot, index) => {
+    const hour = Number(slot.time.slice(0, 2));
+    groups.find((g) => hour < g.until)!.items.push({ slot, index });
+  });
+  return groups.filter((g) => g.items.length > 0);
 }
