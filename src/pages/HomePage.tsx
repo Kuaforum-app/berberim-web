@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -12,7 +12,8 @@ import type { BusinessBrief } from '../core/types';
 import { tidyAddress } from '../core/types';
 import { getBusinesses } from '../services/publicService';
 
-// Harita kütüphanesi ağır: yalnız konumlu işletme varsa ve gerektiğinde yüklenir.
+// Harita kütüphanesi ağır: yalnız konumlu işletme varsa ve gerektiğinde ayrı parça olarak yüklenir.
+const BusinessMap = lazy(() => import('../components/BusinessMap'));
 
 /** İki nokta arası kuş uçuşu mesafe (km). */
 function distanceKm(a: [number, number], b: [number, number]): number {
@@ -89,7 +90,24 @@ export function HomePage() {
     if (!me) return withDist;
     return [...withDist].sort((x, y) => (x.km ?? Infinity) - (y.km ?? Infinity));
   }, [filtered, me]);
-  const hasCoords = filtered.some((b) => b.latitude != null && b.longitude != null);
+  const points = useMemo(
+    () =>
+      filtered.flatMap((b) => (b.latitude != null && b.longitude != null ? [{ slug: b.slug, name: b.name, lat: b.latitude, lng: b.longitude }] : [])),
+    [filtered],
+  );
+  const hasCoords = points.length > 0;
+
+  // İğne ↔ kart: iğneye dokununca kart vurgulanır ve görünür olur; karttan "Haritada göster" iğneyi seçer
+  const [selected, setSelected] = useState<string | null>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  function selectFromMap(s: string) {
+    setSelected(s);
+    document.getElementById(`biz-${s}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function showOnMap(s: string) {
+    setSelected(s);
+    mapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 
   // Anlaşmalı işletmeler: hata ya da boş liste durumunda bölüm hiç çizilmez.
   useEffect(() => {
@@ -183,6 +201,14 @@ export function HomePage() {
             </>
           ) : null}
 
+          {hasCoords ? (
+            <div ref={mapRef} className="biz-map-wrap">
+              <Suspense fallback={<div className="biz-map biz-map-loading" aria-hidden="true" />}>
+                <BusinessMap points={points} me={me} selected={selected} onSelect={selectFromMap} />
+              </Suspense>
+            </div>
+          ) : null}
+
           {shown.length === 0 ? (
             <div className="card stack" style={{ textAlign: 'center' }}>
               <p className="muted" style={{ margin: 0 }}>Bu seçimde henüz anlaşmalı işletme yok.</p>
@@ -192,38 +218,31 @@ export function HomePage() {
             </div>
           ) : null}
 
-          {shown.map(({ b, km }) => (
-            <Link key={b.slug} to={`/b/${b.slug}`} className="card row" style={{ alignItems: 'center', gap: 12 }}>
-              {b.avatarUrl ? (
-                <img
-                  src={mediaUrl(b.avatarUrl)}
-                  alt=""
-                  style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
-                />
-              ) : (
-                <div
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: 700,
-                    flexShrink: 0,
-                  }}
-                >
-                  {b.name.charAt(0)}
-                </div>
-              )}
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 700 }}>{b.name}</div>
-                {kindLabel(b.category, b.audience) ? <div className="small">{kindLabel(b.category, b.audience)}</div> : null}
-                {b.address ? <div className="small muted">{tidyAddress(b.address)}</div> : null}
+          {shown.map(({ b, km }) => {
+            const onMap = b.latitude != null && b.longitude != null;
+            return (
+              <div key={b.slug} id={`biz-${b.slug}`} className={`card biz-row${selected === b.slug ? ' is-selected' : ''}`}>
+                <Link to={`/b/${b.slug}`} className="row biz-row-link">
+                  {b.avatarUrl ? (
+                    <img src={mediaUrl(b.avatarUrl)} alt="" className="biz-row-avatar" />
+                  ) : (
+                    <span className="biz-row-avatar biz-row-initial" aria-hidden="true">{b.name.charAt(0).toLocaleUpperCase('tr-TR')}</span>
+                  )}
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    <span className="biz-row-name">{b.name}</span>
+                    {kindLabel(b.category, b.audience) ? <span className="small biz-row-line">{kindLabel(b.category, b.audience)}</span> : null}
+                    {b.address ? <span className="small muted biz-row-line">{tidyAddress(b.address)}</span> : null}
+                  </span>
+                  {km != null ? <span className="small muted" style={{ flexShrink: 0 }}>{formatKm(km)}</span> : null}
+                </Link>
+                {onMap ? (
+                  <button type="button" className="link-btn biz-row-map" onClick={() => showOnMap(b.slug)}>
+                    Haritada göster
+                  </button>
+                ) : null}
               </div>
-              {km != null ? <span className="small muted" style={{ flexShrink: 0 }}>{formatKm(km)}</span> : null}
-            </Link>
-          ))}
+            );
+          })}
         </section>
       )}
 
