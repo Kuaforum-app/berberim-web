@@ -9,6 +9,7 @@ import { startPageMotion } from '../core/motion';
 import { useSeo } from '../core/seo';
 import { savedTokens } from '../core/storage';
 import type { BusinessBrief } from '../core/types';
+import { tidyAddress } from '../core/types';
 import { getBusinesses } from '../services/publicService';
 
 // Harita kütüphanesi ağır: yalnız konumlu işletme varsa ve gerektiğinde yüklenir.
@@ -218,7 +219,7 @@ export function HomePage() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 700 }}>{b.name}</div>
                 {kindLabel(b.category, b.audience) ? <div className="small">{kindLabel(b.category, b.audience)}</div> : null}
-                {b.address ? <div className="small muted">{b.address}</div> : null}
+                {b.address ? <div className="small muted">{tidyAddress(b.address)}</div> : null}
               </div>
               {km != null ? <span className="small muted" style={{ flexShrink: 0 }}>{formatKm(km)}</span> : null}
             </Link>

@@ -5,7 +5,7 @@ import { Button, EmptyState, PageSpinner, StatusBadge } from '../components/ui';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { errorMessage } from '../core/api';
 import { rememberToken } from '../core/storage';
-import { formatLong, formatPrice, hm } from '../core/types';
+import { formatLong, formatPrice, hm, tidyAddress } from '../core/types';
 import type { AppointmentStatus, PublicAppointment } from '../core/types';
 import { cancelAppointment, getAppointment } from '../services/publicService';
 import { useSeo } from '../core/seo';
@@ -210,7 +210,7 @@ export function AppointmentPage() {
         {appt.businessAddress ? (
           <div className="detail">
             <Icon name="mapPin" size={18} />
-            {appt.businessAddress}
+            {tidyAddress(appt.businessAddress)}
           </div>
         ) : null}
       </div>

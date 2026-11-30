@@ -212,3 +212,15 @@ export function formatDuration(minutes: number | null | undefined): string | nul
 export function isValidPhone(raw: string): boolean {
   return isValidPhoneValue(raw);
 }
+
+/**
+ * Adresi düzgün gösterir: fazla boşluk silinir, küçük harfle başlayan her kelimenin ilk harfi büyür
+ * ("tecde malatya" → "Tecde Malatya"). Mobil uygulama kaydederken aynısını yapar (core/format.ts);
+ * burada eski kayıtlar için.
+ */
+export function tidyAddress(s: string): string {
+  return s
+    .replace(/[ \t]+/g, ' ')
+    .trim()
+    .replace(/(^|[\s/(,.-])([a-zçğıöşü])/g, (_, sep: string, ch: string) => sep + ch.toLocaleUpperCase('tr-TR'));
+}

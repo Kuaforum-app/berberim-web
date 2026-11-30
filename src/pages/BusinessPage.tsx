@@ -8,7 +8,7 @@ import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
 import { ApiError, errorMessage, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
 import { CATEGORIES, kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
-import { closedDaysText, formatDuration, formatPrice, hm } from '../core/types';
+import { closedDaysText, formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
 import type { Business, Staff } from '../core/types';
 import { getBusiness } from '../services/publicService';
 import { Icon } from '../components/Icon';
@@ -21,7 +21,7 @@ import { directionsUrl } from '../core/maps';
 function describe(b: Business): string {
   const bio = (b.bio ?? '').replace(/\s+/g, ' ').trim();
   if (bio) return bio.length > 155 ? `${bio.slice(0, 152).trim()}…` : bio;
-  const where = b.address?.trim() ? `${b.address.trim()} · ` : '';
+  const where = b.address?.trim() ? `${tidyAddress(b.address)} · ` : '';
   return `${where}${b.name}: hizmetler, fiyatlar ve boş saatler. ${DEFAULT_DESCRIPTION}`;
 }
 
@@ -150,7 +150,7 @@ export function BusinessPage() {
           <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={88} className="avatar-biz" />
           <h1 className="biz-name">{b.name}</h1>
           {kindLabel(b.category, b.audience) ? <p className="muted" style={{ margin: 0 }}>{kindLabel(b.category, b.audience)}</p> : null}
-          {b.address ? <p className="muted with-icon"><Icon name="mapPin" size={16} />{b.address}</p> : null}
+          {b.address ? <p className="muted with-icon"><Icon name="mapPin" size={16} />{tidyAddress(b.address)}</p> : null}
           <div className="chips">
             <span className="chip">
               <Icon name="clock" size={14} /> {hm(b.workStartTime)} – {hm(b.workEndTime)}
