@@ -6,7 +6,7 @@ import { MediaViewer } from '../components/MediaViewer';
 import type { MediaItem } from '../components/MediaViewer';
 import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
 import { ApiError, errorMessage, fallbackToOriginal, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
-import { CATEGORIES, kindLabel } from '../core/businessKind';
+import { kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { closedDaysText, formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
 import type { Business, Staff } from '../core/types';
@@ -142,9 +142,6 @@ export function BusinessPage() {
 
   return (
     <div className="business">
-      {/* Kapak */}
-      <div className="cover" style={{ backgroundImage: coverBackground(b) }} />
-
       <div className="container narrow">
         <div className="biz-head">
           <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={88} className="avatar-biz" />
@@ -354,13 +351,3 @@ export function BusinessPage() {
   );
 }
 
-/**
- * Kapak: işletmenin kapak fotoğrafı; yoksa ilk çalışma fotoğrafı; o da yoksa işletme türüne göre hazır
- * fotoğraf (tür girilmemişse kuaför). Üstte koyu perde, yazılar ve logo okunur kalsın.
- */
-function coverBackground(b: Business): string {
-  const own = b.coverImageUrl ?? b.galleryImages[0] ?? null;
-  // Orijinal dosya: CSS arka planında küçük kopya yüklenmezse yedeğe düşmenin yolu yok.
-  const url = own ? mediaUrl(own) : (CATEGORIES.find((c) => c.value === b.category) ?? CATEGORIES[0]).image;
-  return `linear-gradient(180deg, rgba(14,30,51,0.15), rgba(14,30,51,0.6)), url(${url})`;
-}

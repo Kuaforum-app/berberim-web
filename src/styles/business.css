@@ -34,14 +34,6 @@
   padding-bottom: 110px; /* sabit butonun altında içerik kalmasın */
 }
 
-.cover {
-  height: 190px;
-  background: var(--hero-gradient);
-  background-color: var(--green); /* fotoğraf yüklenene kadar */
-  background-size: cover;
-  background-position: center;
-}
-
 /* Logo yoksa baş harf: lacivert → mercan geçişli daire */
 .avatar-biz:not(:has(img)) {
   background: var(--avatar-gradient);
@@ -55,7 +47,7 @@
   align-items: center;
   text-align: center;
   gap: 6px;
-  margin-top: -48px;
+  margin-top: 28px;
 }
 
 .biz-name {
