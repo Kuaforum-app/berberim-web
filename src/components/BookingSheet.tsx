@@ -339,9 +339,7 @@ export function BookingSheet({
                   <div className="slot-groups">
                     {groupSlots(slots).map((g) => (
                       <section key={g.label} className="slot-group" aria-label={`${g.label}, ${g.items.length} boş saat`}>
-                        <h3 className="slot-group-title">
-                          {g.label} <span>{g.items.length}</span>
-                        </h3>
+                        <h3 className="slot-group-title">{g.label}</h3>
                         <div className="slots">
                           {g.items.map(({ slot: s, index: i }) => (
                             <button

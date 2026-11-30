@@ -317,12 +317,19 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--muted);
+  text-align: center;
 }
 
-.slot-group-title span {
-  margin-left: 4px;
-  font-weight: 600;
-  color: var(--brand);
+/* Gruplu saatler: satır ortalı, yarım kalan son satır da ortada durur (4 sütun) */
+.slot-group .slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.slot-group .slot-btn {
+  flex: 0 1 calc((100% - 24px) / 4);
+  min-width: 74px;
 }
 
 .slots {
