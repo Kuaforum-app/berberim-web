@@ -37,8 +37,16 @@
 .cover {
   height: 190px;
   background: var(--hero-gradient);
+  background-color: var(--green); /* fotoğraf yüklenene kadar */
   background-size: cover;
   background-position: center;
+}
+
+/* Logo yoksa baş harf: lacivert → mercan geçişli daire */
+.avatar-biz:not(:has(img)) {
+  background: var(--avatar-gradient);
+  color: var(--on-gradient);
+  box-shadow: 0 8px 24px rgba(14, 30, 51, 0.25);
 }
 
 .biz-head {
@@ -93,7 +101,7 @@
   border: none;
   border-radius: 14px;
   padding: 10px 4px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   cursor: pointer;
@@ -149,7 +157,7 @@
   position: absolute;
   top: 8px;
   right: 8px;
-  color: #fff;
+  color: var(--on-gradient);
   font-size: 18px;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   pointer-events: none;
@@ -182,7 +190,7 @@
 }
 
 .staff-card .muted {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .staff-exp {
@@ -191,7 +199,7 @@
   color: var(--green);
   border-radius: 999px;
   padding: 3px 10px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -222,7 +230,7 @@
 .powered {
   text-align: center;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin: 32px 0 8px;
 }
 

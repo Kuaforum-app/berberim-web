@@ -6,7 +6,7 @@ import { MediaViewer } from '../components/MediaViewer';
 import type { MediaItem } from '../components/MediaViewer';
 import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
 import { ApiError, errorMessage, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
-import { kindLabel } from '../core/businessKind';
+import { CATEGORIES, kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { closedDaysText, formatDuration, formatPrice, hm } from '../core/types';
 import type { Business, Staff } from '../core/types';
@@ -143,20 +143,11 @@ export function BusinessPage() {
   return (
     <div className="business">
       {/* Kapak */}
-      <div
-        className="cover"
-        style={
-          b.coverImageUrl
-            ? { backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.55)), url(${thumbUrl(b.coverImageUrl, 800) ?? mediaUrl(b.coverImageUrl)})` }
-            : b.coverColor
-              ? { background: `linear-gradient(135deg, ${b.coverColor} 0%, var(--brand-2) 120%)` }
-              : undefined
-        }
-      />
+      <div className="cover" style={{ backgroundImage: coverBackground(b) }} />
 
       <div className="container narrow">
         <div className="biz-head">
-          <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={88} />
+          <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={88} className="avatar-biz" />
           <h1 className="biz-name">{b.name}</h1>
           {kindLabel(b.category, b.audience) ? <p className="muted" style={{ margin: 0 }}>{kindLabel(b.category, b.audience)}</p> : null}
           {b.address ? <p className="muted with-icon"><Icon name="mapPin" size={16} />{b.address}</p> : null}
@@ -359,4 +350,14 @@ export function BusinessPage() {
       ) : null}
     </div>
   );
+}
+
+/**
+ * Kapak: işletmenin kapak fotoğrafı; yoksa ilk çalışma fotoğrafı; o da yoksa işletme türüne göre hazır
+ * fotoğraf (tür girilmemişse kuaför). Üstte koyu perde, yazılar ve logo okunur kalsın.
+ */
+function coverBackground(b: Business): string {
+  const own = b.coverImageUrl ?? b.galleryImages[0] ?? null;
+  const url = own ? (thumbUrl(own, 800) ?? mediaUrl(own)) : (CATEGORIES.find((c) => c.value === b.category) ?? CATEGORIES[0]).image;
+  return `linear-gradient(180deg, rgba(14,30,51,0.15), rgba(14,30,51,0.6)), url(${url})`;
 }

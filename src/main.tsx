@@ -4,10 +4,14 @@ import { BrowserRouter } from 'react-router-dom';
 
 import App from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { applyThemeFor } from './core/theme';
 import './index.css';
 
 // Yenilemede (F5) tarayıcı eski kaydırma yerine dönmesin; sayfa en baştan açılır.
 if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+
+// İlk çizimden önce: randevu sayfası açık temayla açılsın (koyu yanıp sönmesin)
+applyThemeFor(window.location.pathname);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

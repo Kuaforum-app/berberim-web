@@ -45,7 +45,7 @@ export function EmptyState({ icon, title, subtitle, children }: { icon: ReactNod
 }
 
 /** Fotoğraf yoksa baş harfleri gösteren yuvarlak avatar. */
-export function Avatar({ src, name, size = 56 }: { src?: string; name: string; size?: number }) {
+export function Avatar({ src, name, size = 56, className }: { src?: string; name: string; size?: number; className?: string }) {
   const initials = name
     .split(' ')
     .filter(Boolean)
@@ -53,7 +53,7 @@ export function Avatar({ src, name, size = 56 }: { src?: string; name: string; s
     .map((w) => w[0]?.toLocaleUpperCase('tr-TR'))
     .join('');
   return (
-    <div className="avatar" style={{ width: size, height: size, fontSize: size * 0.36 }}>
+    <div className={className ? `avatar ${className}` : 'avatar'} style={{ width: size, height: size, fontSize: size * 0.36 }}>
       {src ? <img src={src} alt={name} /> : initials || <Icon name="scissors" size={size * 0.4} />}
     </div>
   );

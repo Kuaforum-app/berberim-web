@@ -17,6 +17,7 @@ import { DeleteAccountPage, PrivacyPage, TermsPage } from './pages/LegalPages';
 // Yönetici paneli ayrı parça olarak yüklenir (müşteri sayfası şişmesin)
 const AdminPage = lazy(() => import('./admin/AdminPage'));
 import { MyAppointmentsPage } from './pages/MyAppointmentsPage';
+import { applyThemeFor } from './core/theme';
 
 /**
  * Müşteri PWA'sı (giriş yok):
@@ -32,6 +33,8 @@ import { MyAppointmentsPage } from './pages/MyAppointmentsPage';
  */
 export default function App() {
   const shown = useTransitionLocation();
+  // Gösterilen sayfa değişince tema da değişir (geçişle aynı anda)
+  useLayoutEffect(() => applyThemeFor(shown.pathname), [shown.pathname]);
   return (
     <>
       <Header />
