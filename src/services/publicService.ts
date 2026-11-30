@@ -37,3 +37,13 @@ export function getAppointment(token: string): Promise<PublicAppointment> {
 export function cancelAppointment(token: string): Promise<PublicAppointment> {
   return request('POST', `/api/public/appointments/${encodeURIComponent(token)}/cancel`);
 }
+
+/** İşletmenin önerdiği yeni saati kabul et. */
+export function acceptProposal(token: string): Promise<PublicAppointment> {
+  return request('POST', `/api/public/appointments/${encodeURIComponent(token)}/proposal/accept`);
+}
+
+/** İşletmenin önerdiği yeni saati reddet (eski saatte kal). */
+export function declineProposal(token: string): Promise<PublicAppointment> {
+  return request('POST', `/api/public/appointments/${encodeURIComponent(token)}/proposal/decline`);
+}

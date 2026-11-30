@@ -7,7 +7,7 @@ import { errorMessage } from '../core/api';
 import { rememberToken } from '../core/storage';
 import { formatLong, formatPrice, hm, tidyAddress } from '../core/types';
 import type { AppointmentStatus, PublicAppointment } from '../core/types';
-import { cancelAppointment, getAppointment } from '../services/publicService';
+import { cancelAppointment, getAppointment, acceptProposal, declineProposal } from '../services/publicService';
 import { useSeo } from '../core/seo';
 import { Icon } from '../components/Icon';
 import { MapCard } from '../components/MapCard';
@@ -40,6 +40,8 @@ export function AppointmentPage() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [showLink, setShowLink] = useState(false);
+  const [proposalLoading, setProposalLoading] = useState(false);
+  const [proposalMessage, setProposalMessage] = useState<string | null>(null);
 
   /**
    * @param silent yoklama çağrısı: hata sayfayı kilitlemez, yalnız şerit gösterir.
@@ -100,6 +102,41 @@ export function AppointmentPage() {
       setActionError(errorMessage(e));
     } finally {
       setCanceling(false);
+    }
+  }
+
+  async function handleAcceptProposal() {
+    setProposalLoading(true);
+    setActionError(null);
+    setProposalMessage(null);
+    try {
+      const updated = await acceptProposal(token);
+      setAppt(updated);
+      setProposalMessage('Randevun yeni saate alındı.');
+    } catch (e) {
+      const msg = errorMessage(e);
+      setActionError(msg);
+      // Saat dolduysa (409) ya da süre geçtiyse öneri sunucuda silinmiş olabilir: güncel hâli göster
+      void load();
+    } finally {
+      setProposalLoading(false);
+    }
+  }
+
+  async function handleDeclineProposal() {
+    setProposalLoading(true);
+    setActionError(null);
+    setProposalMessage(null);
+    try {
+      const updated = await declineProposal(token);
+      setAppt(updated);
+      setProposalMessage('Randevun eski saatinde kaldı.');
+    } catch (e) {
+      const msg = errorMessage(e);
+      setActionError(msg);
+      void load();
+    } finally {
+      setProposalLoading(false);
     }
   }
 
@@ -186,6 +223,49 @@ export function AppointmentPage() {
         </div>
       ) : null}
 
+      {/* Öneri kartı: onaylı randevuda işletme yeni saat önerdiğinde */}
+      {appt.status === 'CONFIRMED' && appt.proposedStartTime ? (
+        <div className="card stack" style={{ gap: 10, marginBottom: 16 }}>
+          <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>İşletme saatini değiştirmek istiyor</h2>
+          <p style={{ margin: 0, color: 'var(--muted)' }}>Şu anki saat: {formatLong(appt.startTime)}</p>
+          <p style={{ margin: 0 }}>
+            Önerilen saat: <strong>{formatLong(appt.proposedStartTime)}</strong>
+          </p>
+          {appt.proposedStaffName && appt.proposedStaffName !== appt.staffName ? (
+            <p style={{ margin: 0 }}>Personel: {appt.proposedStaffName}</p>
+          ) : null}
+          {appt.proposalExpiresAt ? (
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>Yanıt için son: {formatLong(appt.proposalExpiresAt)}</p>
+          ) : null}
+          <div className="row" style={{ marginTop: 8 }}>
+            <Button
+              variant="primary"
+              style={{ flex: 1 }}
+              loading={proposalLoading}
+              onClick={handleAcceptProposal}
+              disabled={proposalLoading}
+            >
+              Yeni saati kabul et
+            </Button>
+            <Button
+              variant="ghost"
+              style={{ flex: 1 }}
+              loading={proposalLoading}
+              onClick={handleDeclineProposal}
+              disabled={proposalLoading}
+            >
+              Eski saatte kalsın
+            </Button>
+          </div>
+        </div>
+      ) : null}
+      {proposalMessage ? (
+        <div className="notice notice-soft" role="status" aria-live="polite" style={{ marginBottom: 16 }}>
+          <Icon name="checkCircle" size={16} />
+          <span>{proposalMessage}</span>
+        </div>
+      ) : null}
+
       <div className="card stack" style={{ gap: 10 }}>
         <div className="spread">
           <strong style={{ fontSize: 18 }}>{appt.businessName}</strong>
@@ -232,9 +312,12 @@ export function AppointmentPage() {
             <Button variant="primary" style={{ flex: 1 }} onClick={addToCalendar}>
               <Icon name="calendar" size={18} /> Takvime ekle
             </Button>
-            <a className="btn btn-secondary" style={{ flex: 1 }} href={whatsappHref} target="_blank" rel="noreferrer">
-              <Icon name="share" size={18} /> WhatsApp'a gönder
-            </a>
+            {/* Onaylıda gereksiz (Paylaş aynı işi yapar); bekleyende link kaybolmasın diye kalır */}
+            {appt.status === 'PENDING' ? (
+              <a className="btn btn-secondary" style={{ flex: 1 }} href={whatsappHref} target="_blank" rel="noreferrer">
+                <Icon name="share" size={18} /> WhatsApp'a gönder
+              </a>
+            ) : null}
           </div>
         ) : null}
         {appt.status === 'REJECTED' || appt.status === 'CANCELED' ? (

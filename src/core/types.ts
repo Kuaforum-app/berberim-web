@@ -124,6 +124,14 @@ export interface PublicAppointment {
   /** İşletmenin konumu (girilmediyse null): harita kartı ve yol tarifi */
   businessLatitude?: number | null;
   businessLongitude?: number | null;
+  /** İşletme tarafından önerilen yeni başlangıç zamanı (varsa). */
+  proposedStartTime?: string | null;
+  /** İşletme tarafından önerilen yeni bitiş zamanı (varsa). */
+  proposedEndTime?: string | null;
+  /** Önerilen personel adı (varsa). */
+  proposedStaffName?: string | null;
+  /** Önerinin geçerlilik sona erme zamanı (varsa). */
+  proposalExpiresAt?: string | null;
 }
 
 /* ---------- Biçimlendirme yardımcıları ---------- */
