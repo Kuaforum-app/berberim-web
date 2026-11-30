@@ -1,4 +1,5 @@
 import { API_BASE_URL, ApiError } from '../core/api';
+import type { Business } from '../core/types';
 
 /**
  * Yönetici paneli API'si. Token sadece bu sekmede (sessionStorage) tutulur; sekme kapanınca çıkış yapılmış olur.
@@ -122,6 +123,8 @@ export interface CreateBusiness {
   subscriptionYears: number;
 }
 
+export type ProfileUpdate = Partial<Pick<Business, 'name' | 'category' | 'audience' | 'phoneNumber' | 'address' | 'latitude' | 'longitude' | 'bio' | 'instagramUrl' | 'avatarUrl' | 'workStartTime' | 'workEndTime' | 'closedDays'>>;
+
 export function adminToken(): string | null {
   try {
     return sessionStorage.getItem(KEY);
@@ -139,7 +142,7 @@ function setToken(t: string | null) {
   }
 }
 
-async function call<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown, auth = true): Promise<T> {
+async function call<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown, auth = true): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const token = adminToken();
@@ -154,6 +157,25 @@ async function call<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string
   const data = raw ? JSON.parse(raw) : null;
   if (!res.ok) {
     if (res.status === 401 && auth) setToken(null);
+    throw new ApiError(data?.message ?? `İşlem tamamlanamadı (${res.status}).`, res.status);
+  }
+  return data as T;
+}
+
+async function callForm<T>(path: string, form: FormData): Promise<T> {
+  const headers: Record<string, string> = {};
+  const token = adminToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE_URL}${path}`, { method: 'POST', headers, body: form });
+  } catch {
+    throw new ApiError('Sunucuya ulaşılamadı.', 0);
+  }
+  const raw = await res.text();
+  const data = raw ? JSON.parse(raw) : null;
+  if (!res.ok) {
+    if (res.status === 401) setToken(null);
     throw new ApiError(data?.message ?? `İşlem tamamlanamadı (${res.status}).`, res.status);
   }
   return data as T;
@@ -187,3 +209,12 @@ export const listNotes = (businessId: number) => call<Note[]>('GET', `/api/admin
 export const addNote = (businessId: number, text: string) => call<Note>('POST', `/api/admin/businesses/${businessId}/notes`, { text });
 export const deleteNote = (noteId: number) => call<void>('DELETE', `/api/admin/notes/${noteId}`);
 export const listAudit = (limit = 100) => call<AuditEntry[]>('GET', `/api/admin/audit?limit=${limit}`);
+
+export const getProfile = (id: number) => call<Business>('GET', `/api/admin/businesses/${id}/profile`);
+export const updateProfile = (id: number, p: ProfileUpdate) => call<Business>('PUT', `/api/admin/businesses/${id}/profile`, p);
+export const uploadMedia = (id: number, files: File[]) => {
+  const f = new FormData();
+  files.forEach((x) => f.append('files', x));
+  return callForm<Business>(`/api/admin/businesses/${id}/media`, f);
+};
+export const deleteMedia = (id: number, url: string) => call<Business>('DELETE', `/api/admin/businesses/${id}/media?url=${encodeURIComponent(url)}`);

@@ -110,5 +110,5 @@
 .btn-sm { padding: 6px 10px; font-size: 13px; }
 .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
 .admin-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 50; }
-.admin-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--bg); border-left: 1px solid var(--border); z-index: 51; overflow-y: auto; padding: 20px; }
+.admin-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--surface); border-left: 1px solid var(--border); z-index: 51; overflow-y: auto; padding: 20px; }
 .admin-drawer h3 { margin: 20px 0 8px; }

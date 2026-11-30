@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import type { AdminBusiness, Payment, Note, PaymentMethod } from './adminApi';
 import { listPayments, addPayment, deletePayment, listNotes, addNote, deleteNote, updateBusiness, PAYMENT_METHODS } from './adminApi';
+import { AdminProfileEditor } from './AdminProfileEditor';
 
 export function AdminBusinessDetail({ b, onClose, onChange }: { b: AdminBusiness; onClose: () => void; onChange: (b: AdminBusiness) => void }) {
   useEffect(() => {
@@ -35,6 +36,7 @@ export function AdminBusinessDetail({ b, onClose, onChange }: { b: AdminBusiness
   const [noteBusy, setNoteBusy] = useState(false);
 
   const [confirm, setConfirm] = useState<{ title: string; message: string; run: () => Promise<void> } | null>(null);
+  const [showProfileEditor, setShowProfileEditor] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -98,7 +100,6 @@ export function AdminBusinessDetail({ b, onClose, onChange }: { b: AdminBusiness
     if (diff <= 0) return { text: 'bugün', danger: false };
     return { text: `${diff} gün önce`, danger: diff >= 14 };
   }
-
 
   async function handlePaySubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -223,6 +224,16 @@ export function AdminBusinessDetail({ b, onClose, onChange }: { b: AdminBusiness
             })()}
           </div>
         </div>
+
+        <h3>Profil</h3>
+        {showProfileEditor ? (
+          <div>
+            <button type="button" className="btn btn-ghost btn-sm" style={{ marginBottom: 8 }} onClick={() => setShowProfileEditor(false)}>Kapat</button>
+            <AdminProfileEditor businessId={b.id} />
+          </div>
+        ) : (
+          <button type="button" className="btn btn-secondary" onClick={() => setShowProfileEditor(true)}>Profili düzenle</button>
+        )}
 
         <h3>Ödeme al</h3>
         <form onSubmit={handlePaySubmit} className="stack" style={{ gap: 10, marginBottom: 16 }}>
