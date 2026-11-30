@@ -12,6 +12,7 @@ import { useSeo } from '../core/seo';
 import { Icon } from '../components/Icon';
 import { MapCard } from '../components/MapCard';
 import { directionsUrl } from '../core/maps';
+import { downloadIcs } from '../core/ics';
 import type { IconName } from '../components/Icon';
 
 const HERO: Record<AppointmentStatus, { icon: IconName; title: string; tone: string }> = {
@@ -133,6 +134,21 @@ export function AppointmentPage() {
   if (!appt) return <PageSpinner />;
 
   const hero = HERO[appt.status];
+  const pageUrl = window.location.origin + `/r/${token}`;
+  const upcoming = appt.status === 'PENDING' || appt.status === 'CONFIRMED';
+  const addToCalendar = () =>
+    downloadIcs({
+      uid: appt.manageToken,
+      title: `${appt.status === 'PENDING' ? 'Onay bekliyor: ' : ''}${appt.serviceNames.join(', ')} · ${appt.businessName}`,
+      start: appt.startTime,
+      end: appt.endTime,
+      location: appt.businessAddress,
+      description: `Randevunu buradan takip et ya da iptal et: ${pageUrl}`,
+      url: pageUrl,
+    });
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
+    `${appt.businessName} randevum: ${formatLong(appt.startTime)}${appt.status === 'PENDING' ? ' (onay bekliyor)' : ''}. Takip linki: ${pageUrl}`,
+  )}`;
   const mapsHref = directionsUrl(appt.businessLatitude, appt.businessLongitude, appt.businessAddress);
   const time =
     appt.status === 'PENDING'
@@ -166,7 +182,7 @@ export function AppointmentPage() {
 
       {isNew && appt.status === 'PENDING' ? (
         <div className="notice notice-soft">
-          <Icon name="info" size={16} /> Randevunun durumunu bu sayfadan takip et: kendiliğinden güncellenir ve "Randevularım" bölümünde de saklanıyor. Bağlantıyı kaybetme, istersen kendine gönder.
+          <Icon name="info" size={16} /> Randevunun durumunu bu sayfadan takip et: kendiliğinden güncellenir ve "Randevularım" bölümünde de saklanıyor. Bağlantıyı kaybetmemek için takvimine ekle ya da WhatsApp'tan kendine gönder.
         </div>
       ) : null}
 
@@ -211,6 +227,16 @@ export function AppointmentPage() {
       ) : null}
 
       <div className="stack" style={{ marginTop: 16 }}>
+        {upcoming ? (
+          <div className="row">
+            <Button variant="primary" style={{ flex: 1 }} onClick={addToCalendar}>
+              <Icon name="calendar" size={18} /> Takvime ekle
+            </Button>
+            <a className="btn btn-secondary" style={{ flex: 1 }} href={whatsappHref} target="_blank" rel="noreferrer">
+              <Icon name="share" size={18} /> WhatsApp'a gönder
+            </a>
+          </div>
+        ) : null}
         {appt.status === 'REJECTED' || appt.status === 'CANCELED' ? (
           <Link to={appt.rebookPath ?? `/b/${appt.businessSlug}`} className="btn btn-primary btn-block">
             Başka saat seç
