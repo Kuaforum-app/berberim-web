@@ -3941,26 +3941,6 @@ a.lp-type:focus-visible {
   background: rgba(24, 16, 13, 0.72);
 }
 
-.lp-hero-fit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  margin: 16px 0 0;
-}
-
-.lp-hero-fit strong {
-  font-family: var(--font-display);
-  font-size: clamp(22px, 2.6vw, 28px);
-  font-weight: 700;
-  color: var(--gold-soft);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-}
-
-.lp-hero-fit span {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.82);
-}
 
 /* Müşteri bağlantısı: geniş ekranda sağ alt köşede küçük hap (telefonda akışta kalır, aşağı oku örtmesin) */
 @media (min-width: 860px) {
