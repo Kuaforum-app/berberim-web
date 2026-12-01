@@ -115,7 +115,8 @@ export function LandingPage() {
         )}
         <div className="lp-hero-shade" aria-hidden="true" />
         <div className="lp-hero-body">
-          <h1 className="lp-hero-title">Müşterin uygulama indirmeden randevu alsın.</h1>
+          <h1 className="lp-hero-title">Sen uyurken de randevun dolsun.</h1>
+          <p className="lp-hero-lead">Müşterin uygulama indirmeden, 30 saniyede randevu alır.</p>
           <div className="lp-hero-who">
             <p className="lp-hero-who-label" id="lp-hero-who">Şu işletmelerden birini yönetiyorsan:</p>
             {/* Simgeli kutular: dokununca o türdeki gerçek işletme sayfaları (/ara) açılır */}
@@ -127,6 +128,9 @@ export function LandingPage() {
                 </Link>
               ))}
             </nav>
+            <p className="lp-hero-fit">
+              <strong>HadiBakıma tam sana göre.</strong> <span>Kurulum 2 dakika.</span>
+            </p>
           </div>
           <div className="lp-actions">
             <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">{CTA_TEXT}</a>
