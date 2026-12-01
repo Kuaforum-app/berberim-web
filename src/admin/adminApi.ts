@@ -2,9 +2,13 @@ import { API_BASE_URL, ApiError } from '../core/api';
 import type { Business } from '../core/types';
 
 /**
- * Yönetici paneli API'si. Token sadece bu sekmede (sessionStorage) tutulur; sekme kapanınca çıkış yapılmış olur.
+ * Yönetici paneli API'si. Jetonlar sadece bu sekmede (sessionStorage) tutulur; sekme kapanınca çıkış yapılmış olur.
+ * Erişim jetonu kısa ömürlü: 401 gelince yenileme jetonuyla bir kez yenilenir (aynı anda tek yenileme),
+ * sunucunun döndürdüğü YENİ yenileme jetonu her seferinde kaydedilir, istek tekrarlanır.
+ * Oturum yalnız sunucu yenileme jetonunu reddederse (400/401/403) kapanır; ağ hatası, 429 ve 5xx kapatmaz.
  */
 const KEY = 'berberim_admin_token';
+const REFRESH_KEY = 'berberim_admin_refresh';
 
 export interface AdminBusiness {
   id: number;
@@ -133,62 +137,111 @@ export function adminToken(): string | null {
   }
 }
 
-function setToken(t: string | null) {
+function store(key: string, v: string | null) {
   try {
-    if (t) sessionStorage.setItem(KEY, t);
-    else sessionStorage.removeItem(KEY);
+    if (v) sessionStorage.setItem(key, v);
+    else sessionStorage.removeItem(key);
   } catch {
     /* yoksay */
   }
 }
 
+function setTokens(access: string | null, refresh: string | null) {
+  store(KEY, access);
+  store(REFRESH_KEY, refresh);
+}
+
+function refreshTokenValue(): string | null {
+  try {
+    return sessionStorage.getItem(REFRESH_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function parse(raw: string): ({ message?: string } & Record<string, unknown>) | null {
+  try {
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return { message: raw };
+  }
+}
+
+/** Sunucu yenileme jetonunu reddetti: oturum gerçekten bitti. */
+class SessionExpired extends Error {}
+
+let refreshing: Promise<void> | null = null;
+
+/** Tek uçuşlu yenileme: aynı anda gelen 401'ler aynı yenilemeyi bekler. */
+function refreshOnce(): Promise<void> {
+  refreshing ??= (async () => {
+    const rt = refreshTokenValue();
+    if (!rt) throw new SessionExpired();
+    let res: Response;
+    try {
+      res = await fetch(`${API_BASE_URL}/api/auth/refresh`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }) });
+    } catch {
+      throw new ApiError('Sunucuya ulaşılamadı.', 0);
+    }
+    const data = parse(await res.text());
+    if (!res.ok) {
+      if (res.status === 400 || res.status === 401 || res.status === 403) throw new SessionExpired();
+      throw new ApiError(data?.message ?? `İşlem tamamlanamadı (${res.status}).`, res.status);
+    }
+    const access = data?.accessToken as string | undefined;
+    if (!access) throw new SessionExpired();
+    setTokens(access, (data?.refreshToken as string | undefined) ?? rt);
+  })().finally(() => {
+    refreshing = null;
+  });
+  return refreshing;
+}
+
+/** Yetkili istek: 401'de bir kez yenileyip tekrar dener. Oturum biterse jetonlar silinir ve 401 fırlatılır. */
+async function send(path: string, init: RequestInit, auth: boolean, retried = false): Promise<unknown> {
+  const headers = new Headers(init.headers);
+  const token = adminToken();
+  if (auth && token) headers.set('Authorization', `Bearer ${token}`);
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
+  } catch {
+    throw new ApiError('Sunucuya ulaşılamadı.', 0);
+  }
+  const data = parse(await res.text());
+  if (res.ok) return data;
+  if (res.status === 401 && auth && !retried) {
+    try {
+      await refreshOnce();
+    } catch (e) {
+      if (!(e instanceof SessionExpired)) throw e; // ağ / 429 / 5xx: oturum açık kalır
+      setTokens(null, null);
+      throw new ApiError('Oturumunuz sona erdi, lütfen tekrar giriş yapın.', 401);
+    }
+    return send(path, init, auth, true);
+  }
+  if (res.status === 401 && auth) setTokens(null, null);
+  throw new ApiError(data?.message ?? `İşlem tamamlanamadı (${res.status}).`, res.status);
+}
+
 async function call<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown, auth = true): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
-  const token = adminToken();
-  if (auth && token) headers.Authorization = `Bearer ${token}`;
-  let res: Response;
-  try {
-    res = await fetch(`${API_BASE_URL}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
-  } catch {
-    throw new ApiError('Sunucuya ulaşılamadı.', 0);
-  }
-  const raw = await res.text();
-  const data = raw ? JSON.parse(raw) : null;
-  if (!res.ok) {
-    if (res.status === 401 && auth) setToken(null);
-    throw new ApiError(data?.message ?? `İşlem tamamlanamadı (${res.status}).`, res.status);
-  }
-  return data as T;
+  return (await send(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }, auth)) as T;
 }
 
 async function callForm<T>(path: string, form: FormData): Promise<T> {
-  const headers: Record<string, string> = {};
-  const token = adminToken();
-  if (token) headers.Authorization = `Bearer ${token}`;
-  let res: Response;
-  try {
-    res = await fetch(`${API_BASE_URL}${path}`, { method: 'POST', headers, body: form });
-  } catch {
-    throw new ApiError('Sunucuya ulaşılamadı.', 0);
-  }
-  const raw = await res.text();
-  const data = raw ? JSON.parse(raw) : null;
-  if (!res.ok) {
-    if (res.status === 401) setToken(null);
-    throw new ApiError(data?.message ?? `İşlem tamamlanamadı (${res.status}).`, res.status);
-  }
-  return data as T;
+  return (await send(path, { method: 'POST', body: form }, true)) as T;
 }
 
 export async function adminLogin(email: string, password: string): Promise<void> {
-  const r = await call<{ accessToken: string; role: string }>('POST', '/api/auth/login', { email: email.trim(), password }, false);
+  const r = await call<{ accessToken: string; refreshToken?: string; role: string }>('POST', '/api/auth/login', { email: email.trim(), password }, false);
   if (r.role !== 'ADMIN') throw new ApiError('Bu hesap yönetici değil.', 403);
-  setToken(r.accessToken);
+  setTokens(r.accessToken, r.refreshToken ?? null);
 }
 
 export function adminLogout() {
-  setToken(null);
+  setTokens(null, null);
 }
 
 export const listBusinesses = () => call<AdminBusiness[]>('GET', '/api/admin/businesses');
