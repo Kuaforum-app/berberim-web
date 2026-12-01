@@ -169,7 +169,7 @@ export function HomePage() {
           {featured.length > 0 ? (
             <section aria-labelledby="ara-featured" data-reveal>
               <h2 className="ara-h2" id="ara-featured">Öne çıkan işletmeler</h2>
-              <div className="ara-biz">
+              <div className="ara-biz ara-rail">
                 {featured.map((b) => (
                   <BizCard key={b.slug} b={b} />
                 ))}
@@ -239,7 +239,7 @@ export function HomePage() {
                 <button type="button" className="ara-band-btn" onClick={() => choose(null, null)}>Başka bir tür seç</button>
               </div>
             ) : (
-              <div className="ara-biz">
+              <div className="ara-biz ara-rows">
                 {shown.map(({ b, km }) => (
                   <BizCard key={b.slug} b={b} km={km} selected={selected === b.slug}>
                     {b.latitude != null && b.longitude != null ? (

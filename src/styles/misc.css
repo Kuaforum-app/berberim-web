@@ -732,3 +732,196 @@ html.motion-on [data-reveal] {
 .ara-map {
   margin-top: 24px;
 }
+
+/* ===== /ara telefon düzeni (2 Ara 2026): sıkı giriş, yana kayan vitrin, satır liste ===== */
+@media (max-width: 599px) {
+  .ara {
+    padding-bottom: 32px;
+  }
+
+  .ara-in {
+    padding: 0 16px;
+  }
+
+  .ara-hero {
+    min-height: 0;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .ara-hero .ara-in {
+    padding-top: 28px;
+    padding-bottom: 64px;
+  }
+
+  .ara-title {
+    font-size: 30px;
+    margin-bottom: 8px;
+  }
+
+  .ara-sub {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+
+  .ara-search {
+    padding: 4px;
+  }
+
+  .ara-search input {
+    padding: 0 14px;
+    font-size: 16px;
+  }
+
+  .ara-search button {
+    min-height: 42px;
+    padding: 0 18px;
+  }
+
+  .ara-kinds {
+    gap: 8px;
+    margin-top: -40px;
+  }
+
+  .ara-kind {
+    min-height: 76px;
+    padding: 12px 4px;
+    gap: 6px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .ara-kind-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ara-h2 {
+    font-size: 22px;
+    margin: 28px 0 12px;
+  }
+
+  /* Vitrin: yana kayan şerit, kart ekranın ~%72'si */
+  .ara-rail {
+    display: flex;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 4px 16px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .ara-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ara-rail .ara-card {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+
+  .ara-rail .ara-card-img {
+    height: 120px;
+  }
+
+  .ara-card-logo {
+    width: 40px;
+    height: 40px;
+    bottom: -18px;
+  }
+
+  .ara-card-body {
+    padding: 24px 14px 14px;
+  }
+
+  .ara-card-name {
+    font-size: 16px;
+  }
+
+  /* Liste: solda küçük fotoğraf, sağda bilgi (uygulama satırı gibi) */
+  .ara-rows {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ara-rows .ara-card {
+    border-radius: 16px;
+  }
+
+  .ara-rows .ara-card-link {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .ara-rows .ara-card-img {
+    flex: 0 0 96px;
+    height: auto;
+    min-height: 96px;
+  }
+
+  .ara-rows .ara-card-logo {
+    display: none;
+  }
+
+  .ara-rows .ara-card-body {
+    min-width: 0;
+    padding: 12px 14px;
+    justify-content: center;
+  }
+
+  .ara-rows .ara-card-tag {
+    margin-top: 2px;
+  }
+
+  .ara-rows .ara-card-km {
+    top: auto;
+    bottom: 6px;
+    right: 6px;
+    font-size: 11px;
+  }
+
+  /* Harita hemen altta; iğneye dokunmak kartı seçer */
+  .ara-card-map {
+    display: none;
+  }
+
+  .ara-list-head {
+    margin: 24px 0 12px;
+  }
+
+  .ara-hero-sm .ara-in {
+    padding-top: 20px;
+    padding-bottom: 52px;
+  }
+
+  .ara-rows ~ .ara-map,
+  .ara-map {
+    margin-top: 16px;
+  }
+
+  .ara-crumb {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .ara-band {
+    margin-top: 28px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .ara-band h2 {
+    font-size: 20px;
+  }
+
+  .ara-band p {
+    font-size: 14px;
+  }
+
+  .ara-band-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
