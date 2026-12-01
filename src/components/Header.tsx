@@ -50,7 +50,8 @@ export function Header() {
         <div className="container navbar-inner">
           <Link to="/" className="brand" onClick={toTop}>
             <span className="brand-dot" aria-hidden="true">
-              <img src="/brand-mark.png" alt="" width={28} height={28} />
+              <img className="brand-img-dark" src="/brand-mark-dark.png" alt="" width={34} height={34} />
+              <img className="brand-img-light" src="/brand-mark.png" alt="" width={34} height={34} />
             </span>
             <span>
               <span className="brand-hadi">Hadi</span>Bakıma
@@ -71,7 +72,8 @@ export function Header() {
       <div className="container navbar-inner">
         <Link to="/" className="brand" onClick={toTop}>
           <span className="brand-dot" aria-hidden="true">
-            <img src="/brand-mark.png" alt="" width={28} height={28} />
+            <img className="brand-img-dark" src="/brand-mark-dark.png" alt="" width={34} height={34} />
+              <img className="brand-img-light" src="/brand-mark.png" alt="" width={34} height={34} />
           </span>
           <span>
             <span className="brand-hadi">Hadi</span>Bakıma

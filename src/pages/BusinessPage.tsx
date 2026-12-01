@@ -13,9 +13,33 @@ import type { Business, Staff } from '../core/types';
 import { getBusiness } from '../services/publicService';
 import { Icon } from '../components/Icon';
 import { directionsUrl } from '../core/maps';
-
+import { MapCard } from '../components/MapCard';
 
 // Harita (Leaflet) sadece konumu olan işletmede ve ayrı parça olarak yüklenir: sayfa daha hızlı açılır
+
+const SHORT_DAYS = ['', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+/** Açık günleri ardışık gruplara böler: "Pzt – Cmt", "Paz". */
+function openDayGroups(closed: number[]): string[] {
+  const groups: number[][] = [];
+  for (let d = 1; d <= 7; d++) {
+    if (closed.includes(d)) continue;
+    const last = groups[groups.length - 1];
+    if (last && last[last.length - 1] === d - 1) last.push(d);
+    else groups.push([d]);
+  }
+  return groups.map((g) => (g.length === 1 ? SHORT_DAYS[g[0]] : `${SHORT_DAYS[g[0]]} – ${SHORT_DAYS[g[g.length - 1]]}`));
+}
+
+/** Şu an mesai içinde mi (cihaz saatiyle). */
+function isOpenNow(b: Business): boolean {
+  const now = new Date();
+  const day = now.getDay() === 0 ? 7 : now.getDay();
+  if (b.closedDays.includes(day)) return false;
+  const cur = now.getHours() * 60 + now.getMinutes();
+  const toMin = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
+  return cur >= toMin(b.workStartTime) && cur < toMin(b.workEndTime);
+}
 
 /** Arama sonucunda görünen kısa açıklama. */
 function describe(b: Business): string {
@@ -39,11 +63,31 @@ function salonJsonLd(b: Business): object {
     description: describe(b),
     image: abs(b.coverImageUrl) ?? abs(b.avatarUrl),
     telephone: b.phoneNumber ?? undefined,
-    address: b.address ? { '@type': 'PostalAddress', streetAddress: b.address, addressCountry: 'TR' } : undefined,
-    geo: b.latitude != null && b.longitude != null ? { '@type': 'GeoCoordinates', latitude: b.latitude, longitude: b.longitude } : undefined,
+    address: b.address
+      ? {
+          '@type': 'PostalAddress',
+          streetAddress: b.address,
+          addressCountry: 'TR',
+        }
+      : undefined,
+    geo:
+      b.latitude != null && b.longitude != null
+        ? {
+            '@type': 'GeoCoordinates',
+            latitude: b.latitude,
+            longitude: b.longitude,
+          }
+        : undefined,
     sameAs: b.instagramUrl ? [b.instagramUrl] : undefined,
     openingHoursSpecification: open.length
-      ? [{ '@type': 'OpeningHoursSpecification', dayOfWeek: open, opens: hm(b.workStartTime), closes: hm(b.workEndTime) === '24:00' ? '23:59' : hm(b.workEndTime) }]
+      ? [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: open,
+            opens: hm(b.workStartTime),
+            closes: hm(b.workEndTime) === '24:00' ? '23:59' : hm(b.workEndTime),
+          },
+        ]
       : undefined,
     makesOffer: b.services.map((sv) => ({
       '@type': 'Offer',
@@ -64,11 +108,21 @@ export function BusinessPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [business, setBusiness] = useState<Business | null>(null);
-  const [error, setError] = useState<{ notFound: boolean; message: string } | null>(null);
-  const [sheet, setSheet] = useState<{ staffId: number | null; serviceIds?: number[] } | null>(null);
-  const [viewer, setViewer] = useState<{ items: MediaItem[]; index: number } | null>(null);
+  const [error, setError] = useState<{
+    notFound: boolean;
+    message: string;
+  } | null>(null);
+  const [sheet, setSheet] = useState<{
+    staffId: number | null;
+    serviceIds?: number[];
+  } | null>(null);
+  const [viewer, setViewer] = useState<{
+    items: MediaItem[];
+    index: number;
+  } | null>(null);
   const [staffDetail, setStaffDetail] = useState<Staff | null>(null);
   const [paramsProcessed, setParamsProcessed] = useState(false);
+  const [activeTab, setActiveTab] = useState('hakkinda');
 
   useEffect(() => {
     let active = true;
@@ -79,7 +133,14 @@ export function BusinessPage() {
         if (!active) return;
         setBusiness(b);
       })
-      .catch((e) => active && setError({ notFound: e instanceof ApiError && e.status === 404, message: errorMessage(e) }));
+      .catch(
+        (e) =>
+          active &&
+          setError({
+            notFound: e instanceof ApiError && e.status === 404,
+            message: errorMessage(e),
+          }),
+      );
     return () => {
       active = false;
     };
@@ -91,7 +152,10 @@ export function BusinessPage() {
       const sParam = searchParams.get('s');
       const pParam = searchParams.get('p');
       if (sParam) {
-        const serviceIds = sParam.split(',').map((id) => Number(id)).filter((id) => !isNaN(id));
+        const serviceIds = sParam
+          .split(',')
+          .map((id) => Number(id))
+          .filter((id) => !isNaN(id));
         const validServiceIds = serviceIds.filter((id) => business.services.some((svc) => svc.id === id));
         if (validServiceIds.length > 0) {
           const staffId = pParam ? Number(pParam) : null;
@@ -106,8 +170,14 @@ export function BusinessPage() {
   const media: MediaItem[] = useMemo(() => {
     if (!business) return [];
     return [
-      ...business.videos.map((u) => ({ url: mediaUrl(u)!, type: 'video' as const })),
-      ...business.galleryImages.map((u) => ({ url: mediaUrl(u)!, type: 'image' as const })),
+      ...business.videos.map((u) => ({
+        url: mediaUrl(u)!,
+        type: 'video' as const,
+      })),
+      ...business.galleryImages.map((u) => ({
+        url: mediaUrl(u)!,
+        type: 'image' as const,
+      })),
     ];
   }, [business]);
 
@@ -119,7 +189,10 @@ export function BusinessPage() {
           path: `/b/${business.slug}`,
           jsonLd: salonJsonLd(business),
         }
-      : { title: error?.notFound ? 'İşletme bulunamadı · HadiBakıma' : 'HadiBakıma · Online randevu', noindex: !!error },
+      : {
+          title: error?.notFound ? 'İşletme bulunamadı · HadiBakıma' : 'HadiBakıma · Online randevu',
+          noindex: !!error,
+        },
   );
 
   if (error) {
@@ -140,58 +213,184 @@ export function BusinessPage() {
   const mapsUrl = directionsUrl(b.latitude, b.longitude, b.address);
   const canBook = b.bookingOpen && b.services.length > 0 && b.staff.length > 0;
 
+  // Kapak yalnız işletmenin seçtiği kapak fotoğrafı; yoksa kapak rengi ya da marka geçişi (galeriden fotoğraf alınmaz)
+  const cover = b.coverImageUrl;
+  const openNow = isOpenNow(b);
+  const specialties = b.services.filter((sv) => !!sv.imageUrl);
+  const tags = b.services
+    .filter((s) => (s.includesServiceIds ?? []).length === 0)
+    .slice(0, 5)
+    .map((s) => s.name);
+  const share = () => {
+    const url = window.location.href;
+    if (navigator.share) navigator.share({ title: b.name, url }).catch(() => undefined);
+    else navigator.clipboard?.writeText(url);
+  };
+  const tabs = [
+    { id: 'hakkinda', label: 'Hakkında' },
+    media.length > 0 ? { id: 'calismalar', label: 'Çalışmalar' } : null,
+    { id: 'hizmetler', label: 'Hizmetler' },
+  ].filter((x): x is { id: string; label: string } => x !== null);
+
   return (
     <div className="business">
-      <div className="container narrow">
-        <div className="biz-head">
-          <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={88} className="avatar-biz" />
-          <h1 className="biz-name">{b.name}</h1>
-          {kindLabel(b.category, b.audience) ? <p className="muted" style={{ margin: 0 }}>{kindLabel(b.category, b.audience)}</p> : null}
-          {b.address ? <p className="muted with-icon"><Icon name="mapPin" size={16} />{tidyAddress(b.address)}</p> : null}
-          <div className="chips">
-            <span className="chip">
-              <Icon name="clock" size={14} /> {hm(b.workStartTime)} – {hm(b.workEndTime)}
-            </span>
-            {closed ? <span className="chip chip-muted">{closed} kapalı</span> : null}
-          </div>
+      <div className="biz-cover" style={cover || !b.coverColor ? undefined : { background: b.coverColor }}>
+        {cover ? (
+          <img
+            src={thumbUrl(cover, 960) ?? mediaUrl(cover)}
+            srcSet={imageSrcSet(cover)}
+            onError={fallbackToOriginal(cover)}
+            sizes="(max-width: 720px) 100vw, 720px"
+            alt=""
+            decoding="async"
+          />
+        ) : null}
+        <div className="biz-cover-actions">
+          {b.instagramUrl ? (
+            <a className="cover-btn" href={b.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram">
+              <Icon name="instagram" size={20} />
+            </a>
+          ) : null}
+          <button className="cover-btn" onClick={share} aria-label="Paylaş">
+            <Icon name="share" size={20} />
+          </button>
+        </div>
+      </div>
 
-          <div className="quick-actions">
-            {b.phoneNumber ? (
-              <a className="quick" href={`tel:${b.phoneNumber.replace(/\s/g, '')}`}>
-                <Icon name="phone" size={22} />Ara
-              </a>
-            ) : null}
+      <div className="container narrow biz-body">
+        <div className="biz-head">
+          <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={104} className="avatar-biz biz-logo" />
+          <h1 className="biz-name">{b.name}</h1>
+          {kindLabel(b.category, b.audience) ? <p className="biz-kind">{kindLabel(b.category, b.audience)}</p> : null}
+          {b.address ? (
+            <p className="muted with-icon biz-address">
+              <Icon name="mapPin" size={16} />
+              {tidyAddress(b.address)}
+            </p>
+          ) : null}
+          {b.bio ? <p className="bio">{b.bio}</p> : null}
+          {tags.length > 0 ? (
+            <div className="biz-tags">
+              {tags.map((x) => (
+                <span key={x} className="biz-tag">
+                  {x}
+                </span>
+              ))}
+            </div>
+          ) : null}
+          <div className="biz-actions">
             {mapsUrl ? (
-              <a className="quick" href={mapsUrl} target="_blank" rel="noreferrer">
-                <Icon name="navigation" size={22} />Yol tarifi
+              <a className="btn btn-secondary biz-action" href={mapsUrl} target="_blank" rel="noreferrer">
+                <Icon name="navigation" size={18} /> Yol tarifi
               </a>
             ) : null}
-            {b.instagramUrl ? (
-              <a className="quick" href={b.instagramUrl} target="_blank" rel="noreferrer">
-                <Icon name="instagram" size={22} />Instagram
+            {b.phoneNumber ? (
+              <a className="btn btn-primary biz-action" href={`tel:${b.phoneNumber.replace(/\s/g, '')}`}>
+                <Icon name="phone" size={18} /> Ara
               </a>
             ) : null}
-            <button
-              className="quick"
-              onClick={() => {
-                const url = window.location.href;
-                if (navigator.share) navigator.share({ title: b.name, url }).catch(() => undefined);
-                else navigator.clipboard?.writeText(url);
-              }}
-            >
-              <Icon name="share" size={22} />Paylaş
-            </button>
           </div>
         </div>
 
-        {!b.bookingOpen ? (
-          <div className="notice">Şu an online randevu alınamıyor. Randevu için lütfen işletmeyi arayın.</div>
+        {b.staff.length > 0 ? (
+          <section className="section" id="ekip">
+            <h2 className="section-title">Ekibimiz</h2>
+            <div className="staff-row">
+              {b.staff.map((st) => (
+                <button key={st.id} className="staff-card" onClick={() => setStaffDetail(st)}>
+                  <span className="staff-card-top">
+                    <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={84} className="staff-photo" />
+                  </span>
+                  <span className="staff-card-body">
+                    <strong>{st.fullName}</strong>
+                    <span className="muted">{st.title ?? 'Personel'}</span>
+                    {st.experienceYears ? <span className="staff-exp">{st.experienceYears} yıl</span> : null}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
         ) : null}
 
-        {b.bio ? <p className="bio">{b.bio}</p> : null}
+        {specialties.length > 0 ? (
+          <section className="section" id="uzmanlik">
+            <h2 className="section-title">Uzmanlık alanlarımız</h2>
+            <div className="specialty-row">
+              {specialties.map((sv) => (
+                <button
+                  key={sv.id}
+                  type="button"
+                  className="specialty-card"
+                  disabled={!canBook}
+                  onClick={() => setSheet({ staffId: null, serviceIds: [sv.id] })}
+                  aria-label={canBook ? `${sv.name} için randevu iste` : sv.name}
+                >
+                  <img
+                    src={thumbUrl(sv.imageUrl!, 480) ?? mediaUrl(sv.imageUrl)}
+                    onError={fallbackToOriginal(sv.imageUrl!)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width={160}
+                    height={200}
+                  />
+                  <span className="specialty-info">
+                    <strong>{sv.name}</strong>
+                    <span>{formatPrice(sv.price)}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
-        {media.length > 0 ? (
-          <section className="section">
+        {!b.bookingOpen ? <div className="notice">Şu an online randevu alınamıyor. Randevu için lütfen işletmeyi arayın.</div> : null}
+
+        <div className="biz-tabs" role="tablist" aria-label="İşletme bilgileri">
+          {tabs.map((x) => (
+            <button
+              key={x.id}
+              type="button"
+              role="tab"
+              id={`tab-${x.id}`}
+              aria-selected={activeTab === x.id}
+              aria-controls={x.id}
+              className={activeTab === x.id ? 'biz-tab active' : 'biz-tab'}
+              onClick={() => setActiveTab(x.id)}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+
+        {activeTab === 'hakkinda' ? (
+          <section className="section biz-card biz-panel" id="hakkinda" role="tabpanel" aria-labelledby="tab-hakkinda">
+            <div className="biz-card-head">
+              <h2 className="section-title">Çalışma saatleri</h2>
+              <span className={openNow ? 'open-badge' : 'open-badge closed'}>{openNow ? 'Şu an açık' : 'Şu an kapalı'}</span>
+            </div>
+            <dl className="hours">
+              {openDayGroups(b.closedDays).map((g) => (
+                <div key={g} className="hours-row">
+                  <dt>{g}</dt>
+                  <dd>
+                    {hm(b.workStartTime)} – {hm(b.workEndTime)}
+                  </dd>
+                </div>
+              ))}
+              {closed ? (
+                <div className="hours-row muted">
+                  <dt>{closed}</dt>
+                  <dd>Kapalı</dd>
+                </div>
+              ) : null}
+            </dl>
+            {b.latitude != null && b.longitude != null && mapsUrl ? <MapCard lat={b.latitude} lng={b.longitude} href={mapsUrl} label={b.name} /> : null}
+          </section>
+        ) : null}
+
+        {activeTab === 'calismalar' && media.length > 0 ? (
+          <section className="section biz-panel" id="calismalar" role="tabpanel" aria-labelledby="tab-calismalar">
             <h2 className="section-title">Çalışmalarımız</h2>
             <div className="media-grid">
               {media.map((m, i) => (
@@ -220,41 +419,27 @@ export function BusinessPage() {
           </section>
         ) : null}
 
-        {b.staff.length > 0 ? (
-          <section className="section">
-            <h2 className="section-title">Ekibimiz</h2>
-            <div className="staff-row">
-              {b.staff.map((st) => (
-                <button key={st.id} className="staff-card" onClick={() => setStaffDetail(st)}>
-                  <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={64} />
-                  <strong>{st.fullName}</strong>
-                  <span className="muted">{st.title ?? 'Personel'}</span>
-                  {st.experienceYears ? <span className="staff-exp">{st.experienceYears} yıl</span> : null}
-                </button>
-              ))}
-            </div>
+        {activeTab === 'hizmetler' ? (
+          <section className="section biz-panel" id="hizmetler" role="tabpanel" aria-labelledby="tab-hizmetler">
+            <h2 className="section-title">Hizmetler</h2>
+            {b.services.length === 0 ? (
+              <p className="muted">Hizmet listesi henüz eklenmemiş.</p>
+            ) : (
+              <div className="service-list">
+                {b.services.map((s) => (
+                  <div key={s.id} className="service-row">
+                    <div>
+                      <strong>{s.name}</strong>
+                      {s.description ? <p className="muted small">{s.description}</p> : null}
+                      {formatDuration(s.durationMinutes) ? <p className="muted small">⏱ {formatDuration(s.durationMinutes)}</p> : null}
+                    </div>
+                    <span className="amount">{formatPrice(s.price)}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         ) : null}
-
-        <section className="section">
-          <h2 className="section-title">Hizmetler</h2>
-          {b.services.length === 0 ? (
-            <p className="muted">Hizmet listesi henüz eklenmemiş.</p>
-          ) : (
-            <div className="service-list">
-              {b.services.map((s) => (
-                <div key={s.id} className="service-row">
-                  <div>
-                    <strong>{s.name}</strong>
-                    {s.description ? <p className="muted small">{s.description}</p> : null}
-                    {formatDuration(s.durationMinutes) ? <p className="muted small">⏱ {formatDuration(s.durationMinutes)}</p> : null}
-                  </div>
-                  <span className="amount">{formatPrice(s.price)}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
 
         <p className="powered">{SITE_NAME} ile online randevu</p>
       </div>
@@ -264,7 +449,7 @@ export function BusinessPage() {
         <div className="cta-bar">
           <div className="container narrow">
             <Button className="btn-block btn-lg" onClick={() => setSheet({ staffId: null })}>
-              Randevu iste
+              Randevu iste →
             </Button>
           </div>
         </div>
@@ -278,9 +463,7 @@ export function BusinessPage() {
               <div style={{ flex: 1 }}>
                 <h2 style={{ fontSize: 20 }}>{staffDetail.fullName}</h2>
                 <p className="muted">
-                  {[staffDetail.title, staffDetail.experienceYears ? `${staffDetail.experienceYears} yıl deneyim` : null]
-                    .filter(Boolean)
-                    .join(' · ')}
+                  {[staffDetail.title, staffDetail.experienceYears ? `${staffDetail.experienceYears} yıl deneyim` : null].filter(Boolean).join(' · ')}
                 </p>
               </div>
               <button className="icon-btn" onClick={() => setStaffDetail(null)} aria-label="Kapat">
@@ -304,7 +487,13 @@ export function BusinessPage() {
                     key={u + i}
                     className="media-tile"
                     onClick={() =>
-                      setViewer({ items: staffDetail.portfolioImages.map((x) => ({ url: mediaUrl(x)!, type: 'image' })), index: i })
+                      setViewer({
+                        items: staffDetail.portfolioImages.map((x) => ({
+                          url: mediaUrl(x)!,
+                          type: 'image',
+                        })),
+                        index: i,
+                      })
                     }
                   >
                     <img
@@ -350,4 +539,3 @@ export function BusinessPage() {
     </div>
   );
 }
-

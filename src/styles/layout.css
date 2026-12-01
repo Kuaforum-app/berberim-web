@@ -91,15 +91,21 @@
 }
 
 .brand-dot {
-  /* Logo iki modda da beyaz kutuda: lacivert kısımları koyu zeminde kaybolur. */
+  /* Logo kendi yuvarlak karesinde gelir: koyu sayfalarda koyu, açık (müşteri) sayfalarda açık sürüm. */
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid var(--border);
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
+}
+.brand-dot img {
+  width: 34px;
+  height: 34px;
+}
+.brand-img-light,
+:root[data-theme='light'] .brand-img-dark {
+  display: none;
+}
+:root[data-theme='light'] .brand-img-light {
+  display: block;
 }
 
 .brand-hadi {

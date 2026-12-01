@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 import { Button, EmptyState, PageSpinner, StatusBadge } from '../components/ui';
 import { ConfirmDialog } from '../components/ConfirmDialog';
@@ -28,8 +28,6 @@ const HERO: Record<AppointmentStatus, { icon: IconName; title: string; tone: str
 export function AppointmentPage() {
   useSeo({ title: 'Randevum · HadiBakıma', noindex: true });
   const { token = '' } = useParams();
-  const [params] = useSearchParams();
-  const isNew = params.get('yeni') === '1';
   const [appt, setAppt] = useState<PublicAppointment | null>(null);
   const [error, setError] = useState<string | null>(null);
   /** Yoklama sırasında oluşan geçici hata; sayfayı değiştirmez, yalnız şerit gösterir. */
@@ -214,12 +212,6 @@ export function AppointmentPage() {
           <Icon name="info" size={16} />
           <span>Bağlantı kurulamadı; gösterilen bilgiler son alınan kayıt. Yeniden deneniyor.</span>
           <button type="button" className="link-btn" onClick={() => load(true)}>Şimdi dene</button>
-        </div>
-      ) : null}
-
-      {isNew && appt.status === 'PENDING' ? (
-        <div className="notice notice-soft">
-          <Icon name="info" size={16} /> Randevunun durumunu bu sayfadan takip et: kendiliğinden güncellenir ve "Randevularım" bölümünde de saklanıyor. Bağlantıyı kaybetmemek için takvimine ekle ya da WhatsApp'tan kendine gönder.
         </div>
       ) : null}
 

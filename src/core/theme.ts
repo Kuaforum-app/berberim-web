@@ -9,6 +9,6 @@ export function applyThemeFor(pathname: string): void {
   const root = document.documentElement;
   if (light) root.dataset.theme = 'light';
   else delete root.dataset.theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f5f8fa' : '#0a1524');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f7ede6' : '#17110f');
   document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', light ? 'light' : 'dark');
 }

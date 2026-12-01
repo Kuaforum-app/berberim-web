@@ -216,7 +216,7 @@
 }
 
 .pick.selected {
-  box-shadow: 0 6px 18px rgba(18, 51, 92, 0.18);
+  box-shadow: 0 8px 22px rgba(111, 82, 69, 0.16);
   border-color: var(--green);
   background: var(--soft);
 }
@@ -240,6 +240,99 @@
   color: var(--on-brand);
   flex-shrink: 0;
   transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.check.round {
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+}
+
+/* Hizmetin uzmanlık fotoğrafı (işletme yüklediyse) */
+.pick-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--soft);
+}
+
+/* Numaralı adım çizgisi: 1 Hizmet — 2 Personel — 3 Tarih & saat — 4 Bilgiler */
+.stepper {
+  flex: 1;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stepper li {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.stepper li + li::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  right: calc(50% + 17px);
+  width: calc(100% - 34px);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.stepper li.done::before,
+.stepper li.current::before {
+  background: var(--brand);
+}
+
+.stepper-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--soft);
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.stepper li.done .stepper-dot,
+.stepper li.current .stepper-dot {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.stepper li.current .stepper-dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.stepper-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.stepper li.current .stepper-label {
+  color: var(--ink);
+}
+
+.sheet-title {
+  font-size: 22px;
+  padding: 6px 18px 0;
 }
 
 .check.on {
@@ -375,42 +468,78 @@
 /* ---------- Randevu durumu ---------- */
 
 .status-hero {
+  --tone: var(--brand);
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius-lg);
-  padding: 26px 22px;
+  padding: 34px 22px 28px;
   margin-bottom: 14px;
   text-align: center;
-  color: var(--on-gradient);
+  color: var(--ink);
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--gold-soft) 35%, transparent), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Simgenin çevresinde serpilmiş gül altın noktalar (yalnız CSS, görsel dosya yok) */
+.status-hero::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 220px;
+  height: 130px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle, var(--gold) 2.5px, transparent 3px) 18px 30px / 60px 46px,
+    radial-gradient(circle, var(--gold-soft) 2px, transparent 2.5px) 44px 10px / 74px 52px;
+  opacity: 0.7;
+  -webkit-mask: radial-gradient(closest-side, transparent 52%, #000 62%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 52%, #000 62%, transparent 100%);
+  pointer-events: none;
 }
 
 .status-hero h1 {
-  font-size: 24px;
-  margin: 8px 0 8px;
+  position: relative;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 18px 0 10px;
 }
 
 .status-hero p {
-  opacity: 0.88;
-  line-height: 1.5;
+  position: relative;
+  color: var(--ink-2);
+  line-height: 1.55;
 }
 
-.status-icon {
-  font-size: 36px;
+.status-hero .status-icon {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto;
+  border-radius: 50%;
+  align-items: center;
+  background: var(--tone);
+  color: #fff;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--tone) 40%, transparent);
 }
 
 .tone-pending {
-  background: linear-gradient(135deg, #b88420, #8a6213);
+  --tone: #b07a3c;
 }
 
 .tone-confirmed {
-  background: var(--hero-gradient);
+  --tone: #9c6b57;
 }
 
 .tone-rejected,
 .tone-canceled {
-  background: linear-gradient(135deg, #c24a4a, #8e2f2f);
+  --tone: #b0493f;
 }
 
 .tone-completed {
-  background: linear-gradient(135deg, #4b5550, #2b322f);
+  --tone: #6e5d56;
 }
 
 .detail {

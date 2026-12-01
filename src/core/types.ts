@@ -24,6 +24,8 @@ export interface Service {
   sortOrder: number;
   /** Kombo hizmetin içindeki hizmetler (ör. "Saç + Sakal" → [Saç, Sakal]); kombo değilse [] (eski sunucuda yok). */
   includesServiceIds?: number[];
+  /** Uzmanlık fotoğrafı (işletmenin bu hizmet için yüklediği görsel); yoksa null. Sunucu eklenene kadar gelmez. */
+  imageUrl?: string | null;
 }
 
 export interface Staff {

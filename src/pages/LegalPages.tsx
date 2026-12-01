@@ -138,6 +138,11 @@ export function PrivacyPage() {
           yüklediğiniz fotoğraf ve videolar, uygulamanın bildirim adresi (cihaz anahtarı), randevu ve müşteri kayıtları, abonelik bilgileri.
         </li>
         <li>
+          <strong>İşletme uygulamasında Google / Apple ile giriş:</strong> bu yolu seçerseniz yalnız hesabınızın adı soyadı, e-posta adresi ve sağlayıcının size verdiği hesap kimliği alınır;
+          Google veya Apple şifrenizi, rehberinizi ya da başka bir bilginizi görmeyiz. Ad soyad ve e-posta hesabınızı açmak için kullanılır (sözleşmenin kurulması,
+          m.5/2-c). Bu yolla açılan hesabın da e-posta/şifreyle açılan hesapla aynı hakları vardır; dilediğiniz zaman silebilirsiniz.
+        </li>
+        <li>
           <strong>Amaçlar ve hukuki sebep:</strong> hesabın açılması ve hizmetin sunulması, kimlik doğrulama, şifre sıfırlama, yeni randevu isteği bildirimleri,
           abonelik ve faturalama, destek — sözleşmenin ifası (m.5/2-c), hukuki yükümlülük (m.5/2-ç), meşru menfaat (m.5/2-f).
         </li>

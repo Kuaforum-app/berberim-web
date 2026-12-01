@@ -9,39 +9,45 @@
 
   /* Tema: "Canlı ve modern" (10 Kasım 2026). Bütün renkler buradan gelir;
      koyu mod aşağıdaki @media bloğunda aynı değişkenleri ezer. */
-  --ink: #0e1e33; /* ana metin */
-  --ink-2: #2e3e55; /* uzun metin (biyografi) */
-  --muted: #4e5d73; /* ikincil metin */
-  --brand: #12335c; /* ana renk (logodaki lacivert): buton, seçili, bağlantı */
-  --brand-dark: #0b2a4d; /* basılı hal, yumuşak zemin üstünde metin */
-  --brand-2: #e85d4c; /* ikinci renk: logodaki mercan ("Hadi") */
-  --on-brand: #ffffff; /* ana rengin üstündeki metin */
-  --on-gradient: #ffffff; /* geçişli ve renkli zeminlerin üstündeki metin: iki modda da beyaz */
-  --cream: #f5f8fa; /* sayfa zemini (adı tarihsel) */
-  --surface: #ffffff; /* kart, giriş alanı, buton zemini */
-  --border: #dce5ee;
-  --soft: #e3f5f1; /* yumuşak turkuaz zemin */
-  --accent: #ffd9cf; /* geçiş zemini üstünde vurgu */
-  --danger: #9f1d35;
-  --danger-soft: #fbe9ec;
-  --danger-border: #ecc3cc;
-  --warning: #8a6114;
-  --warning-ink: #6e4f12;
-  --warning-soft: #f7eedb;
-  --warning-border: #ead9b2;
-  --neutral-soft: #ebf0f5;
-  --overlay: rgba(6, 18, 34, 0.5);
-  --nav-bg: rgba(245, 248, 250, 0.88);
-  --hero-gradient: linear-gradient(140deg, #0b2a4d 0%, #16506e 55%, #2a8c8c 120%);
-  /* logosuz işletmenin baş harf dairesi: lacivert → mercan, iki modda aynı (üstünde --on-gradient) */
-  --avatar-gradient: linear-gradient(135deg, #12335c 0%, #e85d4c 130%);
-  --shadow: 0 1px 2px rgba(20, 18, 31, 0.04), 0 6px 20px rgba(11, 42, 77, 0.07);
-  --shadow-hover: 0 10px 30px rgba(11, 42, 77, 0.14);
-  --radius: 16px;
-  --radius-lg: 20px;
-  --radius-btn: 16px;
+  /* Tema: "Nude premium" (1 Aralık 2026, kullanıcının seçtiği mockup): krem zemin, espresso düğme,
+     gül altın vurgu, tırnaklı başlık. Bütün renkler buradan gelir; koyu tema aşağıda aynı adları ezer. */
+  --ink: #2b201c; /* ana metin (espresso) */
+  --ink-2: #4a3b35; /* uzun metin */
+  --muted: #6e5d56; /* ikincil metin (krem üstünde 5,4:1) */
+  --brand: #3b2a24; /* ana renk: espresso düğme, seçili, bağlantı */
+  --brand-dark: #241915; /* basılı hal */
+  --brand-2: #9a5a44; /* gül altının okunur tonu: "Hadi", vurgu metni (4,5:1 üstü) */
+  --gold: #c58b6e; /* gül altın süs: çizgi, ikon, rozet (metin için değil) */
+  --gold-soft: #ecbc9f;
+  --on-brand: #fbf3ee; /* ana rengin üstündeki metin */
+  --on-gradient: #fbf3ee;
+  --cream: #f7ede6; /* sayfa zemini */
+  --surface: #fffbf8; /* kart, giriş alanı */
+  --border: #ead9cf;
+  --soft: #f1e1d6; /* yumuşak nude zemin (seçili satır, çip) */
+  --accent: #ecbc9f; /* koyu zemin üstünde vurgu */
+  --success: #5b6b3a;
+  --success-soft: #e4e9d3; /* adaçayı rozet (Onaylandı / Açık) */
+  --danger: #9f2f2f;
+  --danger-soft: #f8e4e0;
+  --danger-border: #ebc4bc;
+  --warning: #8a5a14;
+  --warning-ink: #6e4612;
+  --warning-soft: #f6ead6;
+  --warning-border: #e8d2ac;
+  --neutral-soft: #f2e7e0;
+  --overlay: rgba(43, 32, 28, 0.45);
+  --nav-bg: rgba(247, 237, 230, 0.88);
+  --hero-gradient: linear-gradient(140deg, #241915 0%, #4a3029 55%, #9c6b57 120%);
+  /* logosuz işletmenin baş harf dairesi: espresso → gül altın */
+  --avatar-gradient: linear-gradient(135deg, #3b2a24 0%, #c58b6e 130%);
+  --shadow: 0 1px 2px rgba(59, 42, 36, 0.05), 0 10px 30px rgba(120, 80, 60, 0.1);
+  --shadow-hover: 0 14px 36px rgba(120, 80, 60, 0.18);
+  --radius: 20px;
+  --radius-lg: 26px;
+  --radius-btn: 999px;
   --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
   /* Eski adlar: mevcut kod kırılmasın diye yeni değerlere bağlı. Yeni kodda kullanmayın. */
   --green: var(--brand);
@@ -57,31 +63,35 @@
 }
 
 :root:not([data-theme='light']) {
-  --ink: #eef3f9;
-  --ink-2: #d3dde9;
-  --muted: #9eb1c7;
-  --brand: #6fd6c2;
-  --brand-dark: #a8ebdd;
-  --brand-2: #ff8474;
-  --on-brand: #08213d;
-  --cream: #0a1524;
-  --surface: #13223a;
-  --border: #24364f;
-  --soft: #123b45;
-  --accent: #ffd3c8;
-  --danger: #ff8a9b;
-  --danger-soft: #3a1c26;
-  --danger-border: #5a2a36;
+  --ink: #f6ece6;
+  --ink-2: #e3d4cb;
+  --muted: #bfa99e;
+  --brand: #ecbc9f; /* koyuda gül altın düğme */
+  --brand-dark: #f6d3bd;
+  --brand-2: #f0b394;
+  --gold: #c58b6e;
+  --gold-soft: #ecbc9f;
+  --on-brand: #2a1e1a;
+  --cream: #17110f;
+  --surface: #221a17;
+  --border: #3a2d28;
+  --soft: #2e231f;
+  --accent: #ecbc9f;
+  --success: #c3d19a;
+  --success-soft: #2c3020;
+  --danger: #ff9a8a;
+  --danger-soft: #3a1d19;
+  --danger-border: #5a2c26;
   --warning: #e8c170;
   --warning-ink: #f0d49a;
   --warning-soft: #3a2f17;
   --warning-border: #5a4820;
-  --neutral-soft: #1b2b42;
+  --neutral-soft: #2a201c;
   --overlay: rgba(0, 0, 0, 0.6);
-  --nav-bg: rgba(10, 21, 36, 0.85);
-  --hero-gradient: linear-gradient(140deg, #08213d 0%, #123f5a 55%, #1f6f70 120%);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.35);
-  --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --nav-bg: rgba(23, 17, 15, 0.85);
+  --hero-gradient: linear-gradient(140deg, #120d0b 0%, #2e1f1a 55%, #6e4a3c 120%);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -108,8 +118,8 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 p {

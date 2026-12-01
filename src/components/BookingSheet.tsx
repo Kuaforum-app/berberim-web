@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { ApiError, errorMessage, mediaUrl } from '../core/api';
+import { ApiError, errorMessage, fallbackToOriginal, mediaUrl, thumbUrl } from '../core/api';
 import { comboConflict, isPackage } from '../core/combo';
 import { rememberContact, rememberToken, savedContact } from '../core/storage';
 import {
@@ -24,6 +24,8 @@ import { Icon } from './Icon';
 
 type Step = 'services' | 'staff' | 'time' | 'contact';
 const STEPS: Step[] = ['services', 'staff', 'time', 'contact'];
+/** Adım çizgisindeki kısa adlar */
+const STEP_SHORT: Record<Step, string> = { services: 'Hizmet', staff: 'Personel', time: 'Saat', contact: 'Bilgiler' };
 const STEP_TITLES: Record<Step, string> = {
   services: 'Hizmet seç',
   staff: 'Personel seç',
@@ -218,19 +220,19 @@ export function BookingSheet({
           <button className="icon-btn" onClick={() => go(-1)} aria-label="Geri">
             <Icon name="arrowLeft" />
           </button>
-          <div style={{ flex: 1 }}>
-            <div className="muted" style={{ fontSize: 12, fontWeight: 700 }}>
-              ADIM {stepIndex + 1} / {STEPS.length}
-            </div>
-            <h2 style={{ fontSize: 20 }}>{STEP_TITLES[step]}</h2>
-          </div>
+          <ol className="stepper" aria-label={`Adım ${stepIndex + 1} / ${STEPS.length}`}>
+            {STEPS.map((x, i) => (
+              <li key={x} className={i < stepIndex ? 'done' : i === stepIndex ? 'current' : undefined} aria-current={i === stepIndex ? 'step' : undefined}>
+                <span className="stepper-dot">{i < stepIndex ? <Icon name="check" size={13} strokeWidth={3} /> : i + 1}</span>
+                <span className="stepper-label">{STEP_SHORT[x]}</span>
+              </li>
+            ))}
+          </ol>
           <button className="icon-btn" onClick={close} aria-label="Kapat">
             <Icon name="x" />
           </button>
         </div>
-        <div className="progress">
-          <div style={{ width: `${((stepIndex + 1) / STEPS.length) * 100}%` }} />
-        </div>
+        <h2 className="sheet-title">{STEP_TITLES[step]}</h2>
 
         <div className="sheet-body">
           <div key={step} className={`step-pane ${dir > 0 ? 'from-right' : 'from-left'}`}>
@@ -253,7 +255,9 @@ export function BookingSheet({
                     disabled={blocked}
                     onClick={() => toggleService(s.id)}
                   >
-                    <span className={`check ${on ? 'on' : ''}`}>{on ? <Icon name="check" size={14} strokeWidth={3} /> : null}</span>
+                    {s.imageUrl ? (
+                      <img className="pick-photo" src={thumbUrl(s.imageUrl, 240) ?? mediaUrl(s.imageUrl)} onError={fallbackToOriginal(s.imageUrl)} alt="" loading="lazy" decoding="async" width={64} height={64} />
+                    ) : null}
                     <span style={{ flex: 1, textAlign: 'left' }}>
                       <strong>{s.name}</strong>
                       {blocked ? (
@@ -265,6 +269,7 @@ export function BookingSheet({
                       ) : null}
                     </span>
                     <span className="amount">{formatPrice(s.price)}</span>
+                    <span className={`check round ${on ? 'on' : ''}`}>{on ? <Icon name="check" size={14} strokeWidth={3} /> : null}</span>
                   </button>
                   </Fragment>
                 );
