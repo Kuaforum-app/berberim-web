@@ -3967,3 +3967,21 @@ a.lp-type:focus-visible {
     flex-basis: auto;
   }
 }
+
+/* Tür kutuları tıklanmaz: liste görünümü sıfırla, üstüne gelince hareket yok */
+.lp-kinds {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.lp-kind,
+.lp-kind:hover {
+  transform: none;
+  cursor: default;
+}
+
+.lp-kind:hover {
+  background: rgba(24, 16, 13, 0.55);
+  border-color: rgba(236, 188, 159, 0.38);
+}

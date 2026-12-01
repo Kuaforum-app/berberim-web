@@ -86,7 +86,7 @@ export function Header() {
           <Link to="/#yonetim" className="nav-link">
             Özellikler
           </Link>
-          <Link to="/ara" className="nav-link">
+          <Link to="/#randevu-al" className="nav-link">
             Randevu al
           </Link>
           <Link to="/hakkimizda" className={`nav-link${location.pathname === '/hakkimizda' ? ' active' : ''}`}>
@@ -118,7 +118,7 @@ export function Header() {
             Özellikler
           </Link>
           <Link
-            to="/ara"
+            to="/#randevu-al"
             className={`nav-link${location.pathname === '/ara' ? ' active' : ''}`}
             onClick={closeMenu}
           >

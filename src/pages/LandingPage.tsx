@@ -26,6 +26,11 @@ function hideBrokenHero(e: SyntheticEvent<HTMLImageElement>) {
 function hideBrokenVideo(e: SyntheticEvent<HTMLSourceElement>) {
   e.currentTarget.parentElement?.remove();
 }
+function hideBroken(e: SyntheticEvent<HTMLImageElement>) {
+  const target = e.currentTarget;
+  target.parentElement?.classList.add('lp-photo-empty');
+  target.remove();
+}
 
 export function LandingPage() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -113,15 +118,15 @@ export function LandingPage() {
           <p className="lp-hero-lead">Müşterin uygulama indirmeden, 30 saniyede randevu alır.</p>
           <div className="lp-hero-who">
             <p className="lp-hero-who-label" id="lp-hero-who">Şu işletmelerden birini yönetiyorsan:</p>
-            {/* Simgeli kutular: dokununca o türdeki gerçek işletme sayfaları (/ara) açılır */}
-            <nav className="lp-kinds" aria-labelledby="lp-hero-who">
+            {/* Simgeli kutular: yalnız gösterim, tıklanmaz (işletme sahibine sesleniyor, müşteriyi randevuya götürmez) */}
+            <ul className="lp-kinds" aria-labelledby="lp-hero-who">
               {HERO_KINDS.map((k) => (
-                <Link key={k.label} className="lp-kind" to={k.to}>
+                <li key={k.label} className="lp-kind">
                   <KindIcon name={k.icon} />
                   <span>{k.label}</span>
-                </Link>
+                </li>
               ))}
-            </nav>
+            </ul>
           </div>
           <div className="lp-actions">
             <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">{CTA_TEXT}</a>
@@ -372,6 +377,42 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* ===== RANDEVU AL (müşteri) ===== */}
+      <section id="randevu-al" className="lp-types lp-randevu">
+        <div className="lp-randevu-deco" aria-hidden="true">
+          <span className="lp-spark s1">✦</span>
+          <span className="lp-spark s2">✦</span>
+          <span className="lp-spark s3">✦</span>
+          <span className="lp-spark s4">✦</span>
+        </div>
+        <div className="lp-in">
+          <div data-reveal>
+            <h2 className="lp-h2">Randevu al</h2>
+            <p className="lp-lead">Anlaşmalı olduğumuz işletmelerden şimdi randevunu alabilirsin. Ne için randevu istediğini seç.</p>
+          </div>
+          <div className="lp-type-grid" data-reveal>
+            <Link className="lp-type" to="/ara?tur=kuafor" aria-label="Kuaför: randevu al">
+              <img src="/media/tur-kuafor.jpg" alt="" loading="lazy" onError={hideBroken} />
+              <div className="lp-type-shade" />
+              <h3>Kuaför</h3>
+              <span className="lp-type-go">Randevu al →</span>
+            </Link>
+            <Link className="lp-type" to="/ara?tur=guzellik" aria-label="Güzellik salonu: randevu al">
+              <img src="/media/tur-guzellik.jpg" alt="" loading="lazy" onError={hideBroken} />
+              <div className="lp-type-shade" />
+              <h3>Güzellik salonu</h3>
+              <span className="lp-type-go">Randevu al →</span>
+            </Link>
+            <Link className="lp-type" to="/ara?tur=masaj" aria-label="Masaj ve spa: randevu al">
+              <img src="/media/tur-spa.jpg" alt="" loading="lazy" onError={hideBroken} />
+              <div className="lp-type-shade" />
+              <h3>Masaj ve spa</h3>
+              <span className="lp-type-go">Randevu al →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ===== ILETISIM ===== */}
       <section id="iletisim" className="lp-light lp-contact">
         <div className="lp-in">
@@ -454,14 +495,14 @@ function QrMock() {
   );
 }
 
-/** Girişteki tür kutuları. Sistemde 3 tür var (kuaför, güzellik, masaj/spa); alt türler en yakınına gider. */
-const HERO_KINDS: { label: string; icon: KindIconName; to: string }[] = [
-  { label: 'Kuaför', icon: 'scissors', to: '/ara?tur=kuafor' },
-  { label: 'Berber', icon: 'razor', to: '/ara?tur=kuafor&cinsiyet=erkek' },
-  { label: 'Güzellik', icon: 'lotus', to: '/ara?tur=guzellik' },
-  { label: 'Tırnak', icon: 'polish', to: '/ara?tur=guzellik' },
-  { label: 'Cilt bakımı', icon: 'face', to: '/ara?tur=guzellik' },
-  { label: 'Masaj ve spa', icon: 'stones', to: '/ara?tur=masaj' },
+/** Girişteki tür kutuları (yalnız gösterim). */
+const HERO_KINDS: { label: string; icon: KindIconName }[] = [
+  { label: 'Kuaför', icon: 'scissors' },
+  { label: 'Berber', icon: 'razor' },
+  { label: 'Güzellik', icon: 'lotus' },
+  { label: 'Tırnak', icon: 'polish' },
+  { label: 'Cilt bakımı', icon: 'face' },
+  { label: 'Masaj ve spa', icon: 'stones' },
 ];
 
 type KindIconName = 'scissors' | 'razor' | 'lotus' | 'polish' | 'face' | 'stones';
