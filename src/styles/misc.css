@@ -367,3 +367,291 @@ html.motion-on [data-reveal] {
   font-size: 13px;
   color: var(--brand);
 }
+
+/* ===== /ara 1. adım: vitrin (2 Ara 2026, seçenek A) ===== */
+.ara {
+  padding-bottom: 56px;
+}
+
+.ara-in {
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.ara-hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  border-radius: 0 0 36px 36px;
+  overflow: hidden;
+  color: #fff;
+  background: url('/media/hero.jpg') 62% center / cover, var(--hero-gradient);
+}
+
+.ara-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(30, 20, 16, 0.84), rgba(30, 20, 16, 0.4) 62%, rgba(30, 20, 16, 0.12));
+}
+
+.ara-hero .ara-in {
+  position: relative;
+  width: 100%;
+  padding-top: 48px;
+  padding-bottom: 88px;
+}
+
+.ara-title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5.4vw, 56px);
+  line-height: 1.08;
+  margin: 0 0 14px;
+  max-width: 13em;
+}
+
+.ara-sub {
+  font-size: clamp(16px, 1.8vw, 18px);
+  margin: 0 0 24px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ara-search {
+  display: flex;
+  max-width: 520px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.ara-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  outline: none;
+}
+
+.ara-search:focus-within {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+
+.ara-search button {
+  min-height: 46px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ara-search button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ara-kinds {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: -46px;
+}
+
+.ara-kind {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: 18px 8px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ara-kind:hover,
+.ara-kind:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.ara-kind-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--gold);
+}
+
+.ara-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 30px);
+  margin: 44px 0 16px;
+}
+
+.ara-biz {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.ara-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ara-card:hover,
+.ara-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.ara-card-img {
+  position: relative;
+  height: 150px;
+  background-size: cover;
+  background-position: center;
+}
+
+.ara-card-logo {
+  position: absolute;
+  left: 14px;
+  bottom: -22px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--gold-soft);
+  background: var(--surface);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.ara-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 30px 16px 16px;
+}
+
+.ara-card-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ara-card-addr {
+  font-size: 13px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ara-card-tag {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ara-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 44px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, var(--soft), var(--cream));
+}
+
+.ara-band h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin: 0;
+}
+
+.ara-band p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.ara-band-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 599px) {
+  .ara-hero {
+    min-height: 380px;
+    border-radius: 0 0 28px 28px;
+  }
+
+  .ara-kinds {
+    gap: 10px;
+  }
+
+  .ara-kind {
+    min-height: 84px;
+    font-size: 13px;
+    padding: 14px 6px;
+  }
+
+  .ara-band {
+    padding: 22px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ara-kind,
+  .ara-card {
+    transition: none;
+  }
+
+  .ara-kind:hover,
+  .ara-card:hover {
+    transform: none;
+  }
+}
