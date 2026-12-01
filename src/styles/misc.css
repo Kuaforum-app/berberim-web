@@ -925,3 +925,84 @@ html.motion-on [data-reveal] {
     justify-content: center;
   }
 }
+
+/* /ara: adım çubuğu ve cinsiyet çipleri (cinsiyet ayrı sayfa değil) */
+.ara-steps {
+  display: flex;
+  gap: 6px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+}
+
+.ara-steps li {
+  counter-increment: st;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ara-steps li::before {
+  content: counter(st);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+.ara-steps li + li::after {
+  order: -1;
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.ara-steps li.done::before {
+  content: '✓';
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+  color: var(--ink);
+}
+
+.ara-steps li.now {
+  color: #fff;
+}
+
+.ara-steps li.now::before {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+
+.ara-chips {
+  display: flex;
+  gap: 8px;
+  margin: -4px 0 14px;
+}
+
+.ara-chip {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ara-chip.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}

@@ -56,7 +56,13 @@ export function HomePage() {
     window.scrollTo(0, 0);
   }
   const filtered = useMemo(
-    () => (cat && gender ? businesses.filter((b) => matchesFilter(b, cat.value, gender.value)) : []),
+    // Cinsiyet ayrı adım değil: tür seçilince hepsi gelir, listedeki çiplerle daraltılır (?cinsiyet=)
+    () =>
+      cat
+        ? businesses.filter((b) =>
+            gender && gender.value !== 'BELIRTMIYOR' ? matchesFilter(b, cat.value, gender.value) : b.category === cat.value,
+          )
+        : [],
     [businesses, cat, gender],
   );
 
@@ -129,34 +135,26 @@ export function HomePage() {
     );
   }
 
-  const gLabel = gender ? (gender.value === 'BELIRTMIYOR' ? 'Kadın ve erkek' : gender.label) : null;
   return (
     <div className="ara" ref={pageRef}>
       <section className="ara-hero ara-hero-sm" style={{ backgroundImage: `url(${cat.image})` }}>
         <div className="ara-in">
-          <button type="button" className="ara-crumb" onClick={() => (gender ? choose(cat.slug, null) : choose(null, null))}>
-            ← {gender ? 'Cinsiyeti değiştir' : 'Tür seçimine dön'}
+          <button type="button" className="ara-crumb" onClick={() => choose(null, null)}>
+            ← Tür seçimine dön
           </button>
-          <h1 className="ara-title">{gLabel ? `${cat.label} · ${gLabel}` : cat.label}</h1>
-          <p className="ara-sub">{gender ? 'Sana uygun işletmeler; birine dokun, boş saatini seç.' : 'Sana hizmet veren işletmeleri gösterelim.'}</p>
+          <h1 className="ara-title">{cat.label}</h1>
+          <p className="ara-sub">Bir işletme seç; hizmetini ve boş saatini orada seçersin.</p>
+          {/* Akış: Tür → İşletme → Hizmet → Saat (son ikisi işletme sayfasındaki randevu penceresinde) */}
+          <ol className="ara-steps" aria-label="Randevu adımları">
+            <li className="done">Tür</li>
+            <li className="now" aria-current="step">İşletme</li>
+            <li>Hizmet</li>
+            <li>Saat</li>
+          </ol>
         </div>
       </section>
 
       <div className="ara-in">
-        {!gender ? (
-          <section aria-labelledby="step-title">
-            <h2 id="step-title" className="sr-only">Cinsiyetin?</h2>
-            <div className="ara-kinds" role="group" aria-labelledby="step-title">
-              {GENDERS.map((g) => (
-                <button key={g.value} type="button" className="ara-kind" onClick={() => choose(cat.slug, g.slug)}>
-                  <GenderIcon g={g.value} />
-                  {g.value === 'BELIRTMIYOR' ? 'Belirtmeyeyim' : g.label}
-                </button>
-              ))}
-            </div>
-            <p className="small muted ara-note">“Belirtmeyeyim” dersen hem kadına hem erkeğe hizmet veren işletmeler görünür.</p>
-          </section>
-        ) : (
           <section aria-labelledby="step-title">
             <div className="ara-list-head">
               <h2 id="step-title" className="ara-h2">{filtered.length > 0 ? `${filtered.length} işletme` : 'İşletmeler'}</h2>
@@ -166,6 +164,20 @@ export function HomePage() {
                 </button>
               ) : null}
             </div>
+            <div className="ara-chips" role="group" aria-label="Kime hizmet versin">
+              {[
+                { slug: null, label: 'Hepsi' },
+                { slug: 'kadin', label: 'Kadın' },
+                { slug: 'erkek', label: 'Erkek' },
+              ].map((c) => {
+                const on = (gender?.slug ?? null) === c.slug || (c.slug === null && gender?.value === 'BELIRTMIYOR');
+                return (
+                  <button key={c.label} type="button" className={`ara-chip${on ? ' on' : ''}`} aria-pressed={on} onClick={() => choose(cat.slug, c.slug)}>
+                    {c.label}
+                  </button>
+                );
+              })}
+            </div>
             {locState === 'denied' ? (
               <p className="small muted" role="status">Konumuna erişilemedi. Tarayıcı ayarlarından konum iznini açıp tekrar deneyebilirsin.</p>
             ) : null}
@@ -174,7 +186,7 @@ export function HomePage() {
               <div className="ara-band">
                 <div>
                   <h2>Bu seçimde henüz anlaşmalı işletme yok</h2>
-                  <p>Başka bir türe ya da cinsiyet seçimine bakabilirsin.</p>
+                  <p>Başka bir türe bakabilir ya da “Hepsi”ni seçebilirsin.</p>
                 </div>
                 <button type="button" className="ara-band-btn" onClick={() => choose(null, null)}>Başka bir tür seç</button>
               </div>
@@ -200,7 +212,6 @@ export function HomePage() {
               </div>
             ) : null}
           </section>
-        )}
       </div>
     </div>
   );
@@ -229,21 +240,6 @@ function BizCard({ b, km, selected, children }: { b: BusinessBrief; km?: number 
       </Link>
       {children}
     </div>
-  );
-}
-
-/** Cinsiyet simgeleri (ince çizgi, 24x24). */
-function GenderIcon({ g }: { g: string }) {
-  const d =
-    g === 'KADIN'
-      ? 'M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 14v7M9 18h6'
-      : g === 'ERKEK'
-        ? 'M10 20a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM14.5 9.5 20 4M15 4h5v5'
-        : 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5';
-  return (
-    <svg className="ara-kind-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={d} />
-    </svg>
   );
 }
 
