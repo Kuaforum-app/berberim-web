@@ -123,7 +123,7 @@ export function LandingPage() {
               ))}
             </nav>
             <p className="lp-hero-fit">
-              <strong>HadiBakıma tam sana göre.</strong> <span>Kurulum 2 dakika.</span>
+              <strong>HadiBakıma tam sana göre</strong>
             </p>
           </div>
           <div className="lp-actions">
