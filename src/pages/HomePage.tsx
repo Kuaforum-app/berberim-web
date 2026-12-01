@@ -1,8 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
-import { Button } from '../components/ui';
 import { mediaUrl } from '../core/api';
 import { CATEGORIES, GENDERS, kindLabel, matchesFilter } from '../core/businessKind';
 import { startPageMotion } from '../core/motion';
@@ -171,26 +170,9 @@ export function HomePage() {
             <section aria-labelledby="ara-featured" data-reveal>
               <h2 className="ara-h2" id="ara-featured">Öne çıkan işletmeler</h2>
               <div className="ara-biz">
-                {featured.map((b) => {
-                  const kind = kindLabel(b.category, b.audience);
-                  const fallback = CATEGORIES.find((c) => c.value === b.category)?.image ?? '/media/hero.jpg';
-                  return (
-                    <Link key={b.slug} to={`/b/${b.slug}`} className="ara-card">
-                      <span className="ara-card-img" style={{ backgroundImage: `url(${b.coverImageUrl ? mediaUrl(b.coverImageUrl) : fallback})` }}>
-                        {b.avatarUrl ? (
-                          <img src={mediaUrl(b.avatarUrl)} alt="" className="ara-card-logo" />
-                        ) : (
-                          <span className="ara-card-logo" aria-hidden="true">{b.name.charAt(0).toLocaleUpperCase('tr-TR')}</span>
-                        )}
-                      </span>
-                      <span className="ara-card-body">
-                        <span className="ara-card-name">{b.name}</span>
-                        {b.address ? <span className="ara-card-addr">{tidyAddress(b.address)}</span> : null}
-                        {kind ? <span className="ara-card-tag">{kind}</span> : null}
-                      </span>
-                    </Link>
-                  );
-                })}
+                {featured.map((b) => (
+                  <BizCard key={b.slug} b={b} />
+                ))}
               </div>
             </section>
           ) : null}
@@ -207,118 +189,121 @@ export function HomePage() {
     );
   }
 
+  const gLabel = gender ? (gender.value === 'BELIRTMIYOR' ? 'Kadın ve erkek' : gender.label) : null;
   return (
-    <div className="container narrow page" ref={pageRef}>
-      <div className="hero">
-        <div className="hero-eyebrow">Online randevu</div>
-        <h1 className="hero-title">Anlaşmalı işletmelerden randevu al.</h1>
-        <p className="hero-sub">İki soruda sana uygun işletmeleri bulalım; hesap açmadan randevunu iste.</p>
-      </div>
-
-      {hasRequests ? (
-        <Link to="/randevularim" className="btn btn-secondary btn-block" style={{ marginBottom: 16 }}>
-          Randevularımı gör
-        </Link>
-      ) : null}
-
-      {!gender ? (
-        <section className="stack" aria-labelledby="step-title">
-          <button type="button" className="step-back" onClick={() => choose(null, null)}>← {cat.label}</button>
-          <h2 id="step-title" className="step-title">Cinsiyetin?</h2>
-          <p className="muted" style={{ margin: 0 }}>Sana hizmet veren işletmeleri gösterelim.</p>
-          <div className="stack">
-            {GENDERS.map((g) => (
-              <button key={g.value} type="button" className="gender-btn" onClick={() => choose(cat.slug, g.slug)}>
-                {g.label}
-              </button>
-            ))}
-          </div>
-          <p className="small muted" style={{ margin: 0 }}>
-            “Belirtmek istemiyorum” dersen hem kadına hem erkeğe hizmet veren işletmeler görünür.
-          </p>
-        </section>
-      ) : (
-        <section className="stack" aria-labelledby="step-title">
-          <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <h2 id="step-title" className="step-title" style={{ margin: 0 }}>
-              {cat.label} · {gender.value === 'BELIRTMIYOR' ? 'Kadın ve erkek' : gender.label}
-            </h2>
-            <button type="button" className="step-back" onClick={() => choose(cat.slug, null)}>Değiştir</button>
-          </div>
-
-          {shown.length > 0 ? (
-            <>
-              <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-                <span className="small muted">{filtered.length} işletme</span>
-                {hasCoords ? (
-                  <button type="button" className="btn btn-secondary" onClick={findNearby} disabled={locState === 'loading'}>
-                    {locState === 'loading' ? 'Konum alınıyor…' : me ? 'Yakınlığa göre sıralandı' : 'Yakınımdakiler'}
-                  </button>
-                ) : null}
-              </div>
-              {locState === 'denied' ? (
-                <p className="small muted" role="status">Konumuna erişilemedi. Tarayıcı ayarlarından konum iznini açıp tekrar deneyebilirsin.</p>
-              ) : null}
-            </>
-          ) : null}
-
-          {hasCoords ? (
-            <div ref={mapRef} className="biz-map-wrap">
-              <Suspense fallback={<div className="biz-map biz-map-loading" aria-hidden="true" />}>
-                <BusinessMap points={points} me={me} selected={selected} onSelect={selectFromMap} />
-              </Suspense>
-            </div>
-          ) : null}
-
-          {shown.length === 0 ? (
-            <div className="card stack" style={{ textAlign: 'center' }}>
-              <p className="muted" style={{ margin: 0 }}>Bu seçimde henüz anlaşmalı işletme yok.</p>
-              <button type="button" className="btn btn-secondary" onClick={() => choose(null, null)}>
-                Başka bir tür seç
-              </button>
-            </div>
-          ) : null}
-
-          {shown.map(({ b, km }) => {
-            const onMap = b.latitude != null && b.longitude != null;
-            return (
-              <div key={b.slug} id={`biz-${b.slug}`} className={`card biz-row${selected === b.slug ? ' is-selected' : ''}`}>
-                <Link to={`/b/${b.slug}`} className="row biz-row-link">
-                  {b.avatarUrl ? (
-                    <img src={mediaUrl(b.avatarUrl)} alt="" className="biz-row-avatar" />
-                  ) : (
-                    <span className="biz-row-avatar biz-row-initial" aria-hidden="true">{b.name.charAt(0).toLocaleUpperCase('tr-TR')}</span>
-                  )}
-                  <span style={{ flex: 1, minWidth: 0 }}>
-                    <span className="biz-row-name">{b.name}</span>
-                    {kindLabel(b.category, b.audience) ? <span className="small biz-row-line">{kindLabel(b.category, b.audience)}</span> : null}
-                    {b.address ? <span className="small muted biz-row-line">{tidyAddress(b.address)}</span> : null}
-                  </span>
-                  {km != null ? <span className="small muted" style={{ flexShrink: 0 }}>{formatKm(km)}</span> : null}
-                </Link>
-                {onMap ? (
-                  <button type="button" className="link-btn biz-row-map" onClick={() => showOnMap(b.slug)}>
-                    Haritada göster
-                  </button>
-                ) : null}
-              </div>
-            );
-          })}
-        </section>
-      )}
-
-      <form className="card stack" onSubmit={go} style={{ marginTop: 24 }}>
-        <label htmlFor="slug" style={{ fontWeight: 700 }}>
-          Kısa adı ya da linki biliyor musun?
-        </label>
-        <div className="row">
-          <input id="slug" className="input" style={{ flex: 1 }} placeholder="örn. guzellik-merkezi" value={slug} onChange={(e) => setSlug(e.target.value)} />
-          <Button type="submit" disabled={!slug.trim()}>
-            Aç
-          </Button>
+    <div className="ara" ref={pageRef}>
+      <section className="ara-hero ara-hero-sm" style={{ backgroundImage: `url(${cat.image})` }}>
+        <div className="ara-in">
+          <button type="button" className="ara-crumb" onClick={() => (gender ? choose(cat.slug, null) : choose(null, null))}>
+            ← {gender ? 'Cinsiyeti değiştir' : 'Tür seçimine dön'}
+          </button>
+          <h1 className="ara-title">{gLabel ? `${cat.label} · ${gLabel}` : cat.label}</h1>
+          <p className="ara-sub">{gender ? 'Sana uygun işletmeler; birine dokun, boş saatini seç.' : 'Sana hizmet veren işletmeleri gösterelim.'}</p>
         </div>
-      </form>
+      </section>
+
+      <div className="ara-in">
+        {!gender ? (
+          <section aria-labelledby="step-title">
+            <h2 id="step-title" className="sr-only">Cinsiyetin?</h2>
+            <div className="ara-kinds" role="group" aria-labelledby="step-title">
+              {GENDERS.map((g) => (
+                <button key={g.value} type="button" className="ara-kind" onClick={() => choose(cat.slug, g.slug)}>
+                  <GenderIcon g={g.value} />
+                  {g.value === 'BELIRTMIYOR' ? 'Belirtmeyeyim' : g.label}
+                </button>
+              ))}
+            </div>
+            <p className="small muted ara-note">“Belirtmeyeyim” dersen hem kadına hem erkeğe hizmet veren işletmeler görünür.</p>
+          </section>
+        ) : (
+          <section aria-labelledby="step-title">
+            <div className="ara-list-head">
+              <h2 id="step-title" className="ara-h2">{filtered.length > 0 ? `${filtered.length} işletme` : 'İşletmeler'}</h2>
+              {shown.length > 0 && hasCoords ? (
+                <button type="button" className="btn btn-secondary" onClick={findNearby} disabled={locState === 'loading'}>
+                  {locState === 'loading' ? 'Konum alınıyor…' : me ? 'Yakınlığa göre sıralandı' : 'Yakınımdakiler'}
+                </button>
+              ) : null}
+            </div>
+            {locState === 'denied' ? (
+              <p className="small muted" role="status">Konumuna erişilemedi. Tarayıcı ayarlarından konum iznini açıp tekrar deneyebilirsin.</p>
+            ) : null}
+
+            {shown.length === 0 ? (
+              <div className="ara-band">
+                <div>
+                  <h2>Bu seçimde henüz anlaşmalı işletme yok</h2>
+                  <p>Başka bir türe ya da cinsiyet seçimine bakabilirsin.</p>
+                </div>
+                <button type="button" className="ara-band-btn" onClick={() => choose(null, null)}>Başka bir tür seç</button>
+              </div>
+            ) : (
+              <div className="ara-biz">
+                {shown.map(({ b, km }) => (
+                  <BizCard key={b.slug} b={b} km={km} selected={selected === b.slug}>
+                    {b.latitude != null && b.longitude != null ? (
+                      <button type="button" className="link-btn ara-card-map" onClick={() => showOnMap(b.slug)}>
+                        Haritada göster
+                      </button>
+                    ) : null}
+                  </BizCard>
+                ))}
+              </div>
+            )}
+
+            {hasCoords ? (
+              <div ref={mapRef} className="biz-map-wrap ara-map">
+                <Suspense fallback={<div className="biz-map biz-map-loading" aria-hidden="true" />}>
+                  <BusinessMap points={points} me={me} selected={selected} onSelect={selectFromMap} />
+                </Suspense>
+              </div>
+            ) : null}
+          </section>
+        )}
+      </div>
     </div>
+  );
+}
+
+/** Fotoğraflı işletme kartı (vitrin ve liste ortak). */
+function BizCard({ b, km, selected, children }: { b: BusinessBrief; km?: number | null; selected?: boolean; children?: ReactNode }) {
+  const kind = kindLabel(b.category, b.audience);
+  const fallback = CATEGORIES.find((c) => c.value === b.category)?.image ?? '/media/hero.jpg';
+  return (
+    <div id={`biz-${b.slug}`} className={`ara-card${selected ? ' is-selected' : ''}`}>
+      <Link to={`/b/${b.slug}`} className="ara-card-link">
+        <span className="ara-card-img" style={{ backgroundImage: `url(${b.coverImageUrl ? mediaUrl(b.coverImageUrl) : fallback})` }}>
+          {b.avatarUrl ? (
+            <img src={mediaUrl(b.avatarUrl)} alt="" className="ara-card-logo" />
+          ) : (
+            <span className="ara-card-logo" aria-hidden="true">{b.name.charAt(0).toLocaleUpperCase('tr-TR')}</span>
+          )}
+          {km != null ? <span className="ara-card-km">{formatKm(km)}</span> : null}
+        </span>
+        <span className="ara-card-body">
+          <span className="ara-card-name">{b.name}</span>
+          {b.address ? <span className="ara-card-addr">{tidyAddress(b.address)}</span> : null}
+          {kind ? <span className="ara-card-tag">{kind}</span> : null}
+        </span>
+      </Link>
+      {children}
+    </div>
+  );
+}
+
+/** Cinsiyet simgeleri (ince çizgi, 24x24). */
+function GenderIcon({ g }: { g: string }) {
+  const d =
+    g === 'KADIN'
+      ? 'M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 14v7M9 18h6'
+      : g === 'ERKEK'
+        ? 'M10 20a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM14.5 9.5 20 4M15 4h5v5'
+        : 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5';
+  return (
+    <svg className="ara-kind-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
   );
 }
 
