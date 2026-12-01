@@ -204,9 +204,6 @@ export function AppointmentPage() {
       description: `Randevunu buradan takip et ya da iptal et: ${pageUrl}`,
       url: pageUrl,
     });
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
-    `${appt.businessName} randevum: ${formatLong(appt.startTime)}${appt.status === 'PENDING' ? ' (onay bekliyor)' : ''}. Takip linki: ${pageUrl}`,
-  )}`;
   const mapsHref = directionsUrl(appt.businessLatitude, appt.businessLongitude, appt.businessAddress);
   const time =
     appt.status === 'PENDING'
@@ -327,12 +324,6 @@ export function AppointmentPage() {
             <Button variant="primary" style={{ flex: 1 }} onClick={addToCalendar}>
               <Icon name="calendar" size={18} /> Takvime ekle
             </Button>
-            {/* Onaylıda gereksiz (Paylaş aynı işi yapar); bekleyende link kaybolmasın diye kalır */}
-            {appt.status === 'PENDING' ? (
-              <a className="btn btn-secondary" style={{ flex: 1 }} href={whatsappHref} target="_blank" rel="noreferrer">
-                <Icon name="share" size={18} /> WhatsApp'a gönder
-              </a>
-            ) : null}
           </div>
         ) : null}
         {appt.status === 'REJECTED' || appt.status === 'CANCELED' ? (
