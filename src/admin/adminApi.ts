@@ -221,7 +221,8 @@ async function send(path: string, init: RequestInit, auth: boolean, retried = fa
     return send(path, init, auth, true);
   }
   if (res.status === 401 && auth) setTokens(null, null);
-  throw new ApiError(data?.message ?? `İşlem tamamlanamadı (${res.status}).`, res.status);
+  const code = typeof data?.errorCode === 'string' ? data.errorCode : undefined;
+  throw new ApiError(data?.message ?? `İşlem tamamlanamadı (${res.status}).`, res.status, code);
 }
 
 async function call<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown, auth = true): Promise<T> {
@@ -234,8 +235,10 @@ async function callForm<T>(path: string, form: FormData): Promise<T> {
   return (await send(path, { method: 'POST', body: form }, true)) as T;
 }
 
-export async function adminLogin(email: string, password: string): Promise<void> {
-  const r = await call<{ accessToken: string; refreshToken?: string; role: string }>('POST', '/api/auth/login', { email: email.trim(), password }, false);
+/** totpCode: sunucu TOTP_REQUIRED dediyse doğrulama uygulamasındaki 6 haneli kod. */
+export async function adminLogin(email: string, password: string, totpCode?: string): Promise<void> {
+  const body = { email: email.trim(), password, ...(totpCode ? { totpCode } : {}) };
+  const r = await call<{ accessToken: string; refreshToken?: string; role: string }>('POST', '/api/auth/login', body, false);
   if (r.role !== 'ADMIN') throw new ApiError('Bu hesap yönetici değil.', 403);
   setTokens(r.accessToken, r.refreshToken ?? null);
 }

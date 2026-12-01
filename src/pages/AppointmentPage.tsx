@@ -3,8 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 
 import { Button, EmptyState, PageSpinner, StatusBadge } from '../components/ui';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { errorMessage } from '../core/api';
-import { rememberToken } from '../core/storage';
+import { ApiError, errorMessage } from '../core/api';
+import { forgetToken, rememberToken } from '../core/storage';
 import { formatLong, formatPrice, hm, tidyAddress } from '../core/types';
 import type { AppointmentStatus, PublicAppointment } from '../core/types';
 import { cancelAppointment, getAppointment, acceptProposal, declineProposal } from '../services/publicService';
@@ -30,6 +30,8 @@ export function AppointmentPage() {
   const { token = '' } = useParams();
   const [appt, setAppt] = useState<PublicAppointment | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** Sunucu 404: link yok ya da randevu bitiminden 30 gün geçti. */
+  const [expired, setExpired] = useState(false);
   /** Yoklama sırasında oluşan geçici hata; sayfayı değiştirmez, yalnız şerit gösterir. */
   const [refreshError, setRefreshError] = useState<string | null>(null);
   const [canceling, setCanceling] = useState(false);
@@ -55,6 +57,12 @@ export function AppointmentPage() {
       // Linkle açıldıysa da "Randevularım"a ekle
       rememberToken(a.manageToken);
     } catch (e) {
+      if (e instanceof ApiError && e.status === 404) {
+        forgetToken(token);
+        setAppt(null);
+        setExpired(true);
+        return;
+      }
       const message = errorMessage(e);
       if (silent) {
         // Elimizde gösterilecek veri var: sayfayı düşürme, yalnız uyar
@@ -154,6 +162,21 @@ export function AppointmentPage() {
     }
   }
 
+  if (expired) {
+    return (
+      <div className="container narrow page">
+        <EmptyState
+          icon={<Icon name="calendarX" size={40} />}
+          title="Bu linkin süresi doldu"
+          subtitle="Randevu linkleri randevudan 30 gün sonra kapanır. İşletmeden yeni randevu alabilirsin."
+        />
+        <div className="stack" style={{ marginTop: 16 }}>
+          <Link to="/ara" className="btn btn-primary">Randevu al</Link>
+          <Link to="/randevularim" className="btn btn-ghost">Randevularım</Link>
+        </div>
+      </div>
+    );
+  }
   // Tam sayfa hata yalnız elimizde gösterilecek veri yokken: veri varsa sayfa açık kalır.
   if (error && !appt) {
     return (

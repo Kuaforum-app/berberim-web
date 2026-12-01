@@ -34,16 +34,23 @@ function AdminLogin({ onDone }: { onDone: () => void }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // null: kod istenmedi; string: sunucu TOTP_REQUIRED dedi, kod alanı açık.
+  const [totp, setTotp] = useState<string | null>(null);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
     setError(null);
     try {
-      await adminLogin(email, password);
+      await adminLogin(email, password, totp ?? undefined);
       onDone();
     } catch (err) {
-      setError(err instanceof ApiError && err.status === 401 ? 'E-posta veya şifre hatalı.' : errorMessage(err));
+      if (err instanceof ApiError && err.errorCode === 'TOTP_REQUIRED') {
+        if (totp) setError('Kod hatalı ya da süresi geçti, yeniden dene.');
+        setTotp('');
+      } else {
+        setError(err instanceof ApiError && err.status === 401 ? 'E-posta veya şifre hatalı.' : errorMessage(err));
+      }
     } finally {
       setBusy(false);
     }
@@ -61,8 +68,23 @@ function AdminLogin({ onDone }: { onDone: () => void }) {
           <label htmlFor="ad-pw">Şifre</label>
           <input id="ad-pw" className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
+        {totp !== null ? (
+          <div className="field">
+            <label htmlFor="ad-totp">Doğrulama uygulamasındaki 6 haneli kod</label>
+            <input
+              id="ad-totp"
+              className="input"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              autoFocus
+              value={totp}
+              onChange={(e) => setTotp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+            />
+          </div>
+        ) : null}
         {error ? <div className="form-error">{error}</div> : null}
-        <button className="btn btn-primary btn-block" type="submit" disabled={busy || !email || !password}>
+        <button className="btn btn-primary btn-block" type="submit" disabled={busy || !email || !password || (totp !== null && totp.length !== 6)}>
           {busy ? 'Giriş yapılıyor…' : 'Giriş yap'}
         </button>
       </form>
