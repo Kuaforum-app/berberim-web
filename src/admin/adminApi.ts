@@ -243,8 +243,13 @@ export async function adminLogin(email: string, password: string, totpCode?: str
   setTokens(r.accessToken, r.refreshToken ?? null);
 }
 
+/** Çıkış: sunucuda yenileme jetonu iptal edilir (arka planda, hata yok sayılır); yerel jetonlar hemen silinir. */
 export function adminLogout() {
+  const rt = refreshTokenValue();
   setTokens(null, null);
+  if (rt) {
+    fetch(`${API_BASE_URL}/api/auth/logout`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }), keepalive: true }).catch(() => undefined);
+  }
 }
 
 export const listBusinesses = () => call<AdminBusiness[]>('GET', '/api/admin/businesses');
