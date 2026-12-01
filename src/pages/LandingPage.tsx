@@ -1,4 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { RandevuTypes } from '../components/RandevuTypes';
 import { Icon } from '../components/Icon';
 import { useSeo, SITE_NAME } from '../core/seo';
 import { startPageMotion, prefersReducedMotion } from '../core/motion';
@@ -25,11 +26,6 @@ function hideBrokenHero(e: SyntheticEvent<HTMLImageElement>) {
 /** Video dosyasi yoksa yalniz <video> kaldirilir; altindaki fotograf gorunur. */
 function hideBrokenVideo(e: SyntheticEvent<HTMLSourceElement>) {
   e.currentTarget.parentElement?.remove();
-}
-function hideBroken(e: SyntheticEvent<HTMLImageElement>) {
-  const target = e.currentTarget;
-  target.parentElement?.classList.add('lp-photo-empty');
-  target.remove();
 }
 
 export function LandingPage() {
@@ -381,40 +377,7 @@ export function LandingPage() {
       </section>
 
       {/* ===== RANDEVU AL (müşteri) ===== */}
-      <section id="randevu-al" className="lp-types lp-randevu">
-        <div className="lp-randevu-deco" aria-hidden="true">
-          <span className="lp-spark s1">✦</span>
-          <span className="lp-spark s2">✦</span>
-          <span className="lp-spark s3">✦</span>
-          <span className="lp-spark s4">✦</span>
-        </div>
-        <div className="lp-in">
-          <div data-reveal>
-            <h2 className="lp-h2">Randevu al</h2>
-            <p className="lp-lead">Anlaşmalı olduğumuz işletmelerden şimdi randevunu alabilirsin. Ne için randevu istediğini seç.</p>
-          </div>
-          <div className="lp-type-grid" data-reveal>
-            <Link className="lp-type" to="/ara?tur=kuafor" aria-label="Kuaför: randevu al">
-              <img src="/media/tur-kuafor.jpg" alt="" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Kuaför</h3>
-              <span className="lp-type-go">Randevu al →</span>
-            </Link>
-            <Link className="lp-type" to="/ara?tur=guzellik" aria-label="Güzellik salonu: randevu al">
-              <img src="/media/tur-guzellik.jpg" alt="" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Güzellik salonu</h3>
-              <span className="lp-type-go">Randevu al →</span>
-            </Link>
-            <Link className="lp-type" to="/ara?tur=masaj" aria-label="Masaj ve spa: randevu al">
-              <img src="/media/tur-spa.jpg" alt="" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Masaj ve spa</h3>
-              <span className="lp-type-go">Randevu al →</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <RandevuTypes />
 
       {/* ===== ILETISIM ===== */}
       <section id="iletisim" className="lp-light lp-contact">

@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { FormEvent, ReactNode } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { RandevuTypes } from '../components/RandevuTypes';
 
 import { mediaUrl } from '../core/api';
 import { CATEGORIES, GENDERS, kindLabel, matchesFilter } from '../core/businessKind';
 import { startPageMotion } from '../core/motion';
 import { useSeo } from '../core/seo';
-import { savedTokens } from '../core/storage';
 import type { BusinessBrief } from '../core/types';
 import { tidyAddress } from '../core/types';
 import { getBusinesses } from '../services/publicService';
@@ -34,13 +34,10 @@ function formatKm(km: number): string {
  * QR'ı olmayan ama kısa adı bilen müşteri en alttaki kutudan açar.
  */
 export function HomePage() {
-  const navigate = useNavigate();
-  const [slug, setSlug] = useState('');
   const [businesses, setBusinesses] = useState<BusinessBrief[]>([]);
   const pageRef = useRef<HTMLDivElement>(null);
   // Yumuşak kaydırma + kaydırdıkça beliren bölümler (yalnız bu sayfada; bkz. core/motion.ts)
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
-  const hasRequests = savedTokens().length > 0;
   useSeo({
     title: 'Randevu al · HadiBakıma',
     description: 'Anlaşmalı kuaför, güzellik salonu, masaj ve spa işletmelerinden hesap açmadan online randevu al.',
@@ -123,68 +120,11 @@ export function HomePage() {
     };
   }, []);
 
-  function go(e: FormEvent) {
-    e.preventDefault();
-    const q = slug.trim().toLocaleLowerCase('tr-TR');
-    const byName = q ? businesses.find((b) => b.name.toLocaleLowerCase('tr-TR').includes(q)) : undefined;
-    if (byName) {
-      navigate(`/b/${byName.slug}`);
-      return;
-    }
-    const s = slug
-      .trim()
-      .toLocaleLowerCase('tr-TR')
-      .replace(/^.*\/b\//, '')
-      .replace(/[^a-z0-9-]/g, '');
-    if (s) navigate(`/b/${s}`);
-  }
-
   if (!cat) {
-    const featured = businesses.slice(0, 8);
+    // 1. adım: satış sayfasındaki "Randevu al" bölümünün aynısı (koyu zemin, üç fotoğraflı kart)
     return (
-      <div className="ara" ref={pageRef}>
-        <section className="ara-hero">
-          <div className="ara-in">
-            <h1 className="ara-title">Kendine ayırdığın zaman, şimdi başlıyor.</h1>
-            <p className="ara-sub">Anlaşmalı işletmelerden hesap açmadan randevunu iste.</p>
-            <form className="ara-search" role="search" onSubmit={go}>
-              <label htmlFor="slug" className="sr-only">İşletme adı ya da linki</label>
-              <input id="slug" placeholder="İşletme adı ya da linki" value={slug} onChange={(e) => setSlug(e.target.value)} autoComplete="off" />
-              <button type="submit" disabled={!slug.trim()}>Ara</button>
-            </form>
-          </div>
-        </section>
-
-        <div className="ara-in">
-          <h2 className="sr-only" id="step-title">Ne için randevu almak istiyorsun?</h2>
-          <div className="ara-kinds" role="group" aria-labelledby="step-title">
-            {CATEGORIES.map((c) => (
-              <button key={c.value} type="button" className="ara-kind" onClick={() => choose(c.slug, null)}>
-                <AraIcon kind={c.value} />
-                {c.label}
-              </button>
-            ))}
-          </div>
-
-          {featured.length > 0 ? (
-            <section aria-labelledby="ara-featured" data-reveal>
-              <h2 className="ara-h2" id="ara-featured">Öne çıkan işletmeler</h2>
-              <div className="ara-biz ara-rail">
-                {featured.map((b) => (
-                  <BizCard key={b.slug} b={b} />
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          <div className="ara-band" data-reveal>
-            <div>
-              <h2>Randevunu takip et</h2>
-              <p>Aldığın randevular bu cihazda saklanır; iptal etmek tek dokunuş.</p>
-            </div>
-            <Link to="/randevularim" className="ara-band-btn">{hasRequests ? 'Randevularımı gör →' : 'Randevularım →'}</Link>
-          </div>
-        </div>
+      <div className="lp ara-lp" ref={pageRef}>
+        <RandevuTypes asPage />
       </div>
     );
   }
@@ -307,17 +247,3 @@ function GenderIcon({ g }: { g: string }) {
   );
 }
 
-/** Tür simgeleri (ince çizgi, 24x24). */
-function AraIcon({ kind }: { kind: string }) {
-  const d =
-    kind === 'KUAFOR'
-      ? 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12'
-      : kind === 'GUZELLIK'
-        ? 'M12 20c-4 0-8-2.5-9-7 3 0 6 1.5 9 4.5 3-3 6-4.5 9-4.5-1 4.5-5 7-9 7zM12 17.5C9.5 15 9 9 12 4c3 5 2.5 11 0 13.5z'
-        : 'M5 20h14c1 0 1.5-1 1-2-1-2-4-3-8-3s-7 1-8 3c-.5 1 0 2 1 2zM7.5 14.5c0-1.7 2-3 4.5-3s4.5 1.3 4.5 3M9 11c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5';
-  return (
-    <svg className="ara-kind-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={d} />
-    </svg>
-  );
-}
