@@ -127,6 +127,9 @@ export function LandingPage() {
                 </li>
               ))}
             </ul>
+            <p className="lp-hero-fit">
+              <strong>HadiBakıma tam sana göre</strong>
+            </p>
           </div>
           <div className="lp-actions">
             <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">{CTA_TEXT}</a>
