@@ -80,15 +80,6 @@
   padding: 0 20px clamp(48px, 10vh, 96px);
 }
 
-.lp-eyebrow {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-weight: 700;
-  color: var(--accent);
-  margin: 0 0 10px;
-}
-
 .lp-hero-title {
   font-family: var(--font-display);
   font-size: clamp(36px, 6.5vw, 66px);
@@ -96,6 +87,81 @@
   letter-spacing: -0.03em;
   max-width: 12ch;
   margin: 10px 0 18px;
+}
+
+/* Hedef kitle: başlığın altında düz sektör listesi (tıklanmaz). Her öğenin önünde 24 px ayraç var;
+   liste 24 px sola kaydırılıp kap taşanı kesiyor, böylece satır başına düşen öğenin ayracı görünmez. */
+.lp-hero-who {
+  max-width: 640px;
+  margin: 20px 0 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.lp-hero-who-label {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.lp-hero-sectors-clip {
+  overflow: hidden;
+}
+
+.lp-hero-sectors {
+  list-style: none;
+  margin: 0 0 0 -24px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.lp-hero-sectors li {
+  white-space: nowrap;
+}
+
+.lp-hero-sectors li::before {
+  content: '·';
+  display: inline-block;
+  width: 24px;
+  text-align: center;
+  color: var(--brand-2);
+  font-weight: 700;
+}
+
+@media (max-width: 599px) {
+  .lp-hero-who {
+    margin: 16px 0 14px;
+    padding-top: 12px;
+  }
+
+  .lp-hero-sectors {
+    font-size: 15px;
+    margin-left: -20px;
+  }
+
+  .lp-hero-sectors li::before {
+    width: 20px;
+  }
+}
+
+/* Geniş ekranda aynı düğme sağ üstte (.nav-cta) zaten var; hero'da tekrar etmesin.
+   860 px altında üst menüdeki düğme gizli (layout.css), orada hero düğmesi kalır. */
+@media (min-width: 860px) {
+  .lp-hero [data-cta='hero'] {
+    display: none;
+  }
+
+  /* Tek kalan metin düğme, başlık ve yazılarla aynı sol hizada dursun */
+  .lp-hero .lp-ghost {
+    padding-left: 0;
+  }
 }
 
 .lp-hero-sub {

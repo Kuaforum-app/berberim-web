@@ -115,8 +115,15 @@ export function LandingPage() {
         )}
         <div className="lp-hero-shade" aria-hidden="true" />
         <div className="lp-hero-body">
-          <p className="lp-eyebrow">Kişisel bakım işletmeleri için</p>
           <h1 className="lp-hero-title">Müşterin uygulama indirmeden randevu alsın.</h1>
+          <div className="lp-hero-who">
+            <p className="lp-hero-who-label" id="lp-hero-who">Şu işletmelerden birini yönetiyorsan:</p>
+            <div className="lp-hero-sectors-clip">
+              <ul className="lp-hero-sectors" aria-labelledby="lp-hero-who">
+                <li>Kuaför</li><li>Berber</li><li>Güzellik salonu</li><li>Tırnak</li><li>Cilt bakımı</li><li>Masaj ve spa</li>
+              </ul>
+            </div>
+          </div>
           <p className="lp-hero-sub">Duvarına QR kodunu as; müşterin telefonuyla okutup boş saatini kendisi seçsin.</p>
           <div className="lp-actions">
             <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">{CTA_TEXT}</a>
