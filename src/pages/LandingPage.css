@@ -3945,10 +3945,8 @@ a.lp-type:focus-visible {
 /* Müşteri bağlantısı: geniş ekranda sağ alt köşede küçük hap (telefonda akışta kalır, aşağı oku örtmesin) */
 @media (min-width: 860px) {
   .lp-hero-customer {
-    position: absolute;
-    right: 28px;
-    bottom: 28px;
-    margin: 0;
+    margin: 0 0 0 auto;
+    align-self: center;
     padding: 10px 16px;
     border-radius: 999px;
     background: rgba(24, 16, 13, 0.6);
@@ -3956,5 +3954,16 @@ a.lp-type:focus-visible {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     font-size: 14px;
+  }
+}
+
+/* Telefonda müşteri bağlantısı düğmelerin altında kendi satırında */
+.lp-actions .lp-hero-customer {
+  flex-basis: 100%;
+}
+
+@media (min-width: 860px) {
+  .lp-actions .lp-hero-customer {
+    flex-basis: auto;
   }
 }

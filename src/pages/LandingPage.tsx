@@ -126,11 +126,11 @@ export function LandingPage() {
           <div className="lp-actions">
             <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">{CTA_TEXT}</a>
             <Link className="btn btn-lg lp-ghost" to="#nasil">Nasıl çalışıyor?</Link>
+            {/* Müşteri buraya yanlışlıkla geldiyse ilk saniyede kendi yoluna gitsin (geniş ekranda aynı sırada, sağda) */}
+            <p className="lp-hero-customer">
+              Randevu almaya mı geldin? <Link to="/ara">Anlaşmalı işletmeler →</Link>
+            </p>
           </div>
-          {/* Müşteri buraya yanlışlıkla geldiyse ilk saniyede kendi yoluna gitsin */}
-          <p className="lp-hero-customer">
-            Randevu almaya mı geldin? <Link to="/ara">Anlaşmalı işletmeler →</Link>
-          </p>
         </div>
         <Link className="lp-scroll" to="#neden" aria-label="Aşağı kaydır" />
       </header>
