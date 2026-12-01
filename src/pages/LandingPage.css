@@ -3834,3 +3834,75 @@ a.lp-type:focus-visible {
     margin-top: 12px;
   }
 }
+
+/* ===== Giriş: simgeli tür kutuları (2 Ara 2026). Buzlu cam, gül altın simge; dokununca /ara o türle açılır. ===== */
+.lp-kinds {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  max-width: 760px;
+}
+
+.lp-kind {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 88px;
+  padding: 14px 6px 12px;
+  border-radius: 18px;
+  background: rgba(255, 248, 243, 0.1);
+  border: 1px solid rgba(255, 238, 228, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fbf3ee;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.2;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lp-kind:hover,
+.lp-kind:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(255, 248, 243, 0.18);
+  border-color: var(--gold-soft);
+}
+
+.lp-kind-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--gold-soft);
+}
+
+@media (max-width: 599px) {
+  .lp-kinds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .lp-kind {
+    min-height: 78px;
+    font-size: 13px;
+  }
+
+  .lp-kind-icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-kind {
+    transition: none;
+  }
+
+  .lp-kind:hover,
+  .lp-kind:focus-visible {
+    transform: none;
+  }
+}

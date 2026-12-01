@@ -118,13 +118,16 @@ export function LandingPage() {
           <h1 className="lp-hero-title">Müşterin uygulama indirmeden randevu alsın.</h1>
           <div className="lp-hero-who">
             <p className="lp-hero-who-label" id="lp-hero-who">Şu işletmelerden birini yönetiyorsan:</p>
-            <div className="lp-hero-sectors-clip">
-              <ul className="lp-hero-sectors" aria-labelledby="lp-hero-who">
-                <li>Kuaför</li><li>Berber</li><li>Güzellik salonu</li><li>Tırnak</li><li>Cilt bakımı</li><li>Masaj ve spa</li>
-              </ul>
-            </div>
+            {/* Simgeli kutular: dokununca o türdeki gerçek işletme sayfaları (/ara) açılır */}
+            <nav className="lp-kinds" aria-labelledby="lp-hero-who">
+              {HERO_KINDS.map((k) => (
+                <Link key={k.label} className="lp-kind" to={k.to}>
+                  <KindIcon name={k.icon} />
+                  <span>{k.label}</span>
+                </Link>
+              ))}
+            </nav>
           </div>
-          <p className="lp-hero-sub">Duvarına QR kodunu as; müşterin telefonuyla okutup boş saatini kendisi seçsin.</p>
           <div className="lp-actions">
             <a className="btn btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">{CTA_TEXT}</a>
             <Link className="btn btn-lg lp-ghost" to="#nasil">Nasıl çalışıyor?</Link>
@@ -504,6 +507,35 @@ function QrMock() {
   return (
     <svg viewBox={`0 0 ${n} ${n}`} shapeRendering="crispEdges">
       <path d={d} fill="#0b1a30" />
+    </svg>
+  );
+}
+
+/** Girişteki tür kutuları. Sistemde 3 tür var (kuaför, güzellik, masaj/spa); alt türler en yakınına gider. */
+const HERO_KINDS: { label: string; icon: KindIconName; to: string }[] = [
+  { label: 'Kuaför', icon: 'scissors', to: '/ara?tur=kuafor' },
+  { label: 'Berber', icon: 'razor', to: '/ara?tur=kuafor&cinsiyet=erkek' },
+  { label: 'Güzellik', icon: 'lotus', to: '/ara?tur=guzellik' },
+  { label: 'Tırnak', icon: 'polish', to: '/ara?tur=guzellik' },
+  { label: 'Cilt bakımı', icon: 'face', to: '/ara?tur=guzellik' },
+  { label: 'Masaj ve spa', icon: 'stones', to: '/ara?tur=masaj' },
+];
+
+type KindIconName = 'scissors' | 'razor' | 'lotus' | 'polish' | 'face' | 'stones';
+
+/** İnce çizgili tür simgeleri (24x24, currentColor). */
+function KindIcon({ name }: { name: KindIconName }) {
+  const paths: Record<KindIconName, string> = {
+    scissors: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12',
+    razor: 'M4 15h9l3-3V8H7a3 3 0 0 0-3 3zM16 10h4M13 15l-2 5h-3l1-5M7 11h6',
+    lotus: 'M12 20c-4 0-8-2.5-9-7 3 0 6 1.5 9 4.5 3-3 6-4.5 9-4.5-1 4.5-5 7-9 7zM12 17.5C9.5 15 9 9 12 4c3 5 2.5 11 0 13.5zM8.5 11.5C7 9.5 6.5 7.5 7 6c1.5.5 3 1.7 3.8 3.2M15.5 11.5C17 9.5 17.5 7.5 17 6c-1.5.5-3 1.7-3.8 3.2',
+    polish: 'M10 3h4v5h-4zM8 8h8l1 3v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8zM10 15l1.5 1.5L14 14',
+    face: 'M12 3c-4 0-6.5 3-6.5 7.5 0 3.5 1.5 6 3 7.5.8.8 2 1.5 3.5 1.5s2.7-.7 3.5-1.5c1.5-1.5 3-4 3-7.5C18.5 6 16 3 12 3zM9.5 10.5h.01M14.5 10.5h.01M10 15c1.2.8 2.8.8 4 0M19.5 6.5l1-1M20.5 9.5h1',
+    stones: 'M5 20h14c1 0 1.5-1 1-2-1-2-4-3-8-3s-7 1-8 3c-.5 1 0 2 1 2zM7.5 14.5c0-1.7 2-3 4.5-3s4.5 1.3 4.5 3M9 11c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5M10.5 8.5c0-1 .7-2 1.5-2s1.5 1 1.5 2',
+  };
+  return (
+    <svg className="lp-kind-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={paths[name]} />
     </svg>
   );
 }
