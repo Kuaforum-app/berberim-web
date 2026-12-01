@@ -27,12 +27,6 @@ function hideBrokenVideo(e: SyntheticEvent<HTMLSourceElement>) {
   e.currentTarget.parentElement?.remove();
 }
 
-function hideBroken(e: SyntheticEvent<HTMLImageElement>) {
-  const target = e.currentTarget;
-  target.parentElement?.classList.add('lp-photo-empty');
-  target.remove();
-}
-
 export function LandingPage() {
   const pageRef = useRef<HTMLDivElement>(null);
 
@@ -148,8 +142,7 @@ export function LandingPage() {
       <section id="neden" className="lp-light lp-night lp-fark">
         <div className="lp-in">
           <div className="lp-fark-head" data-reveal>
-            <h2 className="lp-h2">Müşteriyi uygulama indirmeye zorlamıyoruz.</h2>
-            <p className="lp-lead">İşletmene gelmek isteyen biri 40 MB uygulama indirip şifre belirlemez; telefonu eline alır, seni arar.</p>
+            <h2 className="lp-h2">Müşterin yarıda bırakmasın.</h2>
           </div>
           <div className="lp-paths">
             <div className="lp-path lp-path-old" data-reveal>
@@ -164,7 +157,7 @@ export function LandingPage() {
                   <li>Telefonunu doğrula</li>
                   <li>Sonunda saat seç</li>
                 </ol>
-                {/* Süs: indirilmeyi bekleyen 40 MB uygulama */}
+                {/* Süs: indirilmeyen uygulama */}
                 <div className="lp-dl" aria-hidden="true">
                   <span className="lp-dl-box">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -176,7 +169,6 @@ export function LandingPage() {
                     </svg>
                   </span>
                   <span className="lp-dl-bar"><span /></span>
-                  <span className="lp-dl-size">40MB</span>
                 </div>
               </div>
               <p className="lp-path-end"><Icon name="x" size={18} /> Çoğu müşteri yarıda bırakır, seni arar.</p>
@@ -239,7 +231,7 @@ export function LandingPage() {
                   <i />
                 </span>
                 <h3>Müşterin okutsun</h3>
-                <p>Kamerayı tutması yeterli. İşletme sayfan açılır: hizmetlerin, fiyatların, fotoğrafların, boş saatlerin.</p>
+                <p>Hizmetlerin, fiyatların ve fotoğrafların karşısında.</p>
               </li>
               <li data-reveal>
                 <span className="lp-step-n">3</span>
@@ -248,7 +240,7 @@ export function LandingPage() {
                   <i>•••</i>
                 </span>
                 <h3>Sen onayla</h3>
-                <p>İstek telefonuna düşer, tek dokunuşla onaylarsın.</p>
+                <p>Süresini yaz, tek dokunuşla onayla.</p>
               </li>
             </ol>
           </div>
@@ -281,26 +273,12 @@ export function LandingPage() {
             <h2 className="lp-h2">Sana ne kazandırır?</h2>
             <p className="lp-lead">Daha az telefon, daha dolu takvim, daha az boş koltuk.</p>
           </div>
-          <dl className="lp-gain-stats" data-reveal>
-            <div>
-              <dd><span data-count="30">30</span><small>sn</small></dd>
-              <dt>Müşterinin ilk randevusu</dt>
-            </div>
-            <div>
-              <dd><span data-count="2">2</span><small>dk</small></dd>
-              <dt>İşletmeni kurman</dt>
-            </div>
-            <div>
-              <dd><span>7</span><small>/24</small></dd>
-              <dt>Randevu alınabilir</dt>
-            </div>
-          </dl>
           <div className="lp-bento">
             <article className="lp-bento-card lp-bento-hero" data-reveal>
               <div>
                 <Icon name="clock" size={28} />
-                <h3>Sen kapalıyken de randevu gelir.</h3>
-                <p>Gece 23'te Instagram'da seni gören müşteri sabahı beklemez. İsteği bırakır, sen sabah tek dokunuşla onaylarsın.</p>
+                <h3>Instagram'dan gelen müşteri kaybolmaz.</h3>
+                <p>Profilindeki linke dokunan müşteri gece 23'te bile isteğini bırakır; sabahı beklemez, rakibine gitmez.</p>
               </div>
               <div className="lp-notif" aria-hidden="true">
                 <span className="lp-notif-icon">H</span>
@@ -394,42 +372,6 @@ export function LandingPage() {
             <span className="lp-end-hint" aria-hidden="true">Hemen<br />başla</span>
           </div>
           <Link to="/ara" className="lp-link">Müşteri gibi dene →</Link>
-        </div>
-      </section>
-
-      {/* ===== RANDEVU AL (müşteri) ===== */}
-      <section id="randevu-al" className="lp-types lp-randevu">
-        <div className="lp-randevu-deco" aria-hidden="true">
-          <span className="lp-spark s1">✦</span>
-          <span className="lp-spark s2">✦</span>
-          <span className="lp-spark s3">✦</span>
-          <span className="lp-spark s4">✦</span>
-        </div>
-        <div className="lp-in">
-          <div data-reveal>
-            <h2 className="lp-h2">Randevu al</h2>
-            <p className="lp-lead">Anlaşmalı olduğumuz işletmelerden şimdi randevunu alabilirsin. Ne için randevu istediğini seç.</p>
-          </div>
-          <div className="lp-type-grid" data-reveal>
-            <Link className="lp-type" to="/ara?tur=kuafor" aria-label="Kuaför: randevu al">
-              <img src="/media/tur-kuafor.jpg" alt="" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Kuaför</h3>
-              <span className="lp-type-go">Randevu al →</span>
-            </Link>
-            <Link className="lp-type" to="/ara?tur=guzellik" aria-label="Güzellik salonu: randevu al">
-              <img src="/media/tur-guzellik.jpg" alt="" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Güzellik salonu</h3>
-              <span className="lp-type-go">Randevu al →</span>
-            </Link>
-            <Link className="lp-type" to="/ara?tur=masaj" aria-label="Masaj ve spa: randevu al">
-              <img src="/media/tur-spa.jpg" alt="" loading="lazy" onError={hideBroken} />
-              <div className="lp-type-shade" />
-              <h3>Masaj ve spa</h3>
-              <span className="lp-type-go">Randevu al →</span>
-            </Link>
-          </div>
         </div>
       </section>
 
