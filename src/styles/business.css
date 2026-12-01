@@ -664,3 +664,122 @@ body:has(.cta-bar) .site-footer {
 .specialty-info strong {
   font-size: 15px;
 }
+
+/* ===== Premium dokunuşlar (2 Ara 2026): dalgalı kapak, bakır randevu düğmesi, logo halkası,
+   alt çizgili sekmeler, ekip ızgarası. Yapı aynı; yalnız görünüm. ===== */
+.biz-cover::after {
+  z-index: 0;
+}
+
+/* Taşan dalga yatay kaydırma çubuğu açmasın */
+.business {
+  overflow-x: clip;
+}
+
+/* Dalga kapak kenarından taşar: yarım piksellik koyu sızıntı (ince çizgi) kalmasın */
+.biz-cover {
+  overflow: visible;
+}
+
+.biz-cover img {
+  border-radius: inherit;
+}
+
+.biz-cover-actions {
+  z-index: 2;
+}
+
+.biz-wave {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -3px;
+  width: calc(100% + 4px);
+  height: 60px;
+  fill: var(--cream);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Gövde kapağın dalgasına oturur; logo dalganın üstünde kalsın diye üst katmanda */
+.biz-body {
+  margin-top: -6px;
+  border-radius: 0;
+  background: transparent;
+  z-index: 2;
+}
+
+.biz-logo {
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--gold), 0 14px 34px rgba(90, 55, 40, 0.22);
+}
+
+.biz-name {
+  font-size: clamp(30px, 8vw, 38px);
+  letter-spacing: -0.01em;
+}
+
+.biz-tag {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--brand-2);
+}
+
+/* "Ara" sakin kalır: sayfadaki tek vurgu randevu düğmesi */
+.biz-call {
+  border-color: var(--border);
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, var(--cta-from) 0%, var(--cta-to) 100%);
+  color: var(--on-cta);
+  border: none;
+  border-radius: 999px;
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(184, 74, 53, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.btn-cta:not(:disabled):hover {
+  filter: brightness(1.05);
+}
+
+/* Sekmeler: kutu yerine alt çizgi */
+.biz-tabs {
+  gap: 20px;
+  justify-content: flex-start;
+  background: var(--cream);
+  backdrop-filter: none;
+}
+
+.biz-tab,
+.biz-tab.active {
+  flex: 0 0 auto;
+  padding: 12px 2px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.biz-tab.active::after {
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cta-from), var(--cta-to));
+}
+
+/* Ekip: yatay kaydırma yerine ızgara */
+.staff-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  overflow: visible;
+}
+
+.staff-card {
+  border: 1px solid var(--border);
+}
+
+.staff-card-top {
+  background: linear-gradient(180deg, var(--soft) 0%, var(--surface) 100%);
+}

@@ -19,6 +19,10 @@
   --brand-2: #9a5a44; /* gül altının okunur tonu: "Hadi", vurgu metni (4,5:1 üstü) */
   --gold: #c58b6e; /* gül altın süs: çizgi, ikon, rozet (metin için değil) */
   --gold-soft: #ecbc9f;
+  /* Müşteri sayfasındaki tek vurgu düğmesi (Randevu iste): mercan → bakır. Yazı 19px kalın (büyük metin, 3:1 üstü). */
+  --cta-from: #d9705a;
+  --cta-to: #b84a35;
+  --on-cta: #ffffff;
   --on-brand: #fbf3ee; /* ana rengin üstündeki metin */
   --on-gradient: #fbf3ee;
   --cream: #f7ede6; /* sayfa zemini */

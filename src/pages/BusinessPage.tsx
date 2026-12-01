@@ -255,6 +255,10 @@ export function BusinessPage() {
             <Icon name="share" size={20} />
           </button>
         </div>
+        {/* Alt kenar dalgası: sayfa zemini rengiyle kapağa kavisli geçiş */}
+        <svg className="biz-wave" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 70 L0 40 C 170 72, 340 74, 520 46 C 700 20, 860 14, 1000 38 L1000 70 Z" />
+        </svg>
       </div>
 
       <div className="container narrow biz-body">
@@ -285,7 +289,7 @@ export function BusinessPage() {
               </a>
             ) : null}
             {b.phoneNumber ? (
-              <a className="btn btn-primary biz-action" href={`tel:${b.phoneNumber.replace(/\s/g, '')}`}>
+              <a className="btn btn-secondary biz-action biz-call" href={`tel:${b.phoneNumber.replace(/\s/g, '')}`}>
                 <Icon name="phone" size={18} /> Ara
               </a>
             ) : null}
@@ -448,7 +452,7 @@ export function BusinessPage() {
       {canBook ? (
         <div className="cta-bar">
           <div className="container narrow">
-            <Button className="btn-block btn-lg" onClick={() => setSheet({ staffId: null })}>
+            <Button className="btn-block btn-lg btn-cta" onClick={() => setSheet({ staffId: null })}>
               Randevu iste →
             </Button>
           </div>
