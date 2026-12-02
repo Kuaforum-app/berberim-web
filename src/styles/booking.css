@@ -571,3 +571,36 @@
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* Satış önerisi: seçimi kapsayan büyük paket ("+ Fön  +100 ₺  Ekle") */
+.upsell {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  background: var(--soft);
+  border: 1.5px dashed var(--gold);
+  border-radius: 14px;
+}
+.upsell .pick-group { margin-top: 0; }
+.upsell-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.upsell-name { flex: 1; font-weight: 600; }
+.upsell-price { display: grid; justify-items: end; line-height: 1.2; }
+.upsell-price s { font-size: 13px; color: var(--muted); }
+.upsell-add {
+  min-height: 44px;
+  min-width: 64px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  color: var(--on-cta);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.upsell-add:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

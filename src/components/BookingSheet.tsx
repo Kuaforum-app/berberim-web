@@ -5,7 +5,7 @@ import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ApiError, errorMessage, fallbackToOriginal, mediaUrl, thumbUrl } from '../core/api';
-import { comboConflict, isPackage } from '../core/combo';
+import { comboConflict, isPackage, mergeIntoPackages, upgradeOffers } from '../core/combo';
 import { rememberContact, rememberToken, savedContact } from '../core/storage';
 import {
   dayShort,
@@ -95,6 +95,12 @@ export function BookingSheet({
   );
   const chosenStaff = business.staff.find((s) => s.id === staffId) ?? null;
 
+  /** Satış önerisi: seçimi kapsayan büyük paketler (yalnız yapan personeli olan paket). */
+  const offers = useMemo(
+    () => upgradeOffers(business.services, serviceIds, (id) => business.staff.some((st) => st.serviceIds.includes(id))),
+    [business.services, business.staff, serviceIds],
+  );
+
   // Önceden seçilen personel artık uygun değilse "fark etmez"e dön
   useEffect(() => {
     if (staffId != null && !eligibleStaff.some((s) => s.id === staffId)) setStaffId(null);
@@ -176,7 +182,8 @@ export function BookingSheet({
   }
 
   function toggleService(id: number) {
-    setServiceIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    // Paketin parçaları tek tek seçilince pakete çevrilir (ör. saç + sakal → "Saç + sakal" paketi)
+    setServiceIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : mergeIntoPackages(business.services, [...prev, id])));
   }
 
   async function submit(e: FormEvent) {
@@ -274,6 +281,23 @@ export function BookingSheet({
                   </Fragment>
                 );
               })}
+              {offers.length > 0 ? (
+                <section className="upsell" aria-label="Seçimine ekleyebilirsin">
+                  <div className="pick-group">Seçimine ekleyebilirsin</div>
+                  {offers.map((o) => (
+                    <div key={o.packageId} className="upsell-row">
+                      <span className="upsell-name">+ {o.addNames}</span>
+                      <span className="upsell-price">
+                        <strong>{o.diff > 0 ? `+${formatPrice(o.diff)}` : formatPrice(0)}</strong>
+                        {o.separate > o.diff ? <s>{`+${formatPrice(o.separate)}`}</s> : null}
+                      </span>
+                      <button type="button" className="upsell-add" onClick={() => setServiceIds([o.packageId])} aria-label={`${o.addNames} ekle`}>
+                        Ekle
+                      </button>
+                    </div>
+                  ))}
+                </section>
+              ) : null}
             </div>
           ) : null}
 
