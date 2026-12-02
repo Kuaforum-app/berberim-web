@@ -27,7 +27,7 @@ npm install
 npm run dev       # http://localhost:5173
 ```
 
-Backend (`D:\berber-randevu-sistemi-BACKEND`) çalışıyor olmalı:
+Backend (`D:\Projeler\hadibakima\backend`) çalışıyor olmalı:
 
 ```sh
 .\mvnw.cmd spring-boot:run   # http://localhost:8080
