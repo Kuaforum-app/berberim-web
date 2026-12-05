@@ -65,6 +65,17 @@
   inset: 0;
   background: linear-gradient(180deg, rgba(34, 26, 23, 0.25) 0%, transparent 35%, transparent 70%, rgba(34, 26, 23, 0.18) 100%);
   pointer-events: none;
+  z-index: 0;
+}
+
+/* Kapak fotoğrafının (işletme kapağı, galeri ya da tür görseli) üstündeki koyu perde:
+   altındaki fotoğraf ne olursa olsun yazı ve kapak düğmeleri okunur kalır. */
+.biz-cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .biz-cover-actions {
@@ -499,6 +510,12 @@ body:has(.cta-bar) .site-footer {
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
+/* Sayfanın son içeriği sabit düğmenin altında kalmasın: düğme yüksekliği + 24px nefes payı */
+.business.has-cta {
+  --cta-bar-h: calc(80px + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--cta-bar-h) + 24px);
+}
+
 /* ===== Randevu sayfası: hafif harita kartı (dokununca yol tarifi) ===== */
 .map-card {
   position: relative;
@@ -730,18 +747,20 @@ body:has(.cta-bar) .site-footer {
   border-color: var(--border);
 }
 
+/* Alt yapışkan "Randevu isteyin": gradyan yok, sitenin ana espresso düğmesiyle aynı zemin */
 .btn-cta {
-  background: linear-gradient(135deg, var(--cta-from) 0%, var(--cta-to) 100%);
-  color: var(--on-cta);
+  background: var(--brand);
+  color: var(--on-brand);
   border: none;
   border-radius: 999px;
   font-size: 19px;
   font-weight: 700;
-  box-shadow: 0 10px 28px rgba(184, 74, 53, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: var(--shadow);
 }
 
 .btn-cta:not(:disabled):hover {
-  filter: brightness(1.05);
+  background: var(--brand-dark);
+  color: var(--on-brand);
 }
 
 /* Sekmeler: kutu yerine alt çizgi */

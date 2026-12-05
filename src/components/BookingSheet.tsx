@@ -435,8 +435,8 @@ export function BookingSheet({
                         <strong>{o.diff > 0 ? `+${formatPrice(o.diff)}` : formatPrice(0)}</strong>
                         {o.separate > o.diff ? <s>{`+${formatPrice(o.separate)}`}</s> : null}
                       </span>
-                      <button type="button" className="upsell-add" onClick={() => setServiceIds([o.packageId])} aria-label={`${o.addNames} ekle`}>
-                        Ekle
+                      <button type="button" className="upsell-add" onClick={() => setServiceIds([o.packageId])} aria-label={`${o.addNames} ekleyin`}>
+                        Ekleyin
                       </button>
                     </div>
                   ))}
@@ -533,7 +533,7 @@ export function BookingSheet({
                       onClick={() => daysRef.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' })}
                     >
                       <Icon name="calendar" size={18} />
-                      <span>Seç</span>
+                      <span>Seçin</span>
                     </button>
                   </section>
                 ) : null}

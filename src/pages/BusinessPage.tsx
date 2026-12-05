@@ -6,7 +6,7 @@ import { MediaViewer } from '../components/MediaViewer';
 import type { MediaItem } from '../components/MediaViewer';
 import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
 import { ApiError, errorMessage, fallbackToOriginal, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
-import { kindLabel } from '../core/businessKind';
+import { kindLabel, CATEGORIES } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { closedDaysText, formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
 import type { Business, Staff } from '../core/types';
@@ -213,8 +213,12 @@ export function BusinessPage() {
   const mapsUrl = directionsUrl(b.latitude, b.longitude, b.address);
   const canBook = b.bookingOpen && b.services.length > 0 && b.staff.length > 0;
 
-  // Kapak yalnız işletmenin seçtiği kapak fotoğrafı; yoksa kapak rengi ya da marka geçişi (galeriden fotoğraf alınmaz)
-  const cover = b.coverImageUrl;
+  // Kapak sırası: işletmenin kapak fotoğrafı → ilk çalışma/galeri fotoğrafı → türün hazır görseli
+  // (tür girilmemişse ilk türün görseli). Hiç görsel yoksa işletmenin kapak rengi, o da yoksa marka geçişi.
+  // İşletme kapak rengi seçtiyse ona saygı: fotoğraf yerine o renk kullanılır.
+  const cover = b.coverImageUrl ?? (b.coverColor ? null : (b.galleryImages.find((u) => !!u) ?? null));
+  const coverImage = cover ?? (b.coverColor ? null : (CATEGORIES.find((c) => c.value === b.category)?.image ?? CATEGORIES[0].image));
+  const coverBg = coverImage ? undefined : b.coverColor ? { background: b.coverColor } : undefined;
   const openNow = isOpenNow(b);
   const specialties = b.services.filter((sv) => !!sv.imageUrl);
   const tags = b.services
@@ -233,18 +237,18 @@ export function BusinessPage() {
   ].filter((x): x is { id: string; label: string } => x !== null);
 
   return (
-    <div className="business">
-      <div className="biz-cover" style={cover || !b.coverColor ? undefined : { background: b.coverColor }}>
-        {cover ? (
-          <img
-            src={thumbUrl(cover, 960) ?? mediaUrl(cover)}
-            srcSet={imageSrcSet(cover)}
-            onError={fallbackToOriginal(cover)}
-            sizes="(max-width: 720px) 100vw, 720px"
-            alt=""
-            decoding="async"
-          />
-        ) : null}
+    <div className={canBook ? 'business has-cta' : 'business'}>
+      <div className="biz-cover" style={coverBg}>
+        {coverImage ? <img
+          src={cover ? (thumbUrl(cover, 960) ?? mediaUrl(cover)) : coverImage}
+          srcSet={cover ? imageSrcSet(cover) : undefined}
+          onError={cover ? fallbackToOriginal(cover) : undefined}
+          sizes="(max-width: 720px) 100vw, 760px"
+          alt=""
+          decoding="async"
+        /> : null}
+        {/* Okunabilirlik perdesi: yazı ve kapak düğmeleri her fotoğrafta okunur kalsın */}
+        <div className="biz-cover-scrim" aria-hidden="true" />
         <div className="biz-cover-actions">
           {b.instagramUrl ? (
             <a className="cover-btn" href={b.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram">

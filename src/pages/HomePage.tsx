@@ -56,14 +56,15 @@ export function HomePage() {
     window.scrollTo(0, 0);
   }
   const filtered = useMemo(
-    // Cinsiyet ayrı adım değil, listedeki çipler (?cinsiyet=): "Hepsi" = kadına ve erkeğe birlikte hizmet
-    // verenler (KARMA); Kadın/Erkek = o cinsiyete hizmet verenler + KARMA. Yalnız erkek işletmesi "Hepsi"de çıkmaz.
+    // Cinsiyet ayrı adım değil, listedeki çipler (?cinsiyet=): "Hepsi" = o türdeki bütün işletmeler,
+    // kime hizmet verdiğine bakılmaz (KADIN, ERKEK, KARMA). Kadın = KADIN + KARMA, Erkek = ERKEK + KARMA;
+    // eşleşme kuralı core/businessKind.ts matchesFilter içinde.
     () =>
       cat
         ? businesses.filter((b) =>
             gender && gender.value !== 'BELIRTMIYOR'
               ? matchesFilter(b, cat.value, gender.value)
-              : b.category === cat.value && b.audience === 'KARMA',
+              : b.category === cat.value,
           )
         : [],
     [businesses, cat, gender],
