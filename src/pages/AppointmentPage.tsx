@@ -194,6 +194,8 @@ export function AppointmentPage() {
   const hero = HERO[appt.status];
   const pageUrl = window.location.origin + `/r/${token}`;
   const upcoming = appt.status === 'PENDING' || appt.status === 'CONFIRMED';
+  // İşletme yeni saat istedi: müşteri yanıtı bekleniyor (sunucu bu durumda randevuyu PENDING'e alır)
+  const proposal = upcoming && !!appt.proposedStartTime;
   const addToCalendar = () =>
     downloadIcs({
       uid: appt.manageToken,
@@ -214,14 +216,16 @@ export function AppointmentPage() {
     <div className="container narrow page">
       <div className={`status-hero tone-${hero.tone}`}>
         <div className="status-icon"><Icon name={hero.icon} size={40} /></div>
-        <h1>{hero.title}</h1>
-        {appt.status === 'PENDING' ? (
+        <h1>{proposal ? 'Randevu revizyon isteği' : hero.title}</h1>
+        {proposal ? (
+          <p>{appt.businessName} randevunun saatini değiştirmek istiyor. Önerilen saati aşağıdan kabul edebilirsin.</p>
+        ) : appt.status === 'PENDING' ? (
           <p>
             {appt.businessName} isteğini aldı. Personel onayladığında saat ve süre kesinleşecek; bu sayfa kendiliğinden
             güncellenir.
           </p>
         ) : null}
-        {appt.status === 'CONFIRMED' ? <p>Randevu saatin: {formatLong(appt.startTime)}. Seni bekliyoruz!</p> : null}
+        {appt.status === 'CONFIRMED' && !proposal ? <p>Randevu saatin: {formatLong(appt.startTime)}. Seni bekliyoruz!</p> : null}
         {appt.status === 'REJECTED' ? (
           <p>{appt.rejectReason ? `“${appt.rejectReason}”` : 'İşletme bu saat için isteğini kabul edemedi.'}</p>
         ) : null}
@@ -236,12 +240,12 @@ export function AppointmentPage() {
       ) : null}
 
       {/* Öneri kartı: onaylı randevuda işletme yeni saat önerdiğinde */}
-      {appt.status === 'CONFIRMED' && appt.proposedStartTime ? (
+      {proposal ? (
         <div className="card stack" style={{ gap: 10, marginBottom: 16 }}>
           <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>İşletme saatini değiştirmek istiyor</h2>
           <p style={{ margin: 0, color: 'var(--muted)' }}>Şu anki saat: {formatLong(appt.startTime)}</p>
           <p style={{ margin: 0 }}>
-            Önerilen saat: <strong>{formatLong(appt.proposedStartTime)}</strong>
+            Önerilen saat: <strong>{formatLong(appt.proposedStartTime!)}</strong>
           </p>
           {appt.proposedStaffName && appt.proposedStaffName !== appt.staffName ? (
             <p style={{ margin: 0 }}>Personel: {appt.proposedStaffName}</p>
