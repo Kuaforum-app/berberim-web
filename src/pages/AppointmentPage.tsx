@@ -7,7 +7,7 @@ import { ApiError, errorMessage } from '../core/api';
 import { forgetToken, rememberToken } from '../core/storage';
 import { formatLong, formatPrice, hm, tidyAddress } from '../core/types';
 import type { AppointmentStatus, PublicAppointment } from '../core/types';
-import { cancelAppointment, getAppointment, acceptProposal, declineProposal } from '../services/publicService';
+import { cancelAppointment, getAppointment, acceptProposal } from '../services/publicService';
 import { useSeo } from '../core/seo';
 import { Icon } from '../components/Icon';
 import { MapCard } from '../components/MapCard';
@@ -131,22 +131,6 @@ export function AppointmentPage() {
     }
   }
 
-  async function handleDeclineProposal() {
-    setProposalLoading(true);
-    setActionError(null);
-    setProposalMessage(null);
-    try {
-      const updated = await declineProposal(token);
-      setAppt(updated);
-      setProposalMessage('Randevun eski saatinde kaldı.');
-    } catch (e) {
-      const msg = errorMessage(e);
-      setActionError(msg);
-      void load();
-    } finally {
-      setProposalLoading(false);
-    }
-  }
 
   async function share() {
     const url = window.location.origin + `/r/${token}`;
@@ -264,15 +248,6 @@ export function AppointmentPage() {
               disabled={proposalLoading}
             >
               Yeni saati kabul et
-            </Button>
-            <Button
-              variant="ghost"
-              style={{ flex: 1 }}
-              loading={proposalLoading}
-              onClick={handleDeclineProposal}
-              disabled={proposalLoading}
-            >
-              Eski saatte kalsın
             </Button>
           </div>
           {choosing ? (
