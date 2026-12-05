@@ -13,7 +13,7 @@ export const legal = {
   /** Platformu işleten kişi / şirketin tam unvanı */
   company: v(env.VITE_LEGAL_COMPANY, 'SİSTEK Bilişim ve Güvenlik'),
   address: v(env.VITE_LEGAL_ADDRESS, '[AÇIK ADRES]'),
-  email: v(env.VITE_LEGAL_EMAIL, 'info@hadibakima.com'),
+  email: v(env.VITE_LEGAL_EMAIL, 'info@ereglisistek.com.tr'),
   /** Vergi dairesi ve numarası / MERSİS */
   taxInfo: v(env.VITE_LEGAL_TAX, '[VERGİ DAİRESİ VE NUMARASI]'),
   /** Sunucuların bulunduğu ülke (yurt dışıysa aydınlatma metni bunu söyler) */
