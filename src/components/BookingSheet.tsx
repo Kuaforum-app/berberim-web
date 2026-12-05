@@ -189,6 +189,8 @@ export function BookingSheet({
     return () => {
       active = false;
     };
+  // wantTime yalnız gün değişince okunur; değişmesi saatleri yeniden çekmemeli
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, date, business.slug, serviceIds, staffId]);
 
   /** Kapanış animasyonu bitince kapat. */
