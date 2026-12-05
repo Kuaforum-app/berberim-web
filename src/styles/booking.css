@@ -381,6 +381,33 @@
   color: var(--muted);
 }
 
+.day-free {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.day.selected .day-free {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.nearest {
+  display: grid;
+  gap: 8px;
+}
+
+.nearest-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.nearest-btn {
+  min-height: 48px;
+}
+
 .day.selected {
   background: var(--green);
   border-color: var(--green);

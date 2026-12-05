@@ -44,6 +44,17 @@ const REASON_LABELS: Record<'FULL' | 'CLOSED' | 'ENDED' | 'UNAVAILABLE', string>
  * Randevu isteği: hizmet -> personel (veya fark etmez) -> gün + 30 dk'lık saat -> ad/telefon.
  * İstek personele "onay bekliyor" olarak düşer; süreyi personel belirler.
  */
+/** Kısayol etiketi: "Bugün", "Yarın" ya da "Pzt 8 Ara". */
+function nearLabel(iso: string): string {
+  const d = parseDate(iso);
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  const diff = Math.round((d.getTime() - today.getTime()) / 86400000);
+  if (diff === 0) return 'Bugün';
+  if (diff === 1) return 'Yarın';
+  return `${dayShort(d)} ${d.getDate()} ${monthShort(d)}`;
+}
+
 export function BookingSheet({
   business,
   initialStaffId,
@@ -76,6 +87,9 @@ export function BookingSheet({
   const [date, setDate] = useState<string | null>(null);
   const [slots, setSlots] = useState<Slot[]>([]);
   const [time, setTime] = useState<string | null>(null);
+  // En yakın iki boş saat (kısayol) ve kısayoldan seçilip gün saatleri gelince işaretlenecek saat
+  const [nearest, setNearest] = useState<{ date: string; time: string }[]>([]);
+  const [wantTime, setWantTime] = useState<string | null>(null);
   const [name, setName] = useState(contact?.name ?? '');
   const [phone, setPhone] = useState(contact?.phone ?? '');
   const [note, setNote] = useState('');
@@ -126,6 +140,34 @@ export function BookingSheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, business.slug, serviceIds, staffId]);
 
+  // En yakın iki boş saat: müsait günlerden sırayla (en fazla 3 gün) saat çeker
+  useEffect(() => {
+    if (step !== 'time' || days.length === 0) {
+      setNearest([]);
+      return;
+    }
+    let active = true;
+    (async () => {
+      const found: { date: string; time: string }[] = [];
+      for (const d of days.filter((x) => x.available).slice(0, 3)) {
+        try {
+          const list = await getSlots(business.slug, serviceIds, staffId, d.date);
+          for (const sl of list) {
+            if (found.length < 2) found.push({ date: d.date, time: sl.time });
+          }
+        } catch {
+          break;
+        }
+        if (found.length >= 2) break;
+      }
+      if (active) setNearest(found);
+    })();
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [days]);
+
   // Seçilen günün saatleri
   useEffect(() => {
     if (step !== 'time' || !date) {
@@ -136,7 +178,12 @@ export function BookingSheet({
     setLoadingSlots(true);
     setTime(null);
     getSlots(business.slug, serviceIds, staffId, date)
-      .then((list) => active && setSlots(list))
+      .then((list) => {
+        if (!active) return;
+        setSlots(list);
+        if (wantTime && list.some((x) => x.time === wantTime)) setTime(wantTime);
+        setWantTime(null);
+      })
       .catch((e) => active && setError(errorMessage(e)))
       .finally(() => active && setLoadingSlots(false));
     return () => {
@@ -334,6 +381,34 @@ export function BookingSheet({
                   <Spinner />
                 </div>
               ) : (
+                <>
+                {nearest.length > 0 ? (
+                  <section className="nearest" aria-label="En yakın boş saatler">
+                    <h3 className="slot-group-title">En yakın boş saatler</h3>
+                    <div className="nearest-row">
+                      {nearest.map((n) => {
+                        const on = date === n.date && time === n.time;
+                        return (
+                          <button
+                            key={`${n.date}${n.time}`}
+                            type="button"
+                            className={`slot-btn nearest-btn ${on ? 'selected' : ''}`}
+                            aria-pressed={on}
+                            onClick={() => {
+                              if (date === n.date) setTime(n.time);
+                              else {
+                                setWantTime(n.time);
+                                setDate(n.date);
+                              }
+                            }}
+                          >
+                            {nearLabel(n.date)} {hm(n.time)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ) : null}
                 <div className="days">
                   {days.map((d) => {
                     const dt = parseDate(d.date);
@@ -350,11 +425,14 @@ export function BookingSheet({
                         <span className="day-month">{monthShort(dt)}</span>
                         {!d.available && d.reason ? (
                           <span className="day-reason">{REASON_LABELS[d.reason]}</span>
+                        ) : d.available && d.freeSlotCount > 0 ? (
+                          <span className="day-free">{d.freeSlotCount} boş</span>
                         ) : null}
                       </button>
                     );
                   })}
                 </div>
+                </>
               )}
 
               {date ? (
