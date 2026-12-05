@@ -33,8 +33,8 @@ export function AboutPage() {
         müşterinin boş bıraktığı saat kimsenin işine yaramıyor.
       </p>
       <p>
-        Piyasadaki randevu uygulamalarının çoğu ise sorunu müşteriye yüklüyor: önce uygulamayı indir, hesap aç, şifre
-        belirle, telefonunu doğrula. Bir saç kesimi için bunu yapan az kişi var; çoğu yine telefonu eline alıp arıyor.
+        Piyasadaki randevu uygulamalarının çoğu ise sorunu müşteriye yüklüyor: önce uygulamayı indirin, hesap açın, şifre
+        belirleyin, telefonunuzu doğrulayın. Bir saç kesimi için bunu yapan az kişi var; çoğu yine telefonu eline alıp arıyor.
       </p>
       <p>
         HadiBakıma bu iki işi birbirinden ayırır. Müşteri uygun saati kendisi seçer, işletme eli boşaldığında isteği tek
@@ -45,7 +45,7 @@ export function AboutPage() {
       <ol>
         <li>
           İşletmedeki QR kodu okutur, işletmenin paylaştığı linke dokunur ya da sitemizdeki{' '}
-          <Link to="/ara">Randevu al</Link> bölümünden türü (kuaför, güzellik salonu, masaj ve spa) seçip anlaşmalı işletmeleri
+          <Link to="/ara">Randevu alın</Link> bölümünden türü (kuaför, güzellik salonu, masaj ve spa) seçip anlaşmalı işletmeleri
           bulur.
         </li>
         <li>İşletmenin sayfasında hizmetleri, fiyatları, çalışma saatlerini, fotoğraflarını ve adresini görür.</li>
@@ -63,15 +63,15 @@ export function AboutPage() {
       <h2>İşletme için neler var?</h2>
       <h3>Randevu ve takvim</h3>
       <ul>
-        <li>Gelen randevu istekleri uygulamaya düşer; onaylarken hizmetin süresini sen belirlersin, takvim gerçeği yansıtır.</li>
-        <li>Bugünün randevuları açılışta karşına çıkar. Takvimde günü kendin ya da bütün ekip için görürsün; randevuyu başka saate taşır, “tamamlandı” ya da “gelmedi” diye işaretlersin.</li>
-        <li>Telefonla ya da kapıdan gelen müşteriyi elle eklersin; mola, toplantı gibi saatleri bloklarsın, mesaiyi erken bitirebilirsin.</li>
-        <li>Onay mesajını tek dokunuşla WhatsApp’tan müşteriye gönderirsin.</li>
+        <li>Gelen randevu istekleri uygulamaya düşer; onaylarken hizmetin süresini siz belirlersiniz, takvim gerçeği yansıtır.</li>
+        <li>Bugünün randevuları açılışta karşınıza çıkar. Takvimde günü kendiniz ya da bütün ekip için görürsünüz; randevuyu başka saate taşırsınız, “tamamlandı” ya da “gelmedi” diye işaretlersiniz.</li>
+        <li>Telefonla ya da kapıdan gelen müşteriyi elle eklersiniz; mola, toplantı gibi saatleri bloklarsınız, mesaiyi erken bitirebilirsiniz.</li>
+        <li>Onay mesajını tek dokunuşla WhatsApp’tan müşteriye gönderirsiniz.</li>
       </ul>
       <h3>Personel yönetimi</h3>
       <ul>
-        <li>Çalışanlarını davet kodu ya da linkle eklersin; kendi telefonlarından katılırlar.</li>
-        <li>Telefonu olmayan çalışanı elle eklersin; ayrılan çalışanı pasife alır, gerekirse şifresini sıfırlarsın.</li>
+        <li>Çalışanlarınızı davet kodu ya da linkle eklersiniz; kendi telefonlarından katılırlar.</li>
+        <li>Telefonu olmayan çalışanı elle eklersiniz; ayrılan çalışanı pasife alırsınız, gerekirse şifresini sıfırlarsınız.</li>
         <li>Her personel yalnız kendi randevularını görür; işletme sahibi bütün ekibi.</li>
       </ul>
       <h3>İşletme profili ve hizmetler</h3>
@@ -79,9 +79,9 @@ export function AboutPage() {
         <li>Profil ve kapak fotoğrafı, galeri, hakkında yazısı, Instagram bağlantısı.</li>
         <li>Adres ve haritada konum; müşteri yol tarifini buradan alır.</li>
         <li>Çalışma saatleri; kapalı saatlere randevu isteği gelmez.</li>
-        <li>Hizmetler, süreleri ve fiyatları; değiştirdiğin an sayfan güncellenir.</li>
-        <li>İşletme türü ve kime hizmet verdiğin (kadın, erkek ya da ikisi); müşteri seni doğru listede bulur.</li>
-        <li>QR kodun ve linkin hazır; “Müşteri gözüyle gör” ile sayfanın nasıl göründüğünü kontrol edersin.</li>
+        <li>Hizmetler, süreleri ve fiyatları; değiştirdiğiniz an sayfanız güncellenir.</li>
+        <li>İşletme türü ve kime hizmet verdiğiniz (kadın, erkek ya da ikisi); müşteri sizi doğru listede bulur.</li>
+        <li>QR kodunuz ve linkiniz hazır; “Müşteri gözüyle gör” ile sayfanın nasıl göründüğünü kontrol edersiniz.</li>
       </ul>
       <h3>İstatistik</h3>
       <ul>
@@ -115,15 +115,15 @@ export function AboutPage() {
 
       <h2>Nasıl başlarım?</h2>
       <p>
-        HadiBakıma işletme uygulamasını indir, işletmeni birkaç adımda kur: adın, türün, çalışma saatlerin ve hizmetlerin.
-        Ardından QR kodunu tezgâha koy ya da linkini Instagram profiline ekle. İlk randevu isteği aynı gün gelebilir.
+        HadiBakıma işletme uygulamasını indirin, işletmenizi birkaç adımda kurun: adınız, türünüz, çalışma saatleriniz ve hizmetleriniz.
+        Ardından QR kodunuzu tezgâha koyun ya da linkinizi Instagram profilinize ekleyin. İlk randevu isteği aynı gün gelebilir.
       </p>
       <p className="about-cta">
         <a className="btn btn-primary" href={CTA_HREF} target="_blank" rel="noopener">
           {CTA_TEXT}
         </a>
         <Link className="btn btn-secondary" to="/ara">
-          Müşteri gibi dene
+          Müşteri gibi deneyin
         </Link>
       </p>
 

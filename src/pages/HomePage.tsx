@@ -39,7 +39,7 @@ export function HomePage() {
   // Yumuşak kaydırma + kaydırdıkça beliren bölümler (yalnız bu sayfada; bkz. core/motion.ts)
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
   useSeo({
-    title: 'Randevu al · HadiBakıma',
+    title: 'Randevu alın · HadiBakıma',
     description: 'Anlaşmalı kuaför, güzellik salonu, masaj ve spa işletmelerinden hesap açmadan online randevu al.',
     path: '/ara',
   });
@@ -143,10 +143,10 @@ export function HomePage() {
       <section className="ara-hero ara-hero-sm" style={{ backgroundImage: `url(${cat.image})` }}>
         <div className="ara-in">
           <button type="button" className="ara-crumb" onClick={() => choose(null, null)}>
-            ← Tür seçimine dön
+            ← Tür seçimine dönün
           </button>
           <h1 className="ara-title">{cat.label}</h1>
-          <p className="ara-sub">Bir işletme seç; hizmetini ve boş saatini orada seçersin.</p>
+          <p className="ara-sub">Bir işletme seçin; hizmetinizi ve boş saatinizi orada seçersiniz.</p>
           {/* Akış: Tür → İşletme → Hizmet → Saat (son ikisi işletme sayfasındaki randevu penceresinde) */}
           <ol className="ara-steps" aria-label="Randevu adımları">
             <li className="done">Tür</li>
@@ -182,16 +182,16 @@ export function HomePage() {
               })}
             </div>
             {locState === 'denied' ? (
-              <p className="small muted" role="status">Konumuna erişilemedi. Tarayıcı ayarlarından konum iznini açıp tekrar deneyebilirsin.</p>
+              <p className="small muted" role="status">Konumunuza erişilemedi. Tarayıcı ayarlarından konum iznini açıp tekrar deneyebilirsiniz.</p>
             ) : null}
 
             {shown.length === 0 ? (
               <div className="ara-band">
                 <div>
                   <h2>Bu seçimde henüz anlaşmalı işletme yok</h2>
-                  <p>Başka bir türe bakabilir ya da “Hepsi”ni seçebilirsin.</p>
+                  <p>Başka bir türe bakabilir ya da “Hepsi”ni seçebilirsiniz.</p>
                 </div>
-                <button type="button" className="ara-band-btn" onClick={() => choose(null, null)}>Başka bir tür seç</button>
+                <button type="button" className="ara-band-btn" onClick={() => choose(null, null)}>Başka bir tür seçin</button>
               </div>
             ) : (
               <div className="ara-biz ara-rows">

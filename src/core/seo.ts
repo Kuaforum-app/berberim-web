@@ -18,7 +18,7 @@ export interface SeoOptions {
 
 export const SITE_NAME = 'HadiBakıma';
 export const DEFAULT_DESCRIPTION =
-  'HadiBakıma — kuaför, güzellik salonu, masaj ve spa için online randevu sistemi. Müşterin QR okur, sen onaylarsın.';
+  'HadiBakıma — kuaför, güzellik salonu, masaj ve spa için online randevu sistemi. Müşteriniz QR okur, siz onaylarsınız.';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);

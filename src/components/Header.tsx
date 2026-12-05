@@ -87,7 +87,7 @@ export function Header() {
             Özellikler
           </Link>
           <Link to="/#randevu-al" className="nav-link">
-            Randevu al
+            Randevu alın
           </Link>
           <Link to="/hakkimizda" className={`nav-link${location.pathname === '/hakkimizda' ? ' active' : ''}`}>
             Hakkımızda
@@ -101,7 +101,7 @@ export function Header() {
           className="nav-toggle"
           aria-expanded={open}
           aria-controls="nav-drawer"
-          aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
+          aria-label={open ? 'Menüyü kapatın' : 'Menüyü açın'}
           onClick={() => setOpen((v) => !v)}
         >
           <span className="nav-toggle-bar" />
@@ -122,7 +122,7 @@ export function Header() {
             className={`nav-link${location.pathname === '/ara' ? ' active' : ''}`}
             onClick={closeMenu}
           >
-            Randevu al
+            Randevu alın
           </Link>
           <Link
             to="/hakkimizda"

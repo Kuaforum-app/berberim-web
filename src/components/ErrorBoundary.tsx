@@ -39,14 +39,14 @@ export class ErrorBoundary extends Component<Props, State> {
       <div className="container narrow page" role="alert">
         <h1 className="page-title">Bir şeyler ters gitti</h1>
         <p className="page-subtitle">
-          Sayfa beklenmeyen bir hatayla karşılaştı. Randevun kaybolmadı; bilgiler cihazında ve sunucuda
+          Sayfa beklenmeyen bir hatayla karşılaştı. Randevunuz kaybolmadı; bilgiler cihazınızda ve sunucuda
           duruyor.
         </p>
         <div className="stack" style={{ marginTop: 16 }}>
           <button type="button" className="btn btn-primary btn-block" onClick={() => window.location.reload()}>
-            Sayfayı yenile
+            Sayfayı yenileyin
           </button>
-          <a className="btn btn-ghost" href="/">Ana sayfaya dön</a>
+          <a className="btn btn-ghost" href="/">Ana sayfaya dönün</a>
         </div>
         {import.meta.env.DEV ? (
           <pre className="notice" style={{ marginTop: 16, whiteSpace: 'pre-wrap', overflowX: 'auto' }}>

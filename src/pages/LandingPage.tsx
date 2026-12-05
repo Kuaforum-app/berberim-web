@@ -12,10 +12,10 @@ import { legal } from '../core/legal';
 import { ManageShowcase } from './ManageShowcase';
 
 const FAQ = [
-  { q: 'Mevcut müşterilerimi aktarabilir miyim?', a: 'Elle randevu ekleyebilirsin; müşteri listesi geldikçe kendi oluşur.' },
+  { q: 'Mevcut müşterilerimi aktarabilir miyim?', a: 'Elle randevu ekleyebilirsiniz; müşteri listesi geldikçe kendi oluşur.' },
   { q: 'İnternetim kesilirse?', a: 'Randevular sunucuda. Telefonun bağlanınca liste güncellenir.' },
-  { q: 'Deneme bitince ne oluyor?', a: 'Vitrinin açık kalır, yeni randevu alınamaz. Eski randevularını görmeye devam edersin.' },
-  { q: 'Taahhüt var mı?', a: 'Yok. İstediğin zaman bırakabilirsin.' },
+  { q: 'Deneme bitince ne oluyor?', a: 'Vitrininiz açık kalır, yeni randevu alınamaz. Eski randevularınızı görmeye devam edersiniz.' },
+  { q: 'Taahhüt var mı?', a: 'Yok. İstediğiniz zaman bırakabilirsiniz.' },
 ];
 
 /** Hero fotografi yuklenemezse kaldirilir; hero'nun CSS gradyani gorunur. */
@@ -46,7 +46,7 @@ export function LandingPage() {
 
   useSeo({
     title: `${SITE_NAME} — Kuaför, güzellik salonu ve spa için online randevu`,
-    description: "Müşterin QR kodunu okutup uygulama indirmeden randevu alsın. Sen telefonundan onayla. Kuaför, güzellik salonu, masaj ve spa için.",
+    description: "Müşteriniz QR kodunu okutup uygulama indirmeden randevu alsın. Siz telefonunuzdan onaylayın. Kuaför, güzellik salonu, masaj ve spa için.",
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -110,10 +110,10 @@ export function LandingPage() {
         )}
         <div className="lp-hero-shade" aria-hidden="true" />
         <div className="lp-hero-body">
-          <h1 className="lp-hero-title">Sen uyurken de randevun dolsun.</h1>
-          <p className="lp-hero-lead">Müşterin uygulama indirmeden, 30 saniyede randevu alır.</p>
+          <h1 className="lp-hero-title">Siz uyurken de randevunuz dolsun.</h1>
+          <p className="lp-hero-lead">Müşteriniz uygulama indirmeden, 30 saniyede randevu alır.</p>
           <div className="lp-hero-who">
-            <p className="lp-hero-who-label" id="lp-hero-who">Şu işletmelerden birini yönetiyorsan:</p>
+            <p className="lp-hero-who-label" id="lp-hero-who">Şu işletmelerden birini yönetiyorsanız:</p>
             {/* Simgeli kutular: yalnız gösterim, tıklanmaz (işletme sahibine sesleniyor, müşteriyi randevuya götürmez) */}
             <ul className="lp-kinds" aria-labelledby="lp-hero-who">
               {HERO_KINDS.map((k) => (
@@ -124,7 +124,7 @@ export function LandingPage() {
               ))}
             </ul>
             <p className="lp-hero-fit">
-              <strong>HadiBakıma tam sana göre</strong>
+              <strong>HadiBakıma tam size göre</strong>
             </p>
           </div>
           <div className="lp-actions">
@@ -132,18 +132,18 @@ export function LandingPage() {
             <Link className="btn btn-lg lp-ghost" to="#nasil">Nasıl çalışıyor?</Link>
             {/* Müşteri buraya yanlışlıkla geldiyse ilk saniyede kendi yoluna gitsin (geniş ekranda aynı sırada, sağda) */}
             <p className="lp-hero-customer">
-              Randevu almaya mı geldin? <Link to="/ara">Anlaşmalı işletmeler →</Link>
+              Randevu almaya mı geldiniz? <Link to="/ara">Anlaşmalı işletmeler →</Link>
             </p>
           </div>
         </div>
-        <Link className="lp-scroll" to="#neden" aria-label="Aşağı kaydır" />
+        <Link className="lp-scroll" to="#neden" aria-label="Aşağı kaydırın" />
       </header>
 
       {/* ===== FARK ===== */}
       <section id="neden" className="lp-light lp-night lp-fark">
         <div className="lp-in">
           <div className="lp-fark-head" data-reveal>
-            <h2 className="lp-h2">Müşterin yarıda bırakmasın.</h2>
+            <h2 className="lp-h2">Müşteriniz yarıda bırakmasın.</h2>
           </div>
           <div className="lp-paths">
             <div className="lp-path lp-path-old" data-reveal>
@@ -153,10 +153,10 @@ export function LandingPage() {
               </div>
               <div className="lp-path-body">
                 <ol>
-                  <li>Uygulamayı bul, indir</li>
-                  <li>Hesap aç, şifre belirle</li>
-                  <li>Telefonunu doğrula</li>
-                  <li>Sonunda saat seç</li>
+                  <li>Uygulamayı bulun, indirin</li>
+                  <li>Hesap açın, şifre belirleyin</li>
+                  <li>Telefonunuzu doğrulayın</li>
+                  <li>Sonunda saat seçin</li>
                 </ol>
                 {/* Süs: indirilmeyen uygulama */}
                 <div className="lp-dl" aria-hidden="true">
@@ -172,7 +172,7 @@ export function LandingPage() {
                   <span className="lp-dl-bar"><span /></span>
                 </div>
               </div>
-              <p className="lp-path-end"><Icon name="x" size={18} /> Çoğu müşteri yarıda bırakır, seni arar.</p>
+              <p className="lp-path-end"><Icon name="x" size={18} /> Çoğu müşteri yarıda bırakır, sizi arar.</p>
             </div>
             <div className="lp-path lp-path-new" data-reveal>
               <div className="lp-path-top">
@@ -180,10 +180,10 @@ export function LandingPage() {
                 <span className="lp-path-count">Sadece 2 adım</span>
               </div>
               <ol>
-                <li>QR'ı okut ya da linke dokun</li>
-                <li>Saati seç, adını yaz</li>
+                <li>QR'ı okutun ya da linke dokunun</li>
+                <li>Saati seçin, adınızı yazın</li>
               </ol>
-              <p className="lp-path-end"><Icon name="check" size={18} /> Randevu isteği anında telefonuna düşer.</p>
+              <p className="lp-path-end"><Icon name="check" size={18} /> Randevu isteği anında telefonunuza düşer.</p>
               {/* Süs: QR'lı telefon ve neon etiket */}
               <div className="lp-qr-phone" aria-hidden="true">
                 <div className="lp-qr-screen">
@@ -223,16 +223,16 @@ export function LandingPage() {
                   <QrMock />
                   <i className="lp-ig" />
                 </span>
-                <h3>QR kodunu as</h3>
-                <p>Uygulamadan kendi QR kodunu indir, duvara as ya da Instagram'a koy.</p>
+                <h3>QR kodunuzu asın</h3>
+                <p>Uygulamadan kendi QR kodunuzu indirin, duvara asın ya da Instagram'a koyun.</p>
               </li>
               <li data-reveal>
                 <span className="lp-step-n">2</span>
                 <span className="lp-step-art art-scan" aria-hidden="true">
                   <i />
                 </span>
-                <h3>Müşterin okutsun</h3>
-                <p>Hizmetlerin, fiyatların ve fotoğrafların karşısında.</p>
+                <h3>Müşteriniz okutsun</h3>
+                <p>Hizmetleriniz, fiyatlarınız ve fotoğraflarınız karşısında.</p>
               </li>
               <li data-reveal>
                 <span className="lp-step-n">3</span>
@@ -240,8 +240,8 @@ export function LandingPage() {
                   <Icon name="check" size={22} />
                   <i>•••</i>
                 </span>
-                <h3>Sen onayla</h3>
-                <p>Süresini yaz, tek dokunuşla onayla.</p>
+                <h3>Siz onaylayın</h3>
+                <p>Süresini yazın, tek dokunuşla onaylayın.</p>
               </li>
             </ol>
           </div>
@@ -252,8 +252,8 @@ export function LandingPage() {
       <section id="yonetim" className="lp-light lp-night lp-manage">
         <div className="lp-in">
           <div className="lp-manage-head" data-reveal>
-            <h2 className="lp-h2">İşletmeni tek yerden <span className="lp-hl">yönet.</span></h2>
-            <p className="lp-lead">Randevular, ekibin, profilin ve hizmetlerin aynı uygulamada. Bir bölüme dokun, nasıl göründüğüne bak.</p>
+            <h2 className="lp-h2">İşletmenizi tek yerden <span className="lp-hl">yönetin.</span></h2>
+            <p className="lp-lead">Randevular, ekibiniz, profiliniz ve hizmetleriniz aynı uygulamada. Bir bölüme dokunun, nasıl göründüğüne bakın.</p>
           </div>
           <div data-reveal>
             <ManageShowcase />
@@ -271,7 +271,7 @@ export function LandingPage() {
         </div>
         <div className="lp-in">
           <div className="lp-gain-head" data-reveal>
-            <h2 className="lp-h2">Sana ne kazandırır?</h2>
+            <h2 className="lp-h2">Size ne kazandırır?</h2>
             <p className="lp-lead">Daha az telefon, daha dolu takvim, daha az boş koltuk.</p>
           </div>
           <div className="lp-bento">
@@ -279,7 +279,7 @@ export function LandingPage() {
               <div>
                 <Icon name="clock" size={28} />
                 <h3>Instagram'dan gelen müşteri kaybolmaz.</h3>
-                <p>Profilindeki linke dokunan müşteri gece 23'te bile isteğini bırakır; sabahı beklemez, rakibine gitmez.</p>
+                <p>Profilinizdeki linke dokunan müşteri gece 23'te bile isteğini bırakır; sabahı beklemez, rakibine gitmez.</p>
               </div>
               <div className="lp-notif" aria-hidden="true">
                 <span className="lp-notif-icon">H</span>
@@ -304,27 +304,27 @@ export function LandingPage() {
             <article className="lp-bento-card" data-reveal>
               <Icon name="phone" size={26} />
               <h3>Telefon susar.</h3>
-              <p>Randevular ekrana düşer; müşteriyle ilgilenirken telefona koşmazsın.</p>
+              <p>Randevular ekrana düşer; müşteriyle ilgilenirken telefona koşmazsınız.</p>
             </article>
             <article className="lp-bento-card" data-reveal>
               <Icon name="hourglass" size={26} />
-              <h3>Süreyi sen belirlersin.</h3>
-              <p>Fön 30 dakika, masaj 1 saat. Onaylarken yazarsın, takvimin gerçeği yansıtır.</p>
+              <h3>Süreyi siz belirlersiniz.</h3>
+              <p>Fön 30 dakika, masaj 1 saat. Onaylarken yazarsınız, takviminiz gerçeği yansıtır.</p>
             </article>
             <article className="lp-bento-card" data-reveal>
               <Icon name="calendar" size={26} />
               <h3>Çakışma biter.</h3>
-              <p>Dolu saate randevu düşmez; kapıdan gelen müşteriyi de iki dokunuşla takvime yazarsın.</p>
+              <p>Dolu saate randevu düşmez; kapıdan gelen müşteriyi de iki dokunuşla takvime yazarsınız.</p>
             </article>
             <article className="lp-bento-card" data-reveal>
               <Icon name="check" size={26} />
               <h3>Gelmeyenler azalır.</h3>
-              <p>Onay mesajını tek dokunuşla WhatsApp'tan gönderirsin; müşteri saatini unutmaz.</p>
+              <p>Onay mesajını tek dokunuşla WhatsApp'tan gönderirsiniz; müşteri saatini unutmaz.</p>
             </article>
             <article className="lp-bento-card" data-reveal>
               <Icon name="search" size={26} />
-              <h3>Yeni müşteri bulursun.</h3>
-              <p>Sitemizdeki “Randevu al” listesinde türüne göre görünürsün; yakındaki müşteri seni bulur.</p>
+              <h3>Yeni müşteri bulursunuz.</h3>
+              <p>Sitemizdeki “Randevu alın” listesinde türünüze göre görünürsünüz; yakındaki müşteri sizi bulur.</p>
             </article>
             </div>
           </div>
@@ -365,14 +365,14 @@ export function LandingPage() {
             <img src="/brand-mark.png" alt="" width={40} height={40} />
             <span><b>Hadi</b>Bakıma</span>
           </span>
-          <h2 className="lp-h2">Bugün kur,<br />yarın randevu al.</h2>
+          <h2 className="lp-h2">Bugün kurun,<br />yarın randevu alın.</h2>
           <div className="lp-end-cta-row">
             <a className="btn btn-lg lp-cta lp-end-btn" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">
               {CTA_TEXT} <span aria-hidden="true">»</span>
             </a>
-            <span className="lp-end-hint" aria-hidden="true">Hemen<br />başla</span>
+            <span className="lp-end-hint" aria-hidden="true">Hemen<br />başlayın</span>
           </div>
-          <Link to="/ara" className="lp-link">Müşteri gibi dene →</Link>
+          <Link to="/ara" className="lp-link">Müşteri gibi deneyin →</Link>
         </div>
       </section>
 
@@ -384,7 +384,7 @@ export function LandingPage() {
         <div className="lp-in">
           <div className="lp-contact-head" data-reveal>
             <h2 className="lp-h2">Bize ulaşın</h2>
-            <p className="lp-lead">Kurulumda takıldın, bir sorun mu var ya da önce görmek mi istiyorsun? Yaz, sana dönelim. Aradığın cevap aşağıdaki sorularda da olabilir.</p>
+            <p className="lp-lead">Kurulumda takıldınız mı, bir sorun mu var ya da önce görmek mi istiyorsunuz? Yazın, size dönelim. Aradığınız cevap aşağıdaki sorularda da olabilir.</p>
           </div>
           <div className="lp-contact-grid">
             <a className="lp-contact-card" href={`mailto:${legal.email}`} data-reveal>
@@ -398,8 +398,8 @@ export function LandingPage() {
               data-reveal
             >
               <Icon name="calendar" size={26} />
-              <span className="lp-contact-title">Tanıtım iste</span>
-              <span className="lp-contact-sub">İşletmene uygun mu, birlikte bakalım.</span>
+              <span className="lp-contact-title">Tanıtım isteyin</span>
+              <span className="lp-contact-sub">İşletmenize uygun mu, birlikte bakalım.</span>
             </a>
             <Link className="lp-contact-card" to="/hakkimizda" data-reveal>
               <Icon name="users" size={26} />

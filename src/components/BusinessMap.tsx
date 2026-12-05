@@ -72,7 +72,7 @@ export default function BusinessMap({
         .addTo(g);
       markers.current.set(p.slug, mk);
     }
-    if (me) L.marker(me, { icon: meIcon, interactive: false, title: 'Konumun' }).addTo(g);
+    if (me) L.marker(me, { icon: meIcon, interactive: false, title: 'Konumunuz' }).addTo(g);
     const all: L.LatLngTuple[] = points.map((p) => [p.lat, p.lng]);
     if (me) all.push(me);
     if (all.length === 1) m.setView(all[0], 15);

@@ -34,7 +34,7 @@ export function MapCard({ lat, lng, href, label }: { lat: number; lng: number; h
     }
   }
   return (
-    <a className="map-card" href={href} target="_blank" rel="noreferrer" aria-label={`${label}: haritada yol tarifi al`}>
+    <a className="map-card" href={href} target="_blank" rel="noreferrer" aria-label={`${label}: haritada yol tarifi alın`}>
       <div className="map-card-tiles" aria-hidden="true" style={{ marginLeft: -px, marginTop: -py }}>
         {tiles}
       </div>
@@ -42,7 +42,7 @@ export function MapCard({ lat, lng, href, label }: { lat: number; lng: number; h
         <Icon name="mapPin" size={30} />
       </span>
       <span className="map-card-bar">
-        <Icon name="navigation" size={16} /> Yol tarifi al
+        <Icon name="navigation" size={16} /> Yol tarifi alın
       </span>
       <small className="map-card-credit">© OpenStreetMap</small>
     </a>

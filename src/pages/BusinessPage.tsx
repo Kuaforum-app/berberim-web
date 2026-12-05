@@ -251,7 +251,7 @@ export function BusinessPage() {
               <Icon name="instagram" size={20} />
             </a>
           ) : null}
-          <button className="cover-btn" onClick={share} aria-label="Paylaş">
+          <button className="cover-btn" onClick={share} aria-label="Paylaşın">
             <Icon name="share" size={20} />
           </button>
         </div>
@@ -290,7 +290,7 @@ export function BusinessPage() {
             ) : null}
             {b.phoneNumber ? (
               <a className="btn btn-secondary biz-action biz-call" href={`tel:${b.phoneNumber.replace(/\s/g, '')}`}>
-                <Icon name="phone" size={18} /> Ara
+                <Icon name="phone" size={18} /> Arayın
               </a>
             ) : null}
           </div>
@@ -327,7 +327,7 @@ export function BusinessPage() {
                   className="specialty-card"
                   disabled={!canBook}
                   onClick={() => setSheet({ staffId: null, serviceIds: [sv.id] })}
-                  aria-label={canBook ? `${sv.name} için randevu iste` : sv.name}
+                  aria-label={canBook ? `${sv.name} için randevu isteyin` : sv.name}
                 >
                   <img
                     src={thumbUrl(sv.imageUrl!, 480) ?? mediaUrl(sv.imageUrl)}
@@ -453,7 +453,7 @@ export function BusinessPage() {
         <div className="cta-bar">
           <div className="container narrow">
             <Button className="btn-block btn-lg btn-cta" onClick={() => setSheet({ staffId: null })}>
-              Randevu iste →
+              Randevu isteyin →
             </Button>
           </div>
         </div>
@@ -523,7 +523,7 @@ export function BusinessPage() {
                   setStaffDetail(null);
                 }}
               >
-                {staffDetail.fullName.split(' ')[0]} ile randevu iste
+                {staffDetail.fullName.split(' ')[0]} ile randevu isteyin
               </Button>
             ) : null}
           </div>

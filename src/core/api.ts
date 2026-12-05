@@ -45,7 +45,7 @@ export async function request<T>(method: Method, path: string, body?: unknown): 
     const timedOut = e instanceof DOMException && e.name === 'AbortError';
     throw new ApiError(
       timedOut
-        ? 'Sunucu yanıt vermedi. Bağlantını kontrol edip tekrar dene.'
+        ? 'Sunucu yanıt vermedi. Bağlantınızı kontrol edip tekrar deneyin.'
         : 'Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.',
       0,
       timedOut ? 'TIMEOUT' : 'NETWORK',

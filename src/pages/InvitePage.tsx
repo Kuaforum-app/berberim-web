@@ -61,7 +61,7 @@ export function InvitePage() {
       <div className="invite-card">
         {logo ? <img className="invite-logo" src={logo} alt="" /> : <div className="invite-logo invite-logo-empty"><Icon name="scissors" size={28} /></div>}
         <p className="muted" style={{ margin: 0 }}>
-          {invite.fullName ? `${invite.fullName.split(' ')[0]}, seni` : 'Seni'} ekibine davet ediyor
+          {invite.fullName ? `${invite.fullName.split(' ')[0]}, sizi` : 'Sizi'} ekibine davet ediyor
         </p>
         <h1 className="invite-title">{invite.businessName}</h1>
 
@@ -69,16 +69,16 @@ export function InvitePage() {
           {shown}
         </div>
         <a className="btn btn-primary btn-block btn-lg" href={`hadibakima://davet/${shown}`}>
-          HadiBakıma uygulamasında aç
+          HadiBakıma uygulamasında açın
         </a>
 
         <ol className="invite-steps">
-          <li>HadiBakıma uygulamasını telefonuna yükle ve aç.</li>
+          <li>HadiBakıma uygulamasını telefonunuza yükleyin ve açın.</li>
           <li>
-            Giriş ekranında <strong>“Davet koduyla katıl”</strong>a dokun.
+            Giriş ekranında <strong>“Davet koduyla katıl”</strong>a dokunun.
           </li>
           <li>
-            Kodu gir: <strong>{shown}</strong>, sonra kendi adını, e-postanı ve şifreni yaz.
+            Kodu girin: <strong>{shown}</strong>, sonra kendi adınızı, e-postanızı ve şifrenizi yazın.
           </li>
         </ol>
         <p className="small muted" style={{ margin: 0 }}>

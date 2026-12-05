@@ -78,7 +78,7 @@ export function RescheduleChooser({ appt, token, onDone }: { appt: PublicAppoint
         </div>
       )}
       {date && slots === null ? <p className="muted">Saatler yükleniyor…</p> : null}
-      {date && slots && slots.length === 0 ? <p className="muted">Bu gün için boş saat kalmadı, başka bir gün seç.</p> : null}
+      {date && slots && slots.length === 0 ? <p className="muted">Bu gün için boş saat kalmadı, başka bir gün seçin.</p> : null}
       {slots && slots.length > 0 ? (
         <div className="slots">
           {slots.map((s) => (
@@ -94,7 +94,7 @@ export function RescheduleChooser({ appt, token, onDone }: { appt: PublicAppoint
         </p>
       ) : null}
       <Button variant="primary" onClick={submit} loading={busy} disabled={!time || busy}>
-        {time ? `${hm(time)} için istek gönder` : 'Bir saat seç'}
+        {time ? `${hm(time)} için istek gönderin` : 'Bir saat seçin'}
       </Button>
     </div>
   );

@@ -66,7 +66,7 @@ export function MyAppointmentsPage() {
   return (
     <div className="container narrow page">
       <h1 className="page-title">Randevularım</h1>
-      <p className="page-subtitle">Bu cihazdan gönderdiğin istekler ve randevular.</p>
+      <p className="page-subtitle">Bu cihazdan gönderdiğiniz istekler ve randevular.</p>
 
       {failed > 0 ? (
         <div className="notice notice-warning" role="alert">
@@ -75,10 +75,10 @@ export function MyAppointmentsPage() {
             {failed === 1
               ? '1 randevu yüklenemedi.'
               : `${failed} randevu yüklenemedi.`}{' '}
-            {firstError ?? 'Bağlantını kontrol edip tekrar dene.'}
+            {firstError ?? 'Bağlantınızı kontrol edip tekrar deneyin.'}
           </span>
           <button type="button" className="link-btn" onClick={() => setReloadKey((k) => k + 1)}>
-            Tekrar dene
+            Tekrar deneyin
           </button>
         </div>
       ) : null}
@@ -86,12 +86,12 @@ export function MyAppointmentsPage() {
       {items.length === 0 && failed === 0 ? (
         <EmptyState
           icon={<Icon name="calendar" size={40} />}
-          title="Henüz randevun yok"
-          subtitle="İşletmenin QR kodunu okut veya paylaştığı linki aç, oradan randevu iste."
+          title="Henüz randevunuz yok"
+          subtitle="İşletmenin QR kodunu okutun veya paylaştığı linki açın, oradan randevu isteyin."
         />
       ) : items.length === 0 ? (
         // Yükleme başarısız: "randevun yok" demek yanıltıcı olur (kayıtlar duruyor, sadece görülemedi).
-        <p className="muted">Bağlantı düzelince randevuların burada görünecek.</p>
+        <p className="muted">Bağlantı düzelince randevularınız burada görünecek.</p>
       ) : (
         <div className="stack">
           {items.map((a) => (

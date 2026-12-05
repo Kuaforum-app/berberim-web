@@ -392,7 +392,7 @@ export function BookingSheet({
                 const blocked = comboConflict(business.services, serviceIds, s.id);
                 const meta = [s.durationMinutes ? `${s.durationMinutes} dk` : null, formatPrice(s.price)].join(' • ');
                 const extra = blocked
-                  ? 'Seçtiğin hizmet bunu zaten içeriyor.'
+                  ? 'Seçtiğiniz hizmet bunu zaten içeriyor.'
                   : isPackage(s)
                     ? (s.includesServiceIds ?? []).map((id) => business.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ')
                     : s.description;

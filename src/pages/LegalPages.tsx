@@ -274,15 +274,15 @@ export function DeleteAccountPage() {
 
       <h2>Uygulamadan silme (önerilen)</h2>
       <ol>
-        <li>HadiBakıma uygulamasını aç ve giriş yap.</li>
-        <li>Sağ üstteki menüyü (☰) aç, en alttaki <strong>Hesabı sil</strong> bağlantısına dokun.</li>
-        <li>Şifreni yaz (işletme sahibiysen onay için <strong>SİL</strong> yaz) ve <strong>Hesabımı kalıcı olarak sil</strong>e dokun.</li>
+        <li>HadiBakıma uygulamasını açın ve giriş yapın.</li>
+        <li>Sağ üstteki menüyü (☰) açın, en alttaki <strong>Hesabı sil</strong> bağlantısına dokunun.</li>
+        <li>Şifrenizi yazın (işletme sahibiyseniz onay için <strong>SİL</strong> yazın) ve <strong>Hesabımı kalıcı olarak sil</strong>e dokunun.</li>
       </ol>
 
       <h2>Uygulama olmadan silme</h2>
       <p>
-        Hesabına kayıtlı e-posta adresinden <a href={`mailto:${legal.email}?subject=Hesap%20silme%20talebi`}>{legal.email}</a> adresine “Hesap silme talebi” konulu bir
-        e-posta gönder; işletme adını yaz. Kimliğini doğruladıktan sonra en geç 30 gün içinde hesabın silinir ve sana bilgi verilir.
+        Hesabınıza kayıtlı e-posta adresinden <a href={`mailto:${legal.email}?subject=Hesap%20silme%20talebi`}>{legal.email}</a> adresine “Hesap silme talebi” konulu bir
+        e-posta gönderin; işletme adınızı yazın. Kimliğinizi doğruladıktan sonra en geç 30 gün içinde hesabınız silinir ve size bilgi verilir.
       </p>
 
       <h2>Neler silinir?</h2>
@@ -293,11 +293,11 @@ export function DeleteAccountPage() {
         </li>
         <li>
           <strong>Çalışan:</strong> ad, e-posta, telefon, fotoğraflar ve tanıtım bilgileri silinir, giriş kapanır. İşletmenin geçmiş randevu kayıtları işletmeye ait olduğu
-          için kalır; bu kayıtlarda adın yerine “Eski çalışan” görünür.
+          için kalır; bu kayıtlarda adınızın yerine “Eski çalışan” görünür.
         </li>
         <li>
           <strong>Müşteri:</strong> hesap yoktur. Randevu isteğindeki ad ve telefon, Gizlilik ve KVKK sayfasında yazan süre dolunca kendiliğinden silinir; daha önce
-          silinmesini istersen yukarıdaki e-posta adresine yaz.
+          silinmesini isterseniz yukarıdaki e-posta adresine yazın.
         </li>
       </ul>
       <p>Yasal olarak saklanması zorunlu kayıtlar (ör. fatura bilgileri) ilgili mevzuattaki süre boyunca saklanır.</p>

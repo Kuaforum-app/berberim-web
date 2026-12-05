@@ -17,8 +17,8 @@ import { downloadIcs } from '../core/ics';
 import type { IconName } from '../components/Icon';
 
 const HERO: Record<AppointmentStatus, { icon: IconName; title: string; tone: string }> = {
-  PENDING: { icon: 'hourglass', title: 'İsteğin iletildi', tone: 'pending' },
-  CONFIRMED: { icon: 'checkCircle', title: 'Randevun onaylandı', tone: 'confirmed' },
+  PENDING: { icon: 'hourglass', title: 'İsteğiniz iletildi', tone: 'pending' },
+  CONFIRMED: { icon: 'checkCircle', title: 'Randevunuz onaylandı', tone: 'confirmed' },
   COMPLETED: { icon: 'scissors', title: 'Randevu tamamlandı', tone: 'completed' },
   CANCELED: { icon: 'xCircle', title: 'Randevu iptal edildi', tone: 'canceled' },
   REJECTED: { icon: 'calendarX', title: 'Bu saat uygun değil', tone: 'rejected' },
@@ -120,7 +120,7 @@ export function AppointmentPage() {
     try {
       const updated = await acceptProposal(token);
       setAppt(updated);
-      setProposalMessage('Randevun yeni saate alındı.');
+      setProposalMessage('Randevunuz yeni saate alındı.');
     } catch (e) {
       const msg = errorMessage(e);
       setActionError(msg);
@@ -154,10 +154,10 @@ export function AppointmentPage() {
         <EmptyState
           icon={<Icon name="calendarX" size={40} />}
           title="Bu linkin süresi doldu"
-          subtitle="Randevu linkleri randevudan 30 gün sonra kapanır. İşletmeden yeni randevu alabilirsin."
+          subtitle="Randevu linkleri randevudan 30 gün sonra kapanır. İşletmeden yeni randevu alabilirsiniz."
         />
         <div className="stack" style={{ marginTop: 16 }}>
-          <Link to="/ara" className="btn btn-primary">Randevu al</Link>
+          <Link to="/ara" className="btn btn-primary">Randevu alın</Link>
           <Link to="/randevularim" className="btn btn-ghost">Randevularım</Link>
         </div>
       </div>
@@ -169,7 +169,7 @@ export function AppointmentPage() {
       <div className="container narrow page">
         <EmptyState icon={<Icon name="search" size={40} />} title="Randevu bulunamadı" subtitle={error} />
         <div className="stack" style={{ marginTop: 16 }}>
-          <Button variant="secondary" onClick={() => load()}>Tekrar dene</Button>
+          <Button variant="secondary" onClick={() => load()}>Tekrar deneyin</Button>
           <Link to="/randevularim" className="btn btn-ghost">Randevularım</Link>
         </div>
       </div>
@@ -189,7 +189,7 @@ export function AppointmentPage() {
       start: appt.startTime,
       end: appt.endTime,
       location: appt.businessAddress,
-      description: `Randevunu buradan takip et ya da iptal et: ${pageUrl}`,
+      description: `Randevunuzu buradan takip edin ya da iptal edin: ${pageUrl}`,
       url: pageUrl,
     });
   const mapsHref = directionsUrl(appt.businessLatitude, appt.businessLongitude, appt.businessAddress);
@@ -204,16 +204,16 @@ export function AppointmentPage() {
         <div className="status-icon"><Icon name={hero.icon} size={40} /></div>
         <h1>{proposal ? 'Saat değişikliği isteği' : hero.title}</h1>
         {proposal ? (
-          <p>{appt.businessName} randevunun saatini değiştirmek istiyor. Önerilen saati aşağıdan kabul edebilirsin.</p>
+          <p>{appt.businessName} randevunuzun saatini değiştirmek istiyor. Önerilen saati aşağıdan kabul edebilirsiniz.</p>
         ) : appt.status === 'PENDING' ? (
           <p>
-            {appt.businessName} isteğini aldı. Personel onayladığında saat ve süre kesinleşecek; bu sayfa kendiliğinden
+            {appt.businessName} isteğinizi aldı. Personel onayladığında saat ve süre kesinleşecek; bu sayfa kendiliğinden
             güncellenir.
           </p>
         ) : null}
-        {appt.status === 'CONFIRMED' && !proposal ? <p>Randevu saatin: {formatLong(appt.startTime)}. Seni bekliyoruz!</p> : null}
+        {appt.status === 'CONFIRMED' && !proposal ? <p>Randevu saatiniz: {formatLong(appt.startTime)}. Sizi bekliyoruz!</p> : null}
         {appt.status === 'REJECTED' ? (
-          <p>{appt.rejectReason ? `“${appt.rejectReason}”` : 'İşletme bu saat için isteğini kabul edemedi.'}</p>
+          <p>{appt.rejectReason ? `“${appt.rejectReason}”` : 'İşletme bu saat için isteğinizi kabul edemedi.'}</p>
         ) : null}
       </div>
 
@@ -221,7 +221,7 @@ export function AppointmentPage() {
         <div className="notice notice-warning" role="status" aria-live="polite">
           <Icon name="info" size={16} />
           <span>Bağlantı kurulamadı; gösterilen bilgiler son alınan kayıt. Yeniden deneniyor.</span>
-          <button type="button" className="link-btn" onClick={() => load(true)}>Şimdi dene</button>
+          <button type="button" className="link-btn" onClick={() => load(true)}>Şimdi deneyin</button>
         </div>
       ) : null}
 
@@ -247,7 +247,7 @@ export function AppointmentPage() {
               onClick={handleAcceptProposal}
               disabled={proposalLoading}
             >
-              Yeni saati kabul et
+              Yeni saati kabul edin
             </Button>
           </div>
           {choosing ? (
@@ -257,12 +257,12 @@ export function AppointmentPage() {
               onDone={(updated) => {
                 setAppt(updated);
                 setChoosing(false);
-                setProposalMessage('Seçtiğin saat işletmeye iletildi; onaylayınca bu sayfa güncellenir.');
+                setProposalMessage('Seçtiğiniz saat işletmeye iletildi; onaylayınca bu sayfa güncellenir.');
               }}
             />
           ) : (
             <Button variant="secondary" onClick={() => setChoosing(true)} disabled={proposalLoading}>
-              İstediğin bir saati seç
+              İstediğiniz bir saati seçin
             </Button>
           )}
         </div>
@@ -309,7 +309,7 @@ export function AppointmentPage() {
           <MapCard lat={appt.businessLatitude} lng={appt.businessLongitude} href={mapsHref} label={appt.businessName} />
         ) : (
           <a className="btn btn-secondary btn-block" style={{ marginTop: 16 }} href={mapsHref} target="_blank" rel="noreferrer">
-            <Icon name="navigation" size={18} /> Yol tarifi al
+            <Icon name="navigation" size={18} /> Yol tarifi alın
           </a>
         )
       ) : null}
@@ -318,23 +318,23 @@ export function AppointmentPage() {
         {upcoming ? (
           <div className="row">
             <Button variant="primary" style={{ flex: 1 }} onClick={addToCalendar}>
-              <Icon name="calendar" size={18} /> Takvime ekle
+              <Icon name="calendar" size={18} /> Takvime ekleyin
             </Button>
           </div>
         ) : null}
         {appt.status === 'REJECTED' || appt.status === 'CANCELED' ? (
           <Link to={appt.rebookPath ?? `/b/${appt.businessSlug}`} className="btn btn-primary btn-block">
-            Başka saat seç
+            Başka saat seçin
           </Link>
         ) : null}
         <div className="row">
           {appt.businessPhone ? (
             <a className="btn btn-secondary" style={{ flex: 1 }} href={`tel:${appt.businessPhone.replace(/\s/g, '')}`}>
-              <Icon name="phone" size={18} /> Ara
+              <Icon name="phone" size={18} /> Arayın
             </a>
           ) : null}
           <Button variant="secondary" style={{ flex: 1 }} onClick={share}>
-            {copied ? <><Icon name="check" size={18} /> Kopyalandı</> : <><Icon name="share" size={18} /> Paylaş</>}
+            {copied ? <><Icon name="check" size={18} /> Kopyalandı</> : <><Icon name="share" size={18} /> Paylaşın</>}
           </Button>
         </div>
         {/* Ekran okuyucu "Kopyalandı" geri bildirimini duysun (görsel değişiklik tek başına yeterli değil) */}
@@ -343,7 +343,7 @@ export function AppointmentPage() {
         </span>
         {appt.cancellable && (appt.status === 'PENDING' || appt.status === 'CONFIRMED') ? (
           <Button variant="danger" loading={canceling} onClick={() => setConfirmOpen(true)}>
-            {appt.status === 'PENDING' ? 'İsteği iptal et' : 'Randevuyu iptal et'}
+            {appt.status === 'PENDING' ? 'İsteği iptal edin' : 'Randevuyu iptal edin'}
           </Button>
         ) : appt.status === 'CONFIRMED' ? (
           <p className="muted small" style={{ textAlign: 'center' }}>
@@ -351,13 +351,13 @@ export function AppointmentPage() {
           </p>
         ) : null}
         <Link to={`/b/${appt.businessSlug}`} className="btn btn-ghost">
-          İşletme sayfasına dön
+          İşletme sayfasına dönün
         </Link>
       </div>
 
       {showLink ? (
         <div className="notice" style={{ marginTop: 12 }}>
-          <span>Bağlantıyı elle kopyala:</span>
+          <span>Bağlantıyı elle kopyalayın:</span>
           <input
             type="text"
             readOnly
@@ -380,13 +380,13 @@ export function AppointmentPage() {
         open={confirmOpen}
         danger
         busy={canceling}
-        title={appt.status === 'PENDING' ? 'İsteği iptal et?' : 'Randevuyu iptal et?'}
+        title={appt.status === 'PENDING' ? 'İsteği iptal etmek istiyor musunuz?' : 'Randevuyu iptal etmek istiyor musunuz?'}
         message={
           appt.status === 'PENDING'
-            ? 'Personel bu isteği henüz onaylamadı. İptal edersen istek listeden kalkar.'
+            ? 'Personel bu isteği henüz onaylamadı. İptal ederseniz istek listeden kalkar.'
             : 'Bu randevu iptal edilecek ve saat başkalarına açılacak. Bu işlem geri alınamaz.'
         }
-        confirmLabel={appt.status === 'PENDING' ? 'İsteği iptal et' : 'Randevuyu iptal et'}
+        confirmLabel={appt.status === 'PENDING' ? 'İsteği iptal edin' : 'Randevuyu iptal edin'}
         onConfirm={doCancel}
         onCancel={() => setConfirmOpen(false)}
       />

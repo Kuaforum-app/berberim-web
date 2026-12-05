@@ -9,13 +9,13 @@ export function NotFoundPage() {
   useSeo({ title: 'Sayfa bulunamadı · HadiBakıma', noindex: true });
   return (
     <div className="container narrow page">
-      <EmptyState icon={<Icon name="compass" size={40} />} title="Sayfa bulunamadı" subtitle="Aradığın sayfa taşınmış ya da hiç var olmamış olabilir. Link doğru mu, bir kontrol et." />
+      <EmptyState icon={<Icon name="compass" size={40} />} title="Sayfa bulunamadı" subtitle="Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Link doğru mu, bir kontrol edin." />
       <div className="stack" style={{ marginTop: 16 }}>
         <Link to="/" className="btn btn-primary btn-block">
-          Ana sayfaya dön
+          Ana sayfaya dönün
         </Link>
         <Link to="/randevularim" className="btn btn-secondary btn-block">
-          Randevularımı gör
+          Randevularımı görüntüleyin
         </Link>
       </div>
     </div>

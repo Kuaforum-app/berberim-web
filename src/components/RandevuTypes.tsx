@@ -30,16 +30,16 @@ export function RandevuTypes({ asPage = false }: { asPage?: boolean }) {
       </div>
       <div className="lp-in">
         <div data-reveal>
-          <Title className="lp-h2">Randevu al</Title>
-          <p className="lp-lead">Anlaşmalı olduğumuz işletmelerden şimdi randevunu alabilirsin. Ne için randevu istediğini seç.</p>
+          <Title className="lp-h2">Randevu alın</Title>
+          <p className="lp-lead">Anlaşmalı olduğumuz işletmelerden şimdi randevunuzu alabilirsiniz. Ne için randevu istediğinizi seçin.</p>
         </div>
         <div className="lp-type-grid" data-reveal>
           {TYPES.map((t) => (
-            <Link key={t.to} className="lp-type" to={t.to} aria-label={`${t.label}: randevu al`}>
+            <Link key={t.to} className="lp-type" to={t.to} aria-label={`${t.label}: randevu alın`}>
               <img src={t.img} alt="" loading="lazy" onError={hideBroken} />
               <div className="lp-type-shade" />
               <h3>{t.label}</h3>
-              <span className="lp-type-go">Randevu al →</span>
+              <span className="lp-type-go">Randevu alın →</span>
             </Link>
           ))}
         </div>
