@@ -47,3 +47,8 @@ export function acceptProposal(token: string): Promise<PublicAppointment> {
 export function declineProposal(token: string): Promise<PublicAppointment> {
   return request('POST', `/api/public/appointments/${encodeURIComponent(token)}/proposal/decline`);
 }
+
+/** Saat değişikliği istendiğinde müşteri istediği boş saati seçer (aynı personel ve süre; işletme yeniden onaylar). */
+export function rescheduleAppointment(token: string, startTime: string): Promise<PublicAppointment> {
+  return request('POST', `/api/public/appointments/${encodeURIComponent(token)}/reschedule`, { startTime });
+}

@@ -11,6 +11,7 @@ import { cancelAppointment, getAppointment, acceptProposal, declineProposal } fr
 import { useSeo } from '../core/seo';
 import { Icon } from '../components/Icon';
 import { MapCard } from '../components/MapCard';
+import { RescheduleChooser } from '../components/RescheduleChooser';
 import { directionsUrl } from '../core/maps';
 import { downloadIcs } from '../core/ics';
 import type { IconName } from '../components/Icon';
@@ -42,6 +43,7 @@ export function AppointmentPage() {
   const [showLink, setShowLink] = useState(false);
   const [proposalLoading, setProposalLoading] = useState(false);
   const [proposalMessage, setProposalMessage] = useState<string | null>(null);
+  const [choosing, setChoosing] = useState(false);
 
   /**
    * @param silent yoklama çağrısı: hata sayfayı kilitlemez, yalnız şerit gösterir.
@@ -273,6 +275,21 @@ export function AppointmentPage() {
               Eski saatte kalsın
             </Button>
           </div>
+          {choosing ? (
+            <RescheduleChooser
+              appt={appt}
+              token={token}
+              onDone={(updated) => {
+                setAppt(updated);
+                setChoosing(false);
+                setProposalMessage('Seçtiğin saat işletmeye iletildi; onaylayınca bu sayfa güncellenir.');
+              }}
+            />
+          ) : (
+            <Button variant="secondary" onClick={() => setChoosing(true)} disabled={proposalLoading}>
+              İstediğin bir saati seç
+            </Button>
+          )}
         </div>
       ) : null}
       {proposalMessage ? (
