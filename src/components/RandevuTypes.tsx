@@ -1,5 +1,6 @@
 import type { SyntheticEvent } from 'react';
 import { Link } from 'react-router-dom';
+import '../styles/randevu-types.css';
 
 function hideBroken(e: SyntheticEvent<HTMLImageElement>) {
   const target = e.currentTarget;
@@ -14,9 +15,9 @@ const TYPES = [
 ];
 
 /**
- * Müşterinin "Randevu al" bölümü: üç fotoğraflı tür kartı. Satış sayfasının sonunda ve /ara'nın ilk
+ * Müşterinin "Randevu al" bölümü: üç fotoğraflı tür kartı. Satış sayfasının sonundan FE-262'de kaldırıldı, yalnız /ara'nın ilk
  * adımında aynısı kullanılır; karta dokununca /ara o türle açılır (cinsiyet → işletmeler → /b → randevu).
- * Stiller LandingPage.css'te (lp-randevu, lp-type-grid).
+ * Stiller kendi dosyasında: styles/randevu-types.css (satış sayfasından ayrıldı, /ara tek başına kullanıyor).
  */
 export function RandevuTypes({ asPage = false }: { asPage?: boolean }) {
   const Title = asPage ? 'h1' : 'h2';

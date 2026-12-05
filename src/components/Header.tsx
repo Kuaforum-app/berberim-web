@@ -86,7 +86,8 @@ export function Header() {
           <Link to="/#yonetim" className="nav-link">
             Özellikler
           </Link>
-          <Link to="/#randevu-al" className="nav-link">
+          {/* Satış sayfasındaki müşteri bölümü FE-262'de kaldırıldı: müşteri kısayolu artık burada, /ara'ya gider. */}
+          <Link to="/ara" className="nav-link">
             Randevu alın
           </Link>
           <Link to="/hakkimizda" className={`nav-link${location.pathname === '/hakkimizda' ? ' active' : ''}`}>
@@ -118,7 +119,7 @@ export function Header() {
             Özellikler
           </Link>
           <Link
-            to="/#randevu-al"
+            to="/ara"
             className={`nav-link${location.pathname === '/ara' ? ' active' : ''}`}
             onClick={closeMenu}
           >
