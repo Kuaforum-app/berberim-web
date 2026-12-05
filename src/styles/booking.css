@@ -158,20 +158,6 @@
   padding: 18px 18px 12px;
 }
 
-.progress {
-  height: 4px;
-  background: var(--border);
-  margin: 0 18px;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.progress > div {
-  height: 100%;
-  background: var(--green);
-  transition: width 0.25s ease;
-}
-
 .sheet-body {
   flex: 1;
   overflow-y: auto;
@@ -182,6 +168,17 @@
   padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   background: var(--cream);
+}
+
+/* Alt düğme: tam genişlik, koyu dolgu, 52px, 14px köşe */
+.btn-block.sheet-cta {
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 15.5px;
+}
+
+.sheet-cta.btn-primary {
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 22%, transparent);
 }
 
 .sheet-total {
@@ -196,69 +193,244 @@
   color: var(--ink);
 }
 
+/* ---------- Ortak kart: açık zemin, ince çerçeve, 14px köşe ---------- */
 .pick {
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
   background: var(--surface);
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   cursor: pointer;
   font-size: 15px;
   color: var(--ink);
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
 }
 
 .pick:active {
   transform: scale(0.985);
 }
 
-.pick.selected {
-  box-shadow: 0 8px 22px rgba(111, 82, 69, 0.16);
-  border-color: var(--green);
+.pick.service-row {
+  min-height: 84px;
+}
+
+.pick.service-row.selected {
+  border: 1.5px solid var(--brand);
+  background: var(--surface);
+}
+
+/* Hizmet görseli (işletme yüklediyse); yoksa aynı boyutta bej kutu */
+.service-thumb {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
   background: var(--soft);
-}
-
-.pick-sub {
   display: block;
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 2px;
 }
 
-.check {
+.service-thumb-empty {
+  display: grid;
+  place-items: center;
+  color: var(--brand-2);
+}
+
+.service-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.service-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Açıklama/paket içeriği: tek satır, taşarsa üç nokta */
+.service-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.service-meta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sağdaki seçim dairesi: boşken ince çerçeve, seçilince koyu dolgu + beyaz onay */
+.pick-check {
+  flex: 0 0 auto;
   width: 24px;
   height: 24px;
-  border-radius: 8px;
-  border: 1.5px solid var(--border);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
   color: var(--on-brand);
-  flex-shrink: 0;
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
-.check.round {
-  border-radius: 50%;
-  width: 26px;
-  height: 26px;
+.pick-check.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  animation: check-pop 0.26s ease;
 }
 
-/* Hizmetin uzmanlık fotoğrafı (işletme yüklediyse) */
-.pick-photo {
-  width: 64px;
-  height: 64px;
+/* Hizmet arama kutusu (yalnız çok hizmetli işletmelerde) */
+.service-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.18s ease;
+}
+
+.service-search:focus-within {
+  border-color: var(--brand);
+}
+
+.service-search-icon {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.service-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  padding: 12px 0;
+}
+
+.service-search-input:focus {
+  outline: none;
+}
+
+.service-empty {
+  padding: 10px 2px;
+}
+
+/* ---------- Personel ızgarası ---------- */
+.staff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bk-staff {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  object-fit: cover;
-  flex-shrink: 0;
-  background: var(--soft);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.12s ease;
 }
 
-/* Numaralı adım çizgisi: 1 Hizmet — 2 Personel — 3 Tarih & saat — 4 Bilgiler */
+.bk-staff:active {
+  transform: scale(0.985);
+}
+
+.bk-staff.selected {
+  border: 1.5px solid var(--brand);
+}
+
+.staff-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  display: grid;
+  place-items: center;
+  animation: check-pop 0.26s ease;
+}
+
+.staff-any {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--brand-2);
+  display: grid;
+  place-items: center;
+}
+
+.staff-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Unvan: küçük bej hap */
+.staff-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.staff-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* Bilgi notu: ince çerçeveli, soluk satır */
+.staff-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.staff-hint .icon {
+  color: var(--brand-2);
+}
+
+/* Numaralı adım çizgisi: 1 Hizmet — 2 Personel — 3 Tarih — 4 Bilgiler */
 .stepper {
   flex: 1;
   display: flex;
@@ -273,18 +445,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   min-width: 0;
 }
 
+/* Adımlar arasında ince çizgi; tamamlanan kısım koyu */
 .stepper li + li::before {
   content: '';
   position: absolute;
   top: 13px;
-  right: calc(50% + 17px);
-  width: calc(100% - 34px);
-  height: 2px;
-  border-radius: 2px;
+  right: calc(50% + 16px);
+  width: calc(100% - 32px);
+  height: 1px;
   background: var(--border);
 }
 
@@ -294,15 +466,16 @@
 }
 
 .stepper-dot {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   background: var(--soft);
-  color: var(--muted);
+  color: color-mix(in srgb, var(--muted) 65%, transparent);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -312,13 +485,9 @@
   color: var(--on-brand);
 }
 
-.stepper li.current .stepper-dot {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
-}
-
 .stepper-label {
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -327,36 +496,56 @@
 }
 
 .stepper li.current .stepper-label {
+  font-weight: 700;
   color: var(--ink);
 }
 
-.sheet-title {
-  font-size: 22px;
-  padding: 6px 18px 0;
+/* Başlık bloğu: bütün adımlarda sola hizalı */
+.sheet-intro {
+  padding: 4px 18px 2px;
 }
 
-.check.on {
-  background: var(--green);
-  border-color: var(--green);
-  animation: check-pop 0.26s ease;
+.sheet-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.2;
+  text-align: left;
+  text-wrap: balance;
 }
+
+.sheet-subtitle {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--muted);
+}
+
+
+/* ---------- Gün ve saat adımı ---------- */
 
 .days {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding-bottom: 6px;
+  padding: 2px 0 4px;
+  /* Yatay kaydırma kalır, çubuğu görünmez */
+  scrollbar-width: none;
+}
+
+.days::-webkit-scrollbar {
+  display: none;
 }
 
 .day {
-  flex: 0 0 62px;
+  flex: 0 0 76px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1px;
-  padding: 10px 0;
+  padding: 10px 4px 9px;
   border-radius: 14px;
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border);
   background: var(--surface);
   cursor: pointer;
   color: var(--ink);
@@ -367,89 +556,269 @@
   transform: scale(0.95);
 }
 
+/* Kapalı / dolu gün: soluk zemin */
 .day:disabled {
   cursor: not-allowed;
+  background: var(--soft);
+  color: var(--muted);
+}
+
+.day-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 18px;
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.day-dot {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand-2);
+}
+
+/* Seçili günde alt satır yerine beyaz daire içinde onay */
+.day-check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--on-brand);
+  color: var(--brand);
+}
+
+/* En yakın müsait zaman kartı */
+.nearest-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.nearest-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nearest-spark {
+  flex: 0 0 auto;
+  color: var(--brand-2);
+}
+
+.nearest-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nearest-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-2);
+}
+
+.nearest-when {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nearest-sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border);
+}
+
+.nearest-go {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* "Uygun saatler" başlık satırı */
+.slots-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.slots-head h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.slots-count {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Segment kontrol: tek çerçeve içinde 4 eşit düğme */
+.period-tabs {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1.45fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.period-tab {
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 10px;
   background: transparent;
   color: var(--muted);
-  border-style: dashed;
-}
-
-.day-reason {
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--muted);
-}
-
-.day-free {
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.2;
-  color: var(--muted);
+  line-height: 1.15;
+  white-space: nowrap;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.day.selected .day-free {
-  color: inherit;
-  opacity: 0.85;
+.period-tab[aria-selected='true'] {
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
-.nearest {
-  display: grid;
-  gap: 8px;
+.period-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-.nearest-row {
+/* Saatler: iki sütunlu ızgara */
+.slot-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-.nearest-btn {
-  min-height: 48px;
+.slot-grid .slot-btn {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-width: 1px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.slot-check {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Seçim özeti */
+.time-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.time-summary-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold-soft) 26%, transparent);
+  color: var(--brand-2);
+}
+
+.time-summary-sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border);
+}
+
+.time-summary-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.time-summary-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-2);
+}
+
+.time-summary-when {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.time-summary-dur {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
 .day.selected {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--brand);
+  border-color: var(--brand);
   color: var(--on-brand);
 }
 
 .day-name,
 .day-month {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   opacity: 0.8;
 }
 
 .day-num {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 800;
-}
-
-.slot-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.slot-group-title {
-  margin: 0 0 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-  text-align: center;
-}
-
-/* Gruplu saatler: satır ortalı, yarım kalan son satır da ortada durur (4 sütun) */
-.slot-group .slots {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.slot-group .slot-btn {
-  flex: 0 1 calc((100% - 24px) / 4);
-  min-width: 74px;
+  line-height: 1.15;
 }
 
 .slots {
@@ -477,19 +846,195 @@
 }
 
 .slot-btn.selected {
-  background: var(--green);
+  background: var(--brand);
   color: var(--on-brand);
-  border-color: var(--green);
+  border-color: var(--brand);
 }
 
-.summary {
+@media (prefers-reduced-motion: reduce) {
+  .day,
+  .slot-btn,
+  .period-tab,
+  .nearest-main,
+  .nearest-go,
+  .pick,
+  .pick-check,
+  .bk-staff,
+  .field-card,
+  .service-search {
+    transition: none;
+  }
+
+  .slot-btn,
+  .pick-check.on,
+  .staff-check {
+    animation: none;
+  }
+
+  .day:not(:disabled):active,
+  .pick:active,
+  .bk-staff:active {
+    transform: none;
+  }
+
+  .days {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Bilgiler adımı: ikonlu alan kartları ---------- */
+.contact-form {
+  gap: 10px;
+}
+
+.field-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 14px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.18s ease;
+}
+
+.field-card:focus-within {
+  border-color: var(--brand);
+}
+
+.field-card-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--brand-2);
+  display: grid;
+  place-items: center;
+}
+
+.field-card-body {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: 2px;
+}
+
+.field-card-body label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* Kartın içindeki çerçevesiz alan */
+.field-card-input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  padding: 2px 0;
+  resize: none;
+}
+
+.field-card-input:focus {
+  outline: none;
+}
+
+.field-card-input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* Fotoğrafsız personelde baş harfler sakin dursun */
+.staff-grid .avatar {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Telefon alanı kartın içinde: kendi çerçevesi kalkar */
+.field-card .phone-input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.field-card .phone-cc {
+  padding-left: 0;
+  background: transparent;
+  border-right: 1px solid var(--border);
+}
+
+.field-card .phone-number {
+  padding: 2px 0 2px 10px;
+}
+
+/* Randevu özeti kartı */
+.booking-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.booking-summary-head {
+  display: flex;
+  align-items: center;
   gap: 8px;
   font-size: 14px;
+  color: var(--ink);
+}
+
+.booking-summary-head .icon {
+  color: var(--brand-2);
+}
+
+.booking-summary-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.booking-summary-thumb {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--soft);
+}
+
+.booking-summary-thumb-empty {
+  display: grid;
+  place-items: center;
+  color: var(--brand-2);
+}
+
+.booking-summary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.booking-summary-services {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.booking-summary-staff,
+.booking-summary-when {
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
 /* ---------- Randevu durumu ---------- */

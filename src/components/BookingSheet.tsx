@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import type { FormEvent } from 'react';
@@ -25,12 +25,18 @@ import { Icon } from './Icon';
 type Step = 'services' | 'staff' | 'time' | 'contact';
 const STEPS: Step[] = ['services', 'staff', 'time', 'contact'];
 /** Adım çizgisindeki kısa adlar */
-const STEP_SHORT: Record<Step, string> = { services: 'Hizmet', staff: 'Personel', time: 'Saat', contact: 'Bilgiler' };
+const STEP_SHORT: Record<Step, string> = { services: 'Hizmet', staff: 'Personel', time: 'Tarih', contact: 'Bilgiler' };
 const STEP_TITLES: Record<Step, string> = {
-  services: 'Hizmet seç',
-  staff: 'Personel seç',
-  time: 'Gün ve saat',
-  contact: 'Bilgilerin',
+  services: 'Hangi hizmet için randevu almak istersiniz?',
+  staff: 'Kiminle randevu almak istersiniz?',
+  time: 'Ne zaman gelmek istersiniz?',
+  contact: 'Son olarak bilgileriniz',
+};
+const STEP_SUBS: Record<Step, string> = {
+  services: 'İhtiyacınıza uygun hizmeti seçin.',
+  staff: 'Size en uygun uzmanı seçin.',
+  time: 'Size uygun gün ve saati seçin.',
+  contact: 'Randevu isteğinizi tamamlamak için gerekli bilgileri girin.',
 };
 
 const REASON_LABELS: Record<'FULL' | 'CLOSED' | 'ENDED' | 'UNAVAILABLE', string> = {
@@ -39,6 +45,27 @@ const REASON_LABELS: Record<'FULL' | 'CLOSED' | 'ENDED' | 'UNAVAILABLE', string>
   ENDED: 'Mesai bitti',
   UNAVAILABLE: 'Kapalı',
 };
+
+/** Saat dilimi filtresi (segment kontrol) */
+type Period = 'all' | 'Sabah' | 'Öğleden sonra' | 'Akşam';
+type SlotGroupLabel = Exclude<Period, 'all'>;
+const PERIODS: { key: Period; label: string }[] = [
+  { key: 'all', label: 'Tümü' },
+  { key: 'Sabah', label: 'Sabah' },
+  { key: 'Öğleden sonra', label: 'Öğleden sonra' },
+  { key: 'Akşam', label: 'Akşam' },
+];
+
+/** "Cumartesi, 5 Aralık" */
+function fullDayLabel(iso: string): string {
+  const d = parseDate(iso);
+  return `${d.toLocaleDateString('tr-TR', { weekday: 'long' })}, ${d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}`;
+}
+
+/** Ada göre arama için Türkçe küçük harf ("İ" -> "i", "I" -> "ı"). */
+function trLower(value: string): string {
+  return value.toLocaleLowerCase('tr-TR');
+}
 
 /**
  * Randevu isteği: hizmet -> personel (veya fark etmez) -> gün + 30 dk'lık saat -> ad/telefon.
@@ -90,6 +117,12 @@ export function BookingSheet({
   // En yakın iki boş saat (kısayol) ve kısayoldan seçilip gün saatleri gelince işaretlenecek saat
   const [nearest, setNearest] = useState<{ date: string; time: string }[]>([]);
   const [wantTime, setWantTime] = useState<string | null>(null);
+  // Saat dilimi filtresi; gün değişince "Tümü"ye döner
+  const [period, setPeriod] = useState<Period>('all');
+  // Hizmet arama kutusu (yalnız 6'dan fazla hizmet varsa görünür)
+  const [query, setQuery] = useState('');
+  const daysRef = useRef<HTMLDivElement>(null);
+  const dayRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const [name, setName] = useState(contact?.name ?? '');
   const [phone, setPhone] = useState(contact?.phone ?? '');
   const [note, setNote] = useState('');
@@ -101,6 +134,20 @@ export function BookingSheet({
   const selected = business.services.filter((s) => serviceIds.includes(s.id));
   const totalPrice = selected.reduce((sum, s) => sum + s.price, 0);
   const estimate = selected.reduce((sum, s) => sum + (s.durationMinutes ?? 0), 0);
+
+  /** Hizmet listesi: önce tek işlemler, sonra paketler (paket bölümü başlıkla ayrılır). */
+  const sortedServices = useMemo(
+    () => [...business.services].sort((a, b) => Number(isPackage(a)) - Number(isPackage(b))),
+    [business.services],
+  );
+  /** Arama kutusu yalnız hizmet sayısı 6'dan fazlaysa görünür. */
+  const showSearch = business.services.length > 6;
+  /** Aramaya göre süzülmüş liste (ada göre, Türkçe küçük harfe duyarsız). */
+  const visibleServices = useMemo(() => {
+    const q = trLower(query.trim());
+    if (!q) return sortedServices;
+    return sortedServices.filter((s) => trLower(s.name).includes(q));
+  }, [sortedServices, query]);
 
   /** Seçilen hizmetlerin hepsini yapabilen personeller. */
   const eligibleStaff = useMemo(
@@ -193,6 +240,32 @@ export function BookingSheet({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, date, business.slug, serviceIds, staffId]);
 
+  // Gün değişince saat dilimi filtresi başa döner
+  useEffect(() => {
+    setPeriod('all');
+  }, [date]);
+
+  // Seçili gün kartını gün şeridinin ortasına getir
+  useEffect(() => {
+    if (step !== 'time' || !date) return;
+    const el = dayRefs.current.get(date);
+    el?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }, [date, step]);
+
+  const groupedSlots = useMemo(() => groupSlots(slots), [slots]);
+  /** Seçili dilime göre filtrelenmiş saatler; "Tümü" tüm listeyi verir. */
+  const visibleSlots = useMemo(
+    () =>
+      period === 'all'
+        ? slots.map((slot, index) => ({ slot, index }))
+        : (groupedSlots.find((g) => g.label === period)?.items ?? []),
+    [period, slots, groupedSlots],
+  );
+  const periodCount = (key: Period) => (key === 'all' ? slots.length : (groupedSlots.find((g) => g.label === key)?.items.length ?? 0));
+  const durationLabel = formatDuration(estimate);
+  /** Özet kartındaki görsel: seçili ilk hizmetin fotoğrafı. */
+  const summaryImage = selected[0]?.imageUrl ?? null;
+
   /** Kapanış animasyonu bitince kapat. */
   function close() {
     if (closing) return;
@@ -239,7 +312,7 @@ export function BookingSheet({
     e.preventDefault();
     if (!date || !time) return;
     if (name.trim().length < 3) return setError('Lütfen adınızı ve soyadınızı yazın.');
-    if (!isValidPhone(phone)) return setError('Geçerli bir cep telefonu girin (ör. 5XX XXX XX XX). Yurt dışı numarasıysa soldan ülkeni seç ya da +31 gibi ülke koduyla yaz.');
+    if (!isValidPhone(phone)) return setError('Geçerli bir cep telefonu girin (ör. 5XX XXX XX XX). Yurt dışı numarasıysa soldan ülkenizi seçin ya da +31 gibi ülke koduyla yazın.');
     setSending(true);
     setError(null);
     try {
@@ -279,7 +352,7 @@ export function BookingSheet({
           <ol className="stepper" aria-label={`Adım ${stepIndex + 1} / ${STEPS.length}`}>
             {STEPS.map((x, i) => (
               <li key={x} className={i < stepIndex ? 'done' : i === stepIndex ? 'current' : undefined} aria-current={i === stepIndex ? 'step' : undefined}>
-                <span className="stepper-dot">{i < stepIndex ? <Icon name="check" size={13} strokeWidth={3} /> : i + 1}</span>
+                <span className="stepper-dot">{i + 1}</span>
                 <span className="stepper-label">{STEP_SHORT[x]}</span>
               </li>
             ))}
@@ -288,51 +361,73 @@ export function BookingSheet({
             <Icon name="x" />
           </button>
         </div>
-        <h2 className="sheet-title">{STEP_TITLES[step]}</h2>
+        <div className="sheet-intro">
+          <h2 className="sheet-title">{STEP_TITLES[step]}</h2>
+          <p className="sheet-subtitle">{STEP_SUBS[step]}</p>
+        </div>
 
         <div className="sheet-body">
           <div key={step} className={`step-pane ${dir > 0 ? 'from-right' : 'from-left'}`}>
           {step === 'services' ? (
-            <div className="stack" style={{ gap: 8 }}>
-              {[...business.services]
-                // Önce tek işlemler, sonra paketler; paket bölümünün başına başlık konur
-                .sort((a, b) => Number(isPackage(a)) - Number(isPackage(b)))
-                .map((s, i, arr) => {
+            <div className="stack" style={{ gap: 10 }}>
+              {showSearch ? (
+                <div className="service-search">
+                  <Icon name="search" size={18} className="service-search-icon" />
+                  <input
+                    type="search"
+                    className="service-search-input"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Hizmet ara…"
+                    aria-label="Hizmet ara"
+                    enterKeyHint="search"
+                  />
+                </div>
+              ) : null}
+              {visibleServices.length === 0 ? <p className="muted service-empty">Aramanıza uygun hizmet yok.</p> : null}
+              {visibleServices.map((s, i, arr) => {
                 const pkgHead = isPackage(s) && (i === 0 || !isPackage(arr[i - 1]));
                 const on = serviceIds.includes(s.id);
                 // Kombo ("Saç + Sakal") ile içindeki hizmet birlikte seçilemez (sunucu 400 verir)
                 const blocked = comboConflict(business.services, serviceIds, s.id);
+                const meta = [s.durationMinutes ? `${s.durationMinutes} dk` : null, formatPrice(s.price)].join(' • ');
+                const extra = blocked
+                  ? 'Seçtiğin hizmet bunu zaten içeriyor.'
+                  : isPackage(s)
+                    ? (s.includesServiceIds ?? []).map((id) => business.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ')
+                    : s.description;
                 return (
                   <Fragment key={s.id}>
                   {pkgHead ? <div className="pick-group">Paketler</div> : null}
                   <button
                     type="button"
-                    className={`pick ${on ? 'selected' : ''} ${blocked ? 'pick-blocked' : ''}`}
+                    className={`pick service-row ${on ? 'selected' : ''} ${blocked ? 'pick-blocked' : ''}`}
                     disabled={blocked}
+                    aria-pressed={on}
                     onClick={() => toggleService(s.id)}
                   >
                     {s.imageUrl ? (
-                      <img className="pick-photo" src={thumbUrl(s.imageUrl, 240) ?? mediaUrl(s.imageUrl)} onError={fallbackToOriginal(s.imageUrl)} alt="" loading="lazy" decoding="async" width={64} height={64} />
-                    ) : null}
-                    <span style={{ flex: 1, textAlign: 'left' }}>
-                      <strong>{s.name}</strong>
-                      {blocked ? (
-                        <span className="pick-sub">Seçtiğin hizmet bunu zaten içeriyor.</span>
-                      ) : isPackage(s) ? (
-                        <span className="pick-sub">{(s.includesServiceIds ?? []).map((id) => business.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ')}</span>
-                      ) : s.description ? (
-                        <span className="pick-sub">{s.description}</span>
-                      ) : null}
+                      <img className="service-thumb" src={thumbUrl(s.imageUrl, 240) ?? mediaUrl(s.imageUrl)} onError={fallbackToOriginal(s.imageUrl)} alt="" loading="lazy" decoding="async" width={64} height={64} />
+                    ) : (
+                      <span className="service-thumb service-thumb-empty" aria-hidden="true">
+                        <Icon name="scissors" size={24} />
+                      </span>
+                    )}
+                    <span className="service-body">
+                      <strong className="service-name">{s.name}</strong>
+                      {extra ? <span className="service-desc">{extra}</span> : null}
+                      <span className="service-meta">{meta}</span>
                     </span>
-                    <span className="amount">{formatPrice(s.price)}</span>
-                    <span className={`check round ${on ? 'on' : ''}`}>{on ? <Icon name="check" size={14} strokeWidth={3} /> : null}</span>
+                    <span className={`pick-check ${on ? 'on' : ''}`} aria-hidden="true">
+                      {on ? <Icon name="check" size={14} strokeWidth={3} /> : null}
+                    </span>
                   </button>
                   </Fragment>
                 );
               })}
               {offers.length > 0 ? (
-                <section className="upsell" aria-label="Seçimine ekleyebilirsin">
-                  <div className="pick-group">Seçimine ekleyebilirsin</div>
+                <section className="upsell" aria-label="Seçiminize ekleyebilirsiniz">
+                  <div className="pick-group">Seçiminize ekleyebilirsiniz</div>
                   {offers.map((o) => (
                     <div key={o.packageId} className="upsell-row">
                       <span className="upsell-name">+ {o.addNames}</span>
@@ -351,28 +446,53 @@ export function BookingSheet({
           ) : null}
 
           {step === 'staff' ? (
-            <div className="stack" style={{ gap: 8 }}>
-              <button type="button" className={`pick ${staffId === null ? 'selected' : ''}`} onClick={() => setStaffId(null)}>
-                <div className="avatar avatar-any"><Icon name="users" size={22} /></div>
-                <span style={{ flex: 1, textAlign: 'left' }}>
-                  <strong>Fark etmez</strong>
-                  <span className="pick-sub">İşletme o saatte uygun olan personeli seçer</span>
-                </span>
-              </button>
-              {eligibleStaff.map((st) => (
-                <button key={st.id} type="button" className={`pick ${staffId === st.id ? 'selected' : ''}`} onClick={() => setStaffId(st.id)}>
-                  <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={44} />
-                  <span style={{ flex: 1, textAlign: 'left' }}>
-                    <strong>{st.fullName}</strong>
-                    <span className="pick-sub">
-                      {[st.title, st.experienceYears ? `${st.experienceYears} yıl deneyim` : null].filter(Boolean).join(' · ')}
+            <div className="stack" style={{ gap: 12 }}>
+              <div className="staff-grid" role="group" aria-label="Personel seçimi">
+                <button
+                  type="button"
+                  className={`bk-staff ${staffId === null ? 'selected' : ''}`}
+                  aria-pressed={staffId === null}
+                  onClick={() => setStaffId(null)}
+                >
+                  {staffId === null ? (
+                    <span className="staff-check" aria-hidden="true">
+                      <Icon name="check" size={12} strokeWidth={3} />
                     </span>
+                  ) : null}
+                  <span className="staff-any" aria-hidden="true">
+                    <Icon name="users" size={30} />
                   </span>
+                  <span className="staff-name">Fark etmez</span>
+                  <span className="staff-note">Uygun olan personel</span>
                 </button>
-              ))}
+                {eligibleStaff.map((st) => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    className={`bk-staff ${staffId === st.id ? 'selected' : ''}`}
+                    aria-pressed={staffId === st.id}
+                    onClick={() => setStaffId(st.id)}
+                  >
+                    {staffId === st.id ? (
+                      <span className="staff-check" aria-hidden="true">
+                        <Icon name="check" size={12} strokeWidth={3} />
+                      </span>
+                    ) : null}
+                    <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={72} />
+                    <span className="staff-name">{st.fullName}</span>
+                    {st.title ? <span className="staff-pill">{st.title}</span> : null}
+                    {st.experienceYears ? <span className="staff-note">{st.experienceYears} yıl deneyim</span> : null}
+                  </button>
+                ))}
+              </div>
               {eligibleStaff.length === 0 ? (
-                <p className="muted">Seçtiğin hizmetlerin hepsini yapan bir personel yok; hizmet seçimini değiştir.</p>
-              ) : null}
+                <p className="muted">Seçtiğiniz hizmetlerin hepsini yapan bir personel yok; hizmet seçiminizi değiştirin.</p>
+              ) : (
+                <div className="staff-hint">
+                  <Icon name="calendar" size={18} />
+                  <span>Fark etmez derseniz en yakın boş saatleri görürsünüz.</span>
+                </div>
+              )}
             </div>
           ) : null}
 
@@ -384,52 +504,75 @@ export function BookingSheet({
                 </div>
               ) : (
                 <>
-                {nearest.length > 0 ? (
-                  <section className="nearest" aria-label="En yakın boş saatler">
-                    <h3 className="slot-group-title">En yakın boş saatler</h3>
-                    <div className="nearest-row">
-                      {nearest.map((n) => {
-                        const on = date === n.date && time === n.time;
-                        return (
-                          <button
-                            key={`${n.date}${n.time}`}
-                            type="button"
-                            className={`slot-btn nearest-btn ${on ? 'selected' : ''}`}
-                            aria-pressed={on}
-                            onClick={() => {
-                              if (date === n.date) setTime(n.time);
-                              else {
-                                setWantTime(n.time);
-                                setDate(n.date);
-                              }
-                            }}
-                          >
-                            {nearLabel(n.date)} {hm(n.time)}
-                          </button>
-                        );
-                      })}
-                    </div>
+                {nearest[0] ? (
+                  <section className="nearest-card" aria-label="En yakın müsait zaman">
+                    <button
+                      type="button"
+                      className="nearest-main"
+                      onClick={() => {
+                        const n = nearest[0];
+                        if (date === n.date) setTime(n.time);
+                        else {
+                          setWantTime(n.time);
+                          setDate(n.date);
+                        }
+                      }}
+                    >
+                      <Icon name="sparkle" size={22} className="nearest-spark" />
+                      <span className="nearest-text">
+                        <span className="nearest-kicker">En yakın müsait zaman</span>
+                        <strong className="nearest-when">
+                          {nearLabel(nearest[0].date)} · {hm(nearest[0].time)}
+                        </strong>
+                      </span>
+                    </button>
+                    <span className="nearest-sep" aria-hidden="true" />
+                    <button
+                      type="button"
+                      className="nearest-go"
+                      onClick={() => daysRef.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' })}
+                    >
+                      <Icon name="calendar" size={18} />
+                      <span>Seç</span>
+                    </button>
                   </section>
                 ) : null}
-                <div className="days">
+                <div className="days" ref={daysRef} role="group" aria-label="Gün seçimi">
                   {days.map((d) => {
                     const dt = parseDate(d.date);
+                    const on = date === d.date;
+                    const open = d.available && d.freeSlotCount > 0;
                     return (
                       <button
                         key={d.date}
                         type="button"
-                        className={`day ${date === d.date ? 'selected' : ''}`}
+                        ref={(el) => {
+                          if (el) dayRefs.current.set(d.date, el);
+                          else dayRefs.current.delete(d.date);
+                        }}
+                        className={`day ${on ? 'selected' : ''}`}
                         disabled={!d.available}
+                        aria-pressed={on}
                         onClick={() => setDate(d.date)}
                       >
                         <span className="day-name">{dayShort(dt)}</span>
                         <span className="day-num">{dt.getDate()}</span>
                         <span className="day-month">{monthShort(dt)}</span>
-                        {!d.available && d.reason ? (
-                          <span className="day-reason">{REASON_LABELS[d.reason]}</span>
-                        ) : d.available && d.freeSlotCount > 0 ? (
-                          <span className="day-free">{d.freeSlotCount} boş</span>
-                        ) : null}
+                        {on ? (
+                          <span className="day-check">
+                            <Icon name="check" size={12} strokeWidth={3} />
+                          </span>
+                        ) : open ? (
+                          <span className="day-status">
+                            <span className="day-dot" aria-hidden="true" />
+                            Uygun
+                          </span>
+                        ) : (
+                          <span className="day-status">
+                            <span aria-hidden="true">⊘</span>
+                            {REASON_LABELS[d.reason ?? 'FULL']}
+                          </span>
+                        )}
                       </button>
                     );
                   })}
@@ -443,75 +586,148 @@ export function BookingSheet({
                     <Spinner />
                   </div>
                 ) : slots.length === 0 ? (
-                  <p className="muted">Bu gün için boş saat kalmadı, başka bir gün seç.</p>
+                  <p className="muted">Bu gün için boş saat kalmadı, başka bir gün seçin.</p>
                 ) : (
-                  <div className="slot-groups">
-                    {groupSlots(slots).map((g) => (
-                      <section key={g.label} className="slot-group" aria-label={`${g.label}, ${g.items.length} boş saat`}>
-                        <h3 className="slot-group-title">{g.label}</h3>
-                        <div className="slots">
-                          {g.items.map(({ slot: s, index: i }) => (
-                            <button
-                              key={s.time}
-                              type="button"
-                              className={`slot-btn ${time === s.time ? 'selected' : ''}`}
-                              style={{ '--i': Math.min(i, 20) } as CSSProperties}
-                              aria-pressed={time === s.time}
-                              onClick={() => setTime(s.time)}
-                            >
-                              {hm(s.time)}
-                            </button>
-                          ))}
-                        </div>
-                      </section>
-                    ))}
-                  </div>
+                  <>
+                    <div className="slots-head">
+                      <h3>Uygun saatler</h3>
+                      <span className="slots-count">{slots.length} müsait saat</span>
+                    </div>
+                    <div className="period-tabs" role="tablist" aria-label="Saat dilimi">
+                      {PERIODS.map((p) => (
+                        <button
+                          key={p.key}
+                          type="button"
+                          role="tab"
+                          className="period-tab"
+                          aria-selected={period === p.key}
+                          disabled={periodCount(p.key) === 0}
+                          onClick={() => setPeriod(p.key)}
+                        >
+                          {p.label}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="slot-grid" role="tabpanel" aria-label={period === 'all' ? 'Tüm saatler' : period}>
+                      {visibleSlots.map(({ slot: s, index: i }) => (
+                        <button
+                          key={s.time}
+                          type="button"
+                          className={`slot-btn ${time === s.time ? 'selected' : ''}`}
+                          style={{ '--i': Math.min(i, 20) } as CSSProperties}
+                          aria-pressed={time === s.time}
+                          onClick={() => setTime(s.time)}
+                        >
+                          {hm(s.time)}
+                          {time === s.time ? <Icon name="check" size={15} strokeWidth={3} className="slot-check" /> : null}
+                        </button>
+                      ))}
+                    </div>
+                  </>
                 )
               ) : !loadingDays ? (
                 <p className="muted">Önümüzdeki 2 hafta için boş gün bulunamadı.</p>
               ) : null}
-              <p className="hint">
-                ⏱ Saat, randevunun başlangıcıdır.{formatDuration(estimate) ? ` Seçtiğin hizmetler için yaklaşık ${formatDuration(estimate)} yer ayrılır.` : ''}
-              </p>
+
+              {date && time ? (
+                <div className="time-summary">
+                  <span className="time-summary-icon">
+                    <Icon name="calendar" size={20} />
+                  </span>
+                  <span className="time-summary-sep" aria-hidden="true" />
+                  <span className="time-summary-body">
+                    <span className="time-summary-kicker">Seçiminiz</span>
+                    <strong className="time-summary-when">
+                      {fullDayLabel(date)} · {hm(time)}
+                    </strong>
+                    {durationLabel ? (
+                      <span className="time-summary-dur">
+                        <Icon name="clock" size={13} />
+                        Yaklaşık {durationLabel.replace('~', '')}
+                      </span>
+                    ) : null}
+                  </span>
+                </div>
+              ) : null}
             </div>
           ) : null}
 
           {step === 'contact' ? (
-            <form id="contact-form" className="stack" onSubmit={submit}>
-              <div className="summary">
-                <div className="spread">
-                  <span className="muted">Hizmet</span>
-                  <strong style={{ textAlign: 'right' }}>{selected.map((s) => s.name).join(', ')}</strong>
-                </div>
-                <div className="spread">
-                  <span className="muted">Personel</span>
-                  <strong>{chosenStaff?.fullName ?? 'Fark etmez (işletme seçecek)'}</strong>
-                </div>
-                <div className="spread">
-                  <span className="muted">Zaman</span>
-                  <strong>
-                    {date ? `${parseDate(date).getDate()} ${monthShort(parseDate(date))} ${dayShort(parseDate(date))}` : ''} · {time ? hm(time) : ''}
-                  </strong>
-                </div>
-                <div className="spread">
-                  <span className="muted">Ücret</span>
-                  <strong className="amount">{formatPrice(totalPrice)}</strong>
+            <form id="contact-form" className="stack contact-form" onSubmit={submit}>
+              <div className="field-card">
+                <span className="field-card-icon" aria-hidden="true">
+                  <Icon name="user" size={20} />
+                </span>
+                <div className="field-card-body">
+                  <label htmlFor="bk-name">Ad soyad</label>
+                  <input
+                    id="bk-name"
+                    className="field-card-input"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Lütfen adınızı ve soyadınızı giriniz"
+                  />
                 </div>
               </div>
-              <div className="field">
-                <label htmlFor="bk-name">Ad soyad</label>
-                <input id="bk-name" className="input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ali Yılmaz" />
+              <div className="field-card">
+                <span className="field-card-icon" aria-hidden="true">
+                  <Icon name="phone" size={20} />
+                </span>
+                <div className="field-card-body">
+                  <label htmlFor="bk-phone">Cep telefonu</label>
+                  <PhoneInput id="bk-phone" value={phone} onChange={setPhone} />
+                </div>
               </div>
-              <div className="field">
-                <label htmlFor="bk-phone">Cep telefonu</label>
-                <PhoneInput id="bk-phone" value={phone} onChange={setPhone} />
+              <div className="field-card">
+                <span className="field-card-icon" aria-hidden="true">
+                  <Icon name="note" size={20} />
+                </span>
+                <div className="field-card-body">
+                  <label htmlFor="bk-note">Not (isteğe bağlı)</label>
+                  <textarea
+                    id="bk-note"
+                    className="field-card-input"
+                    rows={2}
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    placeholder="Örn. sakal şekli, gecikebilirim…"
+                  />
+                </div>
               </div>
-              <div className="field">
-                <label htmlFor="bk-note">Not (isteğe bağlı)</label>
-                <textarea id="bk-note" className="input" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Örn. sakal şekli, gecikebilirim…" />
-              </div>
+
+              <section className="booking-summary" aria-label="Randevu özeti">
+                <div className="booking-summary-head">
+                  <Icon name="calendar" size={18} />
+                  <strong>Randevu özeti</strong>
+                </div>
+                <div className="booking-summary-body">
+                  {summaryImage ? (
+                    <img
+                      className="booking-summary-thumb"
+                      src={thumbUrl(summaryImage, 160) ?? mediaUrl(summaryImage)}
+                      onError={fallbackToOriginal(summaryImage)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={56}
+                      height={56}
+                    />
+                  ) : (
+                    <span className="booking-summary-thumb booking-summary-thumb-empty" aria-hidden="true">
+                      <Icon name="scissors" size={22} />
+                    </span>
+                  )}
+                  <span className="booking-summary-text">
+                    <strong className="booking-summary-services">{selected.map((s) => s.name).join(', ')}</strong>
+                    <span className="booking-summary-staff">{chosenStaff?.fullName ?? 'Uygun personel'}</span>
+                    <span className="booking-summary-when">{date && time ? `${fullDayLabel(date)} · ${hm(time)}` : ''}</span>
+                  </span>
+                </div>
+              </section>
+
               <p className="small muted" style={{ margin: 0 }}>
-                İsteği gönderince adın ve telefonun randevun için <strong>{business.name}</strong> ile paylaşılır; reklam amacıyla kullanılmaz.{' '}
+                İsteği gönderdiğinizde adınız ve telefonunuz randevunuz için <strong>{business.name}</strong> ile paylaşılır; reklam amacıyla kullanılmaz.{' '}
                 <a href="/gizlilik#aydinlatma" target="_blank" rel="noopener">
                   Aydınlatma metni
                 </a>
@@ -534,12 +750,14 @@ export function BookingSheet({
           ) : null}
           {step === 'contact' ? (
             // Farklı key: "Devam" tıklaması aynı düğmeyi submit'e çevirip formu erken göndermesin
-            <Button key="submit" type="submit" form="contact-form" className="btn-block" loading={sending}>
+            <Button key="submit" type="submit" form="contact-form" className="btn-block sheet-cta" loading={sending}>
+              <Icon name="checkCircle" size={18} />
               İsteği gönder
             </Button>
           ) : (
-            <Button key="next" type="button" className="btn-block" disabled={!canNext} onClick={() => go(1)}>
-              Devam
+            <Button key="next" type="button" className="btn-block sheet-cta" disabled={!canNext} onClick={() => go(1)}>
+              Devam et
+              <Icon name="arrowRight" size={18} />
             </Button>
           )}
         </div>
@@ -553,16 +771,16 @@ function reducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Saatleri Sabah (12:00 öncesi), Öğleden sonra (12:00–17:00), Akşam (17:00 ve sonrası) diye ayırır; boş grup gösterilmez. */
-function groupSlots(slots: Slot[]): { label: string; items: { slot: Slot; index: number }[] }[] {
-  const groups = [
-    { label: 'Sabah', until: 12, items: [] as { slot: Slot; index: number }[] },
-    { label: 'Öğleden sonra', until: 17, items: [] as { slot: Slot; index: number }[] },
-    { label: 'Akşam', until: 24, items: [] as { slot: Slot; index: number }[] },
+/** Saatleri Sabah (12:00 öncesi), Öğleden sonra (12:00–17:00), Akşam (17:00 ve sonrası) diye ayırır. Boş gruplar da döner: segment kontrolü bunlarla pasifleşir. */
+function groupSlots(slots: Slot[]): { label: SlotGroupLabel; items: { slot: Slot; index: number }[] }[] {
+  const groups: { label: SlotGroupLabel; until: number; items: { slot: Slot; index: number }[] }[] = [
+    { label: 'Sabah', until: 12, items: [] },
+    { label: 'Öğleden sonra', until: 17, items: [] },
+    { label: 'Akşam', until: 24, items: [] },
   ];
   slots.forEach((slot, index) => {
     const hour = Number(slot.time.slice(0, 2));
     groups.find((g) => hour < g.until)!.items.push({ slot, index });
   });
-  return groups.filter((g) => g.items.length > 0);
+  return groups;
 }
