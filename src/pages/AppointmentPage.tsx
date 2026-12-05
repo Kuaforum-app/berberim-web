@@ -216,7 +216,7 @@ export function AppointmentPage() {
     <div className="container narrow page">
       <div className={`status-hero tone-${hero.tone}`}>
         <div className="status-icon"><Icon name={hero.icon} size={40} /></div>
-        <h1>{proposal ? 'Randevu revizyon isteği' : hero.title}</h1>
+        <h1>{proposal ? 'Saat değişikliği isteği' : hero.title}</h1>
         {proposal ? (
           <p>{appt.businessName} randevunun saatini değiştirmek istiyor. Önerilen saati aşağıdan kabul edebilirsin.</p>
         ) : appt.status === 'PENDING' ? (
