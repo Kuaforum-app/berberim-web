@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { COUNTRIES, composePhone, formatNational, parsePhone } from '../core/phone';
 
 /**
- * Telefon alanı: ülke kodu seçimi (varsayılan 🇹🇷 +90) + yazarken biçimlenen numara (553 180 41 87).
- * value / onChange: "+90 553 180 41 87" biçiminde tam numara (boşsa "").
+ * Telefon alanı: ülke kodu seçimi (varsayılan 🇹🇷 +90) + yazarken biçimlenen numara (5XX XXX XX XX).
+ * value / onChange: "+90 5XX XXX XX XX" biçiminde tam numara (boşsa "").
  */
 export function PhoneInput({ id, value, onChange }: { id?: string; value: string; onChange: (v: string) => void }) {
   const parsed = useMemo(() => parsePhone(value), [value]);
@@ -58,7 +58,7 @@ export function PhoneInput({ id, value, onChange }: { id?: string; value: string
         autoComplete="tel-national"
         value={formatNational(country, digits)}
         onChange={(e) => change(e.target.value)}
-        placeholder={country.iso === 'TR' ? '553 180 41 87' : formatNational(country, '1234567890')}
+        placeholder={country.iso === 'TR' ? '5XX XXX XX XX' : formatNational(country, '1234567890')}
       />
     </div>
   );
