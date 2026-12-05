@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { COUNTRIES, composePhone, formatNational, parsePhone } from '../core/phone';
+import { COUNTRIES, cleanPhoneInput, composePhone, formatNational, parsePhone } from '../core/phone';
 
 /**
  * Telefon alanı: ülke kodu seçimi (varsayılan 🇹🇷 +90) + yazarken biçimlenen numara (5XX XXX XX XX).
@@ -19,13 +19,9 @@ export function PhoneInput({ id, value, onChange }: { id?: string; value: string
   const digits = parsed.country.iso === iso ? parsed.digits : '';
 
   function change(text: string) {
-    let d = text.replace(/\D/g, '');
-    if (country.iso === 'TR') {
-      if (d.startsWith('90') && d.length > 10) d = d.slice(2);
-      if (d.startsWith('0')) d = d.slice(1);
-    }
-    onChange(composePhone(country, d.slice(0, country.max)));
+    onChange(cleanPhoneInput(country, text));
   }
+
 
   return (
     <div className="phone-input">

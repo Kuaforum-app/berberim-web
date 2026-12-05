@@ -190,7 +190,7 @@ export function BookingSheet({
     e.preventDefault();
     if (!date || !time) return;
     if (name.trim().length < 3) return setError('Lütfen adınızı ve soyadınızı yazın.');
-    if (!isValidPhone(phone)) return setError('Geçerli bir cep telefonu girin (ör. 5XX XXX XX XX).');
+    if (!isValidPhone(phone)) return setError('Geçerli bir cep telefonu girin (ör. 5XX XXX XX XX). Yurt dışı numarasıysa soldan ülkeni seç ya da +31 gibi ülke koduyla yaz.');
     setSending(true);
     setError(null);
     try {
