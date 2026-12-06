@@ -78,15 +78,6 @@
   z-index: 0;
 }
 
-.biz-cover-actions {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  display: flex;
-  gap: 10px;
-  z-index: 1;
-}
-
 .cover-btn {
   width: 44px;
   height: 44px;
@@ -702,10 +693,6 @@ body:has(.cta-bar) .site-footer {
   border-radius: inherit;
 }
 
-.biz-cover-actions {
-  z-index: 2;
-}
-
 .biz-wave {
   position: absolute;
   left: -2px;
@@ -801,4 +788,21 @@ body:has(.cta-bar) .site-footer {
 
 .staff-card-top {
   background: linear-gradient(180deg, var(--soft) 0%, var(--surface) 100%);
+}
+
+/* Instagram / paylaş düğmeleri (6 Ara): kapağın üstünden alındı, dalganın altındaki boş alana,
+   logonun sağına. Krem zeminde ince kenarlı. */
+.biz-head-actions {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.biz-head-actions .cover-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
 }

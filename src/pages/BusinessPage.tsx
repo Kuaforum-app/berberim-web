@@ -249,7 +249,15 @@ export function BusinessPage() {
         /> : null}
         {/* Okunabilirlik perdesi: yazı ve kapak düğmeleri her fotoğrafta okunur kalsın */}
         <div className="biz-cover-scrim" aria-hidden="true" />
-        <div className="biz-cover-actions">
+        {/* Alt kenar dalgası: sayfa zemini rengiyle kapağa kavisli geçiş */}
+        <svg className="biz-wave" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 70 L0 40 C 170 72, 340 74, 520 46 C 700 20, 860 14, 1000 38 L1000 70 Z" />
+        </svg>
+      </div>
+
+      <div className="container narrow biz-body">
+        {/* Instagram / paylaş: kapağın altındaki boşlukta, logonun sağında (kapak sade kalsın) */}
+        <div className="biz-head-actions">
           {b.instagramUrl ? (
             <a className="cover-btn" href={b.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram">
               <Icon name="instagram" size={20} />
@@ -259,13 +267,6 @@ export function BusinessPage() {
             <Icon name="share" size={20} />
           </button>
         </div>
-        {/* Alt kenar dalgası: sayfa zemini rengiyle kapağa kavisli geçiş */}
-        <svg className="biz-wave" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 70 L0 40 C 170 72, 340 74, 520 46 C 700 20, 860 14, 1000 38 L1000 70 Z" />
-        </svg>
-      </div>
-
-      <div className="container narrow biz-body">
         <div className="biz-head">
           <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={104} className="avatar-biz biz-logo" />
           <h1 className="biz-name">{b.name}</h1>

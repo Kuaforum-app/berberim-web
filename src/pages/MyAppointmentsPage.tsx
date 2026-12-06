@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 
 import { EmptyState, PageSpinner, StatusBadge } from '../components/ui';
 import { ApiError, errorMessage } from '../core/api';
+import { pickVisible } from '../core/myAppointments';
 import { forgetToken, savedTokens } from '../core/storage';
-import { formatLong, parseDateTime } from '../core/types';
+import { formatLong } from '../core/types';
 import type { PublicAppointment } from '../core/types';
 import { getAppointment } from '../services/publicService';
 import { useSeo } from '../core/seo';
@@ -42,17 +43,14 @@ export function MyAppointmentsPage() {
     ).then((list) => {
       if (!active) return;
       const ok = list.filter((x): x is PublicAppointment => x !== null);
-      const now = Date.now();
-      // Yaklaşan aktif randevular üstte, geçmişler altta
-      ok.sort((a, b) => {
-        const fa = parseDateTime(a.startTime).getTime() >= now ? 0 : 1;
-        const fb = parseDateTime(b.startTime).getTime() >= now ? 0 : 1;
-        if (fa !== fb) return fa - fb;
-        const da = parseDateTime(a.startTime).getTime();
-        const db = parseDateTime(b.startTime).getTime();
-        return fa === 0 ? da - db : db - da;
-      });
-      setItems(ok);
+      const visible = pickVisible(ok, new Date());
+      // Listede görünmeyenlerin belirteçleri depoda tutulmaz (depo 30 kayıtla sınırlı).
+      // Bazı kayıtlar yüklenemediyse budama yapılmaz: eksik veriye dayanıp geçerli belirteç silinmesin.
+      if (missed === 0) {
+        const shown = new Set(visible.map((a) => a.manageToken));
+        for (const a of ok) if (!shown.has(a.manageToken)) forgetToken(a.manageToken);
+      }
+      setItems(visible);
       setFailed(missed);
       setFirstError(firstMessage);
     });

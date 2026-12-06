@@ -23,13 +23,8 @@ function hideBrokenHero(e: SyntheticEvent<HTMLImageElement>) {
   e.currentTarget.remove();
 }
 
-/** Video dosyası yoksa yalnız <video> kaldırılır; altındaki fotoğraf görünür. */
-function hideBrokenVideo(e: SyntheticEvent<HTMLSourceElement>) {
-  e.currentTarget.parentElement?.remove();
-}
-
 /** Hero'daki güven maddeleri (kısa, kanıtlanabilir üçlü). */
-const TRUST = ['Müşteriye uygulama yok', 'WhatsApp hatırlatma', '1 ay ücretsiz'];
+const TRUST = ['Kolay randevu yönetimi', 'Müşteriye uygulama yok', 'WhatsApp hatırlatma', 'Konuşarak randevu ekleme', 'Ciro ve istatistik', 'Ekip ve mola yönetimi'];
 
 export function LandingPage() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -104,17 +99,10 @@ export function LandingPage() {
           decoding="async"
           onError={hideBrokenHero}
         />
-        {/* Video (varsa) fotoğrafın üstünde oynar. Telefonda (dar ekran, mobil veri) ve hareket azaltma
-            açık kullanıcıda hiç yüklenmez; fotoğraf kalır. */}
-        {prefersReducedMotion() || !window.matchMedia('(min-width: 768px)').matches ? null : (
-          <video className="lp-hero-media" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-            <source src="/media/hero.mp4" type="video/mp4" onError={hideBrokenVideo} />
-          </video>
-        )}
         <div className="lp-hero-shade" aria-hidden="true" />
         <div className="lp-in lp-hero-in">
           <div className="lp-hero-copy">
-            <p className="lp-eyebrow">Kuaför · Berber · Güzellik · Spa</p>
+            <p className="lp-eyebrow">Kuaför · Güzellik · Spa</p>
             <h1 className="lp-hero-title">Siz makas sallayın, randevuları biz toplayalım.</h1>
             <p className="lp-hero-lead">
               Müşteriniz QR'ı okutur, uygulama indirmeden 30 saniyede randevu ister. Siz tek dokunuşla onaylarsınız.
