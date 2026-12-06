@@ -37,10 +37,6 @@
   background: var(--cream);
 }
 
-.lp-night + .lp-night {
-  border-top: 1px solid var(--border);
-}
-
 .lp-h2 {
   font-family: var(--font-display);
   font-size: clamp(28px, 4.2vw, 44px);
