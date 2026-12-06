@@ -104,7 +104,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: min(88svh, 800px);
+  /* Ekranı tam kaplar (üst menü 56px): alttaki bölüm ilk bakışta görünmez. */
+  min-height: calc(100svh - 56px);
   padding: 88px 0 72px;
   overflow: hidden;
   background: var(--hero-gradient);
@@ -220,56 +221,43 @@
 
 /* Telefon: foto üstte, koyu gradyan aşağı; tek sütun, telefon 220px ve eğiksiz. */
 @media (max-width: 719px) {
+  /* Telefonda da tam ekran: fotoğraf arkada, yazı fotoğrafın üstünde (altta, koyu gradyan üstünde). */
   .lp-hero {
-    display: block;
-    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    min-height: calc(100svh - 56px);
     padding: 0;
-    background: var(--cream);
-    color: var(--ink);
   }
 
   .lp-hero-media {
-    height: 44svh;
-    object-position: 58% 30%;
+    object-position: 62% 40%;
   }
 
   .lp-hero-shade {
-    inset: 0 0 auto 0;
-    height: 44svh;
-    /* Mobilde yazı fotoğrafın üstünde değil: gradyan yalnız fotoğrafı zemine eritir. */
     background: linear-gradient(
       180deg,
-      transparent 42%,
-      color-mix(in srgb, var(--cream) 55%, transparent) 80%,
-      var(--cream) 100%
+      rgba(20, 14, 11, 0.15) 0%,
+      rgba(20, 14, 11, 0.55) 40%,
+      rgba(20, 14, 11, 0.92) 75%,
+      rgba(20, 14, 11, 0.97) 100%
     );
   }
 
   .lp-hero-in {
-    padding: calc(44svh + 24px) 20px 48px;
+    padding: 0 20px 32px;
   }
 
   .lp-hero-title {
-    color: var(--ink);
-    font-size: clamp(30px, 8.4vw, 40px);
-  }
-
-  .lp-hero-lead {
-    color: var(--muted);
-  }
-
-  .lp-hero .lp-eyebrow {
-    color: var(--brand-2);
+    font-size: clamp(32px, 9vw, 42px);
   }
 
   .lp-hero-copy .lp-cta {
     width: 100%;
   }
 
-  .lp-hero-phone .shot {
-    width: 220px;
-    max-width: 220px;
-    transform: none;
+  /* Telefon görseli "İki taraf" bölümünde zaten var: girişte yalnız yazı. */
+  .lp-hero-phone {
+    display: none;
   }
 }
 
