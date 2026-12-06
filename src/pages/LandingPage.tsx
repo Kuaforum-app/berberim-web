@@ -183,6 +183,35 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* ===== SESLE RANDEVU: konuş, alanlar kendiliğinden dolsun ===== */}
+      <section id="sesle" className="lp-sec lp-night lp-voice">
+        <div className="lp-in">
+          <div className="lp-voice-grid">
+            <div className="lp-voice-text" data-reveal>
+              <p className="lp-eyebrow">Yapay zekâ destekli</p>
+              <h2 className="lp-h2">Söyleyin, randevu yazılsın.</h2>
+              <p className="lp-voice-lead">
+                Eliniz makastayken telefona bir dokunuş yeter: “Yarın saat 3’te Ahmet Yılmaz, saç sakal.” Yapay
+                zekâ destekli ses tanıma söylediğinizi anlar; gün, saat, hizmet ve müşteri kendiliğinden dolar. Siz
+                yalnızca onaylarsınız.
+              </p>
+              <ul className="lp-voice-list">
+                <li>Gün ve saati anlar</li>
+                <li>Hizmeti ve personeli seçer</li>
+                <li>Müşteri adını ve telefonunu yazar</li>
+              </ul>
+            </div>
+            <div className="lp-voice-shot" data-reveal>
+              <PhoneShot
+                src="/media/app/sesle.png"
+                alt="İşletme uygulamasında Sesle randevu penceresi: örnek cümleler ve dinleme düğmesi"
+                className="shot-voice"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== NASIL ÇALIŞIR: üç adım ===== */}
       <section id="nasil" className="lp-sec lp-night lp-how">
         <div className="lp-in">

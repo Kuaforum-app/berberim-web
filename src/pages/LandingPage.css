@@ -390,6 +390,64 @@
   color: var(--muted);
 }
 
+/* ===== SESLE RANDEVU ===== */
+.lp-voice {
+  background: var(--soft);
+}
+
+.lp-voice-grid {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .lp-voice-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+  }
+}
+
+.lp-voice-lead {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.lp-voice-list {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-voice-list li {
+  position: relative;
+  padding-left: 28px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* Bakır onay işareti: süs rengi --gold (metin değil, ikon tonu). */
+.lp-voice-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--gold);
+}
+
+.shot-voice {
+  max-width: 240px;
+  margin: 0 auto;
+}
+
 /* ===== NASIL ÇALIŞIR ===== */
 .lp-how {
   background: var(--cream);
