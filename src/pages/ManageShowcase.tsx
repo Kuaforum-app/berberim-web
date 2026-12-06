@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react';
 import { PhoneShot } from '../components/PhoneShot';
 
 /**
- * Satış sayfası "Uygulama turu": uygulamanın dört ekranı gerçek ekran görüntüleriyle.
+ * Satış sayfası "Uygulama turu": uygulamanın altı ekranı gerçek ekran görüntüleriyle.
  *
  * Sekmeler erişilebilir bir tablist'tir (role=tab / aria-selected, ok tuşları, Home-End);
  * seçilen sekmeye göre soldaki telefon görüntüsü ve sağdaki başlık + metin değişir.
@@ -21,6 +21,22 @@ const TABS: Tab[] = [
     text: 'Şu anki müşteri, günün akışı, kazancınız. Tek dokunuşla arayın, bitince tamamlayın; ekipte herkesin gününe ayrı ayrı bakın.',
   },
   {
+    id: 'istekler',
+    label: 'İstekler',
+    img: '/media/app/istekler.png',
+    alt: 'İstekler ekranı: bekleyen randevu istekleri, süre seçimi ve onay düğmeleri',
+    title: 'Gelen istekler tek listede',
+    text: 'Her istekte süreyi seçin, onaylayın ya da uygun değil deyin. Müşteriyi tek dokunuşla arayın.',
+  },
+  {
+    id: 'takvim',
+    label: 'Takvim',
+    img: '/media/app/takvim.png',
+    alt: 'Takvim ekranı: gün seçici ve saat saat personel takvimi',
+    title: 'Haftanız gün gün',
+    text: 'Her personelin günü saat saat. Boş aralığa dokunun, randevuyu yazın.',
+  },
+  {
     id: 'mola',
     label: 'Mola ve mesai',
     img: '/media/app/mola.png',
@@ -29,20 +45,20 @@ const TABS: Tab[] = [
     text: 'Öğle arası, namaz, erken kapanış. Kapattığınız saate kimse randevu alamaz.',
   },
   {
+    id: 'ekip',
+    label: 'Ekip',
+    img: '/media/app/ekip.png',
+    alt: 'Çalışanlar ekranı: işletme sahibi ve personel listesi, davet düğmesi',
+    title: 'Ekibinizi davet edin',
+    text: 'Personel kendi telefonundan kendi randevularını görür; siz herkesin gününü ayrı ayrı izlersiniz.',
+  },
+  {
     id: 'istatistik',
     label: 'İstatistik',
     img: '/media/app/istatistik.png',
     alt: 'İstatistik ekranı: aylık ciro, doluluk oranı ve gelmeyen müşteri sayısı',
     title: 'Ne kazandığınızı bilin',
     text: 'Aylık ciro, en yoğun gün, gelmeyen müşteriler. Tahmin değil, rakam.',
-  },
-  {
-    id: 'menu',
-    label: 'Ekip ve ayarlar',
-    img: '/media/app/menu.png',
-    alt: 'Ekip ve ayarlar menüsü: çalışanlar, hizmetler, fiyatlar ve tema seçimi',
-    title: 'Ekip ve ayarlar tek yerde',
-    text: 'Çalışan ekleyin, hizmet ve fiyatları düzenleyin, koyu temaya geçin.',
   },
 ];
 

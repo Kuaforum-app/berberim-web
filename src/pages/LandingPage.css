@@ -739,3 +739,10 @@
     transform: none;
   }
 }
+
+/* Tur sekmeleri telefonda tek satır, yatay kaydırılır */
+@media (max-width: 719px) {
+  .tour-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
+  .tour-tabs::-webkit-scrollbar { display: none; }
+  .tour-tab { flex: 0 0 auto; }
+}

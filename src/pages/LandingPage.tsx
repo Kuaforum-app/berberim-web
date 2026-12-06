@@ -10,6 +10,7 @@ import './LandingPage.css';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
 import { ManageShowcase } from './ManageShowcase';
+import { FlowSteps } from './FlowSteps';
 
 const FAQ = [
   { q: 'Mevcut müşterilerimi aktarabilir miyim?', a: 'Elle randevu ekleyebilirsiniz; müşteri listesi geldikçe kendi oluşur.' },
@@ -158,6 +159,13 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* ===== NASIL İŞLER: müşteri isteğinden onaya dört adım ===== */}
+      <section id="nasil-isler" className="lp-sec lp-night lp-flow">
+        <div className="lp-in" data-reveal>
+          <FlowSteps />
+        </div>
+      </section>
+
       {/* ===== UYGULAMA TURU: sekmeler + gerçek ekran ===== */}
       <section id="yonetim" className="lp-sec lp-night lp-tour-sec">
         <div className="lp-in">
@@ -176,11 +184,11 @@ export function LandingPage() {
         <div className="lp-in">
           <div className="lp-voice-grid">
             <div className="lp-voice-text" data-reveal>
-              <p className="lp-eyebrow">Yapay zekâ destekli</p>
+              <p className="lp-eyebrow">Sesle randevu</p>
               <h2 className="lp-h2">Söyleyin, randevu yazılsın.</h2>
               <p className="lp-voice-lead">
-                Eliniz makastayken telefona bir dokunuş yeter: “Yarın saat 3’te Ahmet Yılmaz, saç sakal.” Yapay
-                zekâ destekli ses tanıma söylediğinizi anlar; gün, saat, hizmet ve müşteri kendiliğinden dolar. Siz
+                Eliniz makastayken telefona bir dokunuş yeter: “Yarın saat 3’te Ahmet Yılmaz, saç sakal.” Telefonunuzun
+                ses tanıması söylediğinizi yazıya döker; gün, saat, hizmet ve müşteri kendiliğinden dolar. Siz
                 yalnızca onaylarsınız.
               </p>
               <ul className="lp-voice-list">
