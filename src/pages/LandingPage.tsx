@@ -91,7 +91,7 @@ export function LandingPage() {
         <img
           className="lp-hero-media"
           src="/media/hero.jpg"
-          srcSet="/media/hero-1280.jpg 1280w, /media/hero.jpg 2400w"
+          srcSet="/media/hero-1280.jpg 1280w, /media/hero.jpg 1376w"
           sizes="100vw"
           alt=""
           aria-hidden="true"

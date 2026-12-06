@@ -34,6 +34,11 @@
   --border: #433630;
   --soft: #3f2618;
   color: var(--ink);
+  background: var(--cream);
+}
+
+.lp-night + .lp-night {
+  border-top: 1px solid var(--border);
 }
 
 .lp-h2 {
@@ -274,7 +279,6 @@
 
 /* ===== İKİ TARAF ===== */
 .lp-dual {
-  background: var(--cream);
 }
 
 .lp-dual-title {
@@ -319,7 +323,6 @@
 
 /* ===== UYGULAMA TURU ===== */
 .lp-tour-sec {
-  background: var(--surface);
 }
 
 .tour-tabs {
@@ -392,7 +395,6 @@
 
 /* ===== SESLE RANDEVU ===== */
 .lp-voice {
-  background: var(--soft);
 }
 
 .lp-voice-grid {
@@ -450,7 +452,6 @@
 
 /* ===== NASIL ÇALIŞIR ===== */
 .lp-how {
-  background: var(--cream);
 }
 
 .lp-steps {
@@ -494,7 +495,6 @@
 
 /* ===== FARK: 4 adım / 2 adım ===== */
 .lp-fark {
-  background: var(--surface);
 }
 
 .lp-paths {
@@ -580,7 +580,6 @@
 
 /* ===== SON ÇAĞRI ===== */
 .lp-end {
-  background: var(--hero-gradient);
   text-align: center;
 }
 
