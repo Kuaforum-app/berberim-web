@@ -31,7 +31,7 @@
   inset: 0;
   opacity: 0;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--fs-lg);
 }
 
 .phone-number {
@@ -40,7 +40,7 @@
   border: 0;
   outline: none;
   padding: 12px 14px;
-  font-size: 16px;
+  font-size: var(--fs-lg);
   letter-spacing: 0.5px;
   background: transparent;
   color: var(--ink);
@@ -181,7 +181,7 @@ html.motion-on [data-reveal] {
 
 /* ---- Randevu al sayfası: adım adım seçim ---- */
 .step-title {
-  font-size: 20px;
+  font-size: var(--fs-xl);
   margin: 0;
 }
 .step-back {
@@ -192,7 +192,7 @@ html.motion-on [data-reveal] {
   border: 0;
   color: var(--green);
   font-weight: 700;
-  font-size: 15px;
+  font-size: var(--fs-md);
   cursor: pointer;
 }
 .kind-grid {
@@ -247,7 +247,7 @@ html.motion-on [data-reveal] {
   color: #fff;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 20px;
+  font-size: var(--fs-xl);
 }
 .gender-btn {
   min-height: 56px;
@@ -257,7 +257,7 @@ html.motion-on [data-reveal] {
   background: var(--surface);
   color: var(--ink);
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--fs-lg);
   text-align: left;
   cursor: pointer;
 }
@@ -287,7 +287,7 @@ html.motion-on [data-reveal] {
 }
 
 .biz-map .leaflet-control-attribution {
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 .biz-pin span {
@@ -364,7 +364,7 @@ html.motion-on [data-reveal] {
 .biz-row-map {
   display: block;
   margin: 0 6px 4px auto;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--brand);
 }
 
@@ -435,7 +435,7 @@ html.motion-on [data-reveal] {
   background: none;
   padding: 0 18px;
   font: inherit;
-  font-size: 16px;
+  font-size: var(--fs-lg);
   color: var(--ink);
   outline: none;
 }
@@ -484,7 +484,7 @@ html.motion-on [data-reveal] {
   box-shadow: var(--shadow);
   color: var(--ink);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-md);
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -566,12 +566,12 @@ html.motion-on [data-reveal] {
 
 .ara-card-name {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: var(--fs-lg);
   font-weight: 700;
 }
 
 .ara-card-addr {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--muted);
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -584,7 +584,7 @@ html.motion-on [data-reveal] {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--soft);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
@@ -602,7 +602,7 @@ html.motion-on [data-reveal] {
 
 .ara-band h2 {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: var(--fs-xl);
   margin: 0;
 }
 
@@ -635,7 +635,7 @@ html.motion-on [data-reveal] {
 
   .ara-kind {
     min-height: 84px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     padding: 14px 6px;
   }
 
@@ -676,7 +676,7 @@ html.motion-on [data-reveal] {
   background: rgba(24, 16, 13, 0.45);
   color: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   cursor: pointer;
 }
@@ -720,7 +720,7 @@ html.motion-on [data-reveal] {
   border-radius: 999px;
   background: rgba(24, 16, 13, 0.7);
   color: #fff;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
@@ -754,12 +754,12 @@ html.motion-on [data-reveal] {
   }
 
   .ara-title {
-    font-size: 30px;
+    font-size: var(--fs-2xl);
     margin-bottom: 8px;
   }
 
   .ara-sub {
-    font-size: 15px;
+    font-size: var(--fs-md);
     margin-bottom: 18px;
   }
 
@@ -769,7 +769,7 @@ html.motion-on [data-reveal] {
 
   .ara-search input {
     padding: 0 14px;
-    font-size: 16px;
+    font-size: var(--fs-lg);
   }
 
   .ara-search button {
@@ -787,7 +787,7 @@ html.motion-on [data-reveal] {
     padding: 12px 4px;
     gap: 6px;
     border-radius: 16px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     line-height: 1.2;
   }
 
@@ -797,7 +797,7 @@ html.motion-on [data-reveal] {
   }
 
   .ara-h2 {
-    font-size: 22px;
+    font-size: var(--fs-xl);
     margin: 28px 0 12px;
   }
 
@@ -837,7 +837,7 @@ html.motion-on [data-reveal] {
   }
 
   .ara-card-name {
-    font-size: 16px;
+    font-size: var(--fs-lg);
   }
 
   /* Liste: solda küçük fotoğraf, sağda bilgi (uygulama satırı gibi) */
@@ -879,7 +879,7 @@ html.motion-on [data-reveal] {
     top: auto;
     bottom: 6px;
     right: 6px;
-    font-size: 11px;
+    font-size: var(--fs-xs);
   }
 
   /* Harita hemen altta; iğneye dokunmak kartı seçer */
@@ -903,7 +903,7 @@ html.motion-on [data-reveal] {
 
   .ara-crumb {
     padding: 6px 12px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
 
   .ara-band {
@@ -913,11 +913,11 @@ html.motion-on [data-reveal] {
   }
 
   .ara-band h2 {
-    font-size: 20px;
+    font-size: var(--fs-xl);
   }
 
   .ara-band p {
-    font-size: 14px;
+    font-size: var(--fs-md);
   }
 
   .ara-band-btn {
@@ -941,7 +941,7 @@ html.motion-on [data-reveal] {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.7);
 }
@@ -954,7 +954,7 @@ html.motion-on [data-reveal] {
   height: 22px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.5);
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 .ara-steps li + li::after {
@@ -996,7 +996,7 @@ html.motion-on [data-reveal] {
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   cursor: pointer;
 }

@@ -8,7 +8,7 @@
   padding: 12px 18px;
   border-radius: var(--radius-btn);
   border: 1.5px solid transparent;
-  font-size: 15px;
+  font-size: var(--fs-md);
   font-weight: 700;
   cursor: pointer;
   transition: filter 0.12s ease, transform 0.05s ease;
@@ -57,7 +57,7 @@
 
 .btn-lg {
   padding: 15px 20px;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   border-radius: 18px;
 }
 
@@ -71,7 +71,7 @@
   border-radius: 12px;
   border: none;
   background: var(--surface);
-  font-size: 17px;
+  font-size: var(--fs-lg);
   cursor: pointer;
   box-shadow: var(--shadow);
   flex-shrink: 0;
@@ -86,7 +86,7 @@
 }
 
 .field label {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
@@ -95,7 +95,7 @@
   border-radius: 12px;
   border: 1.5px solid var(--border);
   background: var(--surface);
-  font-size: 16px; /* iOS'ta yakınlaştırmayı önler */
+  font-size: var(--fs-lg); /* iOS'ta yakınlaştırmayı önler */
   font-family: var(--font);
   color: var(--ink);
   width: 100%;
@@ -119,7 +119,7 @@ textarea::placeholder {
   color: var(--danger);
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 /* ---------- Kart / rozet ---------- */
@@ -166,7 +166,7 @@ textarea::placeholder {
   gap: 6px;
   padding: 5px 11px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -225,7 +225,7 @@ textarea::placeholder {
   height: 44px;
   background: var(--green);
   color: var(--on-brand);
-  font-size: 18px;
+  font-size: var(--fs-lg);
 }
 
 .amount {
@@ -239,7 +239,7 @@ textarea::placeholder {
   color: var(--warning-ink);
   border-radius: 12px;
   padding: 12px 14px;
-  font-size: 14px;
+  font-size: var(--fs-md);
   margin: 12px 0;
 }
 
@@ -250,14 +250,14 @@ textarea::placeholder {
 
 .hint {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   background: var(--surface);
   border-radius: 10px;
   padding: 10px 12px;
 }
 
 .empty-icon {
-  font-size: 44px;
+  font-size: var(--fs-4xl);
   opacity: 0.7;
 }
 

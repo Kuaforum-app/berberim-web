@@ -1,6 +1,6 @@
 /* ---------- Yönetici paneli ---------- */
 .admin .page-title {
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
 }
 .admin-stats {
   display: grid;
@@ -12,7 +12,7 @@
   padding: 12px 14px;
 }
 .admin-stat-value {
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   font-weight: 800;
 }
 .admin-stat-warn .admin-stat-value {
@@ -44,7 +44,7 @@
   justify-content: flex-end;
 }
 .tag {
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 999px;
@@ -78,7 +78,7 @@
 }
 .admin-actions .btn {
   padding: 8px 14px;
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
 }
 .input-sm {
   padding: 8px 10px;
@@ -100,14 +100,14 @@
   font-family: inherit;
 }
 
-.admin-h2 { font-size: 1.15rem; margin: 24px 0 10px; }
+.admin-h2 { font-size: var(--fs-lg); margin: 24px 0 10px; }
 .admin-follow { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .admin-follow .row { gap: 8px; flex-wrap: wrap; }
 .admin-table-wrap { overflow-x: auto; }
-.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
 .admin-table th, .admin-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .admin-table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
-.btn-sm { padding: 6px 10px; font-size: 13px; }
+.btn-sm { padding: 6px 10px; font-size: var(--fs-sm); }
 .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
 .admin-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 50; }
 .admin-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--surface); border-left: 1px solid var(--border); z-index: 51; overflow-y: auto; padding: 20px; }

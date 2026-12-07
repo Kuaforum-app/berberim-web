@@ -48,7 +48,7 @@
 
 .lp-lead {
   color: var(--muted);
-  font-size: 16px;
+  font-size: var(--fs-lg);
   line-height: 1.6;
   max-width: 620px;
   margin: 0;
@@ -57,7 +57,7 @@
 /* Küçük üst etiket: "Kuaför · Berber · Güzellik · Spa" */
 .lp-eyebrow {
   margin: 0 0 12px;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -181,7 +181,7 @@
   margin: 22px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
+  font-size: var(--fs-md);
   color: var(--ink-2);
 }
 
@@ -282,11 +282,11 @@
     }
 
     .lp-hero-title {
-      font-size: 30px;
+      font-size: var(--fs-2xl);
     }
 
     .lp-hero-lead {
-      font-size: 15px;
+      font-size: var(--fs-md);
       margin-bottom: 14px;
     }
   }
@@ -365,7 +365,7 @@
   background: transparent;
   color: var(--ink-2);
   font-family: inherit;
-  font-size: 15px;
+  font-size: var(--fs-md);
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -413,7 +413,7 @@
 .tour-text p {
   margin: 0;
   max-width: 46ch;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   line-height: 1.65;
   color: var(--muted);
 }
@@ -438,7 +438,7 @@
 .lp-voice-lead {
   margin: 0;
   max-width: 48ch;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   line-height: 1.65;
   color: var(--muted);
 }
@@ -464,7 +464,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  font-size: 15px;
+  font-size: var(--fs-md);
   font-weight: 700;
   line-height: 1.6;
   color: var(--gold);
@@ -506,14 +506,14 @@
 
 .lp-step-n {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: var(--fs-2xl);
   line-height: 1;
   color: var(--brand-2);
 }
 
 .lp-steps h3 {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: var(--fs-xl);
   line-height: 1.3;
   margin: 0;
 }
@@ -557,11 +557,11 @@
 
 .lp-path-name {
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--fs-lg);
 }
 
 .lp-path-count {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--muted);
 }
@@ -585,7 +585,7 @@
   gap: 8px;
   margin: auto 0 0;
   padding-top: 8px;
-  font-size: 14px;
+  font-size: var(--fs-md);
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -620,7 +620,7 @@
 
 .lp-end-lead {
   margin: 0 0 26px;
-  font-size: 18px;
+  font-size: var(--fs-lg);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -674,7 +674,7 @@
 
 .lp-contact-title {
   font-weight: 700;
-  font-size: 18px;
+  font-size: var(--fs-lg);
 }
 
 .lp-contact-sub {
@@ -706,7 +706,7 @@
 
 .lp-faq-count {
   margin-left: auto;
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   color: var(--muted);
 }
@@ -729,7 +729,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   font-weight: 700;
   cursor: pointer;
   list-style: none;

@@ -53,6 +53,17 @@
   --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
+  /* Yazı ölçeği (7 Aralık 2026): mobildeki 5 boyut + başlıklar için 3 büyük. CSS'te elle px yazma; buradan al.
+     Ekran genişliğine göre büyüyen başlıklar clamp() ile kalır. */
+  --fs-xs: 11px; /* küçük etiket, rozet */
+  --fs-sm: 13px; /* ikincil yazı */
+  --fs-md: 15px; /* gövde */
+  --fs-lg: 17px; /* kart başlığı, giriş alanı (iOS yakınlaştırmasın diye 16 altı olmaz) */
+  --fs-xl: 22px; /* bölüm başlığı */
+  --fs-2xl: 28px; /* sayfa başlığı */
+  --fs-3xl: 36px;
+  --fs-4xl: 44px;
+
   /* Eski adlar: mevcut kod kırılmasın diye yeni değerlere bağlı. Yeni kodda kullanmayın. */
   --green: var(--brand);
   --green-dark: var(--brand-dark);

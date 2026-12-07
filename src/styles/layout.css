@@ -15,7 +15,7 @@
 }
 
 .page-title {
-  font-size: 26px;
+  font-size: var(--fs-2xl);
   margin-bottom: 4px;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .small {
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 .row {
@@ -83,7 +83,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 20px;
+  font-size: var(--fs-xl);
   font-family: var(--font-display);
   font-weight: 700;
   color: var(--ink);
@@ -120,7 +120,7 @@
   border-radius: 10px;
   color: var(--ink);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .nav-link.active {
@@ -132,7 +132,7 @@
   background: var(--green);
   color: var(--on-brand);
   border-radius: 999px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   min-width: 18px;
   height: 18px;
   display: inline-flex;
@@ -163,10 +163,10 @@
 
   .nav-customer .nav-link {
     padding-inline: 9px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
   }
   .navbar-customer .brand {
-    font-size: 17px;
+    font-size: var(--fs-lg);
     gap: 6px;
   }
 
@@ -197,7 +197,7 @@
   white-space: nowrap;
   min-height: 40px;
   padding: 8px 16px;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .nav-toggle {
