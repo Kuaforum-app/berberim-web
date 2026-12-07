@@ -733,8 +733,8 @@ export function BookingSheet({
                 <div key={o.packageId} className="upsell-row">
                   <span className="upsell-name">+ {o.addNames}</span>
                   <span className="upsell-price">
-                    <strong>{o.diff > 0 ? `+${formatPrice(o.diff)}` : formatPrice(0)}</strong>
                     {o.separate > o.diff ? <s>{`+${formatPrice(o.separate)}`}</s> : null}
+                    <strong>{o.diff > 0 ? `+${formatPrice(o.diff)}` : formatPrice(0)}</strong>
                   </span>
                   <button type="button" className="upsell-add" onClick={() => setServiceIds([o.packageId])} aria-label={`${o.addNames} ekleyin`}>
                     Ekleyin
