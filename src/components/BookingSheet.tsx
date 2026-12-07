@@ -832,8 +832,10 @@ export function BookingSheet({
           ) : null}
           {step === 'services' && selected.length > 0 ? (
             <div className="sheet-total">
-              <span>
-                {activePkgs.length > 0 ? activePkgs.map((p) => p.name).join(', ') : `${selected.length} hizmet`}{formatDuration(estimate) ? ` · ${formatDuration(estimate)}` : ''}
+              <span className="total-left">
+                <span className="total-label">
+                  {activePkgs.length > 0 ? activePkgs.map((p) => p.name).join(', ') : `${selected.length} hizmet`}{formatDuration(estimate) ? ` · ${formatDuration(estimate)}` : ''}
+                </span>
                 {savings > 0 ? <span className="save-badge">{formatPrice(savings)} kâr</span> : null}
               </span>
               <span>
