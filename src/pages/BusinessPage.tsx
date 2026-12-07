@@ -236,6 +236,7 @@ export function BusinessPage() {
   };
   const tabs = [
     { id: 'hakkinda', label: 'Hakkında' },
+    b.staff.length > 0 ? { id: 'ekip', label: 'Ekibimiz' } : null,
     works.length > 0 ? { id: 'calismalar', label: 'Çalışmalar' } : null,
     { id: 'hizmetler', label: 'Hizmetler' },
   ].filter((x): x is { id: string; label: string } => x !== null);
@@ -340,8 +341,26 @@ export function BusinessPage() {
 
         {!b.bookingOpen ? <div className="notice">Şu an online randevu alınamıyor. Randevu için lütfen işletmeyi arayın.</div> : null}
 
-        {b.staff.length > 0 ? (
-          <section className="section team" id="ekip">
+        <div className="biz-tabs" role="tablist" aria-label="İşletme bilgileri">
+          {tabs.map((x) => (
+            <button
+              key={x.id}
+              type="button"
+              role="tab"
+              id={`tab-${x.id}`}
+              aria-selected={activeTab === x.id}
+              aria-controls={x.id}
+              className={activeTab === x.id ? 'biz-tab active' : 'biz-tab'}
+              onClick={() => setActiveTab(x.id)}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+
+
+        {activeTab === 'ekip' && b.staff.length > 0 ? (
+          <section className="section team biz-panel" id="ekip" role="tabpanel" aria-labelledby="tab-ekip">
             <div className="team-head">
               <h2 className="section-title">Ekibimiz</h2>
               {first ? (
@@ -386,24 +405,6 @@ export function BusinessPage() {
             </div>
           </section>
         ) : null}
-
-        <div className="biz-tabs" role="tablist" aria-label="İşletme bilgileri">
-          {tabs.map((x) => (
-            <button
-              key={x.id}
-              type="button"
-              role="tab"
-              id={`tab-${x.id}`}
-              aria-selected={activeTab === x.id}
-              aria-controls={x.id}
-              className={activeTab === x.id ? 'biz-tab active' : 'biz-tab'}
-              onClick={() => setActiveTab(x.id)}
-            >
-              {x.label}
-            </button>
-          ))}
-        </div>
-
 
         {activeTab === 'hakkinda' ? (
           <section className="section biz-card biz-panel" id="hakkinda" role="tabpanel" aria-labelledby="tab-hakkinda">
