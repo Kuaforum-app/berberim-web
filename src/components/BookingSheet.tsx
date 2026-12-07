@@ -427,23 +427,6 @@ export function BookingSheet({
                   </Fragment>
                 );
               })}
-              {offers.length > 0 ? (
-                <section className="upsell" aria-label="Seçiminize ekleyebilirsiniz">
-                  <div className="pick-group">Seçiminize ekleyebilirsiniz</div>
-                  {offers.map((o) => (
-                    <div key={o.packageId} className="upsell-row">
-                      <span className="upsell-name">+ {o.addNames}</span>
-                      <span className="upsell-price">
-                        <strong>{o.diff > 0 ? `+${formatPrice(o.diff)}` : formatPrice(0)}</strong>
-                        {o.separate > o.diff ? <s>{`+${formatPrice(o.separate)}`}</s> : null}
-                      </span>
-                      <button type="button" className="upsell-add" onClick={() => setServiceIds([o.packageId])} aria-label={`${o.addNames} ekleyin`}>
-                        Ekleyin
-                      </button>
-                    </div>
-                  ))}
-                </section>
-              ) : null}
             </div>
           ) : null}
 
@@ -742,6 +725,24 @@ export function BookingSheet({
         </div>
 
         <div className="sheet-foot">
+          {/* Satış önerisi alt çubukta: liste uzun olsa da "Devam et"in hemen üstünde görünür */}
+      {step === 'services' && offers.length > 0 ? (
+            <section className="upsell upsell-foot" aria-label="Seçiminize ekleyebilirsiniz">
+              <div className="pick-group">Seçiminize ekleyebilirsiniz</div>
+              {offers.map((o) => (
+                <div key={o.packageId} className="upsell-row">
+                  <span className="upsell-name">+ {o.addNames}</span>
+                  <span className="upsell-price">
+                    <strong>{o.diff > 0 ? `+${formatPrice(o.diff)}` : formatPrice(0)}</strong>
+                    {o.separate > o.diff ? <s>{`+${formatPrice(o.separate)}`}</s> : null}
+                  </span>
+                  <button type="button" className="upsell-add" onClick={() => setServiceIds([o.packageId])} aria-label={`${o.addNames} ekleyin`}>
+                    Ekleyin
+                  </button>
+                </div>
+              ))}
+            </section>
+          ) : null}
           {step === 'services' && selected.length > 0 ? (
             <div className="sheet-total">
               <span>

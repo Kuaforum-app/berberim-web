@@ -1160,6 +1160,8 @@
   border-radius: 14px;
 }
 .upsell .pick-group { margin-top: 0; }
+.upsell-foot { margin: 0 0 12px; padding: 10px 12px; gap: 6px; }
+.upsell-foot .upsell-add { min-height: 40px; }
 .upsell-row {
   display: flex;
   align-items: center;
