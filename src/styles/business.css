@@ -812,20 +812,69 @@ body:has(.cta-bar) .site-footer {
 .svc-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .service-group-title { margin: 0; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .svc-count { margin-left: 8px; letter-spacing: 0; text-transform: none; color: var(--cta-to); }
-.pkg-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 640px) { .pkg-grid { grid-template-columns: 1fr 1fr; } }
-.pkg-card { display: grid; gap: 8px; width: 100%; padding: 16px 18px; text-align: left; font: inherit; color: inherit; border: 1px solid var(--border); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--surface), var(--soft)); box-shadow: var(--shadow); }
+.pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pkg-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'top top' 'parts parts' 'dur price';
+  align-items: center;
+  gap: 8px 12px;
+  width: 100%;
+  padding: 16px 18px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--surface), var(--soft));
+  box-shadow: var(--shadow);
+}
 button.pkg-card { cursor: pointer; transition: box-shadow 0.18s ease, transform 0.18s ease; }
 button.pkg-card:hover { box-shadow: var(--shadow-hover); }
 button.pkg-card:active { transform: scale(0.99); }
 button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.pkg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pkg-top { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pkg-name { font-size: 16px; }
-.pkg-parts { font-size: 13px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-.pkg-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pkg-price { display: flex; align-items: baseline; gap: 8px; }
+.pkg-save { white-space: nowrap; flex: 0 0 auto; }
+.pkg-parts { grid-area: parts; font-size: 13px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.pkg-dur { grid-area: dur; }
+.pkg-price { grid-area: price; display: flex; align-items: baseline; gap: 8px; justify-self: end; }
 .pkg-price s { font-size: 13px; color: var(--muted); }
 .pkg-price strong { font-size: 16px; }
+.svc-filter { display: none; }
+
+/* Telefon: filtre çipleri; paketler tek kutuda liste, fiyat sağda (üstü çizili tutar üstte) */
+@media (max-width: 639px) {
+  .svc-filter { display: flex; gap: 8px; margin-bottom: 14px; }
+  .svc-hide-phone { display: none; }
+  .svc-hide-phone + .svc-block { margin-top: 0; }
+  .svc-chip { min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--soft); color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .svc-chip.pkg { color: var(--cta-to); background: transparent; }
+  .svc-chip.on { background: var(--ink); color: var(--cream); }
+  .pkg-grid { grid-template-columns: 1fr; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
+  .pkg-card {
+    grid-template-areas: 'top price' 'parts price' 'dur price';
+    gap: 3px 12px;
+    padding: 14px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--surface);
+  }
+  .pkg-card:last-child { border-bottom: 0; }
+  button.pkg-card:hover { box-shadow: none; background: var(--soft); }
+  .pkg-top { justify-content: flex-start; }
+  .pkg-name { font-size: 15px; }
+  .pkg-parts { padding-bottom: 0; border-bottom: 0; }
+  .pkg-price { flex-direction: column; align-items: flex-end; gap: 0; }
+  .pkg-arrow { display: none; }
+  .service-amount .svc-pick { font-size: 0; }
+  .service-amount .svc-pick::after { content: '›'; font-size: 18px; }
+  .svc-block .service-group-title { color: var(--cta-to); }
+  .svc-block + .svc-block .service-group-title { color: var(--muted); }
+  .svc-block-head .muted.small, .svc-count { display: none; }
+}
 .pkg-arrow { color: var(--cta-to); font-weight: 700; }
 .service-row-btn { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--border); cursor: pointer; }
 .service-row-btn:hover { background: var(--soft); }

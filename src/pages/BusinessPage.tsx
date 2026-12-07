@@ -113,6 +113,8 @@ export function BusinessPage() {
     notFound: boolean;
     message: string;
   } | null>(null);
+  /** Hizmetler sekmesinde telefon filtresi: hepsi / paketler / tekli. */
+  const [svcFilter, setSvcFilter] = useState<'all' | 'pkg' | 'single'>('all');
   const [sheet, setSheet] = useState<{
     staffId: number | null;
     serviceIds?: number[];
@@ -438,8 +440,23 @@ export function BusinessPage() {
               <p className="muted">Hizmet listesi henüz eklenmemiş.</p>
             ) : (
               <>
+                {packages.length > 0 && singles.length > 0 ? (
+                  <div className="svc-filter" role="group" aria-label="Hizmet filtresi">
+                    {(
+                      [
+                        ['all', 'Tümü'],
+                        ['pkg', `Paketler (${packages.length})`],
+                        ['single', `Tekli (${singles.length})`],
+                      ] as const
+                    ).map(([k, label]) => (
+                      <button key={k} type="button" className={`svc-chip ${svcFilter === k ? 'on' : ''} ${k === 'pkg' ? 'pkg' : ''}`} aria-pressed={svcFilter === k} onClick={() => setSvcFilter(k)}>
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
                 {packages.length > 0 ? (
-                  <div className="svc-block">
+                  <div className={`svc-block ${svcFilter === 'single' ? 'svc-hide-phone' : ''}`}>
                     <div className="svc-block-head">
                       <h3 className="service-group-title">
                         Avantajlı paketler <span className="svc-count">{packages.length} Paket</span>
@@ -458,13 +475,11 @@ export function BusinessPage() {
                               {kar > 0 ? <span className="pkg-save">{formatPrice(kar)} kâr</span> : null}
                             </span>
                             {icerik ? <span className="pkg-parts">{icerik}</span> : null}
-                            <span className="pkg-foot">
-                              <span className="muted small">{formatDuration(p.durationMinutes) ? `⏱ ${formatDuration(p.durationMinutes)}` : ''}</span>
-                              <span className="pkg-price">
-                                {kar > 0 ? <s>{formatPrice(ayri)}</s> : null}
-                                <strong>{formatPrice(p.price)}</strong>
-                                {canBook ? <span className="pkg-arrow" aria-hidden="true">→</span> : null}
-                              </span>
+                            <span className="pkg-dur muted small">{formatDuration(p.durationMinutes) ? `⏱ ${formatDuration(p.durationMinutes)}` : ''}</span>
+                            <span className="pkg-price">
+                              {kar > 0 ? <s>{formatPrice(ayri)}</s> : null}
+                              <strong>{formatPrice(p.price)}</strong>
+                              {canBook ? <span className="pkg-arrow" aria-hidden="true">→</span> : null}
                             </span>
                           </>
                         );
@@ -480,7 +495,7 @@ export function BusinessPage() {
                   </div>
                 ) : null}
                 {singles.length > 0 ? (
-                  <div className="svc-block">
+                  <div className={`svc-block ${svcFilter === 'pkg' ? 'svc-hide-phone' : ''}`}>
                     <div className="svc-block-head">
                       <h3 className="service-group-title">Tekli hizmetler</h3>
                       <span className="muted small">{singles.length} hizmet</span>
