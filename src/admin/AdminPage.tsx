@@ -267,7 +267,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
         </>
       )}
 
-      {detail ? <AdminBusinessDetail key={detail.id} b={detail} onClose={() => setDetail(null)} onChange={(nb) => { replace(nb); setDetail(nb); }} /> : null}
+      {detail ? <AdminBusinessDetail key={detail.id} b={detail} onClose={() => setDetail(null)} onChange={(nb) => { replace(nb); setDetail(nb); }} onDeleted={(id) => { setList((l) => (l ? l.filter((x) => x.id !== id) : l)); setDetail(null); }} /> : null}
     </div>
   );
 }

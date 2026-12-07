@@ -253,6 +253,7 @@ export function adminLogout() {
 }
 
 export const listBusinesses = () => call<AdminBusiness[]>('GET', '/api/admin/businesses');
+export const deleteBusiness = (id: number, confirmSlug: string) => call<void>('DELETE', `/api/admin/businesses/${id}`, { confirmSlug });
 export const updateBusiness = (id: number, p: UpdateBusiness) => call<AdminBusiness>('PATCH', `/api/admin/businesses/${id}`, p);
 export const createBusiness = (p: CreateBusiness) => call<AdminBusiness>('POST', '/api/admin/businesses', p);
 export const getOverview = () => call<AdminOverview>('GET', '/api/admin/overview');

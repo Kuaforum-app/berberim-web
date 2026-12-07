@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import type { AdminBusiness, Payment, Note, PaymentMethod } from './adminApi';
-import { listPayments, addPayment, deletePayment, listNotes, addNote, deleteNote, updateBusiness, PAYMENT_METHODS } from './adminApi';
+import { listPayments, addPayment, deletePayment, listNotes, addNote, deleteNote, updateBusiness, deleteBusiness, PAYMENT_METHODS } from './adminApi';
 import { AdminProfileEditor } from './AdminProfileEditor';
 
-export function AdminBusinessDetail({ b, onClose, onChange }: { b: AdminBusiness; onClose: () => void; onChange: (b: AdminBusiness) => void }) {
+export function AdminBusinessDetail({ b, onClose, onChange, onDeleted }: { b: AdminBusiness; onClose: () => void; onChange: (b: AdminBusiness) => void; onDeleted: (id: number) => void }) {
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose();
@@ -37,6 +37,23 @@ export function AdminBusinessDetail({ b, onClose, onChange }: { b: AdminBusiness
 
   const [confirm, setConfirm] = useState<{ title: string; message: string; run: () => Promise<void> } | null>(null);
   const [showProfileEditor, setShowProfileEditor] = useState(false);
+  const [delOpen, setDelOpen] = useState(false);
+  const [delSlug, setDelSlug] = useState('');
+  const [delBusy, setDelBusy] = useState(false);
+  const [delError, setDelError] = useState<string | null>(null);
+
+  async function handleDeleteBusiness() {
+    setDelBusy(true);
+    setDelError(null);
+    try {
+      await deleteBusiness(b.id, delSlug.trim());
+      onDeleted(b.id);
+    } catch (e) {
+      setDelError(msg(e));
+    } finally {
+      setDelBusy(false);
+    }
+  }
 
   useEffect(() => {
     let alive = true;
@@ -336,6 +353,30 @@ export function AdminBusinessDetail({ b, onClose, onChange }: { b: AdminBusiness
               </div>
             </div>
           ))
+        )}
+
+        {!b.active && (
+          <>
+            <h3 className="text-danger">İşletmeyi sil</h3>
+            {!delOpen ? (
+              <button type="button" className="btn btn-secondary" onClick={() => setDelOpen(true)}>İşletmeyi sil…</button>
+            ) : (
+              <div>
+                <p className="form-error" style={{ marginBottom: 8 }}>
+                  Bu işlem <strong>geri alınamaz</strong>: çalışanlar, hizmetler, randevular ve dosyalar tamamen silinir. Ödeme kayıtları kalır.
+                </p>
+                <label htmlFor="del-slug">Onaylamak için <strong>{b.slug}</strong> yazın</label>
+                <div className="row" style={{ gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
+                  <input id="del-slug" className="input" value={delSlug} onChange={(e) => setDelSlug(e.target.value)} autoComplete="off" style={{ flex: 1, minWidth: 160 }} />
+                  <button type="button" className="btn btn-primary" onClick={handleDeleteBusiness} disabled={delBusy || delSlug.trim() !== b.slug}>
+                    {delBusy ? 'Siliniyor…' : 'Kalıcı olarak sil'}
+                  </button>
+                  <button type="button" className="btn btn-ghost" onClick={() => { setDelOpen(false); setDelSlug(''); setDelError(null); }} disabled={delBusy}>Vazgeç</button>
+                </div>
+                {delError && <div className="form-error">{delError}</div>}
+              </div>
+            )}
+          </>
         )}
 
         <ConfirmDialog
