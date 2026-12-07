@@ -269,8 +269,26 @@
   }
 
   .lp-trust {
+    flex-direction: column;
     gap: 8px;
     margin-top: 16px;
+  }
+
+  /* Çok kısa ekran (ör. iPhone SE + Safari çubukları): üst boşluk ve başlık küçülür, hepsi ilk bakışta sığar. */
+  @media (max-height: 600px) {
+    .lp-hero-in {
+      padding-top: 72px;
+      padding-bottom: 20px;
+    }
+
+    .lp-hero-title {
+      font-size: 30px;
+    }
+
+    .lp-hero-lead {
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
   }
 
   /* Telefonda ilk 4 madde yeter; kalanlar aşağıdaki bölümlerde anlatılıyor. */
