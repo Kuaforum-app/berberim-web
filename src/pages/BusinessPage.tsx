@@ -370,38 +370,19 @@ export function BusinessPage() {
                 </span>
               ) : null}
             </div>
-            <div className="team-row">
-              {b.staff.map((st) => {
-                const e = earliest[st.id];
-                return (
-                  <button
-                    key={st.id}
-                    type="button"
-                    className="team-card"
-                    onClick={() => setStaffDetail(st)}
-                    aria-label={`${st.fullName}: çalışmaları ve randevu`}
-                  >
-                    <span className="team-top">
-                      <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={44} />
-                      <span className="team-id">
-                        <strong>{st.fullName}</strong>
-                        <span className="muted">{st.title ?? 'Personel'}</span>
-                      </span>
-                    </span>
-                    <span className="team-foot">
-                      {e ? (
-                        <span className={e.day === 'Bugün' ? 'team-slot today' : 'team-slot'}>
-                          {e.day === 'Bugün' ? <span className="open-dot" aria-hidden="true" /> : null}
-                          {e.day === 'Bugün' ? e.time : `Yarın ${e.time}`}
-                        </span>
-                      ) : (
-                        <span className="muted">{st.portfolioImages.length > 0 ? `${st.portfolioImages.length} çalışma` : ''}</span>
-                      )}
-                      <span className="muted">İşleri →</span>
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="staff-row">
+              {b.staff.map((st) => (
+                <button key={st.id} className="staff-card" onClick={() => setStaffDetail(st)}>
+                  <span className="staff-card-top">
+                    <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={84} className="staff-photo" />
+                  </span>
+                  <span className="staff-card-body">
+                    <strong>{st.fullName}</strong>
+                    <span className="muted">{st.title ?? 'Personel'}</span>
+                    {st.experienceYears ? <span className="staff-exp">{st.experienceYears} yıl</span> : null}
+                  </span>
+                </button>
+              ))}
             </div>
           </section>
         ) : null}
