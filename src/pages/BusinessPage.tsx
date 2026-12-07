@@ -238,6 +238,7 @@ export function BusinessPage() {
   };
   const tabs = [
     { id: 'hakkinda', label: 'Hakkında' },
+    b.staff.length > 0 ? { id: 'ekip', label: 'Ekibimiz' } : null,
     media.length > 0 ? { id: 'calismalar', label: 'Çalışmalar' } : null,
     { id: 'hizmetler', label: 'Hizmetler' },
   ].filter((x): x is { id: string; label: string } => x !== null);
@@ -307,25 +308,6 @@ export function BusinessPage() {
           </div>
         </div>
 
-        {b.staff.length > 0 ? (
-          <section className="section" id="ekip">
-            <h2 className="section-title">Ekibimiz</h2>
-            <div className="staff-row">
-              {b.staff.map((st) => (
-                <button key={st.id} className="staff-card" onClick={() => setStaffDetail(st)}>
-                  <span className="staff-card-top">
-                    <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={84} className="staff-photo" />
-                  </span>
-                  <span className="staff-card-body">
-                    <strong>{st.fullName}</strong>
-                    <span className="muted">{st.title ?? 'Personel'}</span>
-                    {st.experienceYears ? <span className="staff-exp">{st.experienceYears} yıl</span> : null}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </section>
-        ) : null}
 
         {specialties.length > 0 ? (
           <section className="section" id="uzmanlik">
@@ -377,6 +359,25 @@ export function BusinessPage() {
             </button>
           ))}
         </div>
+
+        {activeTab === 'ekip' && b.staff.length > 0 ? (
+          <section className="section biz-panel" id="ekip" role="tabpanel" aria-labelledby="tab-ekip">
+            <div className="staff-row">
+              {b.staff.map((st) => (
+                <button key={st.id} className="staff-card" onClick={() => setStaffDetail(st)}>
+                  <span className="staff-card-top">
+                    <Avatar src={mediaUrl(st.avatarUrl)} name={st.fullName} size={84} className="staff-photo" />
+                  </span>
+                  <span className="staff-card-body">
+                    <strong>{st.fullName}</strong>
+                    <span className="muted">{st.title ?? 'Personel'}</span>
+                    {st.experienceYears ? <span className="staff-exp">{st.experienceYears} yıl</span> : null}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {activeTab === 'hakkinda' ? (
           <section className="section biz-card biz-panel" id="hakkinda" role="tabpanel" aria-labelledby="tab-hakkinda">
