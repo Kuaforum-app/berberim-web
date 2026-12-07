@@ -451,7 +451,7 @@ export function BookingSheet({
                 // Seçili paketin içindeki hizmet: "Dahil" (dokununca paket çözülür; sunucu ikisini birlikte almaz)
                 const included = !on && !isPackage(s) && includedIds.includes(s.id);
                 const offer = !on && isPackage(s) ? offerById.get(s.id) : undefined;
-                const meta = [s.durationMinutes ? `${s.durationMinutes} dk` : null, formatPrice(s.price)].join(' • ');
+                const saving = isPackage(s) ? pkgSaving(s) : 0;
                 const extra = isPackage(s)
                   ? (s.includesServiceIds ?? []).map((id) => business.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ')
                   : s.description;
@@ -468,13 +468,25 @@ export function BookingSheet({
                       <img className="service-thumb" src={thumbUrl(s.imageUrl, 240) ?? mediaUrl(s.imageUrl)} onError={fallbackToOriginal(s.imageUrl)} alt="" loading="lazy" decoding="async" width={44} height={44} />
                     ) : (
                       <span className="service-thumb service-thumb-empty" aria-hidden="true">
-                        <Icon name="scissors" size={20} />
+                        <Icon name={isPackage(s) ? 'sparkle' : 'scissors'} size={20} />
                       </span>
                     )}
                     <span className="service-body">
-                      <strong className="service-name">{s.name}</strong>
+                      <span className="service-name-row">
+                        <strong className="service-name">{s.name}</strong>
+                        {saving > 0 ? <span className="pkg-save">{formatPrice(saving)} kâr</span> : null}
+                      </span>
                       {extra ? <span className="service-desc">{extra}</span> : null}
-                      <span className="service-meta">{meta}</span>
+                      <span className="service-meta">
+                        {s.durationMinutes ? `${s.durationMinutes} dk · ` : ''}
+                        {saving > 0 ? (
+                          <>
+                            <strong>{formatPrice(s.price)}</strong> <s>{formatPrice(s.price + saving)}</s>
+                          </>
+                        ) : (
+                          formatPrice(s.price)
+                        )}
+                      </span>
                       {offer ? (
                         <span className="offer-badge">
                           +{formatPrice(offer.diff)} fark · {formatPrice(offer.separate - offer.diff)} kâr
