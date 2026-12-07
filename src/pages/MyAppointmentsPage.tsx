@@ -11,6 +11,12 @@ import { getAppointment } from '../services/publicService';
 import { useSeo } from '../core/seo';
 import { Icon } from '../components/Icon';
 
+/** Biten ya da gerçekleşmeyen randevu: aynısını yeni bir gün/saate isteyebilir. Yaklaşan bekleyen/onaylı randevuda gösterilmez. */
+function canRebook(a: PublicAppointment): boolean {
+  if (a.status === 'PENDING' || a.status === 'CONFIRMED') return new Date(a.startTime).getTime() < Date.now();
+  return true;
+}
+
 /** Bu cihazdan gönderilen istekler ve randevular (hesap yok, token'lar cihazda saklı). */
 export function MyAppointmentsPage() {
   useSeo({ title: 'Randevularım · HadiBakıma', noindex: true });
@@ -93,16 +99,25 @@ export function MyAppointmentsPage() {
       ) : (
         <div className="stack">
           {items.map((a) => (
-            <Link key={a.manageToken} to={`/r/${a.manageToken}`} className="card card-clickable appt-card">
-              <div className="spread">
-                <strong>{a.businessName}</strong>
-                <StatusBadge status={a.status} />
-              </div>
-              <p className="muted small">{formatLong(a.startTime)}</p>
-              <p className="small">
-                {a.serviceNames.join(', ')} · {a.staffName ?? 'Personeli işletme seçecek'}
-              </p>
-            </Link>
+            <div key={a.manageToken} className="appt-item">
+              <Link to={`/r/${a.manageToken}`} className="card card-clickable appt-card">
+                <div className="spread">
+                  <strong>{a.businessName}</strong>
+                  <StatusBadge status={a.status} />
+                </div>
+                <p className="muted small">{formatLong(a.startTime)}</p>
+                <p className="small">
+                  {a.serviceNames.join(', ')} · {a.staffName ?? 'Personeli işletme seçecek'}
+                </p>
+              </Link>
+              {canRebook(a) ? (
+                // Aynı hizmet ve personelle işletme sayfası; randevu penceresi doğrudan gün/saat adımında açılır
+                <Link to={a.rebookPath ?? `/b/${a.businessSlug}`} className="btn btn-secondary btn-sm appt-rebook">
+                  <Icon name="calendar" size={16} />
+                  Tekrar randevu al
+                </Link>
+              ) : null}
+            </div>
           ))}
         </div>
       )}
