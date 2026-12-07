@@ -9,28 +9,13 @@ import { ApiError, errorMessage, fallbackToOriginal, imageSrcSet, mediaUrl, thum
 import { kindLabel, CATEGORIES } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { isPackage, partsTotal } from '../core/combo';
-import { closedDaysText, formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
+import { formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
 import type { Business, Staff } from '../core/types';
 import { getBusiness } from '../services/publicService';
 import { Icon } from '../components/Icon';
 import { directionsUrl } from '../core/maps';
-import { MapCard } from '../components/MapCard';
 
-// Harita (Leaflet) sadece konumu olan işletmede ve ayrı parça olarak yüklenir: sayfa daha hızlı açılır
-
-const SHORT_DAYS = ['', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
-
-/** Açık günleri ardışık gruplara böler: "Pzt – Cmt", "Paz". */
-function openDayGroups(closed: number[]): string[] {
-  const groups: number[][] = [];
-  for (let d = 1; d <= 7; d++) {
-    if (closed.includes(d)) continue;
-    const last = groups[groups.length - 1];
-    if (last && last[last.length - 1] === d - 1) last.push(d);
-    else groups.push([d]);
-  }
-  return groups.map((g) => (g.length === 1 ? SHORT_DAYS[g[0]] : `${SHORT_DAYS[g[0]]} – ${SHORT_DAYS[g[g.length - 1]]}`));
-}
+const FULL_DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
 
 /** Şu an mesai içinde mi (cihaz saatiyle). */
 function isOpenNow(b: Business): boolean {
@@ -212,7 +197,6 @@ export function BusinessPage() {
   if (!business) return <PageSpinner />;
 
   const b = business;
-  const closed = closedDaysText(b.closedDays);
   const mapsUrl = directionsUrl(b.latitude, b.longitude, b.address);
   const canBook = b.bookingOpen && b.services.length > 0 && b.staff.length > 0;
   const packages = b.services.filter(isPackage);
@@ -226,6 +210,7 @@ export function BusinessPage() {
   const coverImage = cover ?? (b.coverColor ? null : (CATEGORIES.find((c) => c.value === b.category)?.image ?? CATEGORIES[0].image));
   const coverBg = coverImage ? undefined : b.coverColor ? { background: b.coverColor } : undefined;
   const openNow = isOpenNow(b);
+  const todayNo = new Date().getDay() || 7;
   const specialties = b.services.filter((sv) => !!sv.imageUrl);
   const tags = b.services
     .filter((s) => (s.includesServiceIds ?? []).length === 0)
@@ -383,25 +368,26 @@ export function BusinessPage() {
           <section className="section biz-card biz-panel" id="hakkinda" role="tabpanel" aria-labelledby="tab-hakkinda">
             <div className="biz-card-head">
               <h2 className="section-title">Çalışma saatleri</h2>
-              <span className={openNow ? 'open-badge' : 'open-badge closed'}>{openNow ? 'Şu an açık' : 'Şu an kapalı'}</span>
+              <span className={openNow ? 'open-badge' : 'open-badge closed'}>
+                <span className="open-dot" aria-hidden="true" />{openNow ? `${hm(b.workEndTime)}'a kadar açık` : 'Şu an kapalı'}</span>
             </div>
-            <dl className="hours">
-              {openDayGroups(b.closedDays).map((g) => (
-                <div key={g} className="hours-row">
-                  <dt>{g}</dt>
-                  <dd>
-                    {hm(b.workStartTime)} – {hm(b.workEndTime)}
-                  </dd>
-                </div>
-              ))}
-              {closed ? (
-                <div className="hours-row muted">
-                  <dt>{closed}</dt>
-                  <dd>Kapalı</dd>
-                </div>
-              ) : null}
-            </dl>
-            {b.latitude != null && b.longitude != null && mapsUrl ? <MapCard lat={b.latitude} lng={b.longitude} href={mapsUrl} label={b.name} /> : null}
+            <ul className="hours-list">
+              {FULL_DAYS.map((name, k) => {
+                const d = k + 1;
+                const off = b.closedDays.includes(d);
+                const today = d === todayNo;
+                return (
+                  <li key={d} className={`hours-day${today ? ' today' : ''}${off ? ' off' : ''}`}>
+                    <span className="hours-dot" aria-hidden="true" />
+                    <span className="hours-name">
+                      {name}
+                      {today ? <span className="hours-today">Bugün</span> : null}
+                    </span>
+                    <span className="hours-time">{off ? 'Kapalı' : `${hm(b.workStartTime)} – ${hm(b.workEndTime)}`}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         ) : null}
 
