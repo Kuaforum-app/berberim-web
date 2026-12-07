@@ -508,7 +508,7 @@
 
 /* Başlık bloğu: bütün adımlarda sola hizalı */
 .sheet-intro {
-  padding: 4px 18px 2px;
+  padding: 0 0 14px;
 }
 
 .sheet-title {
@@ -1178,8 +1178,10 @@
 .slot-more { border: 0; background: none; padding: 0; font: inherit; font-size: var(--fs-sm); font-weight: 700; color: var(--cta-to); cursor: pointer; }
 .slot-row { display: flex; align-items: center; gap: 12px; }
 .slot-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
-.offer-title { font-size: var(--fs-md); color: var(--ink); }
-.offer-sub { font-size: var(--fs-sm); color: var(--muted); }
+.offer-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.offer-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-md); color: var(--ink); }
+.offer-save { flex: 0 0 auto; white-space: nowrap; padding: 1px 7px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; color: var(--cta-to); background: color-mix(in srgb, var(--cta-to) 12%, transparent); }
+.offer-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); color: var(--muted); }
 .offer-sub s { margin-left: 4px; }
 .upsell-add { flex: 0 0 auto; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--cta-to); color: var(--on-cta); font: inherit; font-size: var(--fs-md); font-weight: 700; cursor: pointer; }
 .upsell-add:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -1193,3 +1195,14 @@
 
 /* Hiçbir şey seçili değilken Devam pasif */
 .sheet-cta:disabled { background: color-mix(in srgb, var(--muted) 70%, var(--soft)); color: var(--on-brand); box-shadow: none; opacity: 1; }
+
+/* Telefon (7 Ara): tam ekran pencere, ince başlık, sekmeler kayarken üstte kalır; listeye yer açılır */
+@media (max-width: 639px) {
+  .sheet { height: 100dvh; max-height: none; border-radius: 0; }
+  .sheet-head { padding: calc(10px + env(safe-area-inset-top)) 14px 8px; }
+  .sheet-body { padding-top: 8px; }
+  .sheet-title { font-size: var(--fs-xl); text-wrap: pretty; }
+  .sheet-subtitle { display: none; }
+  .svc-tabs { position: sticky; top: -8px; z-index: 2; box-shadow: 0 -8px 0 var(--cream); }
+  .upsell-slot { padding: 8px 12px; }
+}

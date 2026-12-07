@@ -82,6 +82,11 @@ function nearLabel(iso: string): string {
   return `${dayShort(d)} ${d.getDate()} ${monthShort(d)}`;
 }
 
+/** "Full Bakım Paketi" → "Full Bakım Paketine yükselt"; "Saç ve Sakal" → "Saç ve Sakal paketine yükselt". */
+function upgradeText(name: string): string {
+  return /paketi$/i.test(name.trim()) ? `${name.trim()}ne yükselt` : `${name} paketine yükselt`;
+}
+
 export function BookingSheet({
   business,
   initialStaffId,
@@ -352,12 +357,6 @@ export function BookingSheet({
     });
   }
 
-  /** "+N paket daha": sekme varsa Paketler'e geç, yoksa listedeki PAKETLER bölümüne kaydır. */
-  function showPackages() {
-    if (showTabs) setTab('packages');
-    else pkgHeadRef.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-  }
-
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!date || !time) return;
@@ -411,12 +410,12 @@ export function BookingSheet({
             <Icon name="x" />
           </button>
         </div>
-        <div className="sheet-intro">
-          <h2 className="sheet-title">{STEP_TITLES[step]}</h2>
-          <p className="sheet-subtitle">{STEP_SUBS[step]}</p>
-        </div>
-
         <div className="sheet-body">
+          {/* Başlık kayan alanda: telefonda listeye yer kalsın */}
+          <div className="sheet-intro">
+            <h2 className="sheet-title">{STEP_TITLES[step]}</h2>
+            <p className="sheet-subtitle">{STEP_SUBS[step]}</p>
+          </div>
           <div key={step} className={`step-pane ${dir > 0 ? 'from-right' : 'from-left'}`}>
           {step === 'services' ? (
             <div className="stack" style={{ gap: 10 }}>
@@ -805,31 +804,18 @@ export function BookingSheet({
           {/* Satış önerisi alt çubukta: liste uzun olsa da "Devam et"in hemen üstünde görünür */}
           {step === 'services' && offers.length > 0 ? (
             <section className="upsell-slot" aria-label="Paket avantajı">
-              <div className="slot-top">
-                <span className="offer-tag">Paket avantajı · {formatPrice(offers[0].separate - offers[0].diff)} tasarruf</span>
-                {offers.length > 1 ? (
-                  <button
-                    type="button"
-                    className="slot-more"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      showPackages();
-                    }}
-                  >
-                    +{offers.length - 1} paket daha →
-                  </button>
-                ) : offers[0].extraMinutes > 0 ? (
-                  <span className="offer-min">+{offers[0].extraMinutes} dk</span>
-                ) : null}
-              </div>
               <div className="slot-row">
                 <div className="slot-text">
-                  <strong className="offer-title">{offers[0].packageName} paketine yükselt</strong>
+                  <span className="offer-line">
+                    <strong className="offer-title">{upgradeText(offers[0].packageName)}</strong>
+                    <span className="offer-save">{formatPrice(offers[0].separate - offers[0].diff)} kâr</span>
+                  </span>
                   <span className="offer-sub">
                     + {offers[0].addNames} <s>{formatPrice(offers[0].separate)}</s>
+                    {offers[0].extraMinutes > 0 ? ` · +${offers[0].extraMinutes} dk` : ''}
                   </span>
                 </div>
-                <button type="button" className="upsell-add" onClick={() => choosePackage(offers[0].packageId)} aria-label={`${offers[0].packageName} paketine yükselt`}>
+                <button type="button" className="upsell-add" onClick={() => choosePackage(offers[0].packageId)} aria-label={upgradeText(offers[0].packageName)}>
                   +{formatPrice(offers[0].diff)}
                 </button>
               </div>
@@ -847,7 +833,7 @@ export function BookingSheet({
           {step === 'services' && selected.length > 0 ? (
             <div className="sheet-total">
               <span>
-                {selected.length} hizmet{formatDuration(estimate) ? ` · ${formatDuration(estimate)}` : ''}
+                {activePkgs.length > 0 ? activePkgs.map((p) => p.name).join(', ') : `${selected.length} hizmet`}{formatDuration(estimate) ? ` · ${formatDuration(estimate)}` : ''}
                 {savings > 0 ? <span className="save-badge">{formatPrice(savings)} kâr</span> : null}
               </span>
               <span>
