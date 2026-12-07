@@ -727,18 +727,26 @@ export function BookingSheet({
         <div className="sheet-foot">
           {/* Satış önerisi alt çubukta: liste uzun olsa da "Devam et"in hemen üstünde görünür */}
       {step === 'services' && offers.length > 0 ? (
-            <section className="upsell upsell-foot" aria-label="Seçiminize ekleyebilirsiniz">
-              <div className="pick-group">Seçiminize ekleyebilirsiniz</div>
-              {offers.map((o) => (
-                <div key={o.packageId} className="upsell-row">
-                  <span className="upsell-name">+ {o.addNames}</span>
-                  <span className="upsell-price">
-                    {o.separate > o.diff ? <s>{`+${formatPrice(o.separate)}`}</s> : null}
-                    <strong>{o.diff > 0 ? `+${formatPrice(o.diff)}` : formatPrice(0)}</strong>
-                  </span>
-                  <button type="button" className="upsell-add" onClick={() => setServiceIds([o.packageId])} aria-label={`${o.addNames} ekleyin`}>
-                    Ekleyin
-                  </button>
+            <section className="upsell upsell-foot" aria-label="Paket avantajı">
+              {offers.slice(0, 1).map((o) => (
+                <div key={o.packageId} className="offer">
+                  <div className="offer-text">
+                    <div className="offer-tag">
+                      Paket avantajı{o.separate > o.diff ? ` · ${formatPrice(o.separate - o.diff)} tasarruf` : ''}
+                    </div>
+                    <strong className="offer-title">{o.packageName} paketine yükselt</strong>
+                    <span className="offer-sub">
+                      {o.separate > o.diff
+                        ? `${o.addNames} ${formatPrice(o.separate)} yerine ${formatPrice(Math.max(o.diff, 0))} ekle`
+                        : `${o.addNames} ekle`}
+                    </span>
+                  </div>
+                  <div className="offer-side">
+                    {o.extraMinutes > 0 ? <span className="offer-min">+{o.extraMinutes} dk</span> : null}
+                    <button type="button" className="upsell-add" onClick={() => setServiceIds([o.packageId])} aria-label={`${o.packageName} paketine yükselt`}>
+                      {o.diff > 0 ? `+${formatPrice(o.diff)}` : 'Ekle'}
+                    </button>
+                  </div>
                 </div>
               ))}
             </section>

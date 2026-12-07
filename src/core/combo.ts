@@ -68,6 +68,10 @@ export interface UpgradeOffer {
   diff: number;
   /** Eklenenler ayrı ayrı alınsa tutar */
   separate: number;
+  /** Paketin adı (ör. "Saç & Sakal") */
+  packageName: string;
+  /** Şimdiki seçime göre süre farkı (dk; bilinmiyorsa 0) */
+  extraMinutes: number;
 }
 
 /**
@@ -84,6 +88,7 @@ export function upgradeOffers(
   const base = expandSelection(services, selectedIds);
   if (base.length === 0) return [];
   const current = selectedIds.reduce((t, id) => t + (services.find((s) => s.id === id)?.price ?? 0), 0);
+  const currentMin = selectedIds.reduce((t, id) => t + (services.find((s) => s.id === id)?.durationMinutes ?? 0), 0);
   const name = (id: number) => services.find((s) => s.id === id)?.name;
   return services
     .filter((p) => isPackage(p) && p.active !== false && !selectedIds.includes(p.id) && canBook(p.id))
@@ -94,6 +99,8 @@ export function upgradeOffers(
       addNames: extra.map(name).filter(Boolean).join(' + '),
       diff: p.price - current,
       separate: partsTotal(services, extra).price,
+      packageName: p.name,
+      extraMinutes: Math.max(0, (p.durationMinutes ?? 0) - currentMin),
       n: extra.length,
     }))
     .sort((a, b) => a.n - b.n || a.diff - b.diff)
