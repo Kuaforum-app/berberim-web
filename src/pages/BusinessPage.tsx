@@ -8,6 +8,7 @@ import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
 import { ApiError, errorMessage, fallbackToOriginal, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
 import { kindLabel, CATEGORIES } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
+import { isPackage, partsTotal } from '../core/combo';
 import { closedDaysText, formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
 import type { Business, Staff } from '../core/types';
 import { getBusiness } from '../services/publicService';
@@ -434,18 +435,40 @@ export function BusinessPage() {
             {b.services.length === 0 ? (
               <p className="muted">Hizmet listesi henüz eklenmemiş.</p>
             ) : (
-              <div className="service-list">
-                {b.services.map((s) => (
-                  <div key={s.id} className="service-row">
-                    <div>
-                      <strong>{s.name}</strong>
-                      {s.description ? <p className="muted small">{s.description}</p> : null}
-                      {formatDuration(s.durationMinutes) ? <p className="muted small">⏱ {formatDuration(s.durationMinutes)}</p> : null}
+              <>
+                {[
+                  { title: null, items: b.services.filter((x) => !isPackage(x)) },
+                  { title: 'Paketler', items: b.services.filter(isPackage) },
+                ]
+                  .filter((g) => g.items.length > 0)
+                  .map((g) => (
+                    <div key={g.title ?? 'tek'} className="service-group">
+                      {g.title ? <h3 className="service-group-title">{g.title}</h3> : null}
+                      <div className="service-list">
+                        {g.items.map((s) => {
+                          const kar = isPackage(s) ? partsTotal(b.services, s.includesServiceIds ?? []).price - s.price : 0;
+                          const icerik = isPackage(s)
+                            ? (s.includesServiceIds ?? []).map((id) => b.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ')
+                            : null;
+                          return (
+                            <div key={s.id} className="service-row">
+                              <div>
+                                <strong>{s.name}</strong>
+                                {icerik ? <p className="muted small">{icerik}</p> : null}
+                                {s.description ? <p className="muted small">{s.description}</p> : null}
+                                {formatDuration(s.durationMinutes) ? <p className="muted small">⏱ {formatDuration(s.durationMinutes)}</p> : null}
+                              </div>
+                              <span className="amount service-amount">
+                                {formatPrice(s.price)}
+                                {kar > 0 ? <span className="pkg-save">{formatPrice(kar)} kâr</span> : null}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <span className="amount">{formatPrice(s.price)}</span>
-                  </div>
-                ))}
-              </div>
+                  ))}
+              </>
             )}
           </section>
         ) : null}

@@ -806,3 +806,8 @@ body:has(.cta-bar) .site-footer {
   border: 1px solid var(--line);
   box-shadow: none;
 }
+
+/* İşletme sayfası Hizmetler sekmesi: tek hizmetler ve paketler ayrı gruplar */
+.service-group + .service-group { margin-top: 20px; }
+.service-group-title { margin: 0 0 10px; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.service-amount { display: grid; justify-items: end; gap: 4px; }
