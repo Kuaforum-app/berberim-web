@@ -927,3 +927,36 @@ button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px sol
 #hakkinda .biz-card-head { flex-wrap: nowrap; }
 #hakkinda .biz-card-head .section-title { white-space: nowrap; font-size: 19px; }
 #hakkinda .open-badge { white-space: nowrap; font-size: 12px; padding: 4px 10px; }
+
+/* Ekip kartları: sekmelerin üstünde, en erken boş saat (7 Ara) */
+.team { margin-top: 18px; }
+.team-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.team-head .section-title { margin: 0; }
+.team-head .open-badge { white-space: nowrap; font-size: 12px; padding: 4px 10px; }
+.team-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: none; }
+.team-card { flex: 0 0 min(190px, 48%); scroll-snap-align: start; display: grid; gap: 10px; padding: 12px; text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); cursor: pointer; }
+.team-card:hover { box-shadow: var(--shadow); }
+.team-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.team-id { display: grid; min-width: 0; }
+.team-id strong { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-id .muted { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12.5px; }
+.team-slot { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--brand-2); }
+.team-slot.today { color: var(--success); }
+/* Hakkında içinde ilk 4 çalışma */
+.about-works { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.about-works-title { margin: 0; font-size: 16px; }
+.about-works-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.about-works-row .media-tile { aspect-ratio: 1; }
+/* Çalışmalar: kişi filtresi ve kişi etiketi */
+.work-filter { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; }
+.work-filter .svc-chip { min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--soft); color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.work-filter .svc-chip.on { background: var(--ink); color: var(--cream); }
+.media-tile { position: relative; }
+.work-tag { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 600; }
+/* Randevu düğmesi: iki satır (en erken saat) */
+.btn-cta:has(.cta-text) { display: flex; align-items: center; justify-content: space-between; text-align: left; }
+.cta-text { display: grid; gap: 1px; }
+.cta-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; opacity: .85; }
+.cta-sub .open-dot { background: #7bd88f; }
+.cta-arrow { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); }
