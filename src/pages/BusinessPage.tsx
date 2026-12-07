@@ -221,7 +221,8 @@ export function BusinessPage() {
   // Kapak sırası: işletmenin kapak fotoğrafı → ilk çalışma/galeri fotoğrafı → türün hazır görseli
   // (tür girilmemişse ilk türün görseli). Hiç görsel yoksa işletmenin kapak rengi, o da yoksa marka geçişi.
   // İşletme kapak rengi seçtiyse ona saygı: fotoğraf yerine o renk kullanılır.
-  const cover = b.coverImageUrl ?? (b.coverColor ? null : (b.galleryImages.find((u) => !!u) ?? null));
+  // Kapak yalnız işletme seçtiyse; galeriden otomatik alınmaz (yakın çekim iş fotoğrafı kapağı bozuyordu), yoksa türün hazır görseli
+  const cover = b.coverImageUrl ?? null;
   const coverImage = cover ?? (b.coverColor ? null : (CATEGORIES.find((c) => c.value === b.category)?.image ?? CATEGORIES[0].image));
   const coverBg = coverImage ? undefined : b.coverColor ? { background: b.coverColor } : undefined;
   const openNow = isOpenNow(b);
