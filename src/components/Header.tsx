@@ -46,7 +46,7 @@ export function Header() {
 
   if (customer) {
     return (
-      <header className="navbar">
+      <header className="navbar navbar-customer">
         <div className="container navbar-inner">
           <Link to="/" className="brand" onClick={toTop}>
             <span className="brand-dot" aria-hidden="true">
@@ -57,9 +57,15 @@ export function Header() {
               <span className="brand-hadi">Hadi</span>Bakıma
             </span>
           </Link>
-          <NavLink to="/randevularim" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            Randevularım{count > 0 ? <span className="nav-count">{count}</span> : null}
-          </NavLink>
+          {/* Müşteri her sayfadan randevu almaya (tür seçimine) tek dokunuşla döner; satış sayfasına uğramaz. */}
+          <div className="nav-customer">
+            <NavLink to="/ara" end className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+              Randevu alın
+            </NavLink>
+            <NavLink to="/randevularim" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+              Randevularım{count > 0 ? <span className="nav-count">{count}</span> : null}
+            </NavLink>
+          </div>
         </div>
       </header>
     );

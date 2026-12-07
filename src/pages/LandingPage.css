@@ -255,6 +255,29 @@
     width: 100%;
   }
 
+  /* Kısa ekranda da tek bakışta sığsın: maddeler 2 sütun, aralıklar sıkı, üstte fotoğraf görünür kalır. */
+  .lp-hero-in {
+    padding-top: 120px;
+  }
+
+  .lp-hero-title {
+    margin-bottom: 12px;
+  }
+
+  .lp-hero-lead {
+    margin-bottom: 18px;
+  }
+
+  .lp-trust {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  /* Telefonda ilk 4 madde yeter; kalanlar aşağıdaki bölümlerde anlatılıyor. */
+  .lp-trust li:nth-child(n + 5) {
+    display: none;
+  }
+
   /* Telefon görseli "İki taraf" bölümünde zaten var: girişte yalnız yazı. */
   .lp-hero-phone {
     display: none;

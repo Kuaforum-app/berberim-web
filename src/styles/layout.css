@@ -146,6 +146,36 @@
   color: var(--green);
 }
 
+.nav-customer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-customer .nav-link {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .nav-customer {
+    gap: 0;
+  }
+
+  .nav-customer .nav-link {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .navbar-customer .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+
+  .navbar-customer .brand-dot img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
 /* ---------- Tanıtım modu üst menü (G-096) ---------- */
 
 .nav-main {
