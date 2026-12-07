@@ -237,8 +237,8 @@ export function BusinessPage() {
   const tabs = [
     { id: 'hakkinda', label: 'Hakkında' },
     b.staff.length > 0 ? { id: 'ekip', label: 'Ekibimiz' } : null,
-    works.length > 0 ? { id: 'calismalar', label: 'Çalışmalar' } : null,
     { id: 'hizmetler', label: 'Hizmetler' },
+    works.length > 0 ? { id: 'calismalar', label: 'Çalışmalar' } : null,
   ].filter((x): x is { id: string; label: string } => x !== null);
 
   return (
