@@ -6,7 +6,7 @@ import { MediaViewer } from '../components/MediaViewer';
 import type { MediaItem } from '../components/MediaViewer';
 import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
 import { ApiError, errorMessage, fallbackToOriginal, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
-import { kindLabel, CATEGORIES } from '../core/businessKind';
+import { kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { isPackage, partsTotal } from '../core/combo';
 import { formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
@@ -220,7 +220,7 @@ export function BusinessPage() {
   // İşletme kapak rengi seçtiyse ona saygı: fotoğraf yerine o renk kullanılır.
   // Kapak yalnız işletme seçtiyse; galeriden otomatik alınmaz (yakın çekim iş fotoğrafı kapağı bozuyordu), yoksa türün hazır görseli
   const cover = b.coverImageUrl ?? null;
-  const coverImage = cover ?? (b.coverColor ? null : (CATEGORIES.find((c) => c.value === b.category)?.image ?? CATEGORIES[0].image));
+  const coverImage = cover ?? (b.coverColor ? null : '/media/kapak-varsayilan.jpg');
   const coverBg = coverImage ? undefined : b.coverColor ? { background: b.coverColor } : undefined;
   const openNow = isOpenNow(b);
   const todayNo = new Date().getDay() || 7;
