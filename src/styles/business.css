@@ -880,3 +880,19 @@ button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px sol
 .service-row-btn:hover { background: var(--soft); }
 .service-amount { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
 .svc-pick { font-size: 13px; color: var(--muted); }
+
+/* Telefonda üst kısım daha derli toplu (7 Ara): kapak, logo ve başlık küçülür; içerik ilk ekranda görünür */
+@media (max-width: 639px) {
+  .biz-cover { height: clamp(150px, 40vw, 200px); }
+  .biz-wave { height: 40px; }
+  .biz-head .biz-logo { width: 76px !important; height: 76px !important; margin-top: -44px; border-width: 3px; }
+  .biz-head-actions { top: 8px; gap: 8px; }
+  .biz-head-actions .cover-btn { width: 38px; height: 38px; }
+  .biz-name { font-size: 26px; margin-top: 6px; }
+  .biz-kind { font-size: 13px; }
+  .biz-address { font-size: 13px; }
+  .biz-head .bio { margin-top: 4px; font-size: 14.5px; line-height: 1.5; }
+  .biz-tags { margin-top: 6px; }
+  .biz-tag { padding: 4px 10px; font-size: 12px; }
+  .biz-actions { margin-top: 12px; }
+}
