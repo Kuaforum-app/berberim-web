@@ -454,7 +454,8 @@ export function BusinessPage() {
       </div>
 
       {/* Mobilde altta sabit buton */}
-      {canBook ? (
+      {/* Pencere açıkken arkadaki sabit düğme gizlenir */}
+      {canBook && !sheet ? (
         <div className="cta-bar">
           <div className="container narrow">
             <Button className="btn-block btn-lg btn-cta" onClick={() => setSheet({ staffId: null })}>

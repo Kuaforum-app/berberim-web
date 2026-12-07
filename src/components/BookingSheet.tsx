@@ -5,7 +5,7 @@ import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ApiError, errorMessage, fallbackToOriginal, mediaUrl, thumbUrl } from '../core/api';
-import { comboConflict, isPackage, mergeIntoPackages, upgradeOffers } from '../core/combo';
+import { expandSelection, isPackage, mergeIntoPackages, partsTotal, upgradeOffers } from '../core/combo';
 import { rememberContact, rememberToken, savedContact } from '../core/storage';
 import {
   dayShort,
@@ -156,11 +156,32 @@ export function BookingSheet({
   );
   const chosenStaff = business.staff.find((s) => s.id === staffId) ?? null;
 
-  /** Satış önerisi: seçimi kapsayan büyük paketler (yalnız yapan personeli olan paket). */
+  /** Satış önerisi: seçimi kapsayan, tasarruf sağlayan ve fark ödenen paketler; en düşük fark, eşitse en çok kâr önce. */
   const offers = useMemo(
-    () => upgradeOffers(business.services, serviceIds, (id) => business.staff.some((st) => st.serviceIds.includes(id))),
+    () =>
+      upgradeOffers(business.services, serviceIds, (id) => business.staff.some((st) => st.serviceIds.includes(id)), 20)
+        .filter((o) => o.separate > o.diff && o.diff > 0)
+        .sort((a, b) => a.diff - b.diff || b.separate - b.diff - (a.separate - a.diff)),
     [business.services, business.staff, serviceIds],
   );
+  const offerById = useMemo(() => new Map(offers.map((o) => [o.packageId, o])), [offers]);
+
+  /** Paketin kârı: içindekiler ayrı ayrı alınsa tutar - paket fiyatı. */
+  const pkgSaving = (p: { price: number; includesServiceIds?: number[] | null }) =>
+    partsTotal(business.services, p.includesServiceIds ?? []).price - p.price;
+  const packages = sortedServices.filter(isPackage);
+  const singles = sortedServices.filter((x) => !isPackage(x));
+  /** Çok hizmet ya da en az 3 paket varsa Hizmetler | Paketler sekmeleri; azsa tek liste. */
+  const showTabs = packages.length > 0 && (singles.length + packages.length > 5 || packages.length >= 3);
+  const [tab, setTab] = useState<'services' | 'packages'>('services');
+  const pkgHeadRef = useRef<HTMLDivElement | null>(null);
+  const activePkgs = selected.filter(isPackage);
+  /** Seçili paketlerin içindeki tek hizmetler: listede "Dahil" görünür. */
+  const includedIds = expandSelection(business.services, activePkgs.map((p) => p.id));
+  const savings = activePkgs.reduce((t, p) => t + Math.max(0, pkgSaving(p)), 0);
+  const listed = showTabs
+    ? visibleServices.filter((x) => (tab === 'packages') === isPackage(x))
+    : visibleServices;
 
   // Önceden seçilen personel artık uygun değilse "fark etmez"e dön
   useEffect(() => {
@@ -304,8 +325,37 @@ export function BookingSheet({
   }
 
   function toggleService(id: number) {
+    const svc = business.services.find((x) => x.id === id);
+    if (svc && isPackage(svc)) return choosePackage(id);
+    if (!serviceIds.includes(id) && includedIds.includes(id)) return dissolve(id);
     // Paketin parçaları tek tek seçilince pakete çevrilir (ör. saç + sakal → "Saç + sakal" paketi)
     setServiceIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : mergeIntoPackages(business.services, [...prev, id])));
+  }
+
+  /** Paketi seç/kaldır. Seçerken paketle çakışan seçimler (içindeki hizmetler) düşer; dışarıdakiler kalır. */
+  function choosePackage(id: number) {
+    const parts = business.services.find((x) => x.id === id)?.includesServiceIds ?? [];
+    setServiceIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      const keep = prev.filter((sel) => !expandSelection(business.services, [sel]).some((x) => parts.includes(x)));
+      return mergeIntoPackages(business.services, [...keep, id]);
+    });
+  }
+
+  /** "Dahil" hizmete dokunuldu: paketi çöz, o hizmet dışındaki parçalar seçili kalsın, yeniden eşleştir. */
+  function dissolve(serviceId: number) {
+    setServiceIds((prev) => {
+      const pkg = business.services.find((p) => prev.includes(p.id) && p.includesServiceIds?.includes(serviceId));
+      if (!pkg) return prev;
+      const rest = (pkg.includesServiceIds ?? []).filter((x) => x !== serviceId && !prev.includes(x));
+      return mergeIntoPackages(business.services, [...prev.filter((x) => x !== pkg.id), ...rest]);
+    });
+  }
+
+  /** "+N paket daha": sekme varsa Paketler'e geç, yoksa listedeki PAKETLER bölümüne kaydır. */
+  function showPackages() {
+    if (showTabs) setTab('packages');
+    else pkgHeadRef.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }
 
   async function submit(e: FormEvent) {
@@ -384,28 +434,34 @@ export function BookingSheet({
                   />
                 </div>
               ) : null}
-              {visibleServices.length === 0 ? <p className="muted service-empty">Aramanıza uygun hizmet yok.</p> : null}
-              {visibleServices.map((s, i, arr) => {
-                const pkgHead = isPackage(s) && (i === 0 || !isPackage(arr[i - 1]));
+              {showTabs ? (
+                <div className="svc-tabs" role="tablist" aria-label="Hizmetler ve paketler">
+                  <button type="button" role="tab" aria-selected={tab === 'services'} className={tab === 'services' ? 'on' : ''} onClick={() => setTab('services')}>
+                    Hizmetler ({singles.length})
+                  </button>
+                  <button type="button" role="tab" aria-selected={tab === 'packages'} className={tab === 'packages' ? 'on' : ''} onClick={() => setTab('packages')}>
+                    Paketler ({packages.filter((p) => pkgSaving(p) > 0).length} İndirimli)
+                  </button>
+                </div>
+              ) : null}
+              {listed.length === 0 ? <p className="muted service-empty">Aramanıza uygun hizmet yok.</p> : null}
+              {listed.map((s, i, arr) => {
+                const pkgHead = !showTabs && isPackage(s) && (i === 0 || !isPackage(arr[i - 1]));
                 const on = serviceIds.includes(s.id);
-                // Kombo ("Saç + Sakal") ile içindeki hizmet birlikte seçilemez (sunucu 400 verir)
-                const blocked = comboConflict(business.services, serviceIds, s.id);
+                // Seçili paketin içindeki hizmet: "Dahil" (dokununca paket çözülür; sunucu ikisini birlikte almaz)
+                const included = !on && !isPackage(s) && includedIds.includes(s.id);
+                const offer = !on && isPackage(s) ? offerById.get(s.id) : undefined;
                 const meta = [s.durationMinutes ? `${s.durationMinutes} dk` : null, formatPrice(s.price)].join(' • ');
-                const extra = blocked
-                  ? isPackage(s)
-                    ? 'Bu paket seçtiğiniz hizmeti zaten içeriyor.'
-                    : 'Seçtiğiniz paket bunu zaten içeriyor.'
-                  : isPackage(s)
-                    ? (s.includesServiceIds ?? []).map((id) => business.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ')
-                    : s.description;
+                const extra = isPackage(s)
+                  ? (s.includesServiceIds ?? []).map((id) => business.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ')
+                  : s.description;
                 return (
                   <Fragment key={s.id}>
-                  {pkgHead ? <div className="pick-group">Paketler</div> : null}
+                  {pkgHead ? <div className="pick-group" ref={pkgHeadRef}>Paketler</div> : null}
                   <button
                     type="button"
-                    className={`pick service-row ${on ? 'selected' : ''} ${blocked ? 'pick-blocked' : ''}`}
-                    disabled={blocked}
-                    aria-pressed={on}
+                    className={`pick service-row ${on ? 'selected' : ''} ${included ? 'included' : ''} ${offer ? 'offered' : ''}`}
+                    aria-pressed={on || included}
                     onClick={() => toggleService(s.id)}
                   >
                     {s.imageUrl ? (
@@ -419,10 +475,19 @@ export function BookingSheet({
                       <strong className="service-name">{s.name}</strong>
                       {extra ? <span className="service-desc">{extra}</span> : null}
                       <span className="service-meta">{meta}</span>
+                      {offer ? (
+                        <span className="offer-badge">
+                          +{formatPrice(offer.diff)} fark · {formatPrice(offer.separate - offer.diff)} kâr
+                        </span>
+                      ) : null}
                     </span>
-                    <span className={`pick-check ${on ? 'on' : ''}`} aria-hidden="true">
-                      {on ? <Icon name="check" size={14} strokeWidth={3} /> : null}
-                    </span>
+                    {included ? (
+                      <span className="included-badge">Dahil ✓</span>
+                    ) : (
+                      <span className={`pick-check ${on ? 'on' : ''}`} aria-hidden="true">
+                        {on ? <Icon name="check" size={14} strokeWidth={3} /> : null}
+                      </span>
+                    )}
                   </button>
                   </Fragment>
                 );
@@ -726,37 +791,57 @@ export function BookingSheet({
 
         <div className="sheet-foot">
           {/* Satış önerisi alt çubukta: liste uzun olsa da "Devam et"in hemen üstünde görünür */}
-      {step === 'services' && offers.length > 0 ? (
-            <section className="upsell upsell-foot" aria-label="Paket avantajı">
-              {offers.slice(0, 1).map((o) => (
-                <div key={o.packageId} className="offer">
-                  <div className="offer-text">
-                    <div className="offer-tag">
-                      Paket avantajı{o.separate > o.diff ? ` · ${formatPrice(o.separate - o.diff)} tasarruf` : ''}
-                    </div>
-                    <strong className="offer-title">{o.packageName} paketine yükselt</strong>
-                    <span className="offer-sub">
-                      {o.separate > o.diff
-                        ? `${o.addNames} ${formatPrice(o.separate)} yerine ${formatPrice(Math.max(o.diff, 0))} ekle`
-                        : `${o.addNames} ekle`}
-                    </span>
-                  </div>
-                  <div className="offer-side">
-                    {o.extraMinutes > 0 ? <span className="offer-min">+{o.extraMinutes} dk</span> : null}
-                    <button type="button" className="upsell-add" onClick={() => setServiceIds([o.packageId])} aria-label={`${o.packageName} paketine yükselt`}>
-                      {o.diff > 0 ? `+${formatPrice(o.diff)}` : 'Ekle'}
-                    </button>
-                  </div>
+          {step === 'services' && offers.length > 0 ? (
+            <section className="upsell-slot" aria-label="Paket avantajı">
+              <div className="slot-top">
+                <span className="offer-tag">Paket avantajı · {formatPrice(offers[0].separate - offers[0].diff)} tasarruf</span>
+                {offers.length > 1 ? (
+                  <button
+                    type="button"
+                    className="slot-more"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      showPackages();
+                    }}
+                  >
+                    +{offers.length - 1} paket daha →
+                  </button>
+                ) : offers[0].extraMinutes > 0 ? (
+                  <span className="offer-min">+{offers[0].extraMinutes} dk</span>
+                ) : null}
+              </div>
+              <div className="slot-row">
+                <div className="slot-text">
+                  <strong className="offer-title">{offers[0].packageName} paketine yükselt</strong>
+                  <span className="offer-sub">
+                    + {offers[0].addNames} <s>{formatPrice(offers[0].separate)}</s>
+                  </span>
                 </div>
-              ))}
+                <button type="button" className="upsell-add" onClick={() => choosePackage(offers[0].packageId)} aria-label={`${offers[0].packageName} paketine yükselt`}>
+                  +{formatPrice(offers[0].diff)}
+                </button>
+              </div>
+            </section>
+          ) : step === 'services' && showTabs && tab === 'services' && activePkgs.length > 0 ? (
+            <section className="upsell-slot slot-active" aria-label="Seçili paket">
+              <span className="slot-active-text">
+                ✓ {activePkgs.map((p) => p.name).join(', ')} seçili{savings > 0 ? ` · ${formatPrice(savings)} kâr` : ''}
+              </span>
+              <button type="button" className="slot-remove" onClick={() => setServiceIds((prev) => prev.filter((x) => !activePkgs.some((p) => p.id === x)))}>
+                Kaldır
+              </button>
             </section>
           ) : null}
           {step === 'services' && selected.length > 0 ? (
             <div className="sheet-total">
               <span>
                 {selected.length} hizmet{formatDuration(estimate) ? ` · ${formatDuration(estimate)}` : ''}
+                {savings > 0 ? <span className="save-badge">{formatPrice(savings)} kâr</span> : null}
               </span>
-              <strong>{formatPrice(totalPrice)}</strong>
+              <span>
+                {savings > 0 ? <s className="total-was">{formatPrice(totalPrice + savings)}</s> : null}
+                <strong>{formatPrice(totalPrice)}</strong>
+              </span>
             </div>
           ) : null}
           {step === 'contact' ? (

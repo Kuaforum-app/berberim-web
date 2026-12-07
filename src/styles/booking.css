@@ -141,9 +141,9 @@
   display: flex;
   flex-direction: column;
   padding: 0;
-  height: 92vh;
+  height: 90vh;
   /* iOS Safari: vh adres/araç çubuklarını saymaz, alt kısım ekran dışına taşar; dvh görünen alanı ölçer */
-  height: 92dvh;
+  height: 90dvh;
   overflow: hidden;
 }
 
@@ -1150,44 +1150,39 @@
   color: var(--muted);
 }
 
-/* Satış önerisi: seçimi kapsayan büyük paket ("+ Fön  +100 ₺  Ekle") */
-.upsell {
-  display: grid;
-  gap: 8px;
-  margin-top: 4px;
-  padding: 12px 14px;
-  background: var(--soft);
-  border: 1.5px dashed var(--gold);
-  border-radius: 14px;
-}
-.upsell .pick-group { margin-top: 0; }
-.upsell-foot { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(135deg, var(--surface), var(--soft)); }
-.offer { display: flex; align-items: center; gap: 12px; }
-.offer-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.offer-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cta-to); }
+/* Hizmetler | Paketler sekmeleri */
+.svc-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--soft) 80%, var(--border)); }
+.svc-tabs button { min-height: 38px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.svc-tabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+
+/* Seçili paketin içindeki hizmet */
+.pick.service-row.included { background: var(--soft); border-color: color-mix(in srgb, var(--cta-to) 45%, transparent); }
+.included-badge { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--cta-to); }
+
+/* Seçime göre önerilen paket (Paketler listesinde) */
+.pick.service-row.offered { background: linear-gradient(90deg, var(--soft), var(--surface)); border-color: color-mix(in srgb, var(--cta-to) 30%, var(--border)); }
+.offer-badge { align-self: flex-start; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--cta-to); background: color-mix(in srgb, var(--cta-to) 12%, transparent); }
+
+/* Alt çubuktaki tek öneri yuvası */
+.upsell-slot { margin: 0 0 10px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--cta-to) 25%, var(--border)); border-radius: 12px; background: linear-gradient(90deg, var(--soft), var(--surface)); display: grid; gap: 4px; }
+.slot-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.offer-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cta-to); }
+.offer-min { font-size: 12px; color: var(--muted); }
+.slot-more { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 700; color: var(--cta-to); cursor: pointer; }
+.slot-row { display: flex; align-items: center; gap: 12px; }
+.slot-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .offer-title { font-size: 15px; color: var(--ink); }
 .offer-sub { font-size: 13px; color: var(--muted); }
-.offer-side { display: grid; justify-items: end; gap: 6px; }
-.offer-min { font-size: 12px; color: var(--muted); }
-.upsell-foot .upsell-add { min-height: 36px; min-width: 0; padding: 0 14px; font-size: 14px; border-radius: 999px; }
-.upsell-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.upsell-name { flex: 1; font-weight: 600; }
-.upsell-price { display: grid; justify-items: end; line-height: 1.2; }
-.upsell-price s { font-size: 13px; color: var(--muted); }
-.upsell-add {
-  min-height: 44px;
-  min-width: 64px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: var(--radius-btn);
-  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
-  color: var(--on-cta);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
+.offer-sub s { margin-left: 4px; }
+.upsell-add { flex: 0 0 auto; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--cta-to); color: var(--on-cta); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .upsell-add:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.slot-active { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-color: var(--ink); background: var(--surface); }
+.slot-active-text { font-size: 14px; font-weight: 600; color: var(--ink); }
+.slot-remove { border: 0; background: none; padding: 4px 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: underline; cursor: pointer; }
+
+/* Özet satırında kâr */
+.save-badge { margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--cta-to); background: color-mix(in srgb, var(--cta-to) 12%, transparent); }
+.total-was { margin-right: 8px; font-size: 13px; color: var(--muted); }
+
+/* Hiçbir şey seçili değilken Devam pasif */
+.sheet-cta:disabled { background: color-mix(in srgb, var(--muted) 70%, var(--soft)); color: var(--on-brand); box-shadow: none; opacity: 1; }
