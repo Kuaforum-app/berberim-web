@@ -960,3 +960,13 @@ button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px sol
 .cta-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; opacity: .85; }
 .cta-sub .open-dot { background: #7bd88f; }
 .cta-arrow { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); }
+
+/* Telefonda ilk ekran (7 Ara): kapak daha kısa; hizmet etiketleri Hizmetler sekmesini tekrar ettiği için gizli */
+@media (max-width: 639px) {
+  .biz-cover { height: clamp(120px, 32vw, 150px); }
+  .biz-wave { height: 30px; }
+  .biz-head .biz-logo { width: 68px !important; height: 68px !important; margin-top: -40px; }
+  .biz-tags { display: none; }
+  .biz-head .bio { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .team { margin-top: 14px; }
+}
