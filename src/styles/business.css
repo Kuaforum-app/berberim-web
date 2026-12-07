@@ -894,5 +894,14 @@ button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px sol
   .biz-head .bio { margin-top: 4px; font-size: 14.5px; line-height: 1.5; }
   .biz-tags { margin-top: 6px; }
   .biz-tag { padding: 4px 10px; font-size: 12px; }
-  .biz-actions { margin-top: 12px; }
+  .biz-actions { margin-top: 12px; gap: 8px; }
+  .biz-action { min-height: 40px; font-size: 14px; padding: 0 12px; }
+  .biz-action svg { width: 16px; height: 16px; }
+  /* Alttaki sabit "Randevu isteyin": daha ince */
+  .cta-bar { padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
+  .cta-bar .btn-cta { min-height: 48px; padding: 10px 18px; font-size: 16px; }
+  .business.has-cta { --cta-bar-h: calc(64px + env(safe-area-inset-bottom)); }
+  body:has(.cta-bar) .site-footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .section-title { font-size: 20px; }
+  .biz-tabs button, .biz-tab { font-size: 14px; }
 }
