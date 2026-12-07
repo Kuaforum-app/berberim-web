@@ -1161,8 +1161,13 @@
   border-radius: 14px;
 }
 .upsell .pick-group { margin-top: 0; }
-.upsell-foot { margin: 0 0 12px; padding: 10px 12px; gap: 6px; }
-.upsell-foot .upsell-add { min-height: 40px; }
+.upsell-foot { margin: 0 0 10px; padding: 6px 8px 6px 12px; gap: 2px; border-width: 1px; border-radius: 12px; }
+.upsell-foot .pick-group { font-size: 0.68rem; }
+.upsell-foot .upsell-row { gap: 10px; }
+.upsell-foot .upsell-name { font-size: 14px; }
+.upsell-foot .upsell-price { display: flex; align-items: baseline; gap: 6px; font-size: 14px; }
+.upsell-foot .upsell-price s { font-size: 12px; }
+.upsell-foot .upsell-add { min-height: 34px; min-width: 0; padding: 0 14px; font-size: 14px; }
 .upsell-row {
   display: flex;
   align-items: center;
