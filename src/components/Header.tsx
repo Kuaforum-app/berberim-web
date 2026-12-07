@@ -48,12 +48,12 @@ export function Header() {
     return (
       <header className="navbar navbar-customer">
         <div className="container navbar-inner">
-          <Link to="/" className="brand" onClick={toTop}>
+          <Link to="/" className="brand" aria-label="HadiBakıma ana sayfa" onClick={toTop}>
             <span className="brand-dot" aria-hidden="true">
               <img className="brand-img-dark" src="/brand-mark-dark.png" alt="" width={34} height={34} />
               <img className="brand-img-light" src="/brand-mark.png" alt="" width={34} height={34} />
             </span>
-            <span>
+            <span className="brand-text">
               <span className="brand-hadi">Hadi</span>Bakıma
             </span>
           </Link>

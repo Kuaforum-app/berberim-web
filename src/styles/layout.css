@@ -156,7 +156,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .nav-customer {
     gap: 0;
   }
@@ -173,6 +173,13 @@
   .navbar-customer .brand-dot img {
     width: 28px;
     height: 28px;
+  }
+}
+
+/* Çok dar telefonda menü sığsın diye yalnız logo kalır (logo zaten ana sayfa bağlantısı). */
+@media (max-width: 400px) {
+  .navbar-customer .brand-text {
+    display: none;
   }
 }
 
