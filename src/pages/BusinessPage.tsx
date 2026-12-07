@@ -213,6 +213,8 @@ export function BusinessPage() {
   const closed = closedDaysText(b.closedDays);
   const mapsUrl = directionsUrl(b.latitude, b.longitude, b.address);
   const canBook = b.bookingOpen && b.services.length > 0 && b.staff.length > 0;
+  const packages = b.services.filter(isPackage);
+  const singles = b.services.filter((x) => !isPackage(x));
 
   // Kapak sırası: işletmenin kapak fotoğrafı → ilk çalışma/galeri fotoğrafı → türün hazır görseli
   // (tür girilmemişse ilk türün görseli). Hiç görsel yoksa işletmenin kapak rengi, o da yoksa marka geçişi.
@@ -436,38 +438,79 @@ export function BusinessPage() {
               <p className="muted">Hizmet listesi henüz eklenmemiş.</p>
             ) : (
               <>
-                {[
-                  { title: null, items: b.services.filter((x) => !isPackage(x)) },
-                  { title: 'Paketler', items: b.services.filter(isPackage) },
-                ]
-                  .filter((g) => g.items.length > 0)
-                  .map((g) => (
-                    <div key={g.title ?? 'tek'} className="service-group">
-                      {g.title ? <h3 className="service-group-title">{g.title}</h3> : null}
-                      <div className="service-list">
-                        {g.items.map((s) => {
-                          const kar = isPackage(s) ? partsTotal(b.services, s.includesServiceIds ?? []).price - s.price : 0;
-                          const icerik = isPackage(s)
-                            ? (s.includesServiceIds ?? []).map((id) => b.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ')
-                            : null;
-                          return (
-                            <div key={s.id} className="service-row">
-                              <div>
-                                <strong>{s.name}</strong>
-                                {icerik ? <p className="muted small">{icerik}</p> : null}
-                                {s.description ? <p className="muted small">{s.description}</p> : null}
-                                {formatDuration(s.durationMinutes) ? <p className="muted small">⏱ {formatDuration(s.durationMinutes)}</p> : null}
-                              </div>
-                              <span className="amount service-amount">
-                                {formatPrice(s.price)}
-                                {kar > 0 ? <span className="pkg-save">{formatPrice(kar)} kâr</span> : null}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
+                {packages.length > 0 ? (
+                  <div className="svc-block">
+                    <div className="svc-block-head">
+                      <h3 className="service-group-title">
+                        Avantajlı paketler <span className="svc-count">{packages.length} Paket</span>
+                      </h3>
+                      {canBook ? <span className="muted small">Tıklayıp randevu al</span> : null}
                     </div>
-                  ))}
+                    <div className="pkg-grid">
+                      {packages.map((p) => {
+                        const ayri = partsTotal(b.services, p.includesServiceIds ?? []).price;
+                        const kar = ayri - p.price;
+                        const icerik = (p.includesServiceIds ?? []).map((id) => b.services.find((x) => x.id === id)?.name).filter(Boolean).join(' + ');
+                        const body = (
+                          <>
+                            <span className="pkg-top">
+                              <strong className="pkg-name">{p.name}</strong>
+                              {kar > 0 ? <span className="pkg-save">{formatPrice(kar)} kâr</span> : null}
+                            </span>
+                            {icerik ? <span className="pkg-parts">{icerik}</span> : null}
+                            <span className="pkg-foot">
+                              <span className="muted small">{formatDuration(p.durationMinutes) ? `⏱ ${formatDuration(p.durationMinutes)}` : ''}</span>
+                              <span className="pkg-price">
+                                {kar > 0 ? <s>{formatPrice(ayri)}</s> : null}
+                                <strong>{formatPrice(p.price)}</strong>
+                                {canBook ? <span className="pkg-arrow" aria-hidden="true">→</span> : null}
+                              </span>
+                            </span>
+                          </>
+                        );
+                        return canBook ? (
+                          <button key={p.id} type="button" className="pkg-card" onClick={() => setSheet({ staffId: null, serviceIds: [p.id] })} aria-label={`${p.name} için randevu al`}>
+                            {body}
+                          </button>
+                        ) : (
+                          <div key={p.id} className="pkg-card">{body}</div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
+                {singles.length > 0 ? (
+                  <div className="svc-block">
+                    <div className="svc-block-head">
+                      <h3 className="service-group-title">Tekli hizmetler</h3>
+                      <span className="muted small">{singles.length} hizmet</span>
+                    </div>
+                    <div className="service-list">
+                      {singles.map((sv) => {
+                        const inner = (
+                          <>
+                            <div>
+                              <strong>{sv.name}</strong>
+                              {sv.description ? <p className="muted small">{sv.description}</p> : null}
+                              {formatDuration(sv.durationMinutes) ? <p className="muted small">⏱ {formatDuration(sv.durationMinutes)}</p> : null}
+                            </div>
+                            <span className="service-amount">
+                              <strong>{formatPrice(sv.price)}</strong>
+                              {canBook ? <span className="svc-pick">Seç →</span> : null}
+                            </span>
+                          </>
+                        );
+                        return canBook ? (
+                          <button key={sv.id} type="button" className="service-row service-row-btn" onClick={() => setSheet({ staffId: null, serviceIds: [sv.id] })} aria-label={`${sv.name} için randevu al`}>
+                            {inner}
+                          </button>
+                        ) : (
+                          <div key={sv.id} className="service-row">{inner}</div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
               </>
             )}
           </section>

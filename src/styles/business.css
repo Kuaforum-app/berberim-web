@@ -807,7 +807,27 @@ body:has(.cta-bar) .site-footer {
   box-shadow: none;
 }
 
-/* İşletme sayfası Hizmetler sekmesi: tek hizmetler ve paketler ayrı gruplar */
-.service-group + .service-group { margin-top: 20px; }
-.service-group-title { margin: 0 0 10px; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.service-amount { display: grid; justify-items: end; gap: 4px; }
+/* İşletme sayfası Hizmetler sekmesi: önce avantajlı paketler (kart), sonra tekli hizmetler (liste) */
+.svc-block + .svc-block { margin-top: 24px; }
+.svc-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.service-group-title { margin: 0; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.svc-count { margin-left: 8px; letter-spacing: 0; text-transform: none; color: var(--cta-to); }
+.pkg-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .pkg-grid { grid-template-columns: 1fr 1fr; } }
+.pkg-card { display: grid; gap: 8px; width: 100%; padding: 16px 18px; text-align: left; font: inherit; color: inherit; border: 1px solid var(--border); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--surface), var(--soft)); box-shadow: var(--shadow); }
+button.pkg-card { cursor: pointer; transition: box-shadow 0.18s ease, transform 0.18s ease; }
+button.pkg-card:hover { box-shadow: var(--shadow-hover); }
+button.pkg-card:active { transform: scale(0.99); }
+button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pkg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pkg-name { font-size: 16px; }
+.pkg-parts { font-size: 13px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.pkg-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pkg-price { display: flex; align-items: baseline; gap: 8px; }
+.pkg-price s { font-size: 13px; color: var(--muted); }
+.pkg-price strong { font-size: 16px; }
+.pkg-arrow { color: var(--cta-to); font-weight: 700; }
+.service-row-btn { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.service-row-btn:hover { background: var(--soft); }
+.service-amount { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.svc-pick { font-size: 13px; color: var(--muted); }
