@@ -221,7 +221,8 @@
 }
 
 .pick.service-row {
-  min-height: 84px;
+  min-height: 60px;
+  padding: 8px 12px;
 }
 
 .pick.service-row.selected {
@@ -231,9 +232,9 @@
 
 /* Hizmet görseli (işletme yüklediyse); yoksa aynı boyutta bej kutu */
 .service-thumb {
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   object-fit: cover;
   background: var(--soft);

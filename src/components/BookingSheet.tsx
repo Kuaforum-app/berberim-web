@@ -409,10 +409,10 @@ export function BookingSheet({
                     onClick={() => toggleService(s.id)}
                   >
                     {s.imageUrl ? (
-                      <img className="service-thumb" src={thumbUrl(s.imageUrl, 240) ?? mediaUrl(s.imageUrl)} onError={fallbackToOriginal(s.imageUrl)} alt="" loading="lazy" decoding="async" width={64} height={64} />
+                      <img className="service-thumb" src={thumbUrl(s.imageUrl, 240) ?? mediaUrl(s.imageUrl)} onError={fallbackToOriginal(s.imageUrl)} alt="" loading="lazy" decoding="async" width={44} height={44} />
                     ) : (
                       <span className="service-thumb service-thumb-empty" aria-hidden="true">
-                        <Icon name="scissors" size={24} />
+                        <Icon name="scissors" size={20} />
                       </span>
                     )}
                     <span className="service-body">
