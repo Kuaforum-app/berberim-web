@@ -171,8 +171,8 @@ export function BookingSheet({
     partsTotal(business.services, p.includesServiceIds ?? []).price - p.price;
   const packages = sortedServices.filter(isPackage);
   const singles = sortedServices.filter((x) => !isPackage(x));
-  /** Çok hizmet ya da en az 3 paket varsa Hizmetler | Paketler sekmeleri; azsa tek liste. */
-  const showTabs = packages.length > 0 && (singles.length + packages.length > 5 || packages.length >= 3);
+  /** Hizmetler | Paketler sekmeleri her zaman; paket yoksa Paketler sekmesi soluk ve basılamaz. */
+  const showTabs = true;
   const [tab, setTab] = useState<'services' | 'packages'>('services');
   const pkgHeadRef = useRef<HTMLDivElement | null>(null);
   const activePkgs = selected.filter(isPackage);
@@ -439,8 +439,8 @@ export function BookingSheet({
                   <button type="button" role="tab" aria-selected={tab === 'services'} className={tab === 'services' ? 'on' : ''} onClick={() => setTab('services')}>
                     Hizmetler ({singles.length})
                   </button>
-                  <button type="button" role="tab" aria-selected={tab === 'packages'} className={tab === 'packages' ? 'on' : ''} onClick={() => setTab('packages')}>
-                    Paketler ({packages.filter((p) => pkgSaving(p) > 0).length} İndirimli)
+                  <button type="button" role="tab" aria-selected={tab === 'packages'} className={tab === 'packages' ? 'on' : ''} disabled={packages.length === 0} onClick={() => setTab('packages')}>
+                    {packages.length === 0 ? 'Paketler' : `Paketler (${packages.filter((p) => pkgSaving(p) > 0).length} İndirimli)`}
                   </button>
                 </div>
               ) : null}

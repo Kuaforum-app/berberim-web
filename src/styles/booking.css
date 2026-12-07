@@ -1153,6 +1153,7 @@
 /* Hizmetler | Paketler sekmeleri */
 .svc-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--soft) 80%, var(--border)); }
 .svc-tabs button { min-height: 38px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.svc-tabs button:disabled { opacity: 0.45; cursor: not-allowed; }
 .svc-tabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
 
 /* Seçili paketin içindeki hizmet */
