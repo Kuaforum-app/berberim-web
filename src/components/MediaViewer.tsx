@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { Icon } from './Icon';
 
 export interface MediaItem {
@@ -6,6 +7,11 @@ export interface MediaItem {
   type: 'image' | 'video';
   /** Görme engelliler için açıklama (ekran okuyucu). */
   alt?: string;
+  /** Hizmet etiketi (Çalışmalar). */
+  serviceId?: number | null;
+  caption?: string | null;
+  /** Personelin portföyündense kimin işi olduğu. */
+  staffId?: number | null;
 }
 
 /** Tam ekran fotoğraf / video görüntüleyici (ok tuşları ve kaydırma ile gezilir). */
@@ -14,11 +20,14 @@ export function MediaViewer({
   index,
   onClose,
   onIndex,
+  footer,
 }: {
   items: MediaItem[];
   index: number;
   onClose: () => void;
   onIndex: (i: number) => void;
+  /** Görselin altındaki bilgi şeridi (ör. hizmet adı, fiyat, randevu düğmesi). */
+  footer?: (item: MediaItem) => ReactNode;
 }) {
   const item = items[index];
 
@@ -45,6 +54,7 @@ export function MediaViewer({
         ) : (
           <img src={item.url} alt={item.alt ?? `Fotoğraf ${index + 1} / ${items.length}`} />
         )}
+        {footer ? footer(item) : null}
       </div>
       {items.length > 1 ? (
         <>

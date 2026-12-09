@@ -943,7 +943,18 @@ button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px sol
 .work-filter .svc-chip { min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--soft); color: var(--muted); font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; white-space: nowrap; }
 .work-filter .svc-chip.on { background: var(--ink); color: var(--cream); }
 .media-tile { position: relative; }
-.work-tag { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font-size: var(--fs-xs); font-weight: 600; }
+.work-filter { scrollbar-width: none; }
+.work-filter::-webkit-scrollbar { display: none; }
+.work-filter-people .svc-chip { min-height: 28px; background: transparent; border: 1px solid var(--border); }
+.work-filter-people .svc-chip.on { border-color: var(--ink); }
+.work-empty { padding: 24px 0; text-align: center; }
+/* Kart altı etiket: fotoğrafın üstünde ince karartma, tek satır */
+.work-cap {
+  position: absolute; inset: auto 0 0 0; padding: 22px 8px 7px;
+  background: linear-gradient(to top, rgba(20, 12, 9, .72), rgba(20, 12, 9, 0));
+  color: #fff; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .01em; text-align: left;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+}
 /* Randevu düğmesi: iki satır (en erken saat) */
 .btn-cta:has(.cta-text) { display: flex; align-items: center; justify-content: space-between; text-align: left; }
 .cta-text { display: grid; gap: 1px; }

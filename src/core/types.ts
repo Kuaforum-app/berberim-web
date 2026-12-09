@@ -28,6 +28,13 @@ export interface Service {
   imageUrl?: string | null;
 }
 
+/** Fotoğraf/videoya bağlı hizmet etiketi. serviceId pasif hizmette null gelir. */
+export interface MediaTag {
+  url: string;
+  serviceId: number | null;
+  caption: string | null;
+}
+
 export interface Staff {
   id: number;
   fullName: string;
@@ -37,6 +44,8 @@ export interface Staff {
   experienceYears: number | null;
   certificates: string[];
   portfolioImages: string[];
+  /** portfolioImages ile aynı sırada, hizmet etiketiyle (8 Ara). Eski sunucuda yok. */
+  portfolioItems?: MediaTag[];
   serviceIds: number[];
 }
 
@@ -60,6 +69,8 @@ export interface Business {
   audience: BusinessAudience | null;
   galleryImages: string[];
   videos: string[];
+  galleryItems?: MediaTag[];
+  videoItems?: MediaTag[];
   workStartTime: string;
   workEndTime: string;
   closedDays: number[];

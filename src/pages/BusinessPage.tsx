@@ -10,11 +10,28 @@ import { kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { isPackage, partsTotal } from '../core/combo';
 import { formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
-import type { Business, Staff } from '../core/types';
+import type { Business, MediaTag, Staff } from '../core/types';
 import { getBusiness } from '../services/publicService';
 import { Icon } from '../components/Icon';
 import { directionsUrl } from '../core/maps';
 import { soonest, useEarliest } from '../core/earliest';
+
+const VIDEO_EXT = /\.(mp4|mov|webm|m4v)(\?|$)/i;
+
+/** Düz adres listesini etiketleriyle birleştirir (etiket alanı yoksa etiketsiz). */
+function toMedia(urls: string[], tags: MediaTag[] | undefined, staffId: number | null = null): MediaItem[] {
+  const byUrl = new Map((tags ?? []).map((t) => [t.url, t]));
+  return urls.map((u) => {
+    const t = byUrl.get(u);
+    return {
+      url: mediaUrl(u)!,
+      type: VIDEO_EXT.test(u) ? ('video' as const) : ('image' as const),
+      serviceId: t?.serviceId ?? null,
+      caption: t?.caption?.trim() || null,
+      staffId,
+    };
+  });
+}
 
 const FULL_DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
 
@@ -157,28 +174,17 @@ export function BusinessPage() {
     }
   }, [business, searchParams, location.pathname, navigate, paramsProcessed]);
 
-  const media: MediaItem[] = useMemo(() => {
+  /** Çalışmalar: işletmenin + personelin yüklediği işler; kişiye ve hizmete göre süzülebilir. */
+  const works: MediaItem[] = useMemo(() => {
     if (!business) return [];
     return [
-      ...business.videos.map((u) => ({
-        url: mediaUrl(u)!,
-        type: 'video' as const,
-      })),
-      ...business.galleryImages.map((u) => ({
-        url: mediaUrl(u)!,
-        type: 'image' as const,
-      })),
+      ...toMedia(business.videos, business.videoItems),
+      ...toMedia(business.galleryImages, business.galleryItems),
+      ...business.staff.flatMap((st) => toMedia(st.portfolioImages, st.portfolioItems, st.id)),
     ];
   }, [business]);
-  /** Çalışmalar: işletmenin + personelin yüklediği işler; kişiye göre süzülebilir. */
-  const works = useMemo(() => {
-    if (!business) return [] as (MediaItem & { staffId: number | null })[];
-    return [
-      ...media.map((m) => ({ ...m, staffId: null as number | null })),
-      ...business.staff.flatMap((st) => st.portfolioImages.map((u) => ({ url: mediaUrl(u)!, type: 'image' as const, staffId: st.id as number | null }))),
-    ];
-  }, [business, media]);
   const [workFilter, setWorkFilter] = useState<number | 'all'>('all');
+  const [workService, setWorkService] = useState<number | 'all'>('all');
 
   useSeo(
     business
@@ -210,7 +216,15 @@ export function BusinessPage() {
   const b = business;
   const mapsUrl = directionsUrl(b.latitude, b.longitude, b.address);
   const canBook = b.bookingOpen && b.services.length > 0 && b.staff.length > 0;
-  const shownWorks = workFilter === 'all' ? works : works.filter((w) => w.staffId === workFilter);
+  const serviceOf = (id: number | null | undefined) => (id == null ? undefined : b.services.find((x) => x.id === id));
+  const workServices = b.services.filter((sv) => works.some((w) => w.serviceId === sv.id));
+  const shownWorks = works.filter((w) => (workFilter === 'all' || w.staffId === workFilter) && (workService === 'all' || w.serviceId === workService));
+  /** Karttaki tek satır: başlık, yoksa hizmet adı, yoksa personel adı. */
+  const workLabel = (m: MediaItem) => m.caption ?? serviceOf(m.serviceId)?.name ?? (m.staffId != null ? b.staff.find((x) => x.id === m.staffId)?.fullName : undefined);
+  const workAlt = (m: MediaItem, i: number) => {
+    const l = workLabel(m);
+    return l ? `${b.name} – ${l}` : `${b.name} – çalışma ${i + 1}`;
+  };
   const first = canBook ? soonest(b.staff.map((st) => earliest[st.id])) : null;
   const packages = b.services.filter(isPackage);
   const singles = b.services.filter((x) => !isPackage(x));
@@ -428,7 +442,7 @@ export function BusinessPage() {
                           <span className="play-badge">▶</span>
                         </>
                       ) : (
-                        <img src={thumbUrl(m.url, 320) ?? mediaUrl(m.url)} onError={fallbackToOriginal(m.url)} alt={`${b.name} – çalışma ${i + 1}`} loading="lazy" decoding="async" />
+                        <img src={thumbUrl(m.url, 320) ?? mediaUrl(m.url)} onError={fallbackToOriginal(m.url)} alt={workAlt(m, i)} loading="lazy" decoding="async" />
                       )}
                     </button>
                   ))}
@@ -440,15 +454,25 @@ export function BusinessPage() {
 
         {activeTab === 'calismalar' && works.length > 0 ? (
           <section className="section biz-panel" id="calismalar" role="tabpanel" aria-labelledby="tab-calismalar">
-            {b.staff.some((st) => st.portfolioImages.length > 0) ? (
-              <div className="work-filter" role="group" aria-label="Kişiye göre">
-                {[{ id: 'all' as const, name: 'Tümü' }, ...b.staff.filter((st) => st.portfolioImages.length > 0).map((st) => ({ id: st.id, name: st.fullName }))].map((x) => (
+            {workServices.length > 0 ? (
+              <div className="work-filter" role="group" aria-label="Hizmete göre">
+                {[{ id: 'all' as const, name: 'Tüm işler' }, ...workServices].map((x) => (
+                  <button key={x.id} type="button" className={`svc-chip ${workService === x.id ? 'on' : ''}`} aria-pressed={workService === x.id} onClick={() => setWorkService(x.id)}>
+                    {x.name}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            {b.staff.filter((st) => st.portfolioImages.length > 0).length > 1 || (workServices.length === 0 && b.staff.some((st) => st.portfolioImages.length > 0)) ? (
+              <div className="work-filter work-filter-people" role="group" aria-label="Kişiye göre">
+                {[{ id: 'all' as const, name: 'Herkes' }, ...b.staff.filter((st) => st.portfolioImages.length > 0).map((st) => ({ id: st.id, name: st.fullName }))].map((x) => (
                   <button key={x.id} type="button" className={`svc-chip ${workFilter === x.id ? 'on' : ''}`} aria-pressed={workFilter === x.id} onClick={() => setWorkFilter(x.id)}>
                     {x.name}
                   </button>
                 ))}
               </div>
             ) : null}
+            {shownWorks.length === 0 ? <p className="muted work-empty">Bu seçimde henüz paylaşılan iş yok.</p> : null}
             <div className="media-grid">
               {shownWorks.map((m, i) => (
                 <button key={m.url + i} className="media-tile" onClick={() => setViewer({ items: shownWorks, index: i })}>
@@ -463,12 +487,12 @@ export function BusinessPage() {
                       srcSet={imageSrcSet(m.url)}
                       onError={fallbackToOriginal(m.url)}
                       sizes="(max-width: 480px) 33vw, 160px"
-                      alt={`${b.name} – çalışma ${i + 1}`}
+                      alt={workAlt(m, i)}
                       loading="lazy"
                       decoding="async"
                     />
                   )}
-                  {m.staffId != null ? <span className="work-tag">{b.staff.find((x) => x.id === m.staffId)?.fullName}</span> : null}
+                  {workLabel(m) ? <span className="work-cap">{workLabel(m)}</span> : null}
                 </button>
               ))}
             </div>
@@ -624,31 +648,27 @@ export function BusinessPage() {
             ) : null}
             {staffDetail.portfolioImages.length > 0 ? (
               <div className="media-grid" style={{ marginBottom: 16 }}>
-                {staffDetail.portfolioImages.map((u, i) => (
-                  <button
-                    key={u + i}
-                    className="media-tile"
-                    onClick={() =>
-                      setViewer({
-                        items: staffDetail.portfolioImages.map((x) => ({
-                          url: mediaUrl(x)!,
-                          type: 'image',
-                        })),
-                        index: i,
-                      })
-                    }
-                  >
-                    <img
-                      src={thumbUrl(u ?? '', 480) ?? mediaUrl(u)}
-                      srcSet={imageSrcSet(u)}
-                      onError={fallbackToOriginal(u)}
-                      sizes="(max-width: 480px) 33vw, 160px"
-                      alt={`${staffDetail.fullName} – çalışma ${i + 1}`}
-                      loading="lazy"
-                      decoding="async"
-                      width={160}
-                      height={160}
-                    />
+                {toMedia(staffDetail.portfolioImages, staffDetail.portfolioItems, staffDetail.id).map((m, i, all) => (
+                  <button key={m.url + i} className="media-tile" onClick={() => setViewer({ items: all, index: i })}>
+                    {m.type === 'video' ? (
+                      <>
+                        <video muted playsInline preload="metadata" src={m.url} />
+                        <span className="play-badge">▶</span>
+                      </>
+                    ) : (
+                      <img
+                        src={thumbUrl(m.url, 480) ?? m.url}
+                        srcSet={imageSrcSet(m.url)}
+                        onError={fallbackToOriginal(m.url)}
+                        sizes="(max-width: 480px) 33vw, 160px"
+                        alt={workAlt(m, i)}
+                        loading="lazy"
+                        decoding="async"
+                        width={160}
+                        height={160}
+                      />
+                    )}
+                    {m.caption ?? serviceOf(m.serviceId)?.name ? <span className="work-cap">{m.caption ?? serviceOf(m.serviceId)?.name}</span> : null}
                   </button>
                 ))}
               </div>
@@ -676,6 +696,34 @@ export function BusinessPage() {
           index={viewer.index}
           onClose={() => setViewer(null)}
           onIndex={(i) => setViewer((v) => (v ? { ...v, index: i } : v))}
+          footer={(m) => {
+            const sv = serviceOf(m.serviceId);
+            const who = m.staffId != null ? b.staff.find((x) => x.id === m.staffId)?.fullName : undefined;
+            if (!sv && !m.caption && !who) return null;
+            return (
+              <div className="work-info">
+                <div className="work-info-text">
+                  {m.caption ? <p className="work-info-title">{m.caption}</p> : null}
+                  <p className="work-info-meta">
+                    {[sv ? `${sv.name} · ${formatPrice(sv.price)}` : null, who].filter(Boolean).join(' · ')}
+                  </p>
+                </div>
+                {sv && canBook ? (
+                  <button
+                    type="button"
+                    className="work-info-cta"
+                    onClick={() => {
+                      setViewer(null);
+                      setStaffDetail(null);
+                      setSheet({ staffId: m.staffId ?? null, serviceIds: [sv.id] });
+                    }}
+                  >
+                    Bu hizmete randevu al
+                  </button>
+                ) : null}
+              </div>
+            );
+          }}
         />
       ) : null}
     </div>
