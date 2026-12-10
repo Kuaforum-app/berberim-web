@@ -30,7 +30,12 @@ export interface AdminBusiness {
   followUpOn?: string | null;
   /** İşletmeden birinin son girişi / uygulamayı açması (ISO tarih-saat), hiç yoksa null. */
   lastSeenAt?: string | null;
+  /** Abonelik paketi (9 Ara); eski sunucu göndermez. */
+  plan?: Plan;
 }
+
+export type Plan = 'BASLANGIC' | 'PRO';
+export const PLAN_LABELS: Record<Plan, string> = { BASLANGIC: 'Başlangıç', PRO: 'Pro' };
 
 export interface UpdateBusiness {
   extendYears?: number;
@@ -42,6 +47,7 @@ export interface UpdateBusiness {
   followUpOn?: string;
   /** true: takip tarihini siler. */
   clearFollowUp?: boolean;
+  plan?: Plan;
 }
 
 export interface AdminOverview {

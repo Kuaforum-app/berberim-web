@@ -4,8 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { ApiError, errorMessage } from '../core/api';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import type { AdminBusiness, UpdateBusiness } from './adminApi';
-import { adminLogin, adminLogout, adminToken, createBusiness, listBusinesses, updateBusiness } from './adminApi';
+import type { AdminBusiness, Plan, UpdateBusiness } from './adminApi';
+import { adminLogin, adminLogout, adminToken, createBusiness, listBusinesses, PLAN_LABELS, updateBusiness } from './adminApi';
 import { AdminOverview } from './AdminOverview';
 import { AdminPayments } from './AdminPayments';
 import { AdminAudit } from './AdminAudit';
@@ -342,6 +342,7 @@ function BusinessRow({ b, onChange, onOpen }: { b: AdminBusiness; onChange: (b: 
         </div>
         <div className="admin-tags">
           <span className={`tag ${state.cls}`}>{state.text}</span>
+          {b.plan ? <span className="tag">{PLAN_LABELS[b.plan]}</span> : null}
           {!b.published ? <span className="tag tag-warn">Yayında değil</span> : null}
           {b.followUpOn && <span className="tag tag-warn">Ara: {b.followUpOn.slice(8, 10)}.{b.followUpOn.slice(5, 7)}</span>}
         </div>
@@ -375,6 +376,24 @@ function BusinessRow({ b, onChange, onOpen }: { b: AdminBusiness; onChange: (b: 
         <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => apply({ published: !b.published })}>
           {b.published ? 'Yayından kaldır' : 'Yayına al'}
         </button>
+        {b.plan ? (
+          <select
+            className="input input-sm"
+            aria-label="Paket"
+            value={b.plan}
+            disabled={busy}
+            onChange={(e) => {
+              const plan = e.target.value as Plan;
+              void apply({ plan }, `${b.name} ${PLAN_LABELS[plan]} paketine geçsin mi?`);
+            }}
+          >
+            {(Object.keys(PLAN_LABELS) as Plan[]).map((p) => (
+              <option key={p} value={p}>
+                {PLAN_LABELS[p]} paketi
+              </option>
+            ))}
+          </select>
+        ) : null}
         <button className="btn btn-secondary" type="button" onClick={() => onOpen(b)}>Detay</button>
       </div>
       {error ? <div className="form-error" style={{ marginTop: 8 }}>{error}</div> : null}
