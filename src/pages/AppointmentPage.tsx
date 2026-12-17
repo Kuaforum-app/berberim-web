@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 
 import { Button, EmptyState, PageSpinner, StatusBadge } from '../components/ui';
 import { ConfirmDialog } from '../components/ConfirmDialog';
@@ -12,6 +12,7 @@ import { useSeo } from '../core/seo';
 import { Icon } from '../components/Icon';
 import { MapCard } from '../components/MapCard';
 import { RescheduleChooser } from '../components/RescheduleChooser';
+import { SaveLinkNotice } from '../components/SaveLinkNotice';
 import { directionsUrl } from '../core/maps';
 import { downloadIcs } from '../core/ics';
 import type { IconName } from '../components/Icon';
@@ -29,6 +30,9 @@ const HERO: Record<AppointmentStatus, { icon: IconName; title: string; tone: str
 export function AppointmentPage() {
   useSeo({ title: 'Randevum · HadiBakıma', noindex: true });
   const { token = '' } = useParams();
+  // Randevu penceresi yeni istekten sonra ?yeni=1 ile açar: bağlantıyı saklama önerisi gösterilir
+  const [searchParams] = useSearchParams();
+  const isNew = searchParams.get('yeni') === '1';
   const [appt, setAppt] = useState<PublicAppointment | null>(null);
   const [error, setError] = useState<string | null>(null);
   /** Sunucu 404: link yok ya da randevu bitiminden 30 gün geçti. */
@@ -312,6 +316,10 @@ export function AppointmentPage() {
             <Icon name="navigation" size={18} /> Yol tarifi alın
           </a>
         )
+      ) : null}
+
+      {isNew && (appt.status === 'PENDING' || appt.status === 'CONFIRMED') ? (
+        <SaveLinkNotice url={window.location.origin + `/r/${token}`} />
       ) : null}
 
       <div className="stack" style={{ marginTop: 16 }}>

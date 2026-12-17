@@ -121,6 +121,10 @@ export function MyAppointmentsPage() {
           ))}
         </div>
       )}
+
+      <p className="muted small" style={{ marginTop: 24, textAlign: 'center' }}>
+        Randevunuz burada görünmüyor mu? Randevular yalnız alındıkları cihazda listelenir. İşletmeye yazın, randevu bağlantınızı size tekrar göndersin.
+      </p>
     </div>
   );
 }
