@@ -384,7 +384,11 @@ function BusinessRow({ b, onChange, onOpen }: { b: AdminBusiness; onChange: (b: 
             disabled={busy}
             onChange={(e) => {
               const plan = e.target.value as Plan;
-              void apply({ plan }, `${b.name} ${PLAN_LABELS[plan]} paketine geçsin mi?`);
+              // Paket seçimi = yenileme: süre mevcut bitişin üstüne eklenir (süresi dolmuşsa bugünden; backend hesaplar).
+              const today = new Date().toISOString().slice(0, 10);
+              const from = b.subscriptionEndsAt && b.subscriptionEndsAt >= today ? b.subscriptionEndsAt : today;
+              const to = `${Number(from.slice(0, 4)) + 1}${from.slice(4)}`;
+              void apply({ plan, extendYears: 1 }, `${b.name} ${PLAN_LABELS[plan]} paketine geçsin, abonelik 1 yıl uzasın mı? Yeni bitiş: ${to}`);
             }}
           >
             {(Object.keys(PLAN_LABELS) as Plan[]).map((p) => (
