@@ -219,6 +219,7 @@ export function AppointmentPage() {
         {appt.status === 'REJECTED' ? (
           <p>{appt.rejectReason ? `“${appt.rejectReason}”` : 'İşletme bu saat için isteğinizi kabul edemedi.'}</p>
         ) : null}
+        {appt.status === 'CANCELED' && appt.rejectReason ? <p>{appt.rejectReason}.</p> : null}
       </div>
 
       {refreshError ? (
