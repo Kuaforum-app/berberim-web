@@ -167,7 +167,7 @@
   line-height: 1.6;
   color: var(--ink-2);
   margin: 0 0 26px;
-  max-width: 46ch;
+  max-width: 53ch; /* Inter'deki 46ch ile aynı genişlik (Source Sans 3'ün 'ch'si dar) */
 }
 
 .lp-cta {
@@ -341,7 +341,7 @@
 
 .lp-dual-col p {
   margin: 0;
-  max-width: 34ch;
+  max-width: 39ch; /* Inter'deki 34ch ile aynı genişlik (Source Sans 3'ün 'ch'si dar) */
   color: var(--muted);
   line-height: 1.6;
 }
@@ -412,7 +412,7 @@
 
 .tour-text p {
   margin: 0;
-  max-width: 46ch;
+  max-width: 53ch; /* Inter'deki 46ch ile aynı genişlik (Source Sans 3'ün 'ch'si dar) */
   font-size: var(--fs-lg);
   line-height: 1.65;
   color: var(--muted);
@@ -437,7 +437,7 @@
 
 .lp-voice-lead {
   margin: 0;
-  max-width: 48ch;
+  max-width: 55ch; /* Inter'deki 48ch ile aynı genişlik (Source Sans 3'ün 'ch'si dar) */
   font-size: var(--fs-lg);
   line-height: 1.65;
   color: var(--muted);

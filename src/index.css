@@ -3,6 +3,7 @@
   Renk ve ölçü değişkenleri styles/tokens.css içinde; bileşene sabit renk yazılmaz.
 */
 
+@import './styles/fonts.css'; /* Yazı tipi dosyaları (kendi sunucumuzdan) */
 @import './styles/tokens.css'; /* Renk, yazı ve ölçü değişkenleri; koyu mod */
 @import './styles/layout.css'; /* Sayfa düzeni ve üst çubuk */
 @import './styles/controls.css'; /* Butonlar, form alanları, kart ve rozetler */

@@ -50,8 +50,10 @@
   --radius: 20px;
   --radius-lg: 26px;
   --radius-btn: 999px;
-  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  /* Yazı tipleri (18 Ara 2026, kullanıcı seçimi A): tanımlar styles/fonts.css'te. */
+  --font: 'Source Sans 3', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-brand: 'HadiBakima Logo', Georgia, 'Times New Roman', serif; /* yalnız logo yazısı */
 
   /* Yazı ölçeği (7 Aralık 2026): mobildeki 5 boyut + başlıklar için 3 büyük. CSS'te elle px yazma; buradan al.
      Ekran genişliğine göre büyüyen başlıklar clamp() ile kalır. */
@@ -126,6 +128,8 @@ body {
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  /* Inter'in kendi ('normal') satır yüksekliği 1,21'di; Source Sans 3'ünki 1,42. Düğme ve satırlar uzamasın diye sabit. */
+  line-height: 1.2;
 }
 
 h1,
@@ -135,6 +139,8 @@ h3 {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.01em;
+  /* Playfair'in 'normal' satır yüksekliği 1,33'tü; Bodoni Moda'nınki 1,53 (fazla açık). */
+  line-height: 1.3;
   /* Başlık satırları dengeli kırılır. Uzun yazım (-style) bilerek: kısa `text-wrap` tek satırda kalması gereken
      (nowrap) başlıkları da kırardı. Desteklemeyen tarayıcı yok sayar. */
   text-wrap-style: balance;
@@ -153,5 +159,13 @@ a {
 
 button {
   font-family: var(--font);
+}
+
+/* Tarayıcı form öğelerine 'normal' satır yüksekliği verir (yazı tipinin kendi değeri); eski düzen kalsın. */
+button,
+input,
+select,
+textarea {
+  line-height: 1.2;
 }
 
