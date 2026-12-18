@@ -104,7 +104,9 @@ export function LandingPage() {
         <div className="lp-in lp-hero-in">
           <div className="lp-hero-copy">
             <p className="lp-eyebrow">Kuaför · Güzellik · Spa</p>
-            <h1 className="lp-hero-title">Siz makas sallayın, randevuları biz toplayalım.</h1>
+            {/* Başlıklarda noktalama yok (18 Ara, kullanıcı isteği): virgülün yerini satır sonu, &nbsp; ise bir arada
+                kalması gereken kelimeleri tutar (dar ekranda satır ifade arasından kırılsın). */}
+            <h1 className="lp-hero-title">Siz makas sallayın <br />randevuları biz toplayalım</h1>
             <p className="lp-hero-lead">
               Müşteriniz QR'ı okutur, uygulama indirmeden 30 saniyede randevu ister. Siz tek dokunuşla onaylarsınız.
             </p>
@@ -133,7 +135,7 @@ export function LandingPage() {
       {/* ===== İKİ TARAF: müşterinin gördüğü / işletmenin gördüğü ===== */}
       <section className="lp-sec lp-night lp-dual">
         <div className="lp-in">
-          <h2 className="lp-h2 lp-dual-title">İki taraf, tek sistem</h2>
+          <h2 className="lp-h2 lp-dual-title">İki&nbsp;taraf tek&nbsp;sistem</h2>
           <div className="lp-dual-grid">
             <div className="lp-dual-col" data-reveal>
               <h3>Müşteriniz bunu görür</h3>
@@ -185,7 +187,7 @@ export function LandingPage() {
           <div className="lp-voice-grid">
             <div className="lp-voice-text" data-reveal>
               <p className="lp-eyebrow">Sesle randevu</p>
-              <h2 className="lp-h2">Söyleyin, randevu yazılsın.</h2>
+              <h2 className="lp-h2">Söyleyin randevu&nbsp;yazılsın</h2>
               <p className="lp-voice-lead">
                 Eliniz makastayken telefona bir dokunuş yeter: “Yarın saat 3’te Ahmet Yılmaz, saç sakal.” Telefonunuzun
                 ses tanıması söylediğinizi yazıya döker; gün, saat, hizmet ve müşteri kendiliğinden dolar. Siz
@@ -226,7 +228,7 @@ export function LandingPage() {
             </li>
             <li data-reveal>
               <span className="lp-step-n">3</span>
-              <h3>Siz onaylayın, hatırlatma gitsin</h3>
+              <h3>Siz&nbsp;onaylayın hatırlatma&nbsp;gitsin</h3>
             </li>
           </ol>
         </div>
@@ -236,7 +238,7 @@ export function LandingPage() {
       <section id="neden" className="lp-sec lp-night lp-fark">
         <div className="lp-in">
           <div className="lp-sec-head" data-reveal>
-            <h2 className="lp-h2">Müşteriniz yarıda bırakmasın.</h2>
+            <h2 className="lp-h2">Müşteriniz yarıda&nbsp;bırakmasın</h2>
           </div>
           <div className="lp-paths">
             <div className="lp-path lp-path-old" data-reveal>
@@ -274,7 +276,7 @@ export function LandingPage() {
       {/* ===== SON ÇAĞRI ===== */}
       <section className="lp-sec lp-night lp-end">
         <div className="lp-in" data-reveal>
-          <h2 className="lp-h2">İlk ay bizden.</h2>
+          <h2 className="lp-h2">İlk ay bizden</h2>
           <p className="lp-end-lead">Beğenmezseniz hiçbir şey ödemezsiniz.</p>
           <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">
             {CTA_TEXT}
