@@ -44,6 +44,17 @@ export function Header() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
+  // Satış sayfasında menü hero fotoğrafının üstünde şeffaf durur; 40 px kaydırınca ya da menü açıkken dolu zemine geçer.
+  const overlay = !customer && location.pathname === '/';
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    if (!overlay) return;
+    const onScroll = () => setSolid(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [overlay]);
+
   if (customer) {
     return (
       <header className="navbar navbar-customer">
@@ -74,7 +85,7 @@ export function Header() {
   const closeMenu = () => setOpen(false);
 
   return (
-    <header className="navbar">
+    <header className={`navbar${overlay ? ' navbar-overlay' : ''}${overlay && (solid || open) ? ' is-solid' : ''}`}>
       <div className="container navbar-inner">
         <Link to="/" className="brand" onClick={toTop}>
           <span className="brand-dot" aria-hidden="true">

@@ -20,6 +20,11 @@
   padding: clamp(48px, 7vw, 88px) 0;
 }
 
+/* Gece bölümlerinin zemini; satış sayfasında menü de kaydırınca bu rengi alır (HB-017). */
+:root {
+  --lp-night-bg: #1d1511;
+}
+
 /* Gece bölümleri: açık temada da koyu kalır (değişkenler yerelde koyu değere döner). */
 .lp-night {
   --ink: #f6f3f1;
@@ -29,7 +34,7 @@
   --brand-dark: #e3c3b0;
   --brand-2: #e3a990;
   --on-brand: #2e1e17;
-  --cream: #1d1511;
+  --cream: var(--lp-night-bg);
   --surface: #2f231e;
   --border: #433630;
   --soft: #3f2618;
@@ -120,9 +125,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  /* Ekranı tam kaplar (üst menü 56px): alttaki bölüm ilk bakışta görünmez. */
-  min-height: calc(100svh - 56px);
-  padding: 88px 0 72px;
+  /* Ekranı tam kaplar; menü fotoğrafın üstünde durduğu için üst boşluk menüyü de (56px) içerir (HB-017). */
+  min-height: 100svh;
+  padding: 144px 0 72px;
   overflow: hidden;
   background: var(--hero-gradient);
   color: var(--on-gradient);
@@ -190,28 +195,6 @@
   text-decoration: none;
 }
 
-.lp-trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-md);
-  color: var(--ink-2);
-}
-
-.lp-trust li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.lp-trust svg {
-  color: var(--brand);
-  flex-shrink: 0;
-}
-
 .lp-hero-phone {
   display: flex;
   justify-content: center;
@@ -241,7 +224,7 @@
   .lp-hero {
     display: flex;
     align-items: flex-end;
-    min-height: calc(100svh - 56px);
+    min-height: 100svh;
     padding: 0;
   }
 
@@ -271,7 +254,7 @@
     width: 100%;
   }
 
-  /* Kısa ekranda da tek bakışta sığsın: maddeler 2 sütun, aralıklar sıkı, üstte fotoğraf görünür kalır. */
+  /* Kısa ekranda da tek bakışta sığsın: aralıklar sıkı, üstte fotoğraf görünür kalır. */
   .lp-hero-in {
     padding-top: 120px;
   }
@@ -282,12 +265,6 @@
 
   .lp-hero-lead {
     margin-bottom: 18px;
-  }
-
-  .lp-trust {
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 16px;
   }
 
   /* Çok kısa ekran (ör. iPhone SE + Safari çubukları): üst boşluk ve başlık küçülür, hepsi ilk bakışta sığar. */
@@ -307,14 +284,108 @@
     }
   }
 
-  /* Telefonda ilk 4 madde yeter; kalanlar aşağıdaki bölümlerde anlatılıyor. */
-  .lp-trust li:nth-child(n + 5) {
-    display: none;
-  }
-
   /* Telefon görseli "İki taraf" bölümünde zaten var: girişte yalnız yazı. */
   .lp-hero-phone {
     display: none;
+  }
+}
+
+/* ===== MENÜ VE HERO TEK PARÇA (yalnız satış sayfası, HB-017) ===== */
+/* Menü en üstte şeffaf: hero fotoğrafı sayfanın en üstünden başlar. 40 px kaydırınca bölümlerle aynı zemine geçer.
+   Sınıfları Header.tsx yalnız satış sayfasında (/) ekler; diğer sayfalarda menü olduğu gibi kalır. */
+.navbar.navbar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.navbar.navbar-overlay.is-solid {
+  background: color-mix(in srgb, var(--lp-night-bg) 92%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+/* Logo hero başlığıyla aynı hizada: menünün içi .lp-in ile aynı genişlikte */
+.navbar-overlay .navbar-inner {
+  max-width: 1120px;
+  padding: 0 20px;
+}
+
+/* Menünün okunması için fotoğrafın üst kenarı hafifçe kararır */
+.lp-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lp-night-bg) 70%, transparent), transparent);
+}
+
+/* Hero düğmeleri: ana düğme ve "Nasıl çalışır" */
+.lp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.lp-cta-2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--on-gradient);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lp-cta-2 svg {
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+}
+
+.lp-cta-2:hover svg {
+  transform: rotate(90deg) translateX(3px);
+}
+
+.lp-hero-note {
+  margin: 18px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  text-wrap: balance; /* dar ekranda tek kelime alt satırda yalnız kalmasın */
+}
+
+@media (max-width: 719px) {
+  .lp-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .lp-cta-2 {
+    justify-content: center;
+  }
+
+  .lp-hero-note {
+    margin-top: 12px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar.navbar-overlay,
+  .lp-cta-2 svg {
+    transition: none;
   }
 }
 

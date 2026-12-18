@@ -24,9 +24,6 @@ function hideBrokenHero(e: SyntheticEvent<HTMLImageElement>) {
   e.currentTarget.remove();
 }
 
-/** Hero'daki güven maddeleri (kısa, kanıtlanabilir üçlü). */
-const TRUST = ['Kolay randevu yönetimi', 'Müşteriye uygulama yok', 'WhatsApp hatırlatma', 'Konuşarak randevu ekleme', 'Ciro ve istatistik', 'Ekip ve mola yönetimi'];
-
 export function LandingPage() {
   const pageRef = useRef<HTMLDivElement>(null);
 
@@ -110,17 +107,17 @@ export function LandingPage() {
             <p className="lp-hero-lead">
               Müşteriniz QR'ı okutur, uygulama indirmeden 30 saniyede randevu ister. Siz tek dokunuşla onaylarsınız.
             </p>
-            <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">
-              {CTA_TEXT}
-            </a>
-            <ul className="lp-trust">
-              {TRUST.map((t) => (
-                <li key={t}>
-                  <Icon name="check" size={16} />
-                  {t}
-                </li>
-              ))}
-            </ul>
+            {/* Büyük sitelerdeki gibi iki yol (HB-017): ana düğme ve bölüme kaydıran "Nasıl çalışır"; altta tek satır not. */}
+            <div className="lp-hero-actions">
+              <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="hero">
+                {CTA_TEXT}
+              </a>
+              <Link to="/#nasil" className="lp-cta-2">
+                Nasıl çalışır
+                <Icon name="arrowRight" size={18} />
+              </Link>
+            </div>
+            <p className="lp-hero-note">Taahhüt yok · Beğenmezseniz hiçbir şey ödemezsiniz</p>
           </div>
           <div className="lp-hero-phone">
             <PhoneShot
