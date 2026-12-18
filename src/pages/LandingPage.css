@@ -2,14 +2,13 @@
    Satış sayfası (/) — Neon prototipine (19 Ara) sadık yeniden yazım.
    Sınıf önekleri: prototipteki .dual-grid → .lp-dual-grid, .dual-index → .lp-dual-index,
    .dual-stage → .lp-dual-stage, .compare-row--hb → .lp-compare-row--hb vb.
-   Renkler: :root'ta --lp-night-bg / --lp-deep-bg; bölüm değişkenleri .lp-day, .lp-soft, .lp-night, .lp-deep.
+   Renkler: bütün bölümler tek renk nude (.lp-day, 19 Ara kullanıcı kararı); hero fotoğrafı ve telefon çerçeveleri koyu.
    ============================================================ */
 
 :root {
   --lp-night-bg: #3b2a24;
   --lp-deep-bg: #241915;
   --lp-day-bg: #efe2d8;
-  --lp-soft-bg: #e8d6c9;
 }
 
 .lp {
@@ -27,52 +26,21 @@
   padding: clamp(64px, 10vw, 144px) 0;
 }
 
-/* ===== BÖLÜM GEÇİŞLERİ ===== */
-/* Bölümler arasında keskin kesim yerine renk akışı. Her bölümün ::after katmanı sınırın
-   iki yanına (bölüm boşluğu kadar) taşar ve önceki bölümün renginden kendi rengine akar.
-   Karışım oklab'da: srgb'de koyu kahve ile nude arası grileşip çamurlu bir bant çıkıyor.
-   Ara duraklar geçişin iki ucunu yumuşatır (düz doğrusal geçişte uçlarda çizgi seziliyor). */
-.lp > .lp-sec {
+/* ===== HERO'DAN İLK BÖLÜME GEÇİŞ ===== */
+/* Bütün bölümler aynı nude zeminde; yalnız hero fotoğrafı ile ilk bölüm arasında geçiş var.
+   ::after sınırın iki yanına (bölüm boşluğu kadar) taşar: fotoğraf önce koyu perdeye erir,
+   sonra nude zemine akar. Karışım oklab'da (srgb'de arası grileşip çamurlu bant çıkıyor). */
+.lp-hero + .lp-sec {
   position: relative;
   --fade: calc(clamp(64px, 10vw, 144px) * 2);
-  --fade-to: var(--lp-day-bg);
 }
 
-.lp > .lp-soft {
-  --fade-to: var(--lp-soft-bg);
-}
-
-.lp > .lp-night {
-  --fade-to: var(--lp-night-bg);
-}
-
-.lp > .lp-deep {
-  --fade-to: var(--lp-deep-bg);
-}
-
-.lp-hero + .lp-sec,
-.lp-deep + .lp-sec {
-  --fade-from: var(--lp-deep-bg);
-}
-
-.lp-day + .lp-sec {
-  --fade-from: var(--lp-day-bg);
-}
-
-.lp-night + .lp-sec {
-  --fade-from: var(--lp-night-bg);
-}
-
-.lp-soft + .lp-sec {
-  --fade-from: var(--lp-soft-bg);
-}
-
-.lp > .lp-sec > * {
+.lp-hero + .lp-sec > * {
   position: relative;
   z-index: 1;
 }
 
-.lp > .lp-sec::after {
+.lp-hero + .lp-sec::after {
   content: '';
   position: absolute;
   left: 0;
@@ -83,27 +51,13 @@
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    var(--fade-from) 0%,
-    color-mix(in oklab, var(--fade-to) 6%, var(--fade-from)) 15%,
-    color-mix(in oklab, var(--fade-to) 20%, var(--fade-from)) 30%,
-    color-mix(in oklab, var(--fade-to) 50%, var(--fade-from)) 50%,
-    color-mix(in oklab, var(--fade-to) 80%, var(--fade-from)) 70%,
-    color-mix(in oklab, var(--fade-to) 94%, var(--fade-from)) 85%,
-    var(--fade-to) 100%
-  );
-}
-
-/* Hero fotoğrafı: önce koyu perdeye erir, sonra nude zemine akar. */
-.lp-hero + .lp-sec::after {
-  background: linear-gradient(
-    to bottom,
     transparent 0%,
-    var(--fade-from) 22%,
-    color-mix(in oklab, var(--fade-to) 20%, var(--fade-from)) 42%,
-    color-mix(in oklab, var(--fade-to) 50%, var(--fade-from)) 58%,
-    color-mix(in oklab, var(--fade-to) 80%, var(--fade-from)) 74%,
-    color-mix(in oklab, var(--fade-to) 94%, var(--fade-from)) 88%,
-    var(--fade-to) 100%
+    var(--lp-deep-bg) 22%,
+    color-mix(in oklab, var(--lp-day-bg) 20%, var(--lp-deep-bg)) 42%,
+    color-mix(in oklab, var(--lp-day-bg) 50%, var(--lp-deep-bg)) 58%,
+    color-mix(in oklab, var(--lp-day-bg) 80%, var(--lp-deep-bg)) 74%,
+    color-mix(in oklab, var(--lp-day-bg) 94%, var(--lp-deep-bg)) 88%,
+    var(--lp-day-bg) 100%
   );
 }
 
@@ -123,57 +77,6 @@
   --soft: #e8d6c9;
   color: var(--ink);
   background: var(--cream);
-}
-
-.lp-soft {
-  --ink: #2b201c;
-  --ink-2: #4a3b35;
-  --muted: #6e5d56;
-  --brand: #3b2a24;
-  --brand-dark: #241915;
-  --brand-2: #9a5a44;
-  --gold: #c58b6e;
-  --on-brand: #fbf3ee;
-  --cream: #efe2d8;
-  --surface: #f8efe9;
-  --border: #e0cbbd;
-  --soft: #e8d6c9;
-  color: var(--ink);
-  background: var(--soft);
-}
-
-.lp-night {
-  --ink: #fbf3ee;
-  --ink-2: #eadbd2;
-  --muted: #cdb8ad;
-  --brand: #ecbc9f;
-  --brand-dark: #f6d3bd;
-  --brand-2: #ecbc9f;
-  --gold: #c58b6e;
-  --on-brand: #2b201c;
-  --cream: var(--lp-night-bg);
-  --surface: #46332c;
-  --border: #5a443b;
-  --soft: #4a362e;
-  color: var(--ink);
-  background: var(--cream);
-}
-
-.lp-deep {
-  --ink: #fbf3ee;
-  --ink-2: #eadbd2;
-  --muted: #cdb8ad;
-  --brand: #ecbc9f;
-  --brand-dark: #f6d3bd;
-  --brand-2: #ecbc9f;
-  --gold: #c58b6e;
-  --on-brand: #2b201c;
-  --cream: var(--lp-deep-bg);
-  --surface: #46332c;
-  --border: #5a443b;
-  --soft: #4a362e;
-  color: var(--ink);
-  background: var(--lp-deep-bg);
 }
 
 /* ===== ORTAK TİPOGRAFİ ===== */
@@ -449,10 +352,23 @@
   transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
 }
 
+/* Kaydırınca menü sayfayla aynı nude zemine geçer; yazılar ve logo açık zemin sürümü. */
 .navbar.navbar-overlay.is-solid {
-  background: color-mix(in srgb, var(--lp-deep-bg) 92%, transparent);
+  --ink: #2b201c;
+  --brand: #3b2a24;
+  --brand-2: #9a5a44;
+  --on-brand: #fbf3ee;
+  background: color-mix(in srgb, var(--lp-day-bg) 90%, transparent);
   backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom-color: color-mix(in srgb, var(--ink) 6%, transparent);
+  border-bottom-color: #e0cbbd;
+}
+
+.navbar-overlay.is-solid .brand-img-dark {
+  display: none;
+}
+
+.navbar-overlay.is-solid .brand-img-light {
+  display: block;
 }
 
 .navbar-overlay .navbar-inner {
@@ -591,7 +507,7 @@
 
 /* ===== NASIL ÇALIŞIR KARŞILAŞTIRMA ŞERİDİ ===== */
 .lp-sec-how {
-  /* .lp-night sınıfı zaten arka plan ve renkleri ayarlar */
+  /* .lp-day sınıfı zaten arka plan ve renkleri ayarlar */
   overflow-x: clip;
 }
 
@@ -825,8 +741,7 @@
 
 /* ===== SESLE RANDEVU ===== */
 .lp-sec-voice {
-  /* .lp-night sınıfı zaten arka plan ve renkleri ayarlar.
-     Yalnız yatayda kırp: dikeyde bölüm geçişi (::after) üst bölüme taşar. */
+  /* .lp-day sınıfı zaten arka plan ve renkleri ayarlar. */
   overflow-x: clip;
 }
 

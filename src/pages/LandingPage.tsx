@@ -160,7 +160,7 @@ export function LandingPage() {
       </section>
 
       {/* ===== 3. NASIL ÇALIŞIR (lp-sec-how) ===== */}
-      <section id="nasil" className="lp-sec lp-night lp-sec-how">
+      <section id="nasil" className="lp-sec lp-day lp-sec-how">
         <div className="lp-in" data-reveal>
           <FlowSteps />
         </div>
@@ -192,7 +192,7 @@ export function LandingPage() {
       </section>
 
       {/* ===== 5. SESLE RANDEVU (lp-sec-voice) ===== */}
-      <section id="sesle" className="lp-sec lp-night lp-sec-voice">
+      <section id="sesle" className="lp-sec lp-day lp-sec-voice">
         <div className="lp-in" data-reveal>
           <div className="lp-voice-grid">
             <div className="lp-voice-text">
@@ -311,7 +311,7 @@ export function LandingPage() {
       </section>
 
       {/* ===== 7. SIK SORULAN SORULAR (lp-sec-faq) ===== */}
-      <section id="sss" className="lp-sec lp-soft lp-sec-faq">
+      <section id="sss" className="lp-sec lp-day lp-sec-faq">
         <div className="lp-in" data-reveal>
           <h2 className="lp-h2">Sık sorulan sorular</h2>
         </div>
@@ -338,7 +338,7 @@ export function LandingPage() {
       </section>
 
       {/* ===== 8. BÜYÜK SON ÇAĞRI (lp-sec-cta) ===== */}
-      <section id="iletisim" className="lp-sec lp-deep lp-sec-cta">
+      <section id="iletisim" className="lp-sec lp-day lp-sec-cta">
         <div className="lp-in" data-reveal>
           <h2 className="lp-h2">İlk ay bizden</h2>
           <p className="lp-cta-sub">Beğenmezseniz hiçbir şey ödemezsiniz.</p>

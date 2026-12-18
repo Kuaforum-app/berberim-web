@@ -2,18 +2,19 @@
    LANDING PRICING — Fiyat, SSS, Son Çağrı, Alt Bilgi
    Prototipteki fiyat, SSS, son çağrı ve alt bilgi bölümlerinden.
    Proje sınıfları: lp- önekli (aşağıda).
-   Renk değişkenleri: .lp-day/.lp-soft (açık), .lp-night/.lp-deep (koyu),
-                      LandingPage.css'te; .lp-footer kendi değişkenlerini aşağıda kurar.
+   Renk değişkenleri: .lp-day (nude) LandingPage.css'te; .lp-footer kendi
+                      değişkenlerini aşağıda kurar (yine nude, üstte ince çizgi).
    ========================================================================= */
 
 /* Alt bilgi: .lp-footer (kendi değişkenleri) */
 .lp-footer {
-  --ink: #fbf3ee;
-  --ink-2: #eadbd2;
-  --muted: #cdb8ad;
-  --brand-2: #ecbc9f;
-  --border: #4a372f;
-  background: #241915;
+  --ink: #2b201c;
+  --ink-2: #4a3b35;
+  --muted: #6e5d56;
+  --brand-2: #9a5a44;
+  --border: #e0cbbd;
+  background: #efe2d8;
+  border-top: 1px solid var(--border);
   color: var(--ink-2);
   padding-top: clamp(56px, 6.5vw, 88px);
   padding-bottom: 40px;
@@ -177,7 +178,7 @@
    2) SSS — .lp-sec-faq
    ========================================================================= */
 .lp-sec-faq {
-  background-color: var(--soft);
+  background-color: var(--cream);
   color: var(--ink);
 }
 
@@ -274,7 +275,7 @@
   color: var(--ink);
   padding-block: clamp(92px, 11vw, 160px);
   text-align: center;
-  overflow-x: clip; /* dikeyde bölüm geçişi üst bölüme taşar */
+  overflow: hidden;
 }
 
 /* İçerik ışık katmanının üstünde kalsın (yoksa ::before yazıları soluklaştırır). */
@@ -467,4 +468,13 @@
   .lp-footer-list a {
     transition-duration: 0.01ms;
   }
+}
+
+/* Alt bilgi nude zeminde: logonun açık zemin sürümü */
+.lp-footer .brand-img-dark {
+  display: none;
+}
+
+.lp-footer .brand-img-light {
+  display: block;
 }
