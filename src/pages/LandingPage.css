@@ -64,6 +64,22 @@
   color: var(--brand-2);
 }
 
+/* Hero etiketi (5 işletme türü): telefonda iki satır, ayırıcı nokta satır başında ya da sonunda kalmasın;
+   yazı sütunu tek satıra yetince (363 px, 820 px ekrandan itibaren) tek satır. */
+.lp-eyebrow-sep {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .lp-eyebrow-sep {
+    display: inline;
+  }
+
+  .lp-eyebrow-br {
+    display: none;
+  }
+}
+
 .lp-sec-head {
   max-width: 660px;
   margin: 0 0 32px;
