@@ -103,6 +103,9 @@ export function Header() {
           <Link to="/#yonetim" className="nav-link">
             Özellikler
           </Link>
+          <Link to="/#fiyat" className="nav-link">
+            Fiyat
+          </Link>
           {/* Satış sayfasındaki müşteri bölümü FE-262'de kaldırıldı: müşteri kısayolu artık burada, /ara'ya gider. */}
           <Link to="/ara" className="nav-link">
             Randevu alın
@@ -134,6 +137,9 @@ export function Header() {
           </Link>
           <Link to="/#yonetim" className="nav-link" onClick={closeMenu}>
             Özellikler
+          </Link>
+          <Link to="/#fiyat" className="nav-link" onClick={closeMenu}>
+            Fiyat
           </Link>
           <Link
             to="/ara"

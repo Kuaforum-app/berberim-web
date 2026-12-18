@@ -86,7 +86,7 @@ export function ManageShowcase() {
   }
 
   return (
-    <div className="tour">
+    <div className="tour tour-layout">
       <div className="tour-tabs" role="tablist" aria-label="Uygulama ekranları" onKeyDown={onKey}>
         {TABS.map((t, i) => (
           <button
@@ -103,7 +103,8 @@ export function ManageShowcase() {
             className="tour-tab"
             onClick={() => setActive(i)}
           >
-            {t.label}
+            <span className="tour-tab-label">{t.label}</span>
+            <span className="tour-tab-idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           </button>
         ))}
       </div>

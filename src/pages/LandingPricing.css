@@ -1,0 +1,470 @@
+/* =========================================================================
+   LANDING PRICING — Fiyat, SSS, Son Çağrı, Alt Bilgi
+   Prototipteki fiyat, SSS, son çağrı ve alt bilgi bölümlerinden.
+   Proje sınıfları: lp- önekli (aşağıda).
+   Renk değişkenleri: .lp-day/.lp-soft (açık), .lp-night/.lp-deep (koyu),
+                      LandingPage.css'te; .lp-footer kendi değişkenlerini aşağıda kurar.
+   ========================================================================= */
+
+/* Alt bilgi: .lp-footer (kendi değişkenleri) */
+.lp-footer {
+  --ink: #fbf3ee;
+  --ink-2: #eadbd2;
+  --muted: #cdb8ad;
+  --brand-2: #ecbc9f;
+  --border: #4a372f;
+  background: #241915;
+  color: var(--ink-2);
+  padding-top: clamp(56px, 6.5vw, 88px);
+  padding-bottom: 40px;
+}
+
+/* =========================================================================
+   1) FİYAT — .lp-sec-pricing
+   ========================================================================= */
+.lp-sec-pricing {
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+.lp-pricing-head {
+  max-width: 640px;
+}
+
+.lp-pricing-head .lp-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.125rem, 4.2vw, 3.625rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.lp-section-lead {
+  margin-top: 18px;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+.lp-pricing-grid {
+  margin-top: clamp(44px, 5.5vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 48px);
+  align-items: stretch;
+  max-width: 1020px;
+}
+
+.lp-plan {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.8vw, 48px);
+  border-top: 1px solid var(--border);
+  background: transparent;
+}
+
+.lp-plan--pro {
+  background-color: var(--surface);
+  border-top: 2px solid var(--gold);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 24px 54px -26px rgba(43, 32, 28, 0.14);
+}
+
+.lp-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+}
+
+.lp-plan-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.4vw, 2.125rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.lp-plan-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--soft);
+  color: var(--brand-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.lp-plan-price {
+  margin-top: 22px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.lp-plan-price span {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.lp-plan-features {
+  margin-top: 26px;
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  list-style: none;
+  padding: 0;
+}
+
+.lp-plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.lp-plan-features svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.lp-tag-soon {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--soft);
+  color: var(--brand-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+/* Plan içi düğme: tam genişlik, en alta yapışık */
+.lp-plan .lp-cta {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Mobil: tek sütun */
+@media (max-width: 767px) {
+  .lp-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================================
+   2) SSS — .lp-sec-faq
+   ========================================================================= */
+.lp-sec-faq {
+  background-color: var(--soft);
+  color: var(--ink);
+}
+
+.lp-sec-faq .lp-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.125rem, 4.2vw, 3.625rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.lp-faq-columns {
+  margin-top: clamp(40px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.lp-faq-col {
+  border-top: 1px solid rgba(43, 32, 28, 0.14);
+}
+
+.lp-faq-item {
+  border-bottom: 1px solid rgba(43, 32, 28, 0.14);
+}
+
+.lp-faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding-block: 18px;
+  cursor: pointer;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 1.09375rem;
+  line-height: 1.35;
+  color: var(--ink);
+  transition: color 200ms ease;
+}
+
+.lp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Artı işareti: iki ince çizgi (linear-gradient), açıkken 45° döner */
+.lp-faq-item summary::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background-image:
+    linear-gradient(var(--brand-2), var(--brand-2)),
+    linear-gradient(var(--brand-2), var(--brand-2));
+  background-size: 2px 12px, 12px 2px;
+  background-position: center center, center center;
+  background-repeat: no-repeat;
+  transition: transform 260ms ease;
+}
+
+.lp-faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.lp-faq-item p {
+  padding-bottom: 22px;
+  padding-right: 32px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Mobil: tek sütun, ikinci kolonun üst çizgisi kalkar */
+@media (max-width: 767px) {
+  .lp-faq-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-faq-col + .lp-faq-col {
+    border-top: 0;
+  }
+}
+
+/* =========================================================================
+   3) SON ÇAĞRI — .lp-sec-cta
+   ========================================================================= */
+.lp-sec-cta {
+  position: relative;
+  background-color: var(--cream);
+  color: var(--ink);
+  padding-block: clamp(92px, 11vw, 160px);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* İçerik ışık katmanının üstünde kalsın (yoksa ::before yazıları soluklaştırır). */
+.lp-sec-cta > .lp-in {
+  position: relative;
+}
+
+/* Hafif radyal ılık ışık (color-mix ile) */
+.lp-sec-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 68% 60% at 50% 45%,
+    color-mix(in srgb, var(--surface) 72%, transparent) 0%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.lp-sec-cta .lp-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 6.5vw, 5.875rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.lp-cta-sub {
+  margin-top: 22px;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 50ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.lp-cta-actions {
+  margin-top: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+}
+
+.lp-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--brand-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-2) 42%, transparent);
+  transition: border-color 220ms ease, color 220ms ease;
+}
+
+.lp-cta-secondary:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* =========================================================================
+   4) ALT BİLGİ — .lp-footer (Footer.tsx: <footer class="site-footer lp-footer">)
+   ========================================================================= */
+
+/* Genel .site-footer (legal.css) flex/ortalı/24px olabilir; bunu ez: */
+.site-footer.lp-footer {
+  text-align: left;
+  display: block;
+}
+
+/* İç konteyner: LandingPage.css'teki .lp-in max-width 1192px, padding 0 20px */
+.lp-footer .lp-in {
+  max-width: 1192px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.lp-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) repeat(3, minmax(0, 1fr));
+  gap: 40px clamp(24px, 3.5vw, 48px);
+}
+
+.lp-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Marka/logo */
+.lp-footer .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  flex-shrink: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lp-footer .brand:hover {
+  color: var(--ink);
+}
+
+.lp-footer-tagline {
+  margin-top: 14px;
+  max-width: 30ch;
+  font-size: 0.96875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Kolon başlıkları: küçük harf, geniş aralık, vurgu rengi */
+.lp-footer-heading {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-2);
+  margin-bottom: 14px;
+}
+
+/* Bağlantı listeleri */
+.lp-footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lp-footer-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.96875rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.lp-footer-list a:hover {
+  color: var(--ink);
+}
+
+/* Alt çubuk */
+.lp-footer-bottom {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Tablet (768-1023): iki sütun */
+@media (max-width: 1023px) {
+  .lp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px clamp(24px, 3.5vw, 48px);
+  }
+}
+
+/* Mobil (<767px): tek sütun */
+@media (max-width: 767px) {
+  .lp-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* =========================================================================
+   5) ERİŞİLEBİLİRLİK: Hareket azaltma
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .lp-faq-item summary::after {
+    transition-duration: 0.01ms;
+  }
+
+  .lp-cta-secondary {
+    transition-duration: 0.01ms;
+  }
+
+  .lp-footer-list a {
+    transition-duration: 0.01ms;
+  }
+}

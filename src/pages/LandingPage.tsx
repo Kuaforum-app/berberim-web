@@ -6,6 +6,7 @@ import { startPageMotion, prefersReducedMotion } from '../core/motion';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { SyntheticEvent } from 'react';
 import './LandingPage.css';
+import './LandingPricing.css';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
@@ -17,6 +18,7 @@ const FAQ = [
   { q: 'İnternetim kesilirse?', a: 'Randevular sunucuda. Telefonun bağlanınca liste güncellenir.' },
   { q: 'Deneme bitince ne oluyor?', a: 'Vitrininiz açık kalır, yeni randevu alınamaz. Eski randevularınızı görmeye devam edersiniz.' },
   { q: 'Taahhüt var mı?', a: 'Yok. İstediğiniz zaman bırakabilirsiniz.' },
+  { q: 'Müşterim uygulama indirmek zorunda mı?', a: 'Hayır. QR kodu okutması ya da linke dokunması yeter.' },
 ];
 
 /** Hero fotoğrafı yüklenemezse kaldırılır; hero'nun CSS gradyanı görünür. */
@@ -84,7 +86,7 @@ export function LandingPage() {
 
   return (
     <div className="lp" ref={pageRef}>
-      {/* ===== HERO: foto üstünde sol tarafta koyu gradyan, sağda gerçek ekran ===== */}
+      {/* ===== HERO ===== */}
       <header className="lp-hero">
         <img
           className="lp-hero-media"
@@ -119,212 +121,237 @@ export function LandingPage() {
             </div>
             <p className="lp-hero-note">Taahhüt yok · Beğenmezseniz hiçbir şey ödemezsiniz</p>
           </div>
-          <div className="lp-hero-phone">
-            <PhoneShot
-              src="/media/app/bugun.webp"
-              alt="Uygulamanın Bugün ekranı: günün randevuları ve sıradaki müşteri"
-              eager
-            />
-          </div>
         </div>
       </header>
 
-      {/* ===== İKİ TARAF: müşterinin gördüğü / işletmenin gördüğü ===== */}
-      <section className="lp-sec lp-night lp-dual">
+      {/* ===== 2. İKİ TARAF TEK SİSTEM (lp-sec-dual) ===== */}
+      <section className="lp-sec lp-day lp-sec-dual">
         <div className="lp-in">
-          <h2 className="lp-h2 lp-dual-title">İki&nbsp;taraf tek&nbsp;sistem</h2>
+          <div className="lp-dual-head" data-reveal>
+            <h2 className="lp-h2">İki&nbsp;taraf tek&nbsp;sistem</h2>
+          </div>
           <div className="lp-dual-grid">
-            <div className="lp-dual-col" data-reveal>
+            <article className="lp-dual-col" data-reveal>
+              <span className="lp-dual-index">Müşteri tarafı</span>
               <h3>Müşteriniz bunu görür</h3>
               <p>Uygulama yok, üyelik yok. İşletmenizin sayfası açılır, hizmeti ve saati seçer.</p>
-              <PhoneShot
-                src="/media/app/musteri.webp"
-                alt="Müşterinin gördüğü işletme sayfası: hizmetler, saatler ve randevu isteği düğmesi"
-                width={390}
-                height={844}
-                className="shot-dual"
-              />
-            </div>
-            <div className="lp-dual-col" data-reveal>
+              <div className="lp-dual-stage">
+                <PhoneShot
+                  src="/media/app/musteri.webp"
+                  alt="Müşterinin gördüğü işletme sayfası: hizmetler, saatler ve randevu isteği düğmesi"
+                  width={390}
+                  height={844}
+                />
+              </div>
+            </article>
+            <article className="lp-dual-col" data-reveal>
+              <span className="lp-dual-index">İşletme tarafı</span>
               <h3>Siz bunu görürsünüz</h3>
               <p>Gelen istek, günün akışı, sıradaki müşteri. Hepsi tek ekranda.</p>
-              <PhoneShot
-                src="/media/app/detay.webp"
-                alt="İşletme uygulamasındaki randevu detayı: müşteri, hizmet ve saat bilgisi"
-                className="shot-dual"
-              />
-            </div>
+              <div className="lp-dual-stage">
+                <PhoneShot
+                  src="/media/app/bugun.webp"
+                  alt="İşletme uygulamasının Bugün ekranı: sıradaki müşteri ve günün akışı"
+                />
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* ===== NASIL İŞLER: müşteri isteğinden onaya dört adım ===== */}
-      <section id="nasil-isler" className="lp-sec lp-night lp-flow">
+      {/* ===== 3. NASIL ÇALIŞIR (lp-sec-how) ===== */}
+      <section id="nasil" className="lp-sec lp-night lp-sec-how">
         <div className="lp-in" data-reveal>
           <FlowSteps />
         </div>
-      </section>
-
-      {/* ===== UYGULAMA TURU: sekmeler + gerçek ekran ===== */}
-      <section id="yonetim" className="lp-sec lp-night lp-tour-sec">
-        <div className="lp-in">
-          <div className="lp-sec-head" data-reveal>
-            <p className="lp-eyebrow">Uygulama turu</p>
-            <h2 className="lp-h2">Salonunuzun tamamı cebinizde</h2>
-          </div>
-          <div data-reveal>
-            <ManageShowcase />
+        <div className="lp-in" data-reveal>
+          <div className="lp-compare-strip">
+            <div className="lp-compare-row lp-compare-row--other">
+              <p className="lp-compare-label">Çoğu randevu uygulaması: indir, hesap aç, doğrula, sonra saat seç</p>
+              <span className="lp-compare-count">— 4 adım</span>
+            </div>
+            <div className="lp-compare-row lp-compare-row--hb">
+              <p className="lp-compare-label"><span className="lp-compare-brand">{SITE_NAME}</span>: QR'ı okut, saati seç ve adını yaz</p>
+              <span className="lp-compare-count">— 2 adım</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ===== SESLE RANDEVU: konuş, alanlar kendiliğinden dolsun ===== */}
-      <section id="sesle" className="lp-sec lp-night lp-voice">
-        <div className="lp-in">
+      {/* ===== 4. UYGULAMA TURU (lp-sec-tour) ===== */}
+      <section id="yonetim" className="lp-sec lp-day lp-sec-tour">
+        <div className="lp-in" data-reveal>
+          <div className="lp-sec-head">
+            <p className="lp-eyebrow">Uygulama turu</p>
+            <h2 className="lp-h2">Salonunuzun tamamı cebinizde</h2>
+          </div>
+        </div>
+        <div className="lp-in" data-reveal>
+          <ManageShowcase />
+        </div>
+      </section>
+
+      {/* ===== 5. SESLE RANDEVU (lp-sec-voice) ===== */}
+      <section id="sesle" className="lp-sec lp-night lp-sec-voice">
+        <div className="lp-in" data-reveal>
           <div className="lp-voice-grid">
-            <div className="lp-voice-text" data-reveal>
+            <div className="lp-voice-text">
               <p className="lp-eyebrow">Sesle randevu</p>
-              <h2 className="lp-h2">Söyleyin randevu&nbsp;yazılsın</h2>
+              <h2 className="lp-h2">Söyleyin <br />randevu yazılsın</h2>
               <p className="lp-voice-lead">
-                Eliniz makastayken telefona bir dokunuş yeter: “Yarın saat 3’te Ahmet Yılmaz, saç sakal.” Telefonunuzun
+                Eliniz işteyken telefona bir dokunuş yeter: “Yarın saat 3’te Ahmet Yılmaz, saç sakal.” Telefonunuzun
                 ses tanıması söylediğinizi yazıya döker; gün, saat, hizmet ve müşteri kendiliğinden dolar. Siz
                 yalnızca onaylarsınız.
               </p>
               <ul className="lp-voice-list">
-                <li>Gün ve saati anlar</li>
-                <li>Hizmeti ve personeli seçer</li>
-                <li>Müşteri adını ve telefonunu yazar</li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Gün ve saati anlar</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Hizmeti ve personeli seçer</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Müşteri adını ve telefonunu yazar</span>
+                </li>
               </ul>
             </div>
-            <div className="lp-voice-shot" data-reveal>
+            <div className="lp-voice-shot">
               <PhoneShot
                 src="/media/app/sesle.webp"
                 alt="İşletme uygulamasında Sesle randevu penceresi: örnek cümleler ve dinleme düğmesi"
-                className="shot-voice"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== NASIL ÇALIŞIR: üç adım ===== */}
-      <section id="nasil" className="lp-sec lp-night lp-how">
-        <div className="lp-in">
-          <div className="lp-sec-head" data-reveal>
-            <p className="lp-eyebrow">Nasıl çalışır</p>
-            <h2 className="lp-h2">Üç adımda başlarsınız</h2>
+      {/* ===== 6. FİYAT (lp-sec-pricing) ===== */}
+      <section id="fiyat" className="lp-sec lp-day lp-sec-pricing">
+        <div className="lp-in" data-reveal>
+          <div className="lp-pricing-head">
+            <h2 className="lp-h2">Size uygun paketi seçin</h2>
+            <p className="lp-section-lead">İlk ay ücretsiz. Taahhüt yok.</p>
           </div>
-          <ol className="lp-steps">
-            <li data-reveal>
-              <span className="lp-step-n">1</span>
-              <h3>QR kodunuzu aynaya asın</h3>
-            </li>
-            <li data-reveal>
-              <span className="lp-step-n">2</span>
-              <h3>Müşteri okutup saat seçsin</h3>
-            </li>
-            <li data-reveal>
-              <span className="lp-step-n">3</span>
-              <h3>Siz&nbsp;onaylayın hatırlatma&nbsp;gitsin</h3>
-            </li>
-          </ol>
+        </div>
+        <div className="lp-in" data-reveal>
+          <div className="lp-pricing-grid">
+            <article className="lp-plan">
+              <div className="lp-plan-top">
+                <h3 className="lp-plan-name">Başlangıç</h3>
+              </div>
+              <p className="lp-plan-price">999 ₺ <span>/ ay</span></p>
+              <ul className="lp-plan-features">
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>2 personele kadar (sahip dahil)</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Sınırsız randevu</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>QR ve randevu sayfası</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>İstekler ve takvim</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Mola ve mesai</span>
+                </li>
+              </ul>
+              <a className="btn btn-secondary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="fiyat-baslangic">
+                {CTA_TEXT}
+              </a>
+            </article>
+
+            <article className="lp-plan lp-plan--pro">
+              <div className="lp-plan-top">
+                <h3 className="lp-plan-name">Pro</h3>
+                <span className="lp-plan-badge">Önerilen</span>
+              </div>
+              <p className="lp-plan-price">1.500 ₺ <span>/ ay</span></p>
+              <ul className="lp-plan-features">
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Sınırsız personel</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Başlangıç'taki her şey</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>İstatistik</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Portföyde video</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Sesle randevu</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Otomatik WhatsApp onay ve hatırlatma <span className="lp-tag-soon">yakında</span></span>
+                </li>
+              </ul>
+              <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="fiyat-pro">
+                {CTA_TEXT}
+              </a>
+            </article>
+          </div>
         </div>
       </section>
 
-      {/* ===== FARK: 4 adım / 2 adım (kısa) ===== */}
-      <section id="neden" className="lp-sec lp-night lp-fark">
-        <div className="lp-in">
-          <div className="lp-sec-head" data-reveal>
-            <h2 className="lp-h2">Müşteriniz yarıda&nbsp;bırakmasın</h2>
-          </div>
-          <div className="lp-paths">
-            <div className="lp-path lp-path-old" data-reveal>
-              <div className="lp-path-top">
-                <span className="lp-path-name">Çoğu randevu uygulaması</span>
-                <span className="lp-path-count">4 adım</span>
-              </div>
-              <ol>
-                <li>Uygulamayı bulun, indirin</li>
-                <li>Hesap açın, şifre belirleyin</li>
-                <li>Telefonunuzu doğrulayın</li>
-                <li>Sonunda saat seçin</li>
-              </ol>
-              <p className="lp-path-end">
-                <Icon name="x" size={18} /> Çoğu müşteri yarıda bırakır, sizi arar.
-              </p>
+      {/* ===== 7. SIK SORULAN SORULAR (lp-sec-faq) ===== */}
+      <section id="sss" className="lp-sec lp-soft lp-sec-faq">
+        <div className="lp-in" data-reveal>
+          <h2 className="lp-h2">Sık sorulan sorular</h2>
+        </div>
+        <div className="lp-in" data-reveal>
+          <div className="lp-faq-columns">
+            <div className="lp-faq-col">
+              {FAQ.slice(0, 3).map((item, idx) => (
+                <details key={idx} name="sss" className="lp-faq-item">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
             </div>
-            <div className="lp-path lp-path-new" data-reveal>
-              <div className="lp-path-top">
-                <span className="lp-path-name">{SITE_NAME}</span>
-                <span className="lp-path-count">Sadece 2 adım</span>
-              </div>
-              <ol>
-                <li>QR'ı okutun ya da linke dokunun</li>
-                <li>Saati seçin, adınızı yazın</li>
-              </ol>
-              <p className="lp-path-end">
-                <Icon name="check" size={18} /> Randevu isteği anında telefonunuza düşer.
-              </p>
+            <div className="lp-faq-col">
+              {FAQ.slice(3).map((item, idx) => (
+                <details key={idx + 3} name="sss" className="lp-faq-item">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== SON ÇAĞRI ===== */}
-      <section className="lp-sec lp-night lp-end">
+      {/* ===== 8. BÜYÜK SON ÇAĞRI (lp-sec-cta) ===== */}
+      <section id="iletisim" className="lp-sec lp-deep lp-sec-cta">
         <div className="lp-in" data-reveal>
           <h2 className="lp-h2">İlk ay bizden</h2>
-          <p className="lp-end-lead">Beğenmezseniz hiçbir şey ödemezsiniz.</p>
-          <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">
-            {CTA_TEXT}
-          </a>
-        </div>
-      </section>
-
-      {/* ===== İLETİŞİM + SSS ===== */}
-      <section id="iletisim" className="lp-sec lp-night lp-contact">
-        <div className="lp-in">
-          <div className="lp-contact-head" data-reveal>
-            <h2 className="lp-h2">Bize ulaşın</h2>
-            <p className="lp-lead">Kurulumda takıldınız mı, bir sorun mu var ya da önce görmek mi istiyorsunuz? Yazın, size dönelim. Aradığınız cevap aşağıdaki sorularda da olabilir.</p>
-          </div>
-          <div className="lp-contact-grid">
-            <a className="lp-contact-card" href={`mailto:${legal.email}`} data-reveal>
-              <Icon name="info" size={26} />
-              <span className="lp-contact-title">E-posta</span>
-              <span className="lp-contact-sub">{legal.email}</span>
+          <p className="lp-cta-sub">Beğenmezseniz hiçbir şey ödemezsiniz.</p>
+          <div className="lp-cta-actions">
+            <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">
+              {CTA_TEXT}
             </a>
             <a
-              className="lp-contact-card"
+              className="lp-cta-secondary"
               href={`mailto:${legal.email}?subject=${encodeURIComponent('HadiBakıma tanıtım isteği')}&body=${encodeURIComponent('Merhaba,\n\nİşletme adı:\nİşletme türü (kuaför / güzellik / masaj ve spa):\nŞehir:\nTelefon:\n\nHadiBakıma\'yı görmek istiyorum.')}`}
-              data-reveal
             >
-              <Icon name="calendar" size={26} />
-              <span className="lp-contact-title">Tanıtım isteyin</span>
-              <span className="lp-contact-sub">İşletmenize uygun mu, birlikte bakalım.</span>
+              Tanıtım isteyin
             </a>
-            <Link className="lp-contact-card" to="/hakkimizda" data-reveal>
-              <Icon name="users" size={26} />
-              <span className="lp-contact-title">Biz kimiz?</span>
-              <span className="lp-contact-sub">HadiBakıma'yı kim, neden yapıyor.</span>
-            </Link>
-          </div>
-          {/* Sık sorulan sorular iletişimle aynı bölümde: önce cevabına bak, bulamazsan yaz */}
-          <div className="lp-faq" data-reveal>
-            <details className="lp-faq-all">
-              <summary>
-                <span className="lp-faq-title">Sık sorulan sorular</span>
-                <span className="lp-faq-count">{FAQ.length} soru</span>
-              </summary>
-              <div className="lp-faq-list">
-                {FAQ.map((item, idx) => (
-                  <details key={idx} name="sss">
-                    <summary>{item.q}</summary>
-                    <p>{item.a}</p>
-                  </details>
-                ))}
-              </div>
-            </details>
           </div>
         </div>
       </section>
