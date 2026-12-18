@@ -106,7 +106,7 @@ export function LandingPage() {
             <p className="lp-eyebrow">Kuaför · Güzellik · Spa</p>
             {/* Başlıklarda noktalama yok (18 Ara, kullanıcı isteği): virgülün yerini satır sonu, &nbsp; ise bir arada
                 kalması gereken kelimeleri tutar (dar ekranda satır ifade arasından kırılsın). */}
-            <h1 className="lp-hero-title">Siz makas sallayın <br />randevuları biz toplayalım</h1>
+            <h1 className="lp-hero-title">Siz makas sallayın <br />randevuları biz&nbsp;toplayalım</h1>
             <p className="lp-hero-lead">
               Müşteriniz QR'ı okutur, uygulama indirmeden 30 saniyede randevu ister. Siz tek dokunuşla onaylarsınız.
             </p>
