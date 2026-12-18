@@ -233,7 +233,7 @@ export function LandingPage() {
         <div className="lp-in" data-reveal>
           <div className="lp-pricing-head">
             <h2 className="lp-h2">Size uygun paketi seçin</h2>
-            <p className="lp-section-lead">İlk ay ücretsiz. Taahhüt yok.</p>
+            <p className="lp-section-lead">İlk ay ücretsiz. Taahhüt yok. Fiyatlara KDV dahildir.</p>
           </div>
         </div>
         <div className="lp-in" data-reveal>
