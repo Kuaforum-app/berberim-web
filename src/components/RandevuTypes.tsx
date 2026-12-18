@@ -9,9 +9,9 @@ function hideBroken(e: SyntheticEvent<HTMLImageElement>) {
 }
 
 const TYPES = [
-  { to: '/ara?tur=kuafor', img: '/media/tur-kuafor.jpg', label: 'Kuaför' },
-  { to: '/ara?tur=guzellik', img: '/media/tur-guzellik.jpg', label: 'Güzellik salonu' },
-  { to: '/ara?tur=masaj', img: '/media/tur-spa.jpg', label: 'Masaj ve spa' },
+  { to: '/ara?tur=kuafor', img: '/media/tur-kuafor.webp', label: 'Kuaför' },
+  { to: '/ara?tur=guzellik', img: '/media/tur-guzellik.webp', label: 'Güzellik salonu' },
+  { to: '/ara?tur=masaj', img: '/media/tur-spa.webp', label: 'Masaj ve spa' },
 ];
 
 /**

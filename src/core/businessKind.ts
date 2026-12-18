@@ -2,9 +2,9 @@ import type { BusinessAudience, BusinessCategory } from './types';
 
 /** İşletme türleri: sıra ve adlar mobil uygulamadaki seçimle aynı. `slug` adres çubuğunda (?tur=kuafor). */
 export const CATEGORIES: { value: BusinessCategory; label: string; slug: string; image: string }[] = [
-  { value: 'KUAFOR', label: 'Kuaför', slug: 'kuafor', image: '/media/tur-kuafor.jpg' },
-  { value: 'GUZELLIK', label: 'Güzellik salonu', slug: 'guzellik', image: '/media/tur-guzellik.jpg' },
-  { value: 'MASAJ_SPA', label: 'Masaj ve spa', slug: 'masaj', image: '/media/tur-spa.jpg' },
+  { value: 'KUAFOR', label: 'Kuaför', slug: 'kuafor', image: '/media/tur-kuafor.webp' },
+  { value: 'GUZELLIK', label: 'Güzellik salonu', slug: 'guzellik', image: '/media/tur-guzellik.webp' },
+  { value: 'MASAJ_SPA', label: 'Masaj ve spa', slug: 'masaj', image: '/media/tur-spa.webp' },
 ];
 
 /** Müşterinin cinsiyet cevabı (?cinsiyet=kadin). */

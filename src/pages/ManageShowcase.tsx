@@ -15,7 +15,7 @@ const TABS: Tab[] = [
   {
     id: 'bugun',
     label: 'Bugün',
-    img: '/media/app/bugun.png',
+    img: '/media/app/bugun.webp',
     alt: 'Uygulamanın Bugün ekranı: sıradaki müşteri, günün randevuları ve boş saatler',
     title: 'Gününüz bir bakışta',
     text: 'Şu anki müşteri, günün akışı, kazancınız. Tek dokunuşla arayın, bitince tamamlayın; ekipte herkesin gününe ayrı ayrı bakın.',
@@ -23,7 +23,7 @@ const TABS: Tab[] = [
   {
     id: 'istekler',
     label: 'İstekler',
-    img: '/media/app/istekler.png',
+    img: '/media/app/istekler.webp',
     alt: 'İstekler ekranı: bekleyen randevu istekleri, süre seçimi ve onay düğmeleri',
     title: 'Gelen istekler tek listede',
     text: 'Her istekte süreyi seçin, onaylayın ya da uygun değil deyin. Müşteriyi tek dokunuşla arayın.',
@@ -31,7 +31,7 @@ const TABS: Tab[] = [
   {
     id: 'takvim',
     label: 'Takvim',
-    img: '/media/app/takvim.png',
+    img: '/media/app/takvim.webp',
     alt: 'Takvim ekranı: gün seçici ve saat saat personel takvimi',
     title: 'Haftanız gün gün',
     text: 'Her personelin günü saat saat. Boş aralığa dokunun, randevuyu yazın.',
@@ -39,7 +39,7 @@ const TABS: Tab[] = [
   {
     id: 'mola',
     label: 'Mola ve mesai',
-    img: '/media/app/mola.png',
+    img: '/media/app/mola.webp',
     alt: 'Mola ekle ekranı: kimin için, hangi gün ve hangi saatlerin kapatılacağı seçilir',
     title: 'Mola ve mesai sizin elinizde',
     text: 'Öğle arası, namaz, erken kapanış. Kapattığınız saate kimse randevu alamaz.',
@@ -47,7 +47,7 @@ const TABS: Tab[] = [
   {
     id: 'ekip',
     label: 'Ekip',
-    img: '/media/app/ekip.png',
+    img: '/media/app/ekip.webp',
     alt: 'Çalışanlar ekranı: işletme sahibi ve personel listesi, davet düğmesi',
     title: 'Ekibinizi davet edin',
     text: 'Personel kendi telefonundan kendi randevularını görür; siz herkesin gününü ayrı ayrı izlersiniz.',
@@ -55,7 +55,7 @@ const TABS: Tab[] = [
   {
     id: 'istatistik',
     label: 'İstatistik',
-    img: '/media/app/istatistik.png',
+    img: '/media/app/istatistik.webp',
     alt: 'İstatistik ekranı: aylık ciro, doluluk oranı ve gelmeyen müşteri sayısı',
     title: 'Ne kazandığınızı bilin',
     text: 'Aylık ciro, en yoğun gün, gelmeyen müşteriler. Tahmin değil, rakam.',

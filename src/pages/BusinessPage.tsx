@@ -234,7 +234,7 @@ export function BusinessPage() {
   // İşletme kapak rengi seçtiyse ona saygı: fotoğraf yerine o renk kullanılır.
   // Kapak yalnız işletme seçtiyse; galeriden otomatik alınmaz (yakın çekim iş fotoğrafı kapağı bozuyordu), yoksa türün hazır görseli
   const cover = b.coverImageUrl ?? null;
-  const coverImage = cover ?? (b.coverColor ? null : '/media/kapak-varsayilan.jpg');
+  const coverImage = cover ?? (b.coverColor ? null : '/media/kapak-varsayilan.webp');
   const coverBg = coverImage ? undefined : b.coverColor ? { background: b.coverColor } : undefined;
   const openNow = isOpenNow(b);
   const todayNo = new Date().getDay() || 7;

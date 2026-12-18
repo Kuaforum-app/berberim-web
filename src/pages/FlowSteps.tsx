@@ -12,28 +12,28 @@ type Step = {
 const STEPS: Step[] = [
   {
     num: 1,
-    img: '/media/app/musteri-2-hizmet.png',
+    img: '/media/app/musteri-2-hizmet.webp',
     alt: 'Müşterinin randevu penceresinde hizmet seçimi',
     title: 'Müşteri hizmetini seçer',
     text: "QR'ı okutur; uygulama indirmeden işletmenizin sayfası açılır.",
   },
   {
     num: 2,
-    img: '/media/app/musteri-4-saat.png',
+    img: '/media/app/musteri-4-saat.webp',
     alt: 'Müşterinin gün ve saat seçtiği adım',
     title: 'Boş saati seçer',
     text: 'Yalnız sizin müsait olduğunuz saatleri görür.',
   },
   {
     num: 3,
-    img: '/media/app/istekler.png',
+    img: '/media/app/istekler.webp',
     alt: 'İşletme uygulamasında bekleyen istekler',
     title: 'İstek telefonunuza düşer',
     text: 'Bildirim gelir; istek İstekler ekranında sizi bekler.',
   },
   {
     num: 4,
-    img: '/media/app/onay.png',
+    img: '/media/app/onay.webp',
     alt: 'İsteği onaylama penceresi',
     title: 'Tek dokunuşla onaylarsınız',
     text: 'Süreyi ve personeli seçip onaylayın; müşteriye haber gider.',

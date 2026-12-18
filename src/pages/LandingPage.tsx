@@ -91,8 +91,8 @@ export function LandingPage() {
       <header className="lp-hero">
         <img
           className="lp-hero-media"
-          src="/media/hero.jpg"
-          srcSet="/media/hero-1280.jpg 1280w, /media/hero.jpg 1376w"
+          src="/media/hero.webp"
+          srcSet="/media/hero-1280.webp 1280w, /media/hero.webp 1376w"
           sizes="100vw"
           alt=""
           aria-hidden="true"
@@ -122,7 +122,7 @@ export function LandingPage() {
           </div>
           <div className="lp-hero-phone">
             <PhoneShot
-              src="/media/app/bugun.png"
+              src="/media/app/bugun.webp"
               alt="Uygulamanın Bugün ekranı: günün randevuları ve sıradaki müşteri"
               eager
             />
@@ -139,7 +139,7 @@ export function LandingPage() {
               <h3>Müşteriniz bunu görür</h3>
               <p>Uygulama yok, üyelik yok. İşletmenizin sayfası açılır, hizmeti ve saati seçer.</p>
               <PhoneShot
-                src="/media/app/musteri.png"
+                src="/media/app/musteri.webp"
                 alt="Müşterinin gördüğü işletme sayfası: hizmetler, saatler ve randevu isteği düğmesi"
                 width={390}
                 height={844}
@@ -150,7 +150,7 @@ export function LandingPage() {
               <h3>Siz bunu görürsünüz</h3>
               <p>Gelen istek, günün akışı, sıradaki müşteri. Hepsi tek ekranda.</p>
               <PhoneShot
-                src="/media/app/detay.png"
+                src="/media/app/detay.webp"
                 alt="İşletme uygulamasındaki randevu detayı: müşteri, hizmet ve saat bilgisi"
                 className="shot-dual"
               />
@@ -199,7 +199,7 @@ export function LandingPage() {
             </div>
             <div className="lp-voice-shot" data-reveal>
               <PhoneShot
-                src="/media/app/sesle.png"
+                src="/media/app/sesle.webp"
                 alt="İşletme uygulamasında Sesle randevu penceresi: örnek cümleler ve dinleme düğmesi"
                 className="shot-voice"
               />

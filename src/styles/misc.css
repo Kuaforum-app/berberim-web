@@ -388,7 +388,7 @@ html.motion-on [data-reveal] {
   border-radius: 0 0 36px 36px;
   overflow: hidden;
   color: #fff;
-  background: url('/media/hero.jpg') 62% center / cover, var(--hero-gradient);
+  background: url('/media/hero.webp') 62% center / cover, var(--hero-gradient);
 }
 
 .ara-hero::before {

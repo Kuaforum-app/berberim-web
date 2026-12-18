@@ -224,7 +224,7 @@ export function HomePage() {
 /** Fotoğraflı işletme kartı (vitrin ve liste ortak). */
 function BizCard({ b, km, selected, children }: { b: BusinessBrief; km?: number | null; selected?: boolean; children?: ReactNode }) {
   const kind = kindLabel(b.category, b.audience);
-  const fallback = '/media/kapak-varsayilan.jpg';
+  const fallback = '/media/kapak-varsayilan.webp';
   return (
     <div id={`biz-${b.slug}`} className={`ara-card${selected ? ' is-selected' : ''}`}>
       <Link to={`/b/${b.slug}`} className="ara-card-link">
