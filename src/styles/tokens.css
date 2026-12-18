@@ -135,10 +135,15 @@ h3 {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.01em;
+  /* Başlık satırları dengeli kırılır. Uzun yazım (-style) bilerek: kısa `text-wrap` tek satırda kalması gereken
+     (nowrap) başlıkları da kırardı. Desteklemeyen tarayıcı yok sayar. */
+  text-wrap-style: balance;
 }
 
 p {
   margin: 0;
+  /* Paragrafın son satırında tek kelime kalmasın. */
+  text-wrap-style: pretty;
 }
 
 a {
