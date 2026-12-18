@@ -274,7 +274,7 @@
   color: var(--ink);
   padding-block: clamp(92px, 11vw, 160px);
   text-align: center;
-  overflow: hidden;
+  overflow-x: clip; /* dikeyde bölüm geçişi üst bölüme taşar */
 }
 
 /* İçerik ışık katmanının üstünde kalsın (yoksa ::before yazıları soluklaştırır). */

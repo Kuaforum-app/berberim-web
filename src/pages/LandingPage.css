@@ -8,6 +8,8 @@
 :root {
   --lp-night-bg: #3b2a24;
   --lp-deep-bg: #241915;
+  --lp-day-bg: #efe2d8;
+  --lp-soft-bg: #e8d6c9;
 }
 
 .lp {
@@ -23,6 +25,86 @@
 
 .lp-sec {
   padding: clamp(64px, 10vw, 144px) 0;
+}
+
+/* ===== BÖLÜM GEÇİŞLERİ ===== */
+/* Bölümler arasında keskin kesim yerine renk akışı. Her bölümün ::after katmanı sınırın
+   iki yanına (bölüm boşluğu kadar) taşar ve önceki bölümün renginden kendi rengine akar.
+   Karışım oklab'da: srgb'de koyu kahve ile nude arası grileşip çamurlu bir bant çıkıyor.
+   Ara duraklar geçişin iki ucunu yumuşatır (düz doğrusal geçişte uçlarda çizgi seziliyor). */
+.lp > .lp-sec {
+  position: relative;
+  --fade: calc(clamp(64px, 10vw, 144px) * 2);
+  --fade-to: var(--lp-day-bg);
+}
+
+.lp > .lp-soft {
+  --fade-to: var(--lp-soft-bg);
+}
+
+.lp > .lp-night {
+  --fade-to: var(--lp-night-bg);
+}
+
+.lp > .lp-deep {
+  --fade-to: var(--lp-deep-bg);
+}
+
+.lp-hero + .lp-sec,
+.lp-deep + .lp-sec {
+  --fade-from: var(--lp-deep-bg);
+}
+
+.lp-day + .lp-sec {
+  --fade-from: var(--lp-day-bg);
+}
+
+.lp-night + .lp-sec {
+  --fade-from: var(--lp-night-bg);
+}
+
+.lp-soft + .lp-sec {
+  --fade-from: var(--lp-soft-bg);
+}
+
+.lp > .lp-sec > * {
+  position: relative;
+  z-index: 1;
+}
+
+.lp > .lp-sec::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--fade) / -2);
+  height: var(--fade);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--fade-from) 0%,
+    color-mix(in oklab, var(--fade-to) 6%, var(--fade-from)) 15%,
+    color-mix(in oklab, var(--fade-to) 20%, var(--fade-from)) 30%,
+    color-mix(in oklab, var(--fade-to) 50%, var(--fade-from)) 50%,
+    color-mix(in oklab, var(--fade-to) 80%, var(--fade-from)) 70%,
+    color-mix(in oklab, var(--fade-to) 94%, var(--fade-from)) 85%,
+    var(--fade-to) 100%
+  );
+}
+
+/* Hero fotoğrafı: önce koyu perdeye erir, sonra nude zemine akar. */
+.lp-hero + .lp-sec::after {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--fade-from) 22%,
+    color-mix(in oklab, var(--fade-to) 20%, var(--fade-from)) 42%,
+    color-mix(in oklab, var(--fade-to) 50%, var(--fade-from)) 58%,
+    color-mix(in oklab, var(--fade-to) 80%, var(--fade-from)) 74%,
+    color-mix(in oklab, var(--fade-to) 94%, var(--fade-from)) 88%,
+    var(--fade-to) 100%
+  );
 }
 
 /* ===== BÖLÜM RENK DEĞİŞKENLERİ ===== */
@@ -743,8 +825,9 @@
 
 /* ===== SESLE RANDEVU ===== */
 .lp-sec-voice {
-  /* .lp-night sınıfı zaten arka plan ve renkleri ayarlar */
-  overflow: hidden;
+  /* .lp-night sınıfı zaten arka plan ve renkleri ayarlar.
+     Yalnız yatayda kırp: dikeyde bölüm geçişi (::after) üst bölüme taşar. */
+  overflow-x: clip;
 }
 
 .lp-voice-grid {
