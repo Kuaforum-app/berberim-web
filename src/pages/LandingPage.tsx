@@ -13,14 +13,14 @@ import './LandingSon.css';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
-import { ManageShowcase } from './ManageShowcase';
 import { FlowSteps } from './FlowSteps';
+import { FeatureGrid } from './FeatureGrid';
 import { HeroMedia } from './HeroMedia';
 import { HeroDemo } from './HeroDemo';
 
 const FAQ = [
   { q: 'Mevcut müşterilerimi aktarabilir miyim?', a: 'Elle randevu ekleyebilirsiniz; müşteri listesi geldikçe kendi oluşur.' },
-  { q: 'İnternetim kesilirse?', a: 'Randevular sunucuda. Telefonun bağlanınca liste güncellenir.' },
+  { q: 'İnternetim kesilirse?', a: 'Randevular sunucuda. Telefonunuz bağlanınca liste güncellenir.' },
   { q: 'Deneme bitince ne oluyor?', a: 'Vitrininiz açık kalır, yeni randevu alınamaz. Eski randevularınızı görmeye devam edersiniz.' },
   { q: 'Taahhüt var mı?', a: 'Yok. İstediğiniz zaman bırakabilirsiniz.' },
   { q: 'Müşterim uygulama indirmek zorunda mı?', a: 'Hayır. QR kodu okutması ya da linke dokunması yeter.' },
@@ -79,7 +79,7 @@ export function LandingPage() {
 
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
 
-  // Üst menüden "/#nasil", "/#yonetim" gibi gelinince (başka sayfadan da) o bölüme kaydır.
+  // Üst menüden "/#nasil", "/#ozellikler" gibi gelinince (başka sayfadan da) o bölüme kaydır.
   // key: aynı #bölüme tekrar dokunulduğunda da (adres değişmese bile) yeniden kaydırır.
   // Kaydırdıktan sonra #bölüm adresten silinir: sayfa yenilenince (F5) o bölüme değil en başa açılsın.
   const { hash, key } = useLocation();
@@ -143,7 +143,7 @@ export function LandingPage() {
             <h1 className="lp-hero-title">
               <span className="lp-hero-title-line">Siz müşterinize</span>
               <span className="lp-hero-title-line">odaklanın</span>
-              <span className="lp-hero-title-line lp-hero-title-accent">randevular bizden</span>
+              <span className="lp-hero-title-line lp-hero-title-accent">randevular bizim işimiz</span>
             </h1>
             <p className="lp-hero-subtext">
               Müşteriniz QR'ı okutur, uygulama indirmeden 30 saniyede randevu ister. Siz tek dokunuşla onaylarsınız.
@@ -158,10 +158,6 @@ export function LandingPage() {
               </Link>
             </div>
             <p className="lp-hero-note">Taahhüt yok · Beğenmezseniz hiçbir şey ödemezsiniz</p>
-            <ul className="lp-hero-facts" aria-label="Temel özellikler">
-              <li className="lp-hero-fact">0 indirme</li>
-              <li className="lp-hero-fact">30 saniyede randevu</li>
-            </ul>
           </div>
           <div className="lp-hero-stage">
             <HeroDemo />
@@ -176,8 +172,8 @@ export function LandingPage() {
           <div className="lp-dual-head" data-reveal>
             <h2 className="lp-h2">İki&nbsp;taraf tek&nbsp;sistem</h2>
             <p className="lp-dual-lead">
-              Müşteriniz telefonundan randevu ister, siz kendi telefonunuzdan onaylarsınız. Arada uygulama indirmek,
-              hesap açmak yok.
+              Müşteriniz kendi telefonundan randevu ister, siz kendi telefonunuzdan yönetirsiniz. İki ekran aynı anda
+              güncellenir.
             </p>
           </div>
           <div className="lp-dual-grid">
@@ -209,23 +205,19 @@ export function LandingPage() {
         <div className="lp-in" data-reveal>
           <div className="lp-compare-strip">
             <div className="lp-compare-row lp-compare-row--other">
-              <p className="lp-compare-label">Çoğu randevu uygulaması: indir, hesap aç, doğrula, sonra saat seç</p>
+              <p className="lp-compare-label">Çoğu randevu uygulamasında müşteri indirir, hesap açar, doğrular, sonra saat seçer</p>
               <span className="lp-compare-count">— 4 adım</span>
             </div>
             <div className="lp-compare-row lp-compare-row--hb">
-              <p className="lp-compare-label"><span className="lp-compare-brand">{SITE_NAME}</span>: QR'ı okut, saati seç ve adını yaz</p>
-              <span className="lp-compare-count">— 2 adım</span>
+              <p className="lp-compare-label"><span className="lp-compare-brand">{SITE_NAME}</span>'da müşteri QR'ı okutur, saatini seçer, adını yazar</p>
+              <span className="lp-compare-count">— 3 adım</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== 4. UYGULAMA TURU (lp-sec-tour) ===== */}
-      <section id="yonetim" className="lp-sec lp-deep lp-sec-tour">
-        <div className="lp-in" data-reveal>
-          <ManageShowcase head={<><p className="lp-eyebrow">Uygulama turu</p><h2 className="lp-h2">Salonunuzun tamamı cebinizde</h2></>} />
-        </div>
-      </section>
+      {/* ===== 4. ÖZELLİKLER (FeatureGrid) ===== */}
+      <FeatureGrid />
 
       {/* ===== 5. SESLE RANDEVU (lp-sec-voice) ===== */}
       <section id="sesle" className="lp-sec lp-night lp-sec-voice">
@@ -417,7 +409,7 @@ export function LandingPage() {
         <div className="lp-cta-scrim" aria-hidden="true" />
         <div className="lp-in" data-reveal>
           <h2 className="lp-h2">İlk ay bizden</h2>
-          <p className="lp-cta-sub">Beğenmezseniz hiçbir şey ödemezsiniz.</p>
+          <p className="lp-cta-sub">Bugün kurun, QR'ınızı asın, randevular gelmeye başlasın.</p>
           <div className="lp-cta-actions">
             <a className="lp-btn-pill lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="kapanis">
               {CTA_TEXT}

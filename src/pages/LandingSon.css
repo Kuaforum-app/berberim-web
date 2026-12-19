@@ -106,4 +106,9 @@
   .lp-cta-actions a {
     width: 100%;
   }
+  /* Metin bağlantısı tam genişliğe yayılmaz, başlıkla birlikte ortada durur */
+  .lp-cta-actions .lp-cta-secondary {
+    width: auto;
+    align-self: center;
+  }
 }

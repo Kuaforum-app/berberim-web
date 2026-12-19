@@ -246,34 +246,6 @@ button {
   color: rgba(251, 243, 238, 0.76);
 }
 
-.lp-hero-facts {
-  margin: 28px 0 0;
-  padding: 20px 0 0;
-  list-style: none;
-  border-top: 1px solid rgba(251, 243, 238, 0.24);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 0;
-  max-width: 540px;
-}
-
-.lp-hero-fact {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--hero-on-dark);
-  padding-right: 22px;
-  margin-right: 22px;
-  border-right: 1px solid rgba(251, 243, 238, 0.28);
-  white-space: nowrap;
-}
-
-.lp-hero-fact:last-child {
-  padding-right: 0;
-  margin-right: 0;
-  border-right: 0;
-}
 
 .lp-hero-stage {
   display: flex;
@@ -343,17 +315,6 @@ button {
     margin-top: 16px;
     font-size: 16px;
   }
-  .lp-hero-facts {
-    margin-top: 22px;
-    padding-top: 18px;
-    gap: 10px 0;
-    max-width: 100%;
-  }
-  .lp-hero-fact {
-    font-size: 16px;
-    padding-right: 16px;
-    margin-right: 16px;
-  }
   .lp-hero-stage {
     justify-content: center;
     width: 100%;
@@ -369,13 +330,6 @@ button {
   }
   .lp-hero-subtext {
     font-size: 16px;
-  }
-  .lp-hero-facts {
-    gap: 8px 0;
-  }
-  .lp-hero-fact {
-    padding-right: 12px;
-    margin-right: 12px;
   }
 }
 

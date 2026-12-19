@@ -48,7 +48,7 @@ export function Footer() {
             <h2 className="lp-footer-heading">Ürün</h2>
             <ul className="lp-footer-list">
               <li><Link to="/#nasil">Nasıl çalışır</Link></li>
-              <li><Link to="/#yonetim">Özellikler</Link></li>
+              <li><Link to="/#ozellikler">Özellikler</Link></li>
               <li><Link to="/#fiyat">Fiyat</Link></li>
               <li><Link to="/ara">Randevu alın</Link></li>
             </ul>

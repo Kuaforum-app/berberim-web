@@ -349,8 +349,6 @@
   }
 }
 
-/* ===== UYGULAMA TURU: LandingTour.css ===== */
-
 /* ===== SESLE RANDEVU ===== */
 .lp-sec-voice {
   /* .lp-day sınıfı zaten arka plan ve renkleri ayarlar. */
@@ -459,9 +457,6 @@
 
 /* ===== PREFERS-REDUCED-MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
-  .tour-tab,
-  .tour-tab::before,
-  .tour-tab-idx,
   .lp-cta-2 svg,
   .navbar.navbar-overlay {
     transition: none;

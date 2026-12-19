@@ -100,7 +100,7 @@ export function Header() {
           <Link to="/#nasil" className="nav-link">
             Nasıl çalışır
           </Link>
-          <Link to="/#yonetim" className="nav-link">
+          <Link to="/#ozellikler" className="nav-link">
             Özellikler
           </Link>
           <Link to="/#fiyat" className="nav-link">
@@ -135,7 +135,7 @@ export function Header() {
           <Link to="/#nasil" className="nav-link" onClick={closeMenu}>
             Nasıl çalışır
           </Link>
-          <Link to="/#yonetim" className="nav-link" onClick={closeMenu}>
+          <Link to="/#ozellikler" className="nav-link" onClick={closeMenu}>
             Özellikler
           </Link>
           <Link to="/#fiyat" className="nav-link" onClick={closeMenu}>
