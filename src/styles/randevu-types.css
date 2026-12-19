@@ -250,6 +250,11 @@ a.lp-type:focus-visible {
   color: #fff;
 }
 
+/* Koyu zeminde açık tema grisi okunmuyordu */
+.lp-randevu .lp-lead {
+  color: rgba(251, 243, 238, 0.8);
+}
+
 .lp-randevu {
   position: relative;
   overflow: hidden;

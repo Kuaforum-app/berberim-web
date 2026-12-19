@@ -441,7 +441,7 @@ export function BookingSheet({
                     Hizmetler ({singles.length})
                   </button>
                   <button type="button" role="tab" aria-selected={tab === 'packages'} className={tab === 'packages' ? 'on' : ''} disabled={packages.length === 0} onClick={() => setTab('packages')}>
-                    {packages.length === 0 ? 'Paketler' : `Paketler (${packages.filter((p) => pkgSaving(p) > 0).length} İndirimli)`}
+                    {packages.length === 0 ? 'Paketler' : `Paketler (${packages.filter((p) => pkgSaving(p) > 0).length} indirimli)`}
                   </button>
                 </div>
               ) : null}

@@ -130,6 +130,8 @@ export function BusinessPage() {
   const [paramsProcessed, setParamsProcessed] = useState(false);
   const earliest = useEarliest(business, !!business?.bookingOpen);
   const [activeTab, setActiveTab] = useState('hakkinda');
+  // Telefonda açıklama 2 satırda kısalır; uzunsa "Devamını okuyun" ile tamamı açılır
+  const [bioOpen, setBioOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -296,7 +298,12 @@ export function BusinessPage() {
               {tidyAddress(b.address)}
             </p>
           ) : null}
-          {b.bio ? <p className="bio">{b.bio}</p> : null}
+          {b.bio ? <p className={`bio${bioOpen ? ' is-open' : ''}`}>{b.bio}</p> : null}
+          {b.bio && b.bio.length > 80 && !bioOpen ? (
+            <button type="button" className="bio-more" onClick={() => setBioOpen(true)}>
+              Devamını okuyun
+            </button>
+          ) : null}
           {tags.length > 0 ? (
             <div className="biz-tags">
               {tags.map((x) => (

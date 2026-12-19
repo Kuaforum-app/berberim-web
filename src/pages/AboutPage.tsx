@@ -67,6 +67,7 @@ export function AboutPage() {
         <li>Bugünün randevuları açılışta karşınıza çıkar. Takvimde günü kendiniz ya da bütün ekip için görürsünüz; randevuyu başka saate taşırsınız, “tamamlandı” ya da “gelmedi” diye işaretlersiniz.</li>
         <li>Telefonla ya da kapıdan gelen müşteriyi elle eklersiniz; mola, toplantı gibi saatleri bloklarsınız, mesaiyi erken bitirebilirsiniz.</li>
         <li>Onay mesajını tek dokunuşla WhatsApp’tan müşteriye gönderirsiniz.</li>
+        <li>Randevuyu söyleyerek yazdırırsınız: “Yarın saat 3’te Ahmet Yılmaz, saç sakal” dersiniz, form kendiliğinden dolar (Pro).</li>
       </ul>
       <h3>Personel yönetimi</h3>
       <ul>
@@ -76,10 +77,11 @@ export function AboutPage() {
       </ul>
       <h3>İşletme profili ve hizmetler</h3>
       <ul>
-        <li>Profil ve kapak fotoğrafı, galeri, hakkında yazısı, Instagram bağlantısı.</li>
+        <li>Profil ve kapak fotoğrafı, çalışmalarınızdan fotoğraf ve video (video Pro), hakkında yazısı, Instagram bağlantısı.</li>
         <li>Adres ve haritada konum; müşteri yol tarifini buradan alır.</li>
         <li>Çalışma saatleri; kapalı saatlere randevu isteği gelmez.</li>
         <li>Hizmetler, süreleri ve fiyatları; değiştirdiğiniz an sayfanız güncellenir.</li>
+        <li>“Saç + sakal” gibi paketler kurarsınız; müşteri paketi seçince ne kadar kâr ettiğini görür.</li>
         <li>İşletme türü ve kime hizmet verdiğiniz (kadın, erkek ya da ikisi); müşteri sizi doğru listede bulur.</li>
         <li>QR kodunuz ve linkiniz hazır; “Müşteri gözüyle gör” ile sayfanın nasıl göründüğünü kontrol edersiniz.</li>
       </ul>
@@ -108,7 +110,7 @@ export function AboutPage() {
           Ayrıntılar <Link to="/gizlilik">gizlilik ve aydınlatma metninde</Link>.
         </li>
         <li>
-          <strong>Taahhüt yok.</strong> 1 ay ücretsiz deneyin; etkisi ancak bir ayda tam görülür. beğenmezseniz istediğiniz zaman bırakın. Deneme bitince
+          <strong>Taahhüt yok.</strong> 1 ay ücretsiz deneyin; etkisi ancak bir ayda tam görülür. Beğenmezseniz istediğiniz zaman bırakın. Deneme bitince
           sayfanız açık kalır, eski randevularınızı görmeye devam edersiniz.
         </li>
       </ul>
