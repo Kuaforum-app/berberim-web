@@ -96,7 +96,7 @@
   border-radius: 999px;
   background-color: var(--soft);
   color: var(--brand-2);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -397,7 +397,7 @@
 .lp-footer-heading {
   font-family: var(--font);
   font-weight: 600;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--brand-2);

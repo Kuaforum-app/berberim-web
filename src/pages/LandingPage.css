@@ -32,7 +32,9 @@
    sonra nude zemine akar. Karışım oklab'da (srgb'de arası grileşip çamurlu bant çıkıyor). */
 .lp-hero + .lp-sec {
   position: relative;
-  --fade: calc(clamp(64px, 10vw, 144px) * 2);
+  /* Kısa geçiş: uzun tutunca ekranda gri-kahve bir bant gibi duruyordu (kullanıcı geri bildirimi). */
+  --fade: clamp(72px, 8vw, 128px);
+  padding-top: clamp(56px, 7vw, 104px);
 }
 
 .lp-hero + .lp-sec > * {
@@ -103,8 +105,8 @@
 }
 
 .lp-eyebrow {
-  margin: 0 0 12px;
-  font-size: var(--fs-sm);
+  margin: 0 0 14px;
+  font-size: 0.9375rem; /* 13 px okunmuyordu (kullanıcı geri bildirimi) */
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -420,13 +422,19 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  padding-bottom: clamp(40px, 5vw, 68px);
-  border-bottom: 1px solid var(--border);
+  gap: 16px 48px;
+}
+
+.lp-dual-lead {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.55;
 }
 
 .lp-dual-grid {
-  margin-top: clamp(44px, 6vw, 76px);
+  margin-top: clamp(32px, 4vw, 56px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(40px, 6vw, 96px);
@@ -443,11 +451,11 @@
 .lp-dual-index {
   font-family: var(--font);
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--brand-2);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .lp-dual-col h3 {

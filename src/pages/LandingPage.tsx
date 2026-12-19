@@ -129,6 +129,10 @@ export function LandingPage() {
         <div className="lp-in">
           <div className="lp-dual-head" data-reveal>
             <h2 className="lp-h2">İki&nbsp;taraf tek&nbsp;sistem</h2>
+            <p className="lp-dual-lead">
+              Müşteriniz telefonundan randevu ister, siz kendi telefonunuzdan onaylarsınız. Arada uygulama indirmek,
+              hesap açmak yok.
+            </p>
           </div>
           <div className="lp-dual-grid">
             <article className="lp-dual-col" data-reveal>
