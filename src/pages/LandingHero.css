@@ -112,21 +112,9 @@ button {
   );
 }
 
+/* Koyu temada bölümler hero ile aynı koyu tonda; nude geçiş bandı ışık sızması gibi görünüyordu (prototip v3'te de gizli). */
 .lp-hero-bottom-fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 48px;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-  180deg,
-  rgba(239, 226, 216, 0) 0%,
-  rgba(239, 226, 216, 0.22) 48%,
-  rgba(239, 226, 216, 0.74) 82%,
-  var(--hero-nude) 100%
-  );
+  display: none;
 }
 
 .lp-hero-inner {
