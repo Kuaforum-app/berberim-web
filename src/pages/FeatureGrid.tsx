@@ -234,17 +234,11 @@ export function FeatureGrid() {
             </div>
           </article>
 
-          {/* 11. VİTRİN — Çalışmalarınız konuşsun (Hero Visual Card + Video Pro Badge) */}
+          {/* 11. VİTRİN — Çalışmalarınız konuşsun (Hero Visual Card) */}
           <article className="ft-bento-card ft-bento-card--visual ft-card-vitrin" data-reveal>
             <div className="ft-card-body">
               <div className="ft-card-meta">
                 <span className="ft-card-group">Vitrin</span>
-                <span className="ft-pro-badge" title="Portföyde video paylaşımı Pro paketinde yer alır">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"></path>
-                  </svg>
-                  Video · Pro
-                </span>
                 <span className="ft-card-icon ft-card-icon--mobile-only" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>

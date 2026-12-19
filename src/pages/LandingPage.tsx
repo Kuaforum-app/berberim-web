@@ -49,9 +49,9 @@ const COMPARE_ROWS: Array<{ label: string; soon?: boolean; basic: CompareValue; 
   { label: 'İstekler ve takvim', basic: true, pro: true },
   { label: 'Mola ve mesai', basic: true, pro: true },
   { label: 'İstatistik', basic: false, pro: true },
-  { label: 'Portföyde video', basic: false, pro: true },
+  { label: 'Portföyde video', basic: true, pro: true },
   { label: 'Sesle randevu', basic: false, pro: true },
-  { label: 'Otomatik WhatsApp onay ve hatırlatma', soon: true, basic: false, pro: true },
+  { label: 'WhatsApp onay ve hatırlatma', basic: 'Siz atarsınız', pro: 'Otomatik (yakında)' },
 ];
 
 function CompareCell({ value }: { value: CompareValue }) {
@@ -289,6 +289,14 @@ export function LandingPage() {
                 <li>
                   <Icon name="check" size={16} />
                   <span>Mola ve mesai</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Portföyde video</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>WhatsApp onay ve hatırlatma, tek dokunuşla siz gönderirsiniz</span>
                 </li>
               </ul>
               <a className="btn btn-secondary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="fiyat-baslangic">

@@ -77,7 +77,7 @@ export function AboutPage() {
       </ul>
       <h3>İşletme profili ve hizmetler</h3>
       <ul>
-        <li>Profil ve kapak fotoğrafı, çalışmalarınızdan fotoğraf ve video (video Pro), hakkında yazısı, Instagram bağlantısı.</li>
+        <li>Profil ve kapak fotoğrafı, çalışmalarınızdan fotoğraf ve video, hakkında yazısı, Instagram bağlantısı.</li>
         <li>Adres ve haritada konum; müşteri yol tarifini buradan alır.</li>
         <li>Çalışma saatleri; kapalı saatlere randevu isteği gelmez.</li>
         <li>Hizmetler, süreleri ve fiyatları; değiştirdiğiniz an sayfanız güncellenir.</li>
