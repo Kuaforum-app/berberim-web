@@ -309,7 +309,7 @@ export function LandingPage() {
                 <h3 className="lp-plan-name">Pro</h3>
                 <span className="lp-plan-badge">Önerilen</span>
               </div>
-              <p className="lp-plan-price">1.500 ₺ <span>/ ay</span></p>
+              <p className="lp-plan-price">1.499 ₺ <span>/ ay</span></p>
               <ul className="lp-plan-features">
                 <li>
                   <Icon name="check" size={16} />
@@ -360,7 +360,7 @@ export function LandingPage() {
                 <tr>
                   <td />
                   <th scope="col" className="lp-compare-plan">Başlangıç <span className="lp-compare-price">999 ₺<small>/ay</small></span></th>
-                  <th scope="col" className="lp-compare-plan lp-compare-plan--pro">Pro <span className="lp-plan-badge">Önerilen</span> <span className="lp-compare-price">1.500 ₺<small>/ay</small></span></th>
+                  <th scope="col" className="lp-compare-plan lp-compare-plan--pro">Pro <span className="lp-plan-badge">Önerilen</span> <span className="lp-compare-price">1.499 ₺<small>/ay</small></span></th>
                 </tr>
               </thead>
               <tbody>
