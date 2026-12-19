@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
-import { CTA_HREF, CTA_TEXT } from '../core/cta';
+import { CTA_HREF } from '../core/cta';
 import { prefersReducedMotion } from '../core/motion';
 import { savedTokens } from '../core/storage';
 
@@ -115,7 +115,7 @@ export function Header() {
           </Link>
         </nav>
         <a className="btn btn-primary nav-cta" href={CTA_HREF} target="_blank" rel="noopener">
-          {CTA_TEXT}
+          Hemen başlayın
         </a>
         <button
           type="button"
@@ -156,7 +156,7 @@ export function Header() {
             Hakkımızda
           </Link>
           <a className="btn btn-primary nav-cta" href={CTA_HREF} target="_blank" rel="noopener">
-            {CTA_TEXT}
+            Hemen başlayın
           </a>
         </div>
       ) : null}

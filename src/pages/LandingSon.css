@@ -1,0 +1,109 @@
+/* Koyu prototipten (bolumler-koyu.css) mekanik cevrilmis referans dilim; nihai dosya degil. */
+
+.lp-voice-intro {
+  margin: 22px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.lp-voice-quote {
+  margin: 22px 0;
+  padding: 4px 0 4px clamp(18px, 2.4vw, 28px);
+  border-left: 2px solid var(--gold);
+  font-family: var(--font-display, "Bodoni Moda", Georgia, serif);
+  font-weight: 600;
+  font-size: clamp(26px, 3.1vw, 40px);
+  line-height: 1.15;
+  color: var(--gold);
+}
+
+.lp-voice-body {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.lp-sec-cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(64px, 6vw, 96px);
+  border-top: 1px solid var(--border);
+  background-color: #140e0b;
+}
+
+.lp-cta-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  pointer-events: none;
+}
+
+.lp-cta-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+  90deg,
+  rgba(20, 14, 11, 0.94) 0%,
+  rgba(29, 21, 17, 0.84) 44%,
+  rgba(29, 21, 17, 0.48) 76%,
+  rgba(20, 14, 11, 0.32) 100%
+  );
+  pointer-events: none;
+}
+
+.lp-sec-cta .lp-in {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.lp-sec-cta .lp-h2 {
+  margin: 0;
+  font-family: var(--font-display, "Bodoni Moda", Georgia, serif);
+  font-weight: 600;
+  font-size: clamp(44px, 6.2vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.lp-cta-sub {
+  margin: 18px 0 0;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.lp-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-top: 34px;
+}
+
+@media (max-width: 680px) {
+  .lp-cta-scrim {
+    background: linear-gradient(
+    180deg,
+    rgba(20, 14, 11, 0.78) 0%,
+    rgba(20, 14, 11, 0.88) 60%,
+    rgba(20, 14, 11, 0.94) 100%
+    );
+  }
+  .lp-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lp-cta-actions a {
+    width: 100%;
+  }
+}

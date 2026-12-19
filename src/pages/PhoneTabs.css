@@ -1,0 +1,215 @@
+/* Satış sayfası etkileşimli telefon (PhoneTabs): koyu prototip B-koyu vitrin CSS'inden mekanik çeviri. */
+
+.lp-vitrin-phone {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 276px;
+  margin-inline: auto;
+  padding: 9px;
+  border-radius: 38px;
+  background: linear-gradient(160deg, #33241e 0%, #241915 55%, #1c1310 100%);
+  border: 1px solid rgba(236, 188, 159, 0.24);
+  box-shadow:
+  0 34px 76px rgba(18, 11, 8, 0.58),
+  0 10px 24px rgba(18, 11, 8, 0.34);
+}
+
+.lp-vitrin-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 29px;
+  background-color: #140e0b;
+}
+
+.lp-vitrin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: clamp(24px, 3vw, 34px);
+}
+
+.lp-vitrin-hint {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: rgba(29, 21, 17, 0.45);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.lp-vitrin-phone {
+  position: relative;
+  z-index: 1;
+  cursor: grab;
+}
+
+.lp-vitrin-phone:active {
+  cursor: grabbing;
+}
+
+.lp-vitrin-screen {
+  aspect-ratio: 390 / 844;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lp-vitrin-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transform: translateX(0%);
+  transition: transform var(--dur, 420ms) var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  will-change: transform;
+}
+
+.lp-vitrin-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.lp-vitrin-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+}
+
+.lp-vitrin-nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.lp-vitrin-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.lp-vitrin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-body, "Source Sans 3", sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+  background-color var(--dur, 420ms) var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+  border-color var(--dur, 420ms) var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+  color var(--dur, 420ms) var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.lp-vitrin-btn:hover {
+  border-color: var(--lp-accent-2);
+  color: var(--ink);
+}
+
+.lp-vitrin-btn[aria-pressed="true"] {
+  background-color: var(--brand-2);
+  border-color: var(--brand-2);
+  color: var(--cream);
+}
+
+.lp-vitrin-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.lp-vitrin-bar {
+  display: block;
+  width: calc(100% - 14px);
+  height: 2px;
+  margin-inline: auto;
+  border-radius: 999px;
+  background-color: rgba(236, 188, 159, 0.16);
+  overflow: hidden;
+}
+
+.lp-vitrin-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.lp-vitrin-item.is-active .lp-vitrin-bar-fill {
+  transform: scaleX(1);
+  opacity: 1;
+  animation: lp-vitrin-progress 3500ms linear forwards;
+}
+
+.lp-vitrin-item.is-active.is-paused .lp-vitrin-bar-fill {
+  animation-play-state: paused;
+}
+
+@keyframes lp-vitrin-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+@media (max-width: 680px) {
+  .lp-vitrin-phone {
+    max-width: 256px;
+  }
+}
+
+@media (max-width: 460px) {
+  .lp-vitrin-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lp-vitrin-btn {
+    width: 100%;
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-vitrin-btn {
+    transition: none;
+    transform: none;
+  }
+  .lp-vitrin-track {
+    transition: none;
+  }
+  .lp-vitrin-item.is-active .lp-vitrin-bar-fill {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+}

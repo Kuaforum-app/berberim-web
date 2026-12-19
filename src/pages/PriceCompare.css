@@ -1,0 +1,180 @@
+.lp-compare {
+  display: none;
+}
+
+.lp-compare-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.lp-compare-table thead th {
+  position: sticky;
+  top: 64px;
+  z-index: 3;
+  padding: 12px 6px;
+  vertical-align: bottom;
+  text-align: center;
+  background-color: var(--lp-bg-2);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.lp-compare-table thead td {
+  width: 46%;
+  text-align: left;
+}
+
+.lp-compare-plan {
+  width: 27%;
+}
+
+.lp-compare-plan--pro {
+  width: 27%;
+  background:
+  linear-gradient(rgba(63, 38, 24, 0.72), rgba(63, 38, 24, 0.72)),
+  var(--lp-bg-2);
+  border-top: 1px solid var(--gold);
+  border-left: 1px solid var(--gold);
+  border-right: 1px solid var(--gold);
+  border-bottom: 1px solid rgba(236, 188, 159, 0.32);
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.lp-compare-plan {
+  font-family: var(--font-display, "Bodoni Moda", Georgia, serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.lp-compare-plan .lp-plan-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: rgba(236, 188, 159, 0.16);
+  border: 1px solid rgba(236, 188, 159, 0.45);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lp-compare-price {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-compare-plan--pro .lp-compare-price {
+  color: var(--gold);
+}
+
+.lp-compare-table tbody th {
+  padding: 12px 8px 12px 0;
+  min-height: 44px;
+  height: 48px;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: break-word;
+}
+
+.lp-compare-table .lp-tag-soon {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+.lp-compare-table td {
+  padding: 12px 5px;
+  height: 48px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: break-word;
+}
+
+.lp-compare-pro {
+  background:
+  linear-gradient(rgba(63, 38, 24, 0.54), rgba(63, 38, 24, 0.54)),
+  var(--lp-bg-2);
+  border-left: 1px solid var(--gold);
+  border-right: 1px solid var(--gold);
+  border-bottom: 1px solid rgba(236, 188, 159, 0.24);
+  color: var(--ink);
+}
+
+.lp-compare-table tbody tr:last-child .lp-compare-pro {
+  border-bottom: 1px solid var(--gold);
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+.lp-compare-table td {
+  font-weight: 600;
+}
+
+.lp-compare-table td svg {
+  display: inline-block;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  color: var(--brand-2);
+}
+
+.lp-compare-no {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.lp-compare-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.lp-compare-actions .lp-cta {
+  min-height: 48px;
+  padding: 12px 10px;
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: center;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .lp-pricing-grid {
+    display: none;
+  }
+  .lp-compare {
+    display: block;
+  }
+  .lp-compare-price {
+    font-size: 16px;
+  }
+}

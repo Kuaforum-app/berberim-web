@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { PhoneShot } from '../components/PhoneShot';
+import './LandingTour.css';
 
 /**
  * Satış sayfası "Uygulama turu": uygulamanın altı ekranı gerçek ekran görüntüleriyle.
  *
  * Sekmeler erişilebilir bir tablist'tir (role=tab / aria-selected, ok tuşları, Home-End);
- * seçilen sekmeye göre soldaki telefon görüntüsü ve sağdaki başlık + metin değişir.
+ * seçilen sekmeye göre telefondaki görüntü ve yandaki başlık + metin değişir.
  * Görüntüler lazy yüklenir; çizim yerine gerçek uygulama ekranları kullanılır.
  */
 type Tab = { id: string; label: string; img: string; alt: string; title: string; text: string };
@@ -62,7 +63,7 @@ const TABS: Tab[] = [
   },
 ];
 
-export function ManageShowcase() {
+export function ManageShowcase({ head }: { head?: ReactNode }) {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const tab = TABS[active];
@@ -87,31 +88,35 @@ export function ManageShowcase() {
 
   return (
     <div className="tour tour-layout">
-      <div className="tour-tabs" role="tablist" aria-label="Uygulama ekranları" onKeyDown={onKey}>
-        {TABS.map((t, i) => (
-          <button
-            key={t.id}
-            ref={(el) => {
-              tabRefs.current[i] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`tour-tab-${t.id}`}
-            aria-selected={i === active}
-            aria-controls="tour-panel"
-            tabIndex={i === active ? 0 : -1}
-            className="tour-tab"
-            onClick={() => setActive(i)}
-          >
-            <span className="tour-tab-label">{t.label}</span>
-            <span className="tour-tab-idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          </button>
-        ))}
+      <div className="tour-stage">
+        <PhoneShot key={tab.id} src={tab.img} alt={tab.alt} className="shot-tour" />
       </div>
 
-      <div className="tour-body" id="tour-panel" role="tabpanel" aria-labelledby={`tour-tab-${tab.id}`} tabIndex={0}>
-        <PhoneShot key={tab.id} src={tab.img} alt={tab.alt} className="shot-tour" />
-        <div className="tour-text">
+      <div className="tour-side">
+        {head ? <div className="tour-head">{head}</div> : null}
+
+        <div className="tour-tabs" role="tablist" aria-label="Uygulama ekranları" onKeyDown={onKey}>
+          {TABS.map((t, i) => (
+            <button
+              key={t.id}
+              ref={(el) => {
+                tabRefs.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`tour-tab-${t.id}`}
+              aria-selected={i === active}
+              aria-controls="tour-panel"
+              tabIndex={i === active ? 0 : -1}
+              className="tour-tab"
+              onClick={() => setActive(i)}
+            >
+              <span className="tour-tab-label">{t.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="tour-text" id="tour-panel" role="tabpanel" aria-labelledby={`tour-tab-${tab.id}`} tabIndex={0}>
           <h3>{tab.title}</h3>
           <p>{tab.text}</p>
         </div>

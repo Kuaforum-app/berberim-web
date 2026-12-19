@@ -8,12 +8,13 @@
 
 /* Alt bilgi: .lp-footer (kendi değişkenleri) */
 .lp-footer {
-  --ink: #2b201c;
-  --ink-2: #4a3b35;
-  --muted: #6e5d56;
-  --brand-2: #9a5a44;
-  --border: #e0cbbd;
-  background: #efe2d8;
+  /* Koyu tema (Kasım): prototipteki en koyu ton */
+  --ink: #f6f3f1;
+  --ink-2: #e3dcd9;
+  --muted: #bcafa9;
+  --brand-2: #e3a990;
+  --border: #433630;
+  background: #140e0b;
   border-top: 1px solid var(--border);
   color: var(--ink-2);
   padding-top: clamp(56px, 6.5vw, 88px);
@@ -58,19 +59,21 @@
   max-width: 1020px;
 }
 
+/* Koyu prototip (B-koyu) kartları: ikisi de çerçeveli kutu, Pro altın çerçeve ve sıcak degrade. */
 .lp-plan {
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: clamp(28px, 3.8vw, 48px);
-  border-top: 1px solid var(--border);
-  background: transparent;
+  padding: clamp(28px, 3.8vw, 44px);
+  border-radius: 28px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .lp-plan--pro {
-  background-color: var(--surface);
-  border-top: 2px solid var(--gold);
-  border-radius: 0 0 20px 20px;
-  box-shadow: 0 24px 54px -26px rgba(43, 32, 28, 0.14);
+  background: linear-gradient(165deg, rgba(236, 188, 159, 0.09) 0%, rgba(63, 38, 24, 0.56) 44%, var(--surface) 100%);
+  border-color: var(--gold);
+  box-shadow: 0 28px 64px rgba(10, 6, 4, 0.48), 0 0 42px rgba(236, 188, 159, 0.07);
 }
 
 .lp-plan-top {
@@ -470,11 +473,4 @@
   }
 }
 
-/* Alt bilgi nude zeminde: logonun açık zemin sürümü */
-.lp-footer .brand-img-dark {
-  display: none;
-}
-
-.lp-footer .brand-img-light {
-  display: block;
-}
+/* Alt bilgi koyu zeminde: logonun koyu zemin sürümü (layout.css varsayılanı) kullanılır. */
