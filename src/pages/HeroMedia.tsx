@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../core/motion';
 
-// Yeni hero videosu (seçilen fotoğraftan üretilecek) gelene kadar null: yalnız fotoğraf gösterilir.
-const HERO_VIDEO: string | null = null;
+// Hero videosu: Gemini (Veo) ile üretilen karma salon sahnesi, ileri-geri döngü, sessiz (20 Ara).
+const HERO_VIDEO: string | null = '/media/hero-video.mp4';
 
 /** Hero arka planı: her zaman fotoğraf; video yalnız geniş ekranda ve hareket serbestken. */
 export function HeroMedia() {
