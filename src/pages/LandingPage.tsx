@@ -13,7 +13,6 @@ import './LandingSon.css';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
-import { FlowSteps } from './FlowSteps';
 import { FeatureGrid } from './FeatureGrid';
 import { HeroMedia } from './HeroMedia';
 import { HeroDemo } from './HeroDemo';
@@ -165,8 +164,8 @@ export function LandingPage() {
         <div className="lp-hero-bottom-fade" aria-hidden="true" />
       </header>
 
-      {/* ===== 2. İKİ TARAF TEK SİSTEM (lp-sec-dual) ===== */}
-      <section className="lp-sec lp-night lp-sec-dual">
+      {/* ===== 2. NASIL ÇALIŞIR: İKİ TARAF TEK SİSTEM + 3 ADIM ŞERİDİ (lp-sec-dual) ===== */}
+      <section id="nasil" className="lp-sec lp-night lp-sec-dual">
         <div className="lp-in">
           <div className="lp-dual-head" data-reveal>
             <h2 className="lp-h2">İki&nbsp;taraf tek&nbsp;sistem</h2>
@@ -193,13 +192,6 @@ export function LandingPage() {
               </div>
             </article>
           </div>
-        </div>
-      </section>
-
-      {/* ===== 3. NASIL ÇALIŞIR (lp-sec-how) ===== */}
-      <section id="nasil" className="lp-sec lp-night lp-sec-how">
-        <div className="lp-in" data-reveal>
-          <FlowSteps />
         </div>
         <div className="lp-in" data-reveal>
           <div className="lp-compare-strip">

@@ -334,11 +334,7 @@
   }
 }
 
-/* ===== NASIL ÇALIŞIR KARŞILAŞTIRMA ŞERİDİ ===== */
-.lp-sec-how {
-  /* .lp-day sınıfı zaten arka plan ve renkleri ayarlar */
-  overflow-x: clip;
-}
+/* ===== NASIL ÇALIŞIR KARŞILAŞTIRMA ŞERİDİ (İki taraf bölümünün altında) ===== */
 
 .lp-compare-strip {
   margin-top: clamp(56px, 7vw, 96px);

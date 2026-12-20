@@ -294,7 +294,7 @@ export function FeatureGrid() {
       <div className="ft-container">
         <header className="ft-header" data-reveal>
           <p className="ft-eyebrow">Özellikler</p>
-          <h2 id="ft-section-title" className="ft-title">Sabahtan akşama tek uygulama</h2>
+          <h2 id="ft-section-title" className="ft-title">Açılıştan kapanışa yanınızda</h2>
         </header>
 
         <div className="ft-layout">
