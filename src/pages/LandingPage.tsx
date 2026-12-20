@@ -157,7 +157,6 @@ export function LandingPage() {
                 <span className="lp-btn-link-arrow" aria-hidden="true">↓</span>
               </Link>
             </div>
-            <p className="lp-hero-note">Taahhüt yok · Beğenmezseniz hiçbir şey ödemezsiniz</p>
           </div>
           <div className="lp-hero-stage">
             <HeroDemo />

@@ -239,13 +239,6 @@ button {
   transform: translateY(3px);
 }
 
-.lp-hero-note {
-  margin: 18px 0 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: rgba(251, 243, 238, 0.76);
-}
-
 
 .lp-hero-stage {
   display: flex;
@@ -310,10 +303,6 @@ button {
   .lp-sec-cta .lp-btn-pill {
     min-height: 50px;
     padding: 0 26px;
-  }
-  .lp-hero-note {
-    margin-top: 16px;
-    font-size: 16px;
   }
   .lp-hero-stage {
     justify-content: center;
