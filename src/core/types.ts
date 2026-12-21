@@ -77,7 +77,7 @@ export interface Business {
   bookingOpen: boolean;
   services: Service[];
   staff: Staff[];
-  /** Müşteriye WhatsApp onay/hatırlatma gidiyor mu (hat açık ve işletme kapatmamış); "istemiyorum" kutusu yalnız true iken çıkar. Eski sunucu göndermez. */
+  /** Müşteriye otomatik WhatsApp onay/hatırlatma gidiyor mu (hat açık ve paket Pro). Kapatma kutusu yok (22 Ara). */
   whatsappMessages?: boolean;
 }
 
@@ -115,8 +115,6 @@ export interface BookingPayload {
   customerName: string;
   customerPhone: string;
   note?: string;
-  /** Müşteri "WhatsApp'tan mesaj istemiyorum" dedi. */
-  whatsappOptOut?: boolean;
 }
 
 export interface PublicAppointment {

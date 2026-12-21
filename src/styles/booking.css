@@ -962,26 +962,6 @@
   opacity: 0.7;
 }
 
-/* "WhatsApp'tan mesaj istemiyorum" kutusu: satırın tamamı dokunma alanı (en az 44px) */
-.wa-optout {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 4px;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.wa-optout input {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  margin: 0;
-  accent-color: var(--brand);
-}
-
 /* Fotoğrafsız personelde baş harfler sakin dursun */
 .staff-grid .avatar {
   font-weight: 600;

@@ -131,7 +131,6 @@ export function BookingSheet({
   const [name, setName] = useState(contact?.name ?? '');
   const [phone, setPhone] = useState(contact?.phone ?? '');
   const [note, setNote] = useState('');
-  const [waOptOut, setWaOptOut] = useState(false);
   const [loadingDays, setLoadingDays] = useState(false);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [sending, setSending] = useState(false);
@@ -373,7 +372,6 @@ export function BookingSheet({
         customerName: name.trim(),
         customerPhone: phone.trim(),
         note: note.trim() || undefined,
-        whatsappOptOut: waOptOut || undefined,
       });
       rememberToken(res.manageToken);
       rememberContact({ name: name.trim(), phone: phone.trim() });
@@ -758,12 +756,6 @@ export function BookingSheet({
                   />
                 </div>
               </div>
-              {business.whatsappMessages ? (
-                <label className="wa-optout">
-                  <input type="checkbox" checked={waOptOut} onChange={(e) => setWaOptOut(e.target.checked)} />
-                  <span>WhatsApp'tan onay ve hatırlatma mesajı istemiyorum</span>
-                </label>
-              ) : null}
 
               <section className="booking-summary" aria-label="Randevu özeti">
                 <div className="booking-summary-head">
