@@ -365,3 +365,10 @@
     padding: 0 10px;
   }
 }
+
+/* "Kendi sayfanız" denemesi yalnız geniş ekrandaki ana sayfada var; bağlantısı da öyle (LandingPage GENIS ile eş) */
+@media (max-width: 1023.98px) {
+  .yalniz-genis {
+    display: none;
+  }
+}

@@ -8,7 +8,6 @@ import { Header } from './components/Header';
 import { AboutPage } from './pages/AboutPage';
 import { AppointmentPage } from './pages/AppointmentPage';
 import { BusinessPage } from './pages/BusinessPage';
-import { DeneyinPage } from './pages/DeneyinPage';
 import { HomePage } from './pages/HomePage';
 import { InvitePage } from './pages/InvitePage';
 import { LandingPage } from './pages/LandingPage';
@@ -24,7 +23,6 @@ import { applyThemeFor } from './core/theme';
  * Müşteri PWA'sı (giriş yok):
  *  /              Tanıtım sayfası (işletme sahipleri için)
  *  /ara           Müşteri arama sayfası (QR/linkle gelmeyenler)
- *  /deneyin       İşletme sahibi adını yazar, örnek sayfasını görür (telefonda ana sayfanın sonundan açılır)
  *  /b/:slug       İşletme sayfası (QR kod buraya açılır) + randevu isteği
  *  /r/:token      Randevu isteğinin durumu / iptal
  *  /randevularim  Bu cihazdan gönderilen istekler
@@ -43,7 +41,6 @@ export default function App() {
       <Routes location={shown}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/ara" element={<HomePage />} />
-        <Route path="/deneyin" element={<DeneyinPage />} />
         <Route path="/b/:slug" element={<BusinessPage />} />
         <Route path="/r/:token" element={<AppointmentPage />} />
         <Route path="/randevularim" element={<MyAppointmentsPage />} />

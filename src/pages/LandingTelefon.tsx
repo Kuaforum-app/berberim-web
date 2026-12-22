@@ -4,7 +4,6 @@ import { PhoneShot } from '../components/PhoneShot';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
 import { SITE_NAME } from '../core/seo';
-import { DeneyinGirisi } from './DeneyinGirisi';
 import { FeatureGrid } from './FeatureGrid';
 import { HeroDemo } from './HeroDemo';
 import { HeroMedia } from './HeroMedia';
@@ -176,9 +175,6 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
           </div>
         </div>
       </section>
-
-      {/* ===== KENDİ SAYFANIZI GÖRÜN: deneme ayrı sayfada (/deneyin) ===== */}
-      <DeneyinGirisi />
 
       {/* ===== 6. FİYAT (lp-sec-pricing) ===== */}
       <section id="fiyat" className="lp-sec lp-deep lp-sec-pricing">

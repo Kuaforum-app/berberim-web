@@ -97,7 +97,7 @@ export function Header() {
           </span>
         </Link>
         <nav className="nav-main" aria-label="Ana menü">
-          <Link to="/#kendi-sayfaniz" className="nav-link">
+          <Link to="/#kendi-sayfaniz" className="nav-link yalniz-genis">
             Kendi sayfanız
           </Link>
           <Link to="/#nasil" className="nav-link">
@@ -132,9 +132,6 @@ export function Header() {
       </div>
       {open ? (
         <div id="nav-drawer" className="nav-drawer">
-          <Link to="/deneyin" className="nav-link" onClick={closeMenu}>
-            Kendi sayfanız
-          </Link>
           <Link to="/#nasil" className="nav-link" onClick={closeMenu}>
             Nasıl çalışır
           </Link>

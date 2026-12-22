@@ -1,4 +1,4 @@
-/** Satış sayfasındaki örnek işletme sayfası verisi (masaüstü telefon + /deneyin). Temsilidir. */
+/** Satış sayfasındaki örnek işletme sayfası verisi (masaüstü telefon). Temsilidir. */
 export type Tur = 'kuafor' | 'guzellik' | 'spa';
 
 export const TUR_LIST: readonly Tur[] = ['kuafor', 'guzellik', 'spa'];
