@@ -21,6 +21,7 @@ import { getDays, getSlots, sendRequest } from '../services/publicService';
 import { PhoneInput } from './PhoneInput';
 import { Avatar, Button, Spinner } from './ui';
 import { Icon } from './Icon';
+import { hizmetIkonu } from '../core/hizmetIkonu';
 
 type Step = 'services' | 'staff' | 'time' | 'contact';
 const STEPS: Step[] = ['services', 'staff', 'time', 'contact'];
@@ -470,7 +471,7 @@ export function BookingSheet({
                       <img className="service-thumb" src={thumbUrl(s.imageUrl, 240) ?? mediaUrl(s.imageUrl)} onError={fallbackToOriginal(s.imageUrl)} alt="" loading="lazy" decoding="async" width={44} height={44} />
                     ) : (
                       <span className="service-thumb service-thumb-empty" aria-hidden="true">
-                        <Icon name={isPackage(s) ? 'sparkle' : 'scissors'} size={20} />
+                        <Icon name={isPackage(s) ? 'sparkle' : hizmetIkonu(s.name, business.category)} size={20} />
                       </span>
                     )}
                     <span className="service-body">
@@ -779,7 +780,7 @@ export function BookingSheet({
                     />
                   ) : (
                     <span className="booking-summary-thumb booking-summary-thumb-empty" aria-hidden="true">
-                      <Icon name="scissors" size={22} />
+                      <Icon name={hizmetIkonu(selected[0]?.name ?? '', business.category)} size={22} />
                     </span>
                   )}
                   <span className="booking-summary-text">

@@ -13,6 +13,7 @@ import { Icon } from '../components/Icon';
 import { MapCard } from '../components/MapCard';
 import { RescheduleChooser } from '../components/RescheduleChooser';
 import { SaveLinkNotice } from '../components/SaveLinkNotice';
+import { hizmetIkonu } from '../core/hizmetIkonu';
 import { directionsUrl } from '../core/maps';
 import { downloadIcs } from '../core/ics';
 import type { IconName } from '../components/Icon';
@@ -20,7 +21,7 @@ import type { IconName } from '../components/Icon';
 const HERO: Record<AppointmentStatus, { icon: IconName; title: string; tone: string }> = {
   PENDING: { icon: 'hourglass', title: 'İsteğiniz iletildi', tone: 'pending' },
   CONFIRMED: { icon: 'checkCircle', title: 'Randevunuz onaylandı', tone: 'confirmed' },
-  COMPLETED: { icon: 'scissors', title: 'Randevu tamamlandı', tone: 'completed' },
+  COMPLETED: { icon: 'check', title: 'Randevu tamamlandı', tone: 'completed' },
   CANCELED: { icon: 'xCircle', title: 'Randevu iptal edildi', tone: 'canceled' },
   REJECTED: { icon: 'calendarX', title: 'Bu saat uygun değil', tone: 'rejected' },
   NO_SHOW: { icon: 'info', title: 'Randevuya gelinmedi', tone: 'completed' },
@@ -293,7 +294,7 @@ export function AppointmentPage() {
           {appt.staffName ?? 'Personeli işletme seçecek'}
         </div>
         <div className="detail">
-          <Icon name="scissors" size={18} />
+          <Icon name={hizmetIkonu(appt.serviceNames[0] ?? '')} size={18} />
           {appt.serviceNames.join(', ')}
         </div>
         <div className="detail">
