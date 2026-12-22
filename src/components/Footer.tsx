@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { legal } from '../core/legal';
+import './Footer.css';
 
 /** Telif yılı: sayfa yüklenirken bir kez (render içinde Date çağrısı lint uyarısı veriyor). */
 const YEAR = new Date().getFullYear();
@@ -47,10 +48,10 @@ export function Footer() {
           <div className="lp-footer-col">
             <h2 className="lp-footer-heading">Ürün</h2>
             <ul className="lp-footer-list">
-              <li><Link to="/#nasil">Nasıl çalışır</Link></li>
-              <li><Link to="/#ozellikler">Özellikler</Link></li>
-              <li><Link to="/#fiyat">Fiyat</Link></li>
               <li><Link to="/ara">Randevu alın</Link></li>
+              <li><Link to="/#kendi-sayfaniz">Kendi sayfanız</Link></li>
+              <li><Link to="/#nasil">Nasıl çalışır</Link></li>
+              <li><Link to="/#fiyat">Fiyat</Link></li>
             </ul>
           </div>
 

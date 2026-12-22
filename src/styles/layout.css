@@ -200,6 +200,25 @@
   font-size: var(--fs-md);
 }
 
+/* "Randevu alın": müşteri girişi, telefonda da menü açılmadan görünür */
+.nav-ara {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: 12px;
+  padding: 0 16px;
+  border: 1px solid var(--brand-2);
+  border-radius: 999px;
+  color: var(--brand-2);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-ara:hover {
+  background: color-mix(in srgb, var(--brand-2) 12%, transparent);
+}
+
 .nav-toggle {
   display: none;
   width: 44px;
@@ -259,7 +278,13 @@
   .navbar-inner > .nav-cta {
     display: none;
   }
+  .nav-ara {
+    margin-left: auto;
+    padding: 0 13px;
+    font-size: var(--fs-sm);
+  }
   .nav-toggle {
+    margin-left: 4px;
     display: inline-flex;
     flex-direction: column;
     justify-content: center;
@@ -322,5 +347,21 @@
 @keyframes vt-fade-in {
   from {
     opacity: 0;
+  }
+}
+
+/* Çok dar telefonda marka + "Randevu alın" + menü düğmesi yan yana sığsın */
+@media (max-width: 379px) {
+  .navbar:not(.navbar-customer) .brand {
+    font-size: var(--fs-lg);
+    gap: 6px;
+  }
+  .navbar:not(.navbar-customer) .brand-dot,
+  .navbar:not(.navbar-customer) .brand-dot img {
+    width: 26px;
+    height: 26px;
+  }
+  .nav-ara {
+    padding: 0 10px;
   }
 }

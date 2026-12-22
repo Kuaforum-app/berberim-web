@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
-import { CTA_HREF } from '../core/cta';
+import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { prefersReducedMotion } from '../core/motion';
 import { savedTokens } from '../core/storage';
 
@@ -97,25 +97,25 @@ export function Header() {
           </span>
         </Link>
         <nav className="nav-main" aria-label="Ana menü">
+          <Link to="/#kendi-sayfaniz" className="nav-link">
+            Kendi sayfanız
+          </Link>
           <Link to="/#nasil" className="nav-link">
             Nasıl çalışır
           </Link>
-          <Link to="/#ozellikler" className="nav-link">
-            Özellikler
-          </Link>
           <Link to="/#fiyat" className="nav-link">
             Fiyat
-          </Link>
-          {/* Satış sayfasındaki müşteri bölümü FE-262'de kaldırıldı: müşteri kısayolu artık burada, /ara'ya gider. */}
-          <Link to="/ara" className="nav-link">
-            Randevu alın
           </Link>
           <Link to="/hakkimizda" className={`nav-link${location.pathname === '/hakkimizda' ? ' active' : ''}`}>
             Hakkımızda
           </Link>
         </nav>
+        {/* Müşteri girişi: telefonda da menü açılmadan görünür. */}
+        <Link to="/ara" className="nav-ara">
+          Randevu alın
+        </Link>
         <a className="btn btn-primary nav-cta" href={CTA_HREF} target="_blank" rel="noopener">
-          Hemen başlayın
+          {CTA_TEXT}
         </a>
         <button
           type="button"
@@ -132,11 +132,11 @@ export function Header() {
       </div>
       {open ? (
         <div id="nav-drawer" className="nav-drawer">
+          <Link to="/#kendi-sayfaniz" className="nav-link" onClick={closeMenu}>
+            Kendi sayfanız
+          </Link>
           <Link to="/#nasil" className="nav-link" onClick={closeMenu}>
             Nasıl çalışır
-          </Link>
-          <Link to="/#ozellikler" className="nav-link" onClick={closeMenu}>
-            Özellikler
           </Link>
           <Link to="/#fiyat" className="nav-link" onClick={closeMenu}>
             Fiyat
@@ -156,7 +156,7 @@ export function Header() {
             Hakkımızda
           </Link>
           <a className="btn btn-primary nav-cta" href={CTA_HREF} target="_blank" rel="noopener">
-            Hemen başlayın
+            {CTA_TEXT}
           </a>
         </div>
       ) : null}

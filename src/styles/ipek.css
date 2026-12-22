@@ -1,0 +1,506 @@
+/* /ara tür seçimi, ipek geçiş (Neon v4, 22 Ara). Prototip: D:/Calismalar/neon-tasarim/hadibakima-randevu-alin/v4 */
+.ipek {
+  --bg-dark: #241915;
+  --ink-light: #fbf3ee;
+  --ink-muted: rgba(251, 243, 238, 0.72);
+  --ink-soft: rgba(251, 243, 238, 0.86);
+  --accent: #ecbc9f;
+  --accent-line-subtle: rgba(236, 188, 159, 0.18);
+  --nav-h: 57px;
+  --ease-silk: cubic-bezier(.76, 0, .24, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --mobile-hero-h: clamp(248px, 44svh, 384px);
+  --band-h: 230px; /* seçimden sonra açılan .ara-hero-sm ile aynı yükseklik */
+  color: var(--ink-light);
+}
+
+:where(.ipek) a { color: inherit; text-decoration: none; }
+:where(.ipek) button { font: inherit; background: none; border: 0; cursor: pointer; }
+.ipek :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Main stage */
+.ipek {
+  position: relative;
+  width: 100%;
+  min-height: calc(100svh - var(--nav-h));
+  background-color: var(--bg-dark);
+  overflow: hidden;
+}
+
+/* Silk visual frame (WebGL canvas + fallback images) */
+.ipek-sahne {
+  position: relative;
+  width: 100%;
+  height: var(--mobile-hero-h);
+  background-color: var(--bg-dark);
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.9s var(--ease-silk);
+  will-change: clip-path;
+}
+
+.ipek.is-secildi .ipek-sahne {
+  clip-path: inset(0 0 calc(100% - var(--band-h)) 0);
+}
+
+.ipek-tuval {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+}
+
+.ipek.webgl-ready .ipek-tuval {
+  opacity: 1;
+}
+
+/* Fallback image stack (used when no JS, no WebGL, context lost, or reduced motion) */
+.ipek-yedek {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.ipek.is-entering .ipek-yedek {
+  opacity: 0;
+}
+
+.ipek.webgl-ready .ipek-yedek {
+  opacity: 0;
+}
+
+.ipek-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: translateY(0);
+  transition: opacity 0.55s var(--ease-silk), transform 0.9s var(--ease-silk);
+}
+
+.ipek-foto.is-active {
+  opacity: 1;
+}
+
+.ipek-foto[data-id="kuafor"] {
+  object-position: 66% 40%;
+}
+
+.ipek-foto[data-id="guzellik"] {
+  object-position: 34% 36%;
+}
+
+.ipek-foto[data-id="spa"] {
+  object-position: 45% 38%;
+}
+
+.ipek.is-secildi .ipek-foto {
+  transform: translateY(-10%);
+}
+
+/* Subtle edge integration for the photo band */
+.ipek-perde {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.42;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 25, 21, 0.14) 0%,
+    rgba(36, 25, 21, 0) 32%,
+    rgba(36, 25, 21, 0) 76%,
+    rgba(36, 25, 21, 0.72) 100%
+  );
+  transition: opacity 0.75s var(--ease-silk);
+}
+
+.ipek.is-secildi .ipek-perde {
+  opacity: 0.25;
+}
+
+/* Screen 1 — Selection panel */
+.ipek-panel {
+  position: relative;
+  z-index: 5;
+  padding: 16px clamp(16px, 5vw, 24px) 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100svh - var(--nav-h) - var(--mobile-hero-h));
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s var(--ease-silk), transform 0.75s var(--ease-silk);
+}
+
+.ipek.is-secildi .ipek-panel {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+}
+
+.ipek-giris {
+  margin-bottom: 10px;
+}
+
+.ipek-maske {
+  overflow: hidden;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+
+.ipek-satir-ic {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.95s var(--ease-out), opacity 0.8s var(--ease-out);
+}
+
+/* Initial hidden state only when JS is running and reduced-motion is off */
+.ipek.is-entering .ipek-satir-ic {
+  transform: translateY(105%);
+  opacity: 0;
+}
+
+.ipek.is-entered .ipek-satir-ic {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.ipek.is-entered .ipek-reveal-d1 { transition-delay: 0.12s; }
+.ipek.is-entered .ipek-reveal-d2 { transition-delay: 0.22s; }
+.ipek.is-entered .ipek-reveal-d3 { transition-delay: 0.34s; }
+.ipek.is-entered .ipek-reveal-d4 { transition-delay: 0.44s; }
+.ipek.is-entered .ipek-reveal-d5 { transition-delay: 0.54s; }
+.ipek.is-entered .ipek-reveal-d6 { transition-delay: 0.64s; }
+
+.ipek-baslik {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 7.2vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink-light);
+}
+
+.ipek-aciklama {
+  margin: 6px 0 0;
+  max-width: 38ch;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--ink-soft);
+}
+
+/* Service list */
+.ipek-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--accent-line-subtle);
+}
+
+.ipek-oge {
+  border-bottom: 1px solid var(--accent-line-subtle);
+}
+
+.ipek-sec {
+  position: relative;
+  width: 100%;
+  min-height: 74px;
+  padding: 9px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  color: var(--ink-muted);
+  transition: color 0.45s var(--ease-out);
+}
+
+.ipek-sec::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.65s var(--ease-silk);
+}
+
+.ipek-sec.is-active,
+.ipek-sec:hover,
+.ipek-sec:focus-visible {
+  color: var(--ink-light);
+}
+
+.ipek-sec.is-active::after {
+  transform: scaleX(1);
+}
+
+.ipek-etiket-sar {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ipek-etiket {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 6.2vw, 28px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.ipek-sec.is-active .ipek-etiket {
+  transform: translateX(4px);
+}
+
+.ipek-ok {
+  display: none;
+  width: 34px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.ipek-sec.is-active .ipek-ok {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Mobile thumbnails — 72x56 on right of each row */
+.ipek-kucuk {
+  width: 72px;
+  height: 56px;
+  flex: 0 0 72px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid rgba(251, 243, 238, 0.14);
+  opacity: 0.78;
+  transform: scale(1);
+  transition: opacity 0.45s var(--ease-out), border-color 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.ipek-sec.is-active .ipek-kucuk {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.ipek-kucuk[data-id="kuafor"] {
+  object-position: 68% 40%;
+}
+
+.ipek-kucuk[data-id="guzellik"] {
+  object-position: 34% 36%;
+}
+
+.ipek-kucuk[data-id="spa"] {
+  object-position: 45% 38%;
+}
+
+/* Autoplay control ("Durdur") */
+.ipek-alt {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.ipek-durdur {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 0.3s var(--ease-out);
+}
+
+.ipek-durdur:hover,
+.ipek-durdur:focus-visible {
+  color: var(--ink-light);
+}
+
+.ipek-cizgi {
+  width: 18px;
+  height: 1px;
+  background-color: var(--accent);
+  display: block;
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease-out), opacity 0.45s var(--ease-out);
+}
+
+.ipek-durdur[aria-pressed="true"] .ipek-cizgi {
+  transform: scaleX(0.45);
+  opacity: 0.65;
+}
+
+/* Desktop Layout (>= 900px, crafted for 1440x900) */
+@media (min-width: 900px) {
+  .ipek {
+    height: calc(100svh - var(--nav-h));
+    min-height: 580px;
+  }
+
+  .ipek-sahne {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .ipek-perde {
+    opacity: 1;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(36, 25, 21, 0.94) 0%,
+        rgba(36, 25, 21, 0.88) 30%,
+        rgba(36, 25, 21, 0.68) 44%,
+        rgba(36, 25, 21, 0.22) 60%,
+        rgba(36, 25, 21, 0) 76%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(36, 25, 21, 0.14) 0%,
+        rgba(36, 25, 21, 0) 24%,
+        rgba(36, 25, 21, 0) 78%,
+        rgba(36, 25, 21, 0.42) 100%
+      );
+  }
+
+  .ipek.is-secildi .ipek-perde {
+    opacity: 0.28;
+  }
+
+  .ipek-panel {
+    position: relative;
+    z-index: 6;
+    height: 100%;
+    min-height: 0;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(32px, 5.5vh, 64px) clamp(32px, 4vw, 56px) clamp(24px, 4vh, 44px);
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .ipek.is-secildi .ipek-foto {
+    transform: translateY(-20%);
+  }
+
+  .ipek-sutun {
+    width: min(620px, 64%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    pointer-events: auto;
+  }
+
+  .ipek-giris {
+    margin-bottom: clamp(22px, 3.6vh, 40px);
+  }
+
+  .ipek-baslik {
+    font-size: clamp(28px, 2.3vw, 36px);
+    line-height: 1.15;
+  }
+
+  .ipek-aciklama {
+    margin-top: 10px;
+    font-size: clamp(16px, 1.25vw, 18px);
+    line-height: 1.48;
+    max-width: 38ch;
+  }
+
+  .ipek-liste {
+    border-top: 1px solid var(--accent-line-subtle);
+  }
+
+  .ipek-sec {
+    min-height: clamp(86px, 11.2vh, 112px);
+    padding: clamp(12px, 1.8vh, 20px) 0;
+    justify-content: flex-start;
+  }
+
+  .ipek-etiket-sar {
+    width: 100%;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .ipek-etiket {
+    font-size: clamp(56px, 4.4vw, 72px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .ipek-sec.is-active .ipek-etiket {
+    transform: translateX(10px);
+  }
+
+  .ipek-ok {
+    display: block;
+  }
+
+  /* No thumbnails or extra elements on desktop */
+  .ipek-kucuk {
+    display: none;
+  }
+
+  .ipek-alt {
+    margin-top: clamp(14px, 2.4vh, 28px);
+    pointer-events: auto;
+    width: fit-content;
+  }
+
+}
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+  .ipek-sahne,
+  .ipek-tuval,
+  .ipek-yedek,
+  .ipek-perde,
+  .ipek-panel,
+  .ipek-satir-ic,
+  .ipek-sec,
+  .ipek-sec::after,
+  .ipek-etiket,
+  .ipek-ok,
+  .ipek-kucuk,
+  .ipek-cizgi {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .ipek-foto {
+    transition: opacity 0.25s linear !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .ipek {
+    --band-h: 300px;
+  }
+}

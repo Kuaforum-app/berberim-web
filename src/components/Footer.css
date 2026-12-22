@@ -1,0 +1,130 @@
+/* Alt bilgi: .lp-footer (kendi değişkenleri) */
+.lp-footer {
+  /* Koyu tema (Kasım): prototipteki en koyu ton */
+  --ink: #f6f3f1;
+  --ink-2: #e3dcd9;
+  --muted: #bcafa9;
+  --brand-2: #e3a990;
+  --border: #433630;
+  background: #140e0b;
+  border-top: 1px solid var(--border);
+  color: var(--ink-2);
+  padding-top: clamp(56px, 6.5vw, 88px);
+  padding-bottom: 40px;
+}
+
+/* =========================================================================
+   4) ALT BİLGİ — .lp-footer (Footer.tsx: <footer class="site-footer lp-footer">)
+   ========================================================================= */
+
+/* Genel .site-footer (legal.css) flex/ortalı/24px olabilir; bunu ez: */
+.site-footer.lp-footer {
+  text-align: left;
+  display: block;
+}
+
+/* İç konteyner: LandingPage.css'teki .lp-in max-width 1192px, padding 0 20px */
+.lp-footer .lp-in {
+  max-width: 1192px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.lp-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) repeat(3, minmax(0, 1fr));
+  gap: 40px clamp(24px, 3.5vw, 48px);
+}
+
+.lp-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Marka/logo */
+.lp-footer .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  flex-shrink: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lp-footer .brand:hover {
+  color: var(--ink);
+}
+
+.lp-footer-tagline {
+  margin-top: 14px;
+  max-width: 30ch;
+  font-size: 0.96875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Kolon başlıkları: küçük harf, geniş aralık, vurgu rengi */
+.lp-footer-heading {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-2);
+  margin-bottom: 14px;
+}
+
+/* Bağlantı listeleri */
+.lp-footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lp-footer-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.96875rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.lp-footer-list a:hover {
+  color: var(--ink);
+}
+
+/* Alt çubuk */
+.lp-footer-bottom {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Tablet (768-1023): iki sütun */
+@media (max-width: 1023px) {
+  .lp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px clamp(24px, 3.5vw, 48px);
+  }
+}
+
+/* Mobil (<767px): tek sütun */
+@media (max-width: 767px) {
+  .lp-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* =========================================================================
+   5) ERİŞİLEBİLİRLİK: Hareket azaltma
+   ========================================================================= */

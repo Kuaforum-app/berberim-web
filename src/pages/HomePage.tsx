@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { RandevuTypes } from '../components/RandevuTypes';
+import { IpekSecim } from '../components/IpekSecim';
 
 import { mediaUrl } from '../core/api';
 import { CATEGORIES, GENDERS, kindLabel, matchesFilter } from '../core/businessKind';
@@ -131,10 +131,10 @@ export function HomePage() {
   }, []);
 
   if (!cat) {
-    // 1. adım: satış sayfasındaki "Randevu al" bölümünün aynısı (koyu zemin, üç fotoğraflı kart)
+    // 1. adım: tek büyük fotoğraf + üç satır, ipek geçiş (seçilince fotoğraf 2. adımın üst bandına toplanır)
     return (
-      <div className="lp ara-lp" ref={pageRef}>
-        <RandevuTypes asPage />
+      <div ref={pageRef}>
+        <IpekSecim onSec={(slug) => choose(slug, null)} />
       </div>
     );
   }
