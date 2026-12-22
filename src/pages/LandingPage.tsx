@@ -16,6 +16,7 @@ import { legal } from '../core/legal';
 import { FeatureGrid } from './FeatureGrid';
 import { HeroMedia } from './HeroMedia';
 import { HeroDemo } from './HeroDemo';
+import { KendiSayfaniz } from './KendiSayfaniz';
 
 const FAQ = [
   { q: 'Mevcut müşterilerimi aktarabilir miyim?', a: 'Elle randevu ekleyebilirsiniz; müşteri listesi geldikçe kendi oluşur.' },
@@ -116,7 +117,7 @@ export function LandingPage() {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Android',
           description: 'Kuaför, güzellik salonu, masaj ve spa işletmeleri için randevu, personel ve işletme profili yönetimi.',
-          url: CTA_HREF,
+          url: `${window.location.origin}/`,
           publisher: { '@id': `${window.location.origin}/#org` },
         },
         {
@@ -244,6 +245,9 @@ export function LandingPage() {
           </div>
         </div>
       </section>
+
+      {/* ===== KENDİ SAYFANIZI GÖRÜN + ÜCRETSİZ KURULUM (KendiSayfaniz) ===== */}
+      <KendiSayfaniz />
 
       {/* ===== 6. FİYAT (lp-sec-pricing) ===== */}
       <section id="fiyat" className="lp-sec lp-deep lp-sec-pricing">

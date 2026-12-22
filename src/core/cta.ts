@@ -1,3 +1,5 @@
-/** Isletme tarafi ana eylem: uygulamayi indir, kayit uygulamada. Uygulama yayinlaninca calisir. */
-export const CTA_HREF = 'https://play.google.com/store/apps/details?id=app.hadibakima.isletme';
+import { kurulumHref } from './kurulum';
+
+/** Isletme tarafi ana eylem: WhatsApp'tan kurulum isteme. Uygulama Google Play'de yayinlaninca magaza adresine donebilir. */
+export const CTA_HREF = kurulumHref();
 export const CTA_TEXT = '1 ay ücretsiz deneyin';

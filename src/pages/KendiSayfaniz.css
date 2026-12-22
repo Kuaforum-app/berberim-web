@@ -1,0 +1,916 @@
+/* Satış sayfası: Kendi sayfanızı görün (Neon prototipi hadibakima-satis/v1) */
+/* ===== BÖLÜM KÖKÜ (.lp-night ve tokens.css ile uyumlu) ===== */
+.lp-onizle {
+  --lp-onizle-bg: #1d1511;
+  --lp-onizle-bg-deep: #241915;
+  --lp-onizle-surface: #2f231e;
+  --lp-onizle-border: #433630;
+  --lp-onizle-border-strong: #6e574c;
+  --lp-onizle-ink: #f6f3f1;
+  --lp-onizle-ink-2: #e3dcd9;
+  --lp-onizle-muted: #bcafa9;
+  --lp-onizle-placeholder: #9d8c84;
+  --lp-onizle-accent: #e3a990;
+  --lp-onizle-accent-bright: #ecbc9f;
+  --lp-onizle-accent-hover: #f4ccb3;
+  --lp-onizle-on-accent: #1d1511;
+
+  --lp-onizle-p-cream: #f7ede6;
+  --lp-onizle-p-surface: #fffbf8;
+  --lp-onizle-p-border: #ead9cf;
+  --lp-onizle-p-border-btn: #d8c4b8;
+  --lp-onizle-p-ink: #2b201c;
+  --lp-onizle-p-muted: #6e5d56;
+  --lp-onizle-p-brand: #3b2a24;
+  --lp-onizle-p-brand-2: #8e4f3a;
+  --lp-onizle-p-on-brand: #fbf3ee;
+
+  --lp-onizle-font: 'Source Sans 3', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --lp-onizle-font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --lp-onizle-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  overflow-x: clip;
+  background: var(--lp-onizle-bg);
+  color: var(--lp-onizle-ink);
+  font-family: var(--lp-onizle-font);
+  line-height: 1.5;
+  padding: clamp(44px, 5vw, 80px) 0 clamp(48px, 5vw, 72px);
+  box-sizing: border-box;
+}
+
+.lp-onizle [class^="lp-onizle"] {
+  box-sizing: border-box;
+}
+
+.lp-onizle-in {
+  max-width: 1192px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== TEZGÂH YERLEŞİMİ (MASAÜSTÜ VE MOBİL) ===== */
+.lp-onizle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "name"
+    "type"
+    "phone"
+    "offer";
+  gap: 0;
+}
+
+.lp-onizle-head {
+  grid-area: head;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+
+.lp-onizle-title {
+  margin: 0 0 12px;
+  font-family: var(--lp-onizle-font-display);
+  font-size: clamp(28px, 4.2vw, 44px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--lp-onizle-ink);
+  text-wrap: balance;
+}
+
+.lp-onizle-lead {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--lp-onizle-muted);
+  text-wrap: pretty;
+}
+
+/* ===== AD ALANI (TABELA ÇİZGİSİ) ===== */
+.lp-onizle-name {
+  grid-area: name;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.lp-onizle-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--lp-onizle-muted);
+}
+
+.lp-onizle-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 0 10px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--lp-onizle-border-strong);
+  border-radius: 0;
+  font-family: var(--lp-onizle-font-display);
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--lp-onizle-ink);
+  caret-color: var(--lp-onizle-accent-bright);
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 180ms var(--lp-onizle-ease);
+}
+
+.lp-onizle-input::placeholder {
+  color: var(--lp-onizle-placeholder);
+  opacity: 1;
+}
+
+.lp-onizle-input:hover {
+  border-bottom-color: var(--lp-onizle-muted);
+}
+
+.lp-onizle-input:focus {
+  outline: none;
+  border-bottom-color: var(--lp-onizle-accent-bright);
+}
+
+.lp-onizle-input:focus-visible {
+  border-bottom-color: var(--lp-onizle-accent-bright);
+  box-shadow: 0 2px 0 var(--lp-onizle-accent-bright);
+}
+
+/* ===== TÜR SEÇİMİ (RADYO GRUBU) ===== */
+.lp-onizle-type {
+  grid-area: type;
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.lp-onizle-legend {
+  display: block;
+  padding: 0;
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--lp-onizle-muted);
+}
+
+.lp-onizle-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lp-onizle-radio-opt {
+  position: relative;
+  min-width: 0;
+}
+
+.lp-onizle-radio-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lp-onizle-radio-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--lp-onizle-border);
+  background: var(--lp-onizle-bg-deep);
+  color: var(--lp-onizle-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color 180ms var(--lp-onizle-ease),
+    border-color 180ms var(--lp-onizle-ease),
+    color 180ms var(--lp-onizle-ease);
+}
+
+.lp-onizle-radio-label:hover {
+  border-color: var(--lp-onizle-border-strong);
+  color: var(--lp-onizle-ink);
+}
+
+.lp-onizle-radio-dot {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--lp-onizle-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 180ms var(--lp-onizle-ease);
+}
+
+.lp-onizle-radio-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lp-onizle-accent-bright);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 160ms var(--lp-onizle-ease),
+    opacity 160ms var(--lp-onizle-ease);
+}
+
+.lp-onizle-radio-input:checked + .lp-onizle-radio-label {
+  background: var(--lp-onizle-surface);
+  border-color: var(--lp-onizle-accent);
+  color: var(--lp-onizle-ink);
+}
+
+.lp-onizle-radio-input:checked + .lp-onizle-radio-label .lp-onizle-radio-dot {
+  border-color: var(--lp-onizle-accent-bright);
+}
+
+.lp-onizle-radio-input:checked + .lp-onizle-radio-label .lp-onizle-radio-dot::after {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.lp-onizle-radio-input:focus-visible + .lp-onizle-radio-label {
+  outline: 2px solid var(--lp-onizle-accent-bright);
+  outline-offset: 2px;
+}
+
+/* ===== KURULUM TEKLİFİ ===== */
+.lp-onizle-offer {
+  grid-area: offer;
+  min-width: 0;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--lp-onizle-border);
+}
+
+.lp-onizle-offer-title {
+  margin: 0 0 8px;
+  font-family: var(--lp-onizle-font-display);
+  font-size: clamp(22px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--lp-onizle-ink);
+}
+
+.lp-onizle-offer-text {
+  margin: 0 0 20px;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--lp-onizle-ink-2);
+  text-wrap: pretty;
+}
+
+.lp-onizle-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--lp-onizle-accent-bright);
+  color: var(--lp-onizle-on-accent);
+  font-family: var(--lp-onizle-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 180ms var(--lp-onizle-ease),
+    transform 120ms var(--lp-onizle-ease);
+}
+
+.lp-onizle-cta:hover {
+  background: var(--lp-onizle-accent-hover);
+}
+
+.lp-onizle-cta:active {
+  transform: scale(0.99);
+}
+
+.lp-onizle-cta:focus-visible {
+  outline: 2px solid var(--lp-onizle-ink);
+  outline-offset: 3px;
+}
+
+.lp-onizle-cta-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.lp-onizle-cta-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--lp-onizle-muted);
+}
+
+/* ===== TELEFON ÇERÇEVESİ VE ÖNİZLEME ===== */
+.lp-onizle-stage {
+  grid-area: phone;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lp-onizle-phone {
+  width: 100%;
+  max-width: 344px;
+  padding: 7px;
+  border-radius: 30px;
+  border: 1px solid rgba(246, 243, 241, 0.14);
+  background: var(--lp-onizle-bg-deep);
+  box-shadow:
+    0 24px 48px -20px rgba(0, 0, 0, 0.65),
+    0 6px 16px -8px rgba(0, 0, 0, 0.45);
+}
+
+.lp-onizle-screen {
+  width: 100%;
+  border-radius: 23px;
+  overflow: hidden;
+  background: var(--lp-onizle-p-cream);
+  color: var(--lp-onizle-p-ink);
+  font-family: var(--lp-onizle-font);
+  line-height: 1.35;
+}
+
+/* Telefon içi üst menü */
+.lp-onizle-p-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--lp-onizle-p-cream);
+}
+
+.lp-onizle-p-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #6a412f;
+  color: var(--lp-onizle-p-on-brand);
+  font-family: var(--lp-onizle-font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.lp-onizle-p-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lp-onizle-p-ink);
+}
+
+/* Kapak fotoğrafı + yumuşak kavis */
+.lp-onizle-p-cover {
+  position: relative;
+  width: 100%;
+  height: 108px;
+  background: #2b201c;
+  overflow: hidden;
+}
+
+.lp-onizle-p-cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+.lp-onizle-p-curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 16px;
+  display: block;
+  pointer-events: none;
+}
+
+/* Profil başlığı (avatar + ikonlar + ad + tür) */
+.lp-onizle-p-head {
+  padding: 0 14px 12px;
+}
+
+.lp-onizle-p-avatar-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -28px;
+  margin-bottom: 8px;
+}
+
+.lp-onizle-p-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid var(--lp-onizle-p-cream);
+  background: var(--lp-onizle-p-brand);
+  color: var(--lp-onizle-p-on-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--lp-onizle-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 0 1px rgba(43, 32, 28, 0.14);
+  flex-shrink: 0;
+}
+
+.lp-onizle-p-social {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+
+.lp-onizle-p-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--lp-onizle-p-surface);
+  border: 1px solid var(--lp-onizle-p-border);
+  color: var(--lp-onizle-p-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-onizle-p-svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.lp-onizle-p-name {
+  margin: 0 0 3px;
+  font-family: var(--lp-onizle-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--lp-onizle-p-ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.lp-onizle-p-name--empty {
+  color: var(--lp-onizle-p-muted);
+}
+
+.lp-onizle-p-name--long {
+  font-size: 16.5px;
+  line-height: 1.22;
+}
+
+.lp-onizle-p-cat {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--lp-onizle-p-brand-2);
+}
+
+/* Yol tarifi / Arayın satırı */
+.lp-onizle-p-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lp-onizle-p-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--lp-onizle-p-surface);
+  border: 1px solid var(--lp-onizle-p-border-btn);
+  color: var(--lp-onizle-p-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Sekme şeridi */
+.lp-onizle-p-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--lp-onizle-p-border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--lp-onizle-p-muted);
+}
+
+.lp-onizle-p-tab {
+  position: relative;
+  padding: 8px 2px;
+  white-space: nowrap;
+}
+
+.lp-onizle-p-tab--active {
+  color: var(--lp-onizle-p-ink);
+  font-weight: 600;
+}
+
+.lp-onizle-p-tab--active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lp-onizle-p-brand-2);
+}
+
+/* Hizmetler kartı */
+.lp-onizle-p-body {
+  padding: 10px 12px 12px;
+}
+
+.lp-onizle-p-card {
+  background: var(--lp-onizle-p-surface);
+  border: 1px solid var(--lp-onizle-p-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.lp-onizle-p-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.lp-onizle-p-card-title {
+  margin: 0;
+  font-family: var(--lp-onizle-font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--lp-onizle-p-ink);
+}
+
+.lp-onizle-p-hours {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--lp-onizle-p-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lp-onizle-p-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lp-onizle-p-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid #f0e4dc;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.lp-onizle-p-row:last-child {
+  padding-bottom: 0;
+}
+
+.lp-onizle-p-srv {
+  color: var(--lp-onizle-p-ink);
+  font-weight: 500;
+  min-width: 0;
+}
+
+.lp-onizle-p-dur {
+  color: var(--lp-onizle-p-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Alt Randevu isteyin çubuğu */
+.lp-onizle-p-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 18px;
+  background: var(--lp-onizle-p-ink);
+  color: var(--lp-onizle-p-on-brand);
+}
+
+.lp-onizle-p-bar-copy {
+  min-width: 0;
+}
+
+.lp-onizle-p-bar-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--lp-onizle-p-on-brand);
+}
+
+.lp-onizle-p-bar-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #d8c7be;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-onizle-p-bar-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(251, 243, 238, 0.14);
+  color: var(--lp-onizle-p-on-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lp-onizle-caption {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--lp-onizle-muted);
+  text-align: center;
+}
+
+@media (min-width: 560px) {
+  .lp-onizle-radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .lp-onizle-radio-opt {
+    flex: 0 1 auto;
+  }
+
+  .lp-onizle-radio-label {
+    justify-content: center;
+  }
+}
+
+/* ===== MASAÜSTÜ TEZGÂH (900px+) ===== */
+@media (min-width: 900px) {
+  .lp-onizle-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "head phone"
+      "name phone"
+      "type phone"
+      "offer phone";
+    column-gap: clamp(48px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .lp-onizle-head {
+    margin-bottom: 36px;
+  }
+
+  .lp-onizle-lead {
+    font-size: 17px;
+  }
+
+  .lp-onizle-name {
+    margin-bottom: 32px;
+  }
+
+  .lp-onizle-label {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+
+  .lp-onizle-input {
+    min-height: 56px;
+    padding: 8px 0 12px;
+  }
+
+  .lp-onizle-type {
+    margin-bottom: 0;
+  }
+
+  .lp-onizle-legend {
+    font-size: 15px;
+  }
+
+  .lp-onizle-radios {
+    gap: 10px;
+  }
+
+  .lp-onizle-radio-label {
+    padding: 10px 18px;
+  }
+
+  .lp-onizle-offer {
+    margin-top: 40px;
+    padding-top: 32px;
+    align-self: start;
+  }
+
+  .lp-onizle-stage {
+    align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 376px;
+  }
+
+  .lp-onizle-phone {
+    max-width: 376px;
+    padding: 9px;
+    border-radius: 40px;
+  }
+
+  .lp-onizle-screen {
+    border-radius: 31px;
+  }
+
+  .lp-onizle-p-nav {
+    padding: 10px 16px;
+  }
+
+  .lp-onizle-p-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  .lp-onizle-p-nav-links {
+    gap: 16px;
+    font-size: 12px;
+  }
+
+  .lp-onizle-p-cover {
+    height: 134px;
+  }
+
+  .lp-onizle-p-head {
+    padding: 0 16px 14px;
+  }
+
+  .lp-onizle-p-avatar-row {
+    margin-top: -32px;
+    margin-bottom: 10px;
+  }
+
+  .lp-onizle-p-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+  }
+
+  .lp-onizle-p-circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .lp-onizle-p-name {
+    font-size: 23px;
+  }
+
+  .lp-onizle-p-name--long {
+    font-size: 18.5px;
+  }
+
+  .lp-onizle-p-cat {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .lp-onizle-p-act {
+    min-height: 36px;
+    font-size: 12.5px;
+  }
+
+  .lp-onizle-p-tabs {
+    padding: 0 16px;
+    font-size: 12.5px;
+  }
+
+  .lp-onizle-p-tab {
+    padding: 10px 2px;
+  }
+
+  .lp-onizle-p-body {
+    padding: 12px 14px 14px;
+  }
+
+  .lp-onizle-p-card {
+    padding: 14px 16px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+  }
+
+  .lp-onizle-p-card-title {
+    font-size: 16px;
+  }
+
+  .lp-onizle-p-hours {
+    font-size: 12px;
+  }
+
+  .lp-onizle-p-row {
+    padding: 8px 0;
+    font-size: 13.5px;
+  }
+
+  .lp-onizle-p-bar {
+    padding: 11px 12px 11px 16px;
+    border-radius: 20px;
+  }
+
+  .lp-onizle-p-bar-title {
+    font-size: 14.5px;
+  }
+
+  .lp-onizle-p-bar-sub {
+    font-size: 12px;
+  }
+
+  .lp-onizle-p-bar-arrow {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 420px) {
+  .lp-onizle-cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-onizle-input,
+  .lp-onizle-radio-label,
+  .lp-onizle-radio-dot,
+  .lp-onizle-radio-dot::after,
+  .lp-onizle-cta {
+    transition: none;
+  }
+
+  .lp-onizle-cta:active {
+    transform: none;
+  }
+}
