@@ -10,7 +10,7 @@ import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { HeroMedia } from './HeroMedia';
 import { QrKod } from '../components/QrKod';
 import { TekTelefon } from './TekTelefon';
-import { TelefonAkisi, TelefonKapanis } from './TelefonAkisi';
+import { LandingTelefon } from './LandingTelefon';
 
 const FAQ = [
   { q: 'Müşterim uygulama indirmek zorunda mı?', a: 'Hayır. QR kodu okutması ya da linke dokunması yeter.' },
@@ -20,7 +20,7 @@ const FAQ = [
   { q: 'Taahhüt var mı?', a: 'Yok. İstediğiniz zaman bırakabilirsiniz.' },
 ];
 
-// Geniş ekranda yapışkan telefonlu sahne; telefonda yana kayan kartlar ve sonda /deneyin girişi.
+// Geniş ekranda yapışkan telefonlu sahne; telefonda ve tablette ayrı sayfa düzeni (LandingTelefon).
 const GENIS = '(min-width: 1024px)';
 function genisDinle(degisti: () => void) {
   const mq = window.matchMedia(GENIS);
@@ -32,7 +32,7 @@ export function LandingPage() {
   const genis = useSyncExternalStore(genisDinle, () => window.matchMedia(GENIS).matches);
   const pageRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
+  useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), [genis]);
 
   // "/#nasil", "/#fiyat" gibi gelinince (başka sayfadan da) o bölüme kaydır.
   // key: aynı #bölüme tekrar dokunulduğunda da (adres değişmese bile) yeniden kaydırır.
@@ -87,8 +87,16 @@ export function LandingPage() {
     }
   });
 
+  if (!genis) {
+    return (
+      <div className="lp" ref={pageRef} key="telefon">
+        <LandingTelefon faq={FAQ} />
+      </div>
+    );
+  }
+
   return (
-    <div className="lp ak" ref={pageRef}>
+    <div className="lp ak" ref={pageRef} key="genis">
       <header className="ak-sec-hero" id="hero" aria-labelledby="hero-heading">
         <HeroMedia />
         <div className="ak-hero-scrim" aria-hidden="true" />
@@ -123,7 +131,7 @@ export function LandingPage() {
         </div>
       </header>
 
-      {genis ? <TekTelefon /> : <TelefonAkisi />}
+      <TekTelefon />
 
       <section id="kurulum" className="ak-sec-setup" aria-labelledby="setup-heading">
         <div className="ak-setup-media" aria-hidden="true">
@@ -197,8 +205,6 @@ export function LandingPage() {
           </div>
         </div>
       </section>
-
-      {genis ? null : <TelefonKapanis />}
     </div>
   );
 }
