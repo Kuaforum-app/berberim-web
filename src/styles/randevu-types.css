@@ -376,7 +376,7 @@ a.lp-type:focus-visible {
   font-weight: 700;
   font-size: var(--fs-lg);
   color: #fff;
-  background: linear-gradient(180deg, #e1a185, #d6805b);
+  background: linear-gradient(180deg, #b0573a, #9a4a30);
   box-shadow:
     0 0 0 1px rgba(234, 190, 171, 0.6),
     0 0 20px rgba(218, 140, 107, 0.6),

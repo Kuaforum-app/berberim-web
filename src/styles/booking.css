@@ -1049,6 +1049,12 @@
   color: var(--muted);
 }
 
+.booking-summary-price {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: var(--fs-lg);
+}
+
 /* ---------- Randevu durumu ---------- */
 
 .status-hero {

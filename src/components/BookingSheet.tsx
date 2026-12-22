@@ -159,7 +159,10 @@ export function BookingSheet({
     () => business.staff.filter((st) => serviceIds.every((id) => st.serviceIds.includes(id))),
     [business.staff, serviceIds],
   );
-  const chosenStaff = business.staff.find((s) => s.id === staffId) ?? null;
+  /** Tek personelli işletmede "Kiminle?" sorulmaz (o kişi hizmeti yapmıyorsa adım açıklamasıyla görünür). */
+  const onlyStaff = business.staff.length === 1 && eligibleStaff.length === 1 ? eligibleStaff[0] : null;
+  const steps = onlyStaff ? STEPS.filter((x) => x !== 'staff') : STEPS;
+  const chosenStaff = business.staff.find((s) => s.id === staffId) ?? onlyStaff;
 
   /** Satış önerisi: seçimi kapsayan, tasarruf sağlayan ve fark ödenen paketler; en düşük fark, eşitse en çok kâr önce. */
   const offers = useMemo(
@@ -314,7 +317,7 @@ export function BookingSheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const stepIndex = STEPS.indexOf(step);
+  const stepIndex = steps.indexOf(step);
   const canNext =
     (step === 'services' && serviceIds.length > 0) ||
     step === 'staff' ||
@@ -322,7 +325,7 @@ export function BookingSheet({
 
   function go(delta: 1 | -1) {
     setError(null);
-    const next = STEPS[stepIndex + delta];
+    const next = steps[stepIndex + delta];
     if (next) {
       setDir(delta);
       setStep(next);
@@ -398,8 +401,8 @@ export function BookingSheet({
           <button className="icon-btn" onClick={() => go(-1)} aria-label="Geri">
             <Icon name="arrowLeft" />
           </button>
-          <ol className="stepper" aria-label={`Adım ${stepIndex + 1} / ${STEPS.length}`}>
-            {STEPS.map((x, i) => (
+          <ol className="stepper" aria-label={`Adım ${stepIndex + 1} / ${steps.length}`}>
+            {steps.map((x, i) => (
               <li key={x} className={i < stepIndex ? 'done' : i === stepIndex ? 'current' : undefined} aria-current={i === stepIndex ? 'step' : undefined}>
                 <span className="stepper-dot">{i + 1}</span>
                 <span className="stepper-label">{STEP_SHORT[x]}</span>
@@ -784,6 +787,7 @@ export function BookingSheet({
                     <span className="booking-summary-staff">{chosenStaff?.fullName ?? 'Uygun personel'}</span>
                     <span className="booking-summary-when">{date && time ? `${fullDayLabel(date)} · ${hm(time)}` : ''}</span>
                   </span>
+                  <strong className="booking-summary-price">{formatPrice(totalPrice)}</strong>
                 </div>
               </section>
 

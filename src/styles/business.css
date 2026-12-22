@@ -704,6 +704,7 @@ body:has(.cta-bar) .site-footer {
   right: -2px;
   bottom: -3px;
   width: calc(100% + 4px);
+  max-width: none; /* genel svg sınırı dalgayı sağda 2 px kısa bırakıyordu */
   height: 60px;
   fill: var(--cream);
   z-index: 1;
