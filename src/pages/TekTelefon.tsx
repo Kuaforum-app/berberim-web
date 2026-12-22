@@ -1,36 +1,11 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { basHarfler } from '../core/kurulum';
+import { HIZMETLER, TUR_LABELS, TUR_LIST } from '../core/ornekSayfa';
+import type { Tur } from '../core/ornekSayfa';
 
-type Tur = 'kuafor' | 'guzellik' | 'spa';
 type Adim = 'preview' | 'istekler' | 'onay' | 'bugun';
 
-const TUR_LIST: readonly Tur[] = ['kuafor', 'guzellik', 'spa'];
-
 const ADIM_LIST: readonly Adim[] = ['preview', 'istekler', 'onay', 'bugun'];
-
-const TUR_LABELS: Record<Tur, string> = {
-  kuafor: 'Kuaför',
-  guzellik: 'Güzellik salonu',
-  spa: 'Masaj ve spa',
-};
-
-const HIZMETLER: Record<Tur, { title: string; meta: string }[]> = {
-  kuafor: [
-    { title: 'Saç kesimi', meta: '45 dk' },
-    { title: 'Fön ve şekillendirme', meta: '30 dk' },
-    { title: 'Saç boyama', meta: '90 dk' },
-  ],
-  guzellik: [
-    { title: 'Cilt bakımı', meta: '60 dk' },
-    { title: 'Kaş tasarımı', meta: '30 dk' },
-    { title: 'Manikür', meta: '45 dk' },
-  ],
-  spa: [
-    { title: 'Aromaterapi masajı', meta: '60 dk' },
-    { title: 'Derin doku masajı', meta: '50 dk' },
-    { title: 'Refleksoloji', meta: '40 dk' },
-  ],
-};
 
 const COVER_ALT: Record<Tur, string> = {
   kuafor: 'Kuaför salonu kapak fotoğrafı',

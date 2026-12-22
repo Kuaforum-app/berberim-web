@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSeo, SITE_NAME } from '../core/seo';
 import { startPageMotion, prefersReducedMotion } from '../core/motion';
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import './LandingHero.css';
 import './LandingPage.css';
 import './AnaAkis.css';
@@ -10,6 +10,7 @@ import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { HeroMedia } from './HeroMedia';
 import { QrKod } from '../components/QrKod';
 import { TekTelefon } from './TekTelefon';
+import { TelefonAkisi, TelefonKapanis } from './TelefonAkisi';
 
 const FAQ = [
   { q: 'Müşterim uygulama indirmek zorunda mı?', a: 'Hayır. QR kodu okutması ya da linke dokunması yeter.' },
@@ -19,7 +20,16 @@ const FAQ = [
   { q: 'Taahhüt var mı?', a: 'Yok. İstediğiniz zaman bırakabilirsiniz.' },
 ];
 
+// Geniş ekranda yapışkan telefonlu sahne; telefonda yana kayan kartlar ve sonda /deneyin girişi.
+const GENIS = '(min-width: 1024px)';
+function genisDinle(degisti: () => void) {
+  const mq = window.matchMedia(GENIS);
+  mq.addEventListener('change', degisti);
+  return () => mq.removeEventListener('change', degisti);
+}
+
 export function LandingPage() {
+  const genis = useSyncExternalStore(genisDinle, () => window.matchMedia(GENIS).matches);
   const pageRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
@@ -113,7 +123,7 @@ export function LandingPage() {
         </div>
       </header>
 
-      <TekTelefon />
+      {genis ? <TekTelefon /> : <TelefonAkisi />}
 
       <section id="kurulum" className="ak-sec-setup" aria-labelledby="setup-heading">
         <div className="ak-setup-media" aria-hidden="true">
@@ -187,6 +197,8 @@ export function LandingPage() {
           </div>
         </div>
       </section>
+
+      {genis ? null : <TelefonKapanis />}
     </div>
   );
 }

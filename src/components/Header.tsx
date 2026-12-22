@@ -132,7 +132,7 @@ export function Header() {
       </div>
       {open ? (
         <div id="nav-drawer" className="nav-drawer">
-          <Link to="/#kendi-sayfaniz" className="nav-link" onClick={closeMenu}>
+          <Link to="/deneyin" className="nav-link" onClick={closeMenu}>
             Kendi sayfanız
           </Link>
           <Link to="/#nasil" className="nav-link" onClick={closeMenu}>
