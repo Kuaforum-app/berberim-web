@@ -3,7 +3,6 @@
   "short_name": "HadiBakıma",
   "description": "HadiBakıma — Berber & Salon için online randevu sistemi. Müşterin QR okur, sen onaylarsın.",
   "lang": "tr",
-  "start_url": "/randevularim",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0a1524",
