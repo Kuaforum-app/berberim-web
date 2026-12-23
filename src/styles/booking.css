@@ -575,6 +575,19 @@
   color: var(--muted);
 }
 
+/* Şeridin sonundaki "Daha ileri" düğmesi */
+.day-more {
+  justify-content: center;
+  gap: 6px;
+  border-style: dashed;
+}
+
+.day-more-text {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-align: center;
+}
+
 .day-status {
   display: flex;
   align-items: center;

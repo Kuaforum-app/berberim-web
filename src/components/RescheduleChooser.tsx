@@ -5,6 +5,8 @@ import { errorMessage } from '../core/api';
 import { hm } from '../core/types';
 import type { DayAvailability, PublicAppointment, Slot } from '../core/types';
 import { getDays, getSlots, rescheduleAppointment } from '../services/publicService';
+import { DAY_STEP, MAX_DAYS } from '../core/dayRange';
+import { Icon } from './Icon';
 
 const parse = (iso: string) => new Date(`${iso}T12:00:00`);
 
@@ -13,6 +15,7 @@ export function RescheduleChooser({ appt, token, onDone }: { appt: PublicAppoint
   const serviceIds = appt.serviceIds ?? [];
   const staffId = appt.staffId ?? null;
   const [days, setDays] = useState<DayAvailability[] | null>(null);
+  const [dayCount, setDayCount] = useState(DAY_STEP);
   const [date, setDate] = useState<string | null>(null);
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [time, setTime] = useState<string | null>(null);
@@ -20,11 +23,17 @@ export function RescheduleChooser({ appt, token, onDone }: { appt: PublicAppoint
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    getDays(appt.businessSlug, serviceIds, staffId)
-      .then(setDays)
-      .catch((e) => setError(errorMessage(e)));
+    let alive = true;
+    getDays(appt.businessSlug, serviceIds, staffId, dayCount)
+      .then((list) => { if (alive) setDays(list); })
+      .catch((e) => {
+        if (!alive) return;
+        setError(errorMessage(e));
+        setDayCount(Math.max(DAY_STEP, days?.length ?? 0));
+      });
+    return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [appt.businessSlug]);
+  }, [appt.businessSlug, dayCount]);
 
   useEffect(() => {
     if (!date) return;
@@ -75,6 +84,17 @@ export function RescheduleChooser({ appt, token, onDone }: { appt: PublicAppoint
               </button>
             );
           })}
+          {days.length > 0 && days.length < MAX_DAYS ? (
+            <button
+              type="button"
+              className="day day-more"
+              disabled={days.length < dayCount}
+              onClick={() => setDayCount(Math.min(MAX_DAYS, days.length + DAY_STEP))}
+            >
+              <Icon name="calendar" size={20} />
+              <span className="day-more-text">{days.length < dayCount ? 'Yükleniyor' : 'Daha ileri'}</span>
+            </button>
+          ) : null}
         </div>
       )}
       {date && slots === null ? <p className="muted">Saatler yükleniyor…</p> : null}

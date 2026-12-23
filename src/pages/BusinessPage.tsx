@@ -53,7 +53,10 @@ function describe(b: Business): string {
   return `${where}${b.name}: hizmetler, fiyatlar ve boş saatler. ${DEFAULT_DESCRIPTION}`;
 }
 
-/** Google için işletme bilgisi (schema.org HairSalon). */
+/** schema.org türü; türü girilmemiş işletme genel sınıfta kalır. */
+const SCHEMA_TYPE = { KUAFOR: 'HairSalon', GUZELLIK: 'BeautySalon', MASAJ_SPA: 'DaySpa' } as const;
+
+/** Google için işletme bilgisi (schema.org). */
 function salonJsonLd(b: Business): object {
   const origin = window.location.origin;
   const abs = (u: string | null | undefined) => (u ? (u.startsWith('http') ? u : origin + u) : undefined);
@@ -61,7 +64,7 @@ function salonJsonLd(b: Business): object {
   const open = days.filter((_, i) => !b.closedDays.includes(i + 1));
   return {
     '@context': 'https://schema.org',
-    '@type': 'HairSalon',
+    '@type': b.category ? SCHEMA_TYPE[b.category] : 'HealthAndBeautyBusiness',
     name: b.name,
     url: `${origin}/b/${b.slug}`,
     description: describe(b),
@@ -413,7 +416,7 @@ export function BusinessPage() {
             <div className="biz-card-head">
               <h2 className="section-title">Çalışma saatleri</h2>
               <span className={openNow ? 'open-badge' : 'open-badge closed'}>
-                <span className="open-dot" aria-hidden="true" />{openNow ? `${hm(b.workEndTime)}'a kadar açık` : 'Şu an kapalı'}</span>
+                <span className="open-dot" aria-hidden="true" />{openNow ? `Açık · Kapanış ${hm(b.workEndTime)}` : 'Şu an kapalı'}</span>
             </div>
             <ul className="hours-list">
               {FULL_DAYS.map((name, k) => {

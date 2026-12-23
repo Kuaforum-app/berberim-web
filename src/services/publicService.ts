@@ -1,5 +1,6 @@
 import { request } from '../core/api';
 import type { BookingPayload, Business, BusinessBrief, DayAvailability, PublicAppointment, Slot } from '../core/types';
+import { DAY_STEP, collectDays } from '../core/dayRange';
 
 /** Ana sayfada listelenen yayındaki işletmeler. */
 export function getBusinesses(): Promise<BusinessBrief[]> {
@@ -12,10 +13,13 @@ export function getBusiness(slug: string): Promise<Business> {
 }
 
 /** Önümüzdeki günlerden hangilerinde boş saat var. */
-export function getDays(slug: string, serviceIds: number[], staffId: number | null, days = 14): Promise<DayAvailability[]> {
-  const q = new URLSearchParams({ serviceIds: serviceIds.join(','), days: String(days) });
-  if (staffId != null) q.set('staffId', String(staffId));
-  return request('GET', `/api/public/businesses/${encodeURIComponent(slug)}/availability/days?${q}`);
+export function getDays(slug: string, serviceIds: number[], staffId: number | null, days = DAY_STEP): Promise<DayAvailability[]> {
+  return collectDays((count, from) => {
+    const q = new URLSearchParams({ serviceIds: serviceIds.join(','), days: String(count) });
+    if (staffId != null) q.set('staffId', String(staffId));
+    if (from) q.set('from', from);
+    return request('GET', `/api/public/businesses/${encodeURIComponent(slug)}/availability/days?${q}`);
+  }, days);
 }
 
 /** Seçilen gün için istek gönderilebilecek 30 dk'lık saatler. */

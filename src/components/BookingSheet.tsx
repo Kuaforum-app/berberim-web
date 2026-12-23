@@ -18,6 +18,7 @@ import {
 } from '../core/types';
 import type { Business, DayAvailability, Slot } from '../core/types';
 import { getDays, getSlots, sendRequest } from '../services/publicService';
+import { DAY_STEP, MAX_DAYS } from '../core/dayRange';
 import { PhoneInput } from './PhoneInput';
 import { Avatar, Button, Spinner } from './ui';
 import { Icon } from './Icon';
@@ -132,6 +133,7 @@ export function BookingSheet({
   const [name, setName] = useState(contact?.name ?? '');
   const [phone, setPhone] = useState(contact?.phone ?? '');
   const [note, setNote] = useState('');
+  const [dayCount, setDayCount] = useState(DAY_STEP);
   const [loadingDays, setLoadingDays] = useState(false);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [sending, setSending] = useState(false);
@@ -201,21 +203,25 @@ export function BookingSheet({
   useEffect(() => {
     if (step !== 'time' || serviceIds.length === 0) return;
     let active = true;
-    setLoadingDays(true);
-    getDays(business.slug, serviceIds, staffId, 14)
+    if (days.length === 0 || days.length >= dayCount) setLoadingDays(true);
+    getDays(business.slug, serviceIds, staffId, dayCount)
       .then((list) => {
         if (!active) return;
         setDays(list);
         const keep = date && list.some((d) => d.date === date && d.available);
         if (!keep) setDate(list.find((d) => d.available)?.date ?? null);
       })
-      .catch((e) => active && setError(errorMessage(e)))
+      .catch((e) => {
+        if (!active) return;
+        setError(errorMessage(e));
+        setDayCount(Math.max(DAY_STEP, days.length));
+      })
       .finally(() => active && setLoadingDays(false));
     return () => {
       active = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, business.slug, serviceIds, staffId]);
+  }, [step, business.slug, serviceIds, staffId, dayCount]);
 
   // En yakın iki boş saat: müsait günlerden sırayla (en fazla 3 gün) saat çeker
   useEffect(() => {
@@ -275,12 +281,12 @@ export function BookingSheet({
     setPeriod('all');
   }, [date]);
 
-  // Seçili gün kartını gün şeridinin ortasına getir
+  // Seçili gün kartını gün şeridinin ortasına getir (şerit yüklenirken ekranda yok, yüklenince kayar)
   useEffect(() => {
-    if (step !== 'time' || !date) return;
+    if (step !== 'time' || !date || loadingDays) return;
     const el = dayRefs.current.get(date);
     el?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
-  }, [date, step]);
+  }, [date, step, loadingDays]);
 
   const groupedSlots = useMemo(() => groupSlots(slots), [slots]);
   /** Seçili dilime göre filtrelenmiş saatler; "Tümü" tüm listeyi verir. */
@@ -641,6 +647,17 @@ export function BookingSheet({
                       </button>
                     );
                   })}
+                  {days.length > 0 && days.length < MAX_DAYS ? (
+                    <button
+                      type="button"
+                      className="day day-more"
+                      disabled={days.length < dayCount}
+                      onClick={() => setDayCount(Math.min(MAX_DAYS, days.length + DAY_STEP))}
+                    >
+                      <Icon name="calendar" size={20} />
+                      <span className="day-more-text">{days.length < dayCount ? 'Yükleniyor' : 'Daha ileri'}</span>
+                    </button>
+                  ) : null}
                 </div>
                 </>
               )}
@@ -691,7 +708,7 @@ export function BookingSheet({
                   </>
                 )
               ) : !loadingDays ? (
-                <p className="muted">Önümüzdeki 2 hafta için boş gün bulunamadı.</p>
+                <p className="muted">Önümüzdeki {days.length} günde boş gün bulunamadı.</p>
               ) : null}
 
               {date && time ? (
