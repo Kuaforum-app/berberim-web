@@ -4,7 +4,7 @@
   "description": "Kuaför, güzellik salonu, masaj ve spa için online randevu sistemi. Müşteriniz QR kodu okutur, siz onaylarsınız.",
   "lang": "tr",
   "scope": "/",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#0a1524",
   "theme_color": "#0a1524",
   "icons": [
