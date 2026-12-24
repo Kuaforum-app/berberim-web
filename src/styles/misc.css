@@ -47,10 +47,6 @@
 }
 
 /* Harita yüklenirken yer tutucu */
-.map-placeholder {
-  border-radius: 16px;
-  background: var(--border);
-}
 
 /* ---- İkonlar (SVG, emoji yerine) ---- */
 .icon {
@@ -68,9 +64,6 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-.quick .icon {
-  color: var(--green);
 }
 .detail > .icon {
   width: 22px;
@@ -185,91 +178,6 @@ html.motion-on [data-reveal] {
   font-size: var(--fs-xl);
   margin: 0;
 }
-.step-back {
-  align-self: flex-start;
-  min-height: 44px;
-  padding: 0 4px;
-  background: none;
-  border: 0;
-  color: var(--green);
-  font-weight: 700;
-  font-size: var(--fs-md);
-  cursor: pointer;
-}
-.kind-grid {
-  display: grid;
-  gap: 12px;
-}
-@media (min-width: 600px) {
-  .kind-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-.kind-card {
-  position: relative;
-  display: block;
-  width: 100%;
-  min-height: 120px;
-  aspect-ratio: 4 / 3;
-  padding: 0;
-  border: 0;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--hero-gradient);
-  cursor: pointer;
-}
-@media (min-width: 600px) {
-  .kind-card {
-    aspect-ratio: 3 / 4;
-  }
-}
-.kind-card img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-.kind-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgba(26, 17, 14, 0.78) 100%);
-}
-.kind-card:hover img {
-  transform: scale(1.04);
-}
-.kind-card-label {
-  position: absolute;
-  left: 16px;
-  bottom: 14px;
-  z-index: 1;
-  color: #fff;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-xl);
-}
-.gender-btn {
-  min-height: 56px;
-  padding: 0 20px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: var(--fs-lg);
-  text-align: left;
-  cursor: pointer;
-}
-.gender-btn:hover {
-  border-color: var(--green);
-}
-@media (prefers-reduced-motion: reduce) {
-  .kind-card img {
-    transition: none;
-  }
-}
 
 /* ------------------------------------------------------------------
    "Randevu al" haritası ve işletme satırları (HomePage, BusinessMap)
@@ -316,57 +224,6 @@ html.motion-on [data-reveal] {
   background: #805136;
   border: 3px solid #fff;
   box-shadow: 0 0 0 6px rgba(128, 81, 54, 0.25);
-}
-
-.biz-row {
-  padding: 0;
-  border: 2px solid transparent;
-  transition: border-color 0.15s ease;
-}
-
-.biz-row.is-selected {
-  border-color: var(--brand-2);
-}
-
-.biz-row-link {
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px 6px;
-  color: inherit;
-  text-decoration: none;
-}
-
-.biz-row-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.biz-row-initial {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--avatar-gradient);
-  color: var(--on-gradient);
-  font-weight: 800;
-}
-
-.biz-row-name {
-  display: block;
-  font-weight: 700;
-}
-
-.biz-row-line {
-  display: block;
-}
-
-.biz-row-map {
-  display: block;
-  margin: 0 6px 4px auto;
-  font-size: var(--fs-sm);
-  color: var(--brand);
 }
 
 /* ===== /ara 1. adım: vitrin (2 Ara 2026, seçenek A) ===== */
@@ -418,89 +275,6 @@ html.motion-on [data-reveal] {
   font-size: clamp(16px, 1.8vw, 18px);
   margin: 0 0 24px;
   color: rgba(255, 255, 255, 0.92);
-}
-
-.ara-search {
-  display: flex;
-  max-width: 520px;
-  padding: 6px;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-}
-
-.ara-search input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: none;
-  padding: 0 18px;
-  font: inherit;
-  font-size: var(--fs-lg);
-  color: var(--ink);
-  outline: none;
-}
-
-.ara-search:focus-within {
-  outline: 2px solid var(--gold-soft);
-  outline-offset: 2px;
-}
-
-.ara-search button {
-  min-height: 46px;
-  padding: 0 26px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.ara-search button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.ara-kinds {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: -46px;
-}
-
-.ara-kind {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  min-height: 96px;
-  padding: 18px 8px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--fs-md);
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.ara-kind:hover,
-.ara-kind:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-}
-
-.ara-kind-icon {
-  width: 32px;
-  height: 32px;
-  color: var(--gold);
 }
 
 .ara-h2 {
@@ -630,28 +404,16 @@ html.motion-on [data-reveal] {
     border-radius: 0 0 28px 28px;
   }
 
-  .ara-kinds {
-    gap: 10px;
-  }
-
-  .ara-kind {
-    min-height: 84px;
-    font-size: var(--fs-sm);
-    padding: 14px 6px;
-  }
-
   .ara-band {
     padding: 22px 20px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ara-kind,
   .ara-card {
     transition: none;
   }
 
-  .ara-kind:hover,
   .ara-card:hover {
     transform: none;
   }
@@ -680,11 +442,6 @@ html.motion-on [data-reveal] {
   font-size: var(--fs-md);
   font-weight: 600;
   cursor: pointer;
-}
-
-.ara-note {
-  margin: 14px 0 0;
-  text-align: center;
 }
 
 .ara-list-head {
@@ -764,68 +521,12 @@ html.motion-on [data-reveal] {
     margin-bottom: 18px;
   }
 
-  .ara-search {
-    padding: 4px;
-  }
-
-  .ara-search input {
-    padding: 0 14px;
-    font-size: var(--fs-lg);
-  }
-
-  .ara-search button {
-    min-height: 42px;
-    padding: 0 18px;
-  }
-
-  .ara-kinds {
-    gap: 8px;
-    margin-top: -40px;
-  }
-
-  .ara-kind {
-    min-height: 76px;
-    padding: 12px 4px;
-    gap: 6px;
-    border-radius: 16px;
-    font-size: var(--fs-sm);
-    line-height: 1.2;
-  }
-
-  .ara-kind-icon {
-    width: 24px;
-    height: 24px;
-  }
-
   .ara-h2 {
     font-size: var(--fs-xl);
     margin: 28px 0 12px;
   }
 
   /* Vitrin: yana kayan şerit, kart ekranın ~%72'si */
-  .ara-rail {
-    display: flex;
-    gap: 12px;
-    margin: 0 -16px;
-    padding: 4px 16px 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 16px;
-    scrollbar-width: none;
-  }
-
-  .ara-rail::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ara-rail .ara-card {
-    flex: 0 0 72%;
-    scroll-snap-align: start;
-  }
-
-  .ara-rail .ara-card-img {
-    height: 120px;
-  }
 
   .ara-card-logo {
     width: 40px;

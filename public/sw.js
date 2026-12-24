@@ -1,11 +1,11 @@
 /*
  * HadiBakıma service worker — sade ve güvenli:
  *  - Uygulama kabuğu (HTML/JS/CSS/ikonlar): önce ağ, olmazsa önbellek (çevrimdışı açılış).
- *  - API istekleri (/api/...) ve başka sitelere giden istekler önbelleğe ALINMAZ;
+ *  - API istekleri (/api/...), yüklenen fotoğraf ve videolar ve başka sitelere giden istekler önbelleğe ALINMAZ;
  *    randevu durumu her zaman canlı gelir.
  * Yeni sürüm yayınlarken CACHE adını değiştirmek eski önbelleği temizler.
  */
-const CACHE = 'hadibakima-shell-v2';
+const CACHE = 'hadibakima-shell-v3';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/favicon-64.png', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -24,7 +24,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
+  // İşletme fotoğraf ve videoları (/uploads, /thumbs) da alınmaz: önbellek sınırsız büyüyüp müşterinin telefonunu dolduruyordu.
+  if (req.method !== 'GET' || url.origin !== self.location.origin || /^\/(api|uploads|thumbs)\//.test(url.pathname)) {
     return; // tarayıcı normal şekilde halleder
   }
 

@@ -337,7 +337,7 @@ function BusinessRow({ b, onChange, onOpen }: { b: AdminBusiness; onChange: (b: 
             ) : null}
           </div>
           <div className="small muted">
-            {b.staffCount} çalışan · son 30 günde {b.appointmentsLast30Days} randevu · kayıt {b.createdAt.slice(0, 10)} · son görülme {sg.danger ? <span className="text-danger">{sg.text}</span> : sg.text}
+            {b.staffCount} personel · son 30 günde {b.appointmentsLast30Days} randevu · kayıt {b.createdAt.slice(0, 10)} · son görülme {sg.danger ? <span className="text-danger">{sg.text}</span> : sg.text}
           </div>
         </div>
         <div className="admin-tags">
@@ -368,7 +368,7 @@ function BusinessRow({ b, onChange, onOpen }: { b: AdminBusiness; onChange: (b: 
           type="button"
           disabled={busy}
           onClick={() =>
-            apply({ active: !b.active }, b.active ? `${b.name} durdurulsun mu? Sahibi ve çalışanları giriş yapamaz, sayfa kapanır.` : undefined)
+            apply({ active: !b.active }, b.active ? `${b.name} durdurulsun mu? Sahibi ve personeli giriş yapamaz, sayfa kapanır.` : undefined)
           }
         >
           {b.active ? 'Durdur' : 'Yeniden aç'}

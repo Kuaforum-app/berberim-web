@@ -209,13 +209,6 @@ export function monthShort(d: Date): string {
   return MONTHS[d.getMonth()].slice(0, 3);
 }
 
-/** Backend günleri 1=Pzt ... 7=Paz */
-export function closedDaysText(days: number[]): string | null {
-  if (!days || days.length === 0) return null;
-  const names = ['', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
-  return [...days].sort((a, b) => a - b).map((d) => names[d]).join(', ');
-}
-
 /** Fiyat girilmemiş (0) hizmette "0 ₺" yerine müşteriye "Fiyat sorunuz" gösterilir. */
 export function formatPrice(n: number): string {
   if (!n || n <= 0) return 'Fiyat sorunuz';

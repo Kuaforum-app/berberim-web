@@ -220,14 +220,6 @@ textarea::placeholder {
   object-fit: cover;
 }
 
-.avatar-any {
-  width: 44px;
-  height: 44px;
-  background: var(--green);
-  color: var(--on-brand);
-  font-size: var(--fs-lg);
-}
-
 .amount {
   color: var(--green);
   font-weight: 800;
@@ -246,14 +238,6 @@ textarea::placeholder {
 .notice-soft {
   background: var(--soft);
   color: var(--green-dark);
-}
-
-.hint {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  background: var(--surface);
-  border-radius: 10px;
-  padding: 10px 12px;
 }
 
 .empty-icon {

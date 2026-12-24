@@ -1,7 +1,7 @@
 {
   "name": "HadiBakıma · Online randevu",
   "short_name": "HadiBakıma",
-  "description": "HadiBakıma — Berber & Salon için online randevu sistemi. Müşterin QR okur, sen onaylarsın.",
+  "description": "Kuaför, güzellik salonu, masaj ve spa için online randevu sistemi. Müşteriniz QR kodu okutur, siz onaylarsınız.",
   "lang": "tr",
   "scope": "/",
   "display": "standalone",

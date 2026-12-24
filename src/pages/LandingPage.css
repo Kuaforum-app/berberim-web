@@ -28,22 +28,6 @@
 }
 
 /* ===== BÖLÜM RENK DEĞİŞKENLERİ ===== */
-.lp-day {
-  --ink: #2b201c;
-  --ink-2: #4a3b35;
-  --muted: #6e5d56;
-  --brand: #3b2a24;
-  --brand-dark: #241915;
-  --brand-2: #9a5a44;
-  --gold: #c58b6e;
-  --on-brand: #fbf3ee;
-  --cream: #efe2d8;
-  --surface: #f8efe9;
-  --border: #e0cbbd;
-  --soft: #e8d6c9;
-  color: var(--ink);
-  background: var(--cream);
-}
 
 /* Koyu bölümler (Kasım koyu tema, 19 Ara kullanıcı kararı; Neon prototipi B-koyu).
    .lp-night ana zemin, .lp-deep bir ton koyu ritim bandı (uygulama turu, fiyat, kapanış). */
@@ -90,11 +74,6 @@
   margin: 0;
 }
 
-.lp-sec-head {
-  max-width: 660px;
-  margin: 0 0 32px;
-}
-
 .lp-eyebrow {
   margin: 0 0 14px;
   font-size: 0.9375rem; /* 13 px okunmuyordu (kullanıcı geri bildirimi) */
@@ -102,19 +81,6 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--brand-2);
-}
-
-.lp-eyebrow-sep {
-  display: none;
-}
-
-@media (min-width: 820px) {
-  .lp-eyebrow-sep {
-    display: inline;
-  }
-  .lp-eyebrow-br {
-    display: none;
-  }
 }
 
 /* ===== TELEFON ÇERÇEVESİ ===== */
@@ -415,14 +381,6 @@
   color: var(--ink);
 }
 
-.lp-voice-lead {
-  margin: 26px 0 0;
-  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
-  line-height: 1.5;
-  color: var(--ink-2);
-  max-width: 50ch;
-}
-
 .lp-voice-list {
   margin-top: 34px;
   border-top: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
@@ -498,7 +456,6 @@
 
 /* ===== PREFERS-REDUCED-MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
-  .lp-cta-2 svg,
   .navbar.navbar-overlay {
     transition: none;
   }

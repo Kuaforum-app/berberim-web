@@ -293,7 +293,7 @@ export function DeleteAccountPage() {
         </li>
         <li>
           <strong>Çalışan:</strong> ad, e-posta, telefon, fotoğraflar ve tanıtım bilgileri silinir, giriş kapanır. İşletmenin geçmiş randevu kayıtları işletmeye ait olduğu
-          için kalır; bu kayıtlarda adınızın yerine “Eski çalışan” görünür.
+          için kalır; bu kayıtlarda adınızın yerine “Eski personel” görünür.
         </li>
         <li>
           <strong>Müşteri:</strong> hesap yoktur. Randevu isteğindeki ad ve telefon, Gizlilik ve KVKK sayfasında yazan süre dolunca kendiliğinden silinir; daha önce

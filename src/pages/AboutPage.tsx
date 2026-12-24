@@ -71,8 +71,8 @@ export function AboutPage() {
       </ul>
       <h3>Personel yönetimi</h3>
       <ul>
-        <li>Çalışanlarınızı davet kodu ya da linkle eklersiniz; kendi telefonlarından katılırlar.</li>
-        <li>Telefonu olmayan çalışanı elle eklersiniz; ayrılan çalışanı pasife alırsınız, gerekirse şifresini sıfırlarsınız.</li>
+        <li>Personelinizi davet kodu ya da linkle eklersiniz; herkes kendi telefonundan katılır.</li>
+        <li>Telefonu olmayan personeli elle eklersiniz; ayrılan personeli pasife alırsınız, gerekirse şifresini sıfırlarsınız.</li>
         <li>Her personel yalnız kendi randevularını görür; işletme sahibi bütün ekibi.</li>
       </ul>
       <h3>İşletme profili ve hizmetler</h3>

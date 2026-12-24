@@ -363,7 +363,7 @@ export function AdminBusinessDetail({ b, onClose, onChange, onDeleted }: { b: Ad
             ) : (
               <div>
                 <p className="form-error" style={{ marginBottom: 8 }}>
-                  Bu işlem <strong>geri alınamaz</strong>: çalışanlar, hizmetler, randevular ve dosyalar tamamen silinir. Ödeme kayıtları kalır.
+                  Bu işlem <strong>geri alınamaz</strong>: personel, hizmetler, randevular ve dosyalar tamamen silinir. Ödeme kayıtları kalır.
                 </p>
                 <label htmlFor="del-slug">Onaylamak için <strong>{b.slug}</strong> yazın</label>
                 <div className="row" style={{ gap: 8, flexWrap: 'wrap', marginTop: 6 }}>

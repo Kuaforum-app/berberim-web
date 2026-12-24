@@ -74,16 +74,6 @@
 
 /* ---------- Harita ---------- */
 
-.map-pin-dot {
-  width: 16px;
-  height: 16px;
-  background: var(--green);
-  border: 3px solid #fff;
-  border-radius: 50%;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-  display: block;
-}
-
 /* ---------- Yükleniyor ---------- */
 
 .spinner {
