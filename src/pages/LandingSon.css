@@ -1,31 +1,5 @@
 /* Koyu prototipten (bolumler-koyu.css) mekanik cevrilmis referans dilim; nihai dosya degil. */
 
-.lp-voice-intro {
-  margin: 22px 0 0;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-.lp-voice-quote {
-  margin: 22px 0;
-  padding: 4px 0 4px clamp(18px, 2.4vw, 28px);
-  border-left: 2px solid var(--gold);
-  font-family: var(--font-display, "Bodoni Moda", Georgia, serif);
-  font-weight: 600;
-  font-size: clamp(26px, 3.1vw, 40px);
-  line-height: 1.15;
-  color: var(--gold);
-}
-
-.lp-voice-body {
-  margin: 0;
-  max-width: 56ch;
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
 .lp-sec-cta {
   position: relative;
   overflow: hidden;

@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
-import { PhoneShot } from '../components/PhoneShot';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
-import { SITE_NAME } from '../core/seo';
 import { FeatureGrid } from './FeatureGrid';
 import { HeroDemo } from './HeroDemo';
 import { HeroMedia } from './HeroMedia';
@@ -95,7 +93,7 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
         <div className="lp-hero-bottom-fade" aria-hidden="true" />
       </header>
 
-      {/* ===== 2. NASIL ÇALIŞIR: İKİ TARAF TEK SİSTEM + 3 ADIM ŞERİDİ (lp-sec-dual) ===== */}
+      {/* ===== 2. NASIL ÇALIŞIR: İKİ TARAF TEK SİSTEM (lp-sec-dual) ===== */}
       <section id="nasil" className="lp-sec lp-night lp-sec-dual">
         <div className="lp-in">
           <div className="lp-dual-head" data-reveal>
@@ -124,57 +122,10 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
             </article>
           </div>
         </div>
-        <div className="lp-in" data-reveal>
-          <div className="lp-compare-strip">
-            <div className="lp-compare-row lp-compare-row--other">
-              <p className="lp-compare-label">Çoğu randevu uygulamasında müşteri indirir, hesap açar, doğrular, sonra saat seçer</p>
-              <span className="lp-compare-count">— 4 adım</span>
-            </div>
-            <div className="lp-compare-row lp-compare-row--hb">
-              <p className="lp-compare-label"><span className="lp-compare-brand">{SITE_NAME}</span>'da müşteri QR'ı okutur, saatini seçer, adını yazar</p>
-              <span className="lp-compare-count">— 3 adım</span>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* ===== 4. ÖZELLİKLER (FeatureGrid) ===== */}
       <FeatureGrid />
-
-      {/* ===== 5. SESLE RANDEVU (lp-sec-voice) ===== */}
-      <section id="sesle" className="lp-sec lp-night lp-sec-voice">
-        <div className="lp-in" data-reveal>
-          <div className="lp-voice-grid">
-            <div className="lp-voice-text">
-              <p className="lp-eyebrow">Sesle randevu</p>
-              <h2 className="lp-h2">Söyleyin <br />randevu yazılsın</h2>
-              <p className="lp-voice-intro">Eliniz işteyken telefona bir dokunuş yeter:</p>
-              <blockquote className="lp-voice-quote">“Yarın saat 3’te Ahmet Yılmaz, saç sakal.”</blockquote>
-              <p className="lp-voice-body">Telefonunuzun ses tanıması söylediğinizi yazıya döker; gün, saat, hizmet ve müşteri kendiliğinden dolar. Siz yalnızca onaylarsınız.</p>
-              <ul className="lp-voice-list">
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Gün ve saati anlar</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Hizmeti ve personeli seçer</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Müşteri adını ve telefonunu yazar</span>
-                </li>
-              </ul>
-            </div>
-            <div className="lp-voice-shot">
-              <PhoneShot
-                src="/media/app/sesle.webp"
-                alt="İşletme uygulamasında Sesle randevu penceresi: örnek cümleler ve dinleme düğmesi"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ===== 6. FİYAT (lp-sec-pricing) ===== */}
       <section id="fiyat" className="lp-sec lp-deep lp-sec-pricing">

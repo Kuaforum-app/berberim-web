@@ -388,13 +388,6 @@ export function TekTelefon() {
                   <p className="ak-moment-text">
                     Sıradaki müşteri, molalar ve ekip aynı ekranda.
                   </p>
-
-                  <div className="ak-voice-note">
-                    <p className="ak-voice-line">
-                      Eliniz doluysa söyleyin: “Yarın saat 3'te Ahmet Yılmaz, saç sakal.”{' '}
-                      <span className="ak-pro-tag">Pro</span>
-                    </p>
-                  </div>
                 </div>
               </article>
             </div>
