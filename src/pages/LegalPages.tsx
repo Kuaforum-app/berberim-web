@@ -208,7 +208,7 @@ export function TermsPage() {
 
       <h2>3. Abonelik ve ödeme</h2>
       <ul>
-        <li>Hizmet yıllık abonelikle sunulur. Ücret ve ödeme yöntemi taraflar arasında ayrıca bildirilir; ödeme uygulama dışında alınır.</li>
+        <li>Hizmet aylık abonelikle sunulur. Ücret ve ödeme yöntemi taraflar arasında ayrıca bildirilir; ödeme uygulama dışında alınır.</li>
         <li>Abonelik süresi dolduğunda yeni randevu alma kapanır; yenilendiğinde kaldığı yerden devam eder.</li>
       </ul>
 
