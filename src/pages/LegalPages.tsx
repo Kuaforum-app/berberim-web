@@ -9,9 +9,10 @@ import { useSeo } from '../core/seo';
  * Yasal metinler. TASLAKTIR: yayına almadan önce bir avukata/KVKK danışmanına kontrol ettirin.
  *  /gizlilik            Gizlilik politikası + müşteriler için KVKK aydınlatma metni (#aydinlatma)
  *  /kullanim-kosullari  İşletmeler için kullanım koşulları
+ * Satış sayfaları SalesTermsPages.tsx'te.
  */
 
-function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
+export function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
   const { hash } = useLocation();
   useSeo({ title: `${title} · HadiBakıma`, description: `${title}: HadiBakıma online randevu hizmeti.` });
   useEffect(() => {
@@ -29,13 +30,15 @@ function LegalLayout({ title, children }: { title: string; children: ReactNode }
       <p className="muted small">Son güncelleme: {legal.updated}</p>
       {children}
       <p className="small muted" style={{ marginTop: 32 }}>
-        <Link to="/gizlilik">Gizlilik ve aydınlatma metni</Link> · <Link to="/kullanim-kosullari">Kullanım koşulları</Link>
+        <Link to="/gizlilik">Gizlilik ve aydınlatma metni</Link> · <Link to="/kullanim-kosullari">Kullanım koşulları</Link> ·{' '}
+        <Link to="/mesafeli-satis-sozlesmesi">Mesafeli satış sözleşmesi</Link> · <Link to="/iptal-ve-iade">İptal ve iade</Link> ·{' '}
+        <Link to="/iletisim">İletişim</Link>
       </p>
     </div>
   );
 }
 
-function Operator() {
+export function Operator() {
   return (
     <>
       <strong>{legal.company}</strong>, {legal.address} · {legal.taxInfo} · E-posta: <a href={`mailto:${legal.email}`}>{legal.email}</a>
@@ -155,6 +158,11 @@ export function PrivacyPage() {
           Apple). Bunların yurt dışında bulunanlarına aktarım KVKK m.9 kapsamındaki güvencelerle yapılır.{abroad}
         </li>
         <li>
+          <strong>Kartla ödeme:</strong> aboneliğini kartla ödeyen kişinin adı soyadı, e-postası, telefonu, T.C. kimlik numarası ve fatura adresi, ödemenin alınması
+          için ödeme kuruluşu iyzico'ya iletilir (sözleşmenin ifası, m.5/2-c). Kart bilgisi doğrudan iyzico'nun formuna yazılır; kart bilgisi ve T.C. kimlik numarası
+          bizde saklanmaz.
+        </li>
+        <li>
           <strong>Saklama süresi:</strong> üyelik boyunca; üyelik sona erdikten sonra ilgili mevzuatta öngörülen süreler (ör. ticari ve vergi kayıtları) kadar, ardından
           silinir veya anonimleştirilir.
         </li>
@@ -208,13 +216,20 @@ export function TermsPage() {
 
       <h2>3. Abonelik ve ödeme</h2>
       <ul>
-        <li>Hizmet aylık ya da yıllık abonelikle sunulur. Ücret ve ödeme yöntemi taraflar arasında ayrıca bildirilir; ödeme uygulama dışında alınır.</li>
+        <li>
+          Hizmet aylık ya da yıllık abonelikle sunulur; güncel fiyatlar <Link to="/#fiyat">fiyat bölümünde</Link> yazar. Ücret, kredi kartıyla iyzico ödeme altyapısı
+          üzerinden ya da tarafların anlaştığı başka bir yöntemle ödenir. Mobil uygulama içinde ödeme alınmaz.
+        </li>
         <li>Aylık abonelikte taahhüt yoktur; İşletme dilediği zaman bırakabilir.</li>
         <li>
           Yıllık abonelikte 10 aylık ücret peşin ödenir ve 12 ay kullanılır. İşletme süre dolmadan bırakırsa kalan süre için ücret iadesi yapılmaz; hizmet süre
           sonuna kadar açık kalır.
         </li>
         <li>Abonelik süresi dolduğunda yeni randevu alma kapanır; yenilendiğinde kaldığı yerden devam eder.</li>
+        <li>Kartla ödenen abonelik, iptal edilene kadar her dönemin sonunda kendiliğinden yenilenir. Ücret çekilemezse hizmet 3 gün daha açık kalır.</li>
+        <li>
+          Ayrıntılar: <Link to="/mesafeli-satis-sozlesmesi">Mesafeli satış sözleşmesi</Link>, <Link to="/iptal-ve-iade">İptal ve iade</Link>.
+        </li>
       </ul>
 
       <h2>4. İçerik</h2>

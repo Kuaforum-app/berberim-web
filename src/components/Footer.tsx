@@ -16,11 +16,15 @@ export function Footer() {
         <div className="container">
           <Link to="/hakkimizda">Hakkımızda</Link>
           <span aria-hidden="true">·</span>
-          <Link to="/#iletisim">İletişim</Link>
+          <Link to="/iletisim">İletişim</Link>
           <span aria-hidden="true">·</span>
           <Link to="/gizlilik">Gizlilik ve KVKK</Link>
           <span aria-hidden="true">·</span>
           <Link to="/kullanim-kosullari">Kullanım koşulları</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/mesafeli-satis-sozlesmesi">Satış sözleşmesi</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/iptal-ve-iade">İptal ve iade</Link>
           <span aria-hidden="true">·</span>
           <span>© {YEAR} HadiBakıma</span>
         </div>
@@ -59,9 +63,9 @@ export function Footer() {
             <h2 className="lp-footer-heading">Şirket</h2>
             <ul className="lp-footer-list">
               <li><Link to="/hakkimizda">Hakkımızda</Link></li>
-              <li><a href={`mailto:${legal.email}`}>Bize ulaşın</a></li>
+              <li><Link to="/iletisim">İletişim</Link></li>
               <li><a href={`mailto:${legal.email}`}>{legal.email}</a></li>
-              <li><a href="tel:+905531804187">0553 180 41 87</a></li>
+              <li><a href={legal.phoneHref}>{legal.phone}</a></li>
             </ul>
           </div>
 
@@ -70,12 +74,22 @@ export function Footer() {
             <ul className="lp-footer-list">
               <li><Link to="/gizlilik">Gizlilik ve KVKK</Link></li>
               <li><Link to="/kullanim-kosullari">Kullanım koşulları</Link></li>
+              <li><Link to="/mesafeli-satis-sozlesmesi">Mesafeli satış sözleşmesi</Link></li>
+              <li><Link to="/iptal-ve-iade">İptal ve iade</Link></li>
               <li><Link to="/hesap-silme">Hesap silme</Link></li>
             </ul>
           </div>
         </div>
         <div className="lp-footer-bottom">
           <span>© {YEAR} HadiBakıma</span>
+          <img
+            className="lp-footer-cards"
+            src="/media/iyzico-ile-ode.svg"
+            alt="iyzico ile öde, Mastercard, Visa, American Express, Troy"
+            width={456}
+            height={32}
+            loading="lazy"
+          />
         </div>
       </div>
     </footer>

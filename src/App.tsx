@@ -13,6 +13,7 @@ import { InvitePage } from './pages/InvitePage';
 import { LandingPage } from './pages/LandingPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { DeleteAccountPage, PrivacyPage, TermsPage } from './pages/LegalPages';
+import { ContactPage, RefundPage, SalesContractPage } from './pages/SalesTermsPages';
 
 // Yönetici paneli ayrı parça olarak yüklenir (müşteri sayfası şişmesin)
 const AdminPage = lazy(() => import('./admin/AdminPage'));
@@ -27,7 +28,7 @@ import { applyThemeFor } from './core/theme';
  *  /r/:token      Randevu isteğinin durumu / iptal
  *  /randevularim  Bu cihazdan gönderilen istekler
  *  /davet/:kod    Çalışan daveti (kodu ve uygulamada açma talimatını gösterir)
- *  /gizlilik, /kullanim-kosullari, /hesap-silme  Yasal metinler
+ *  /gizlilik, /kullanim-kosullari, /hesap-silme, /iletisim, /mesafeli-satis-sozlesmesi, /iptal-ve-iade  Yasal metinler
  *  /yonetim       Platform yöneticisi paneli (bağlantı verilmez)
  * İşletme ve berber yönetimi mobil uygulamadadır.
  */
@@ -51,6 +52,9 @@ export default function App() {
         <Route path="/gizlilik" element={<PrivacyPage />} />
         <Route path="/kullanim-kosullari" element={<TermsPage />} />
         <Route path="/hesap-silme" element={<DeleteAccountPage />} />
+        <Route path="/iletisim" element={<ContactPage />} />
+        <Route path="/mesafeli-satis-sozlesmesi" element={<SalesContractPage />} />
+        <Route path="/iptal-ve-iade" element={<RefundPage />} />
         <Route
           path="/yonetim"
           element={

@@ -12,6 +12,9 @@ Bu site müşteri tarafı ve tanıtım sayfasıdır. İşletme yönetimi (randev
 - [Hakkımızda](/hakkimizda): Ürünün ayrıntılı anlatımı; müşteri ve işletme için neler sunduğu.
 - [Gizlilik ve KVKK](/gizlilik): Hangi verilerin neden işlendiği.
 - [Kullanım koşulları](/kullanim-kosullari): İşletmeler için hizmet şartları.
+- [İletişim](/iletisim): Satıcının iletişim bilgileri.
+- [Mesafeli satış sözleşmesi](/mesafeli-satis-sozlesmesi): Ön bilgilendirme ve abonelik sözleşmesi.
+- [İptal ve iade](/iptal-ve-iade): Teslimat, iptal ve iade koşulları.
 
 ## Müşteri için nasıl çalışır
 

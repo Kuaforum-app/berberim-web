@@ -11,6 +11,9 @@
 .legal li {
   line-height: 1.6;
 }
+.legal p + p {
+  margin-top: 12px;
+}
 .legal ul {
   padding-left: 20px;
 }
@@ -90,4 +93,20 @@
 }
 .about p {
   margin: 0 0 12px;
+}
+
+/* İletişim sayfası: etiket/değer listesi */
+.contact-list {
+  margin: 16px 0 20px;
+  display: grid;
+  gap: 12px;
+}
+.contact-list dt {
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+.contact-list dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
