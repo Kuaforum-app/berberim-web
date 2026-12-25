@@ -35,9 +35,11 @@ export default function App() {
   const shown = useTransitionLocation();
   // Gösterilen sayfa değişince tema da değişir (geçişle aynı anda)
   useLayoutEffect(() => applyThemeFor(shown.pathname), [shown.pathname]);
+  // Yönetim panelinin kendi menüsü var; sitenin üst ve alt bölümü orada görünmez
+  const panel = /^\/yonetim\/?$/.test(shown.pathname);
   return (
     <>
-      <Header />
+      {panel ? null : <Header />}
       <Routes location={shown}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/ara" element={<HomePage />} />
@@ -59,7 +61,7 @@ export default function App() {
         />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      <Footer />
+      {panel ? null : <Footer />}
     </>
   );
 }

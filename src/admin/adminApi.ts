@@ -134,7 +134,10 @@ export interface CreateBusiness {
   ownerEmail: string;
   ownerPassword: string;
   ownerPhone: string | null;
-  subscriptionYears: number;
+  subscriptionYears?: number;
+  /** true: ücretsiz denemeyle açılır, süre sunucudaki deneme günü kadar olur. */
+  trial?: boolean;
+  plan?: Plan;
 }
 
 export type ProfileUpdate = Partial<Pick<Business, 'name' | 'category' | 'audience' | 'phoneNumber' | 'address' | 'latitude' | 'longitude' | 'bio' | 'instagramUrl' | 'avatarUrl' | 'workStartTime' | 'workEndTime' | 'closedDays'>>;
@@ -281,8 +284,10 @@ export const listNotes = (businessId: number) => call<Note[]>('GET', `/api/admin
 export const addNote = (businessId: number, text: string) => call<Note>('POST', `/api/admin/businesses/${businessId}/notes`, { text });
 export const deleteNote = (noteId: number) => call<void>('DELETE', `/api/admin/notes/${noteId}`);
 export const listAudit = (limit = 100) => call<AuditEntry[]>('GET', `/api/admin/audit?limit=${limit}`);
+/** Tek işletmenin işlem kaydı, yeniden eskiye. */
+export const isletmeKayitlari = (businessId: number, limit = 50) => call<AuditEntry[]>('GET', `/api/admin/audit?limit=${limit}&businessId=${businessId}`);
 
-export const getProfile = (id: number) => call<Business>('GET', `/api/admin/businesses/${id}/profile`);
+export const getProfile =(id: number) => call<Business>('GET', `/api/admin/businesses/${id}/profile`);
 export const updateProfile = (id: number, p: ProfileUpdate) => call<Business>('PUT', `/api/admin/businesses/${id}/profile`, p);
 export const uploadMedia = (id: number, files: File[]) => {
   const f = new FormData();

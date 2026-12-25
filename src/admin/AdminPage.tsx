@@ -1,23 +1,32 @@
-import { checkPassword } from '../core/password';
 import type { FormEvent } from 'react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
-import { ApiError, errorMessage } from '../core/api';
-import { ConfirmDialog } from '../components/ConfirmDialog';
-import type { AdminBusiness, Plan, UpdateBusiness } from './adminApi';
-import { adminLogin, adminLogout, adminToken, createBusiness, listBusinesses, PLAN_LABELS, updateBusiness } from './adminApi';
-import { AdminOverview } from './AdminOverview';
-import { AdminPayments } from './AdminPayments';
-import { AdminAudit } from './AdminAudit';
-import { AdminBusinessDetail } from './AdminBusinessDetail';
+import { ApiError } from '../core/api';
+import type { AdminBusiness, AdminOverview } from './adminApi';
+import { adminLogin, adminLogout, adminToken, getOverview, listBusinesses, updateBusiness } from './adminApi';
+import { Ikon } from './PanelIkon';
+import type { IkonAdi } from './PanelIkon';
+import { PanelBugun } from './PanelBugun';
+import { PanelIsletme } from './PanelIsletme';
+import { PanelIsletmeler } from './PanelIsletmeler';
+import { PanelOdemeler } from './PanelOdemeler';
+import { YeniIsletme } from './PanelIsletmeModallari';
+import { bugunIso, bugunUzun, gunEkle, hataMetni, ilgilenilecekler, tarihMetni } from './panelOrtak';
+import type { Filtre } from './panelOrtak';
+import '../styles/panel.css';
 
-/**
- * Platform yöneticisi paneli (/yonetim): işletmeleri görür, ödeme gelince aboneliği uzatır,
- * durdurur/açar, sayfayı yayına alır/kaldırır, elle işletme açar.
- * Müşteri arayüzünden link verilmez; giriş ADMIN_EMAIL / ADMIN_PASSWORD ile.
- */
+function subscribeHash(cb: () => void) {
+  window.addEventListener('hashchange', cb);
+  return () => window.removeEventListener('hashchange', cb);
+}
+
+function getHash() {
+  return window.location.hash;
+}
+
 export default function AdminPage() {
   const [loggedIn, setLoggedIn] = useState(!!adminToken());
+
   useEffect(() => {
     document.title = 'Yönetim · HadiBakıma';
     const meta = document.createElement('meta');
@@ -26,7 +35,11 @@ export default function AdminPage() {
     document.head.appendChild(meta);
     return () => meta.remove();
   }, []);
-  return loggedIn ? <AdminDashboard onLogout={() => setLoggedIn(false)} /> : <AdminLogin onDone={() => setLoggedIn(true)} />;
+
+  const onLogout = useCallback(() => setLoggedIn(false), []);
+  const onDone = useCallback(() => setLoggedIn(true), []);
+
+  return <div className="yp">{loggedIn ? <AdminDashboard onLogout={onLogout} /> : <AdminLogin onDone={onDone} />}</div>;
 }
 
 function AdminLogin({ onDone }: { onDone: () => void }) {
@@ -34,7 +47,6 @@ function AdminLogin({ onDone }: { onDone: () => void }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  // null: kod istenmedi; string: sunucu TOTP_REQUIRED dedi, kod alanı açık.
   const [totp, setTotp] = useState<string | null>(null);
 
   async function submit(e: FormEvent) {
@@ -49,7 +61,7 @@ function AdminLogin({ onDone }: { onDone: () => void }) {
         if (totp) setError('Kod hatalı ya da süresi geçti, yeniden dene.');
         setTotp('');
       } else {
-        setError(err instanceof ApiError && err.status === 401 ? 'E-posta veya şifre hatalı.' : errorMessage(err));
+        setError(err instanceof ApiError && err.status === 401 ? 'E-posta veya şifre hatalı.' : hataMetni(err));
       }
     } finally {
       setBusy(false);
@@ -57,432 +69,381 @@ function AdminLogin({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <div className="container narrow page">
-      <h1 className="page-title">Yönetim</h1>
-      <form className="card stack" onSubmit={submit}>
-        <div className="field">
-          <label htmlFor="ad-email">E-posta</label>
-          <input id="ad-email" className="input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor="ad-pw">Şifre</label>
-          <input id="ad-pw" className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        </div>
-        {totp !== null ? (
-          <div className="field">
-            <label htmlFor="ad-totp">Doğrulama uygulamasındaki 6 haneli kod</label>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+      <div className="yp-card yp-card-pad" style={{ width: '100%', maxWidth: 400 }}>
+        <h1 className="yp-page-title" style={{ marginBottom: 20 }}>Yönetim</h1>
+        <form onSubmit={submit} style={{ display: 'grid', gap: 16 }}>
+          <div className="yp-field">
+            <label className="yp-field-label" htmlFor="ad-email">
+              E-posta
+            </label>
             <input
-              id="ad-totp"
-              className="input"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
-              autoFocus
-              value={totp}
-              onChange={(e) => setTotp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              id="ad-email"
+              className="yp-field-input"
+              type="email"
+              autoComplete="username"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
-        ) : null}
-        {error ? <div className="form-error">{error}</div> : null}
-        <button className="btn btn-primary btn-block" type="submit" disabled={busy || !email || !password || (totp !== null && totp.length !== 6)}>
-          {busy ? 'Giriş yapılıyor…' : 'Giriş yap'}
-        </button>
-      </form>
+          <div className="yp-field">
+            <label className="yp-field-label" htmlFor="ad-pw">
+              Şifre
+            </label>
+            <input
+              id="ad-pw"
+              className="yp-field-input"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+          {totp !== null ? (
+            <div className="yp-field">
+              <label className="yp-field-label" htmlFor="ad-totp">
+                Doğrulama uygulamasındaki 6 haneli kod
+              </label>
+              <input
+                id="ad-totp"
+                className="yp-field-input"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                autoFocus
+                value={totp}
+                onChange={(e) => setTotp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              />
+            </div>
+          ) : null}
+          {error ? <div className="yp-callout yp-callout-danger">{error}</div> : null}
+          <button
+            className="yp-btn yp-btn-primary"
+            style={{ width: '100%' }}
+            type="submit"
+            disabled={busy || !email || !password || (totp !== null && totp.length !== 6)}
+          >
+            {busy ? 'Giriş yapılıyor…' : 'Giriş yap'}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
 
-type Filter = 'all' | 'trial' | 'ending' | 'expired' | 'stopped' | 'unpublished';
-
-const FILTERS: { key: Filter; label: string }[] = [
-  { key: 'all', label: 'Hepsi' },
-  { key: 'trial', label: 'Denemede' },
-  { key: 'ending', label: '14 günde bitiyor' },
-  { key: 'expired', label: 'Süresi doldu' },
-  { key: 'stopped', label: 'Durdurulmuş' },
-  { key: 'unpublished', label: 'Yayında değil' },
-];
-
-/** 5321234567 -> 0532 123 45 67 */
-function phoneText(p: string): string {
-  const d = p.replace(/\D/g, '').replace(/^0/, '');
-  return d.length === 10 ? `0${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6, 8)} ${d.slice(8)}` : p;
-}
-
-function daysLeft(b: AdminBusiness): number | null {
-  if (!b.subscriptionEndsAt) return null;
-  const end = new Date(b.subscriptionEndsAt + 'T23:59:59');
-  return Math.ceil((end.getTime() - Date.now()) / 86_400_000);
-}
-
-function matches(b: AdminBusiness, f: Filter): boolean {
-  const d = daysLeft(b);
-  switch (f) {
-    case 'trial':
-      return b.trial && b.subscriptionActive;
-    case 'ending':
-      return b.active && d !== null && d >= 0 && d <= 14;
-    case 'expired':
-      return b.active && !b.subscriptionActive;
-    case 'stopped':
-      return !b.active;
-    case 'unpublished':
-      return !b.published;
-    default:
-      return true;
-  }
-}
-
-function sonGorulmeMetin(iso: string | null | undefined): { text: string; danger: boolean } {
-  if (!iso) return { text: 'hiç', danger: true };
-  const d = new Date(iso);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const that = new Date(d);
-  that.setHours(0, 0, 0, 0);
-  const diff = Math.round((today.getTime() - that.getTime()) / 86400000);
-  if (diff === 0) return { text: 'bugün', danger: false };
-  if (diff > 0 && diff < 14) return { text: `${diff} gün önce`, danger: false };
-  return { text: `${diff} gün önce`, danger: true };
-}
+type Bolum = 'bugun' | 'isletmeler' | 'odemeler' | 'isletme';
 
 function AdminDashboard({ onLogout }: { onLogout: () => void }) {
-  const [list, setList] = useState<AdminBusiness[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [q, setQ] = useState('');
-  const [filter, setFilter] = useState<Filter>('all');
-  const [showNew, setShowNew] = useState(false);
-  const [tab, setTab] = useState<'ozet' | 'isletmeler' | 'odemeler' | 'kayit'>('ozet');
-  const [detail, setDetail] = useState<AdminBusiness | null>(null);
+  const [liste, setListe] = useState<AdminBusiness[] | null>(null);
+  const [ozet, setOzet] = useState<AdminOverview | null>(null);
+  const [hata, setHata] = useState<string | null>(null);
+  const [arama, setArama] = useState('');
+  const [filtre, setFiltre] = useState<Filtre>('tumu');
+  const [ilkAy, setIlkAy] = useState(() => bugunIso().slice(0, 7));
+  const [yeniAcik, setYeniAcik] = useState(false);
+  const [toast, setToast] = useState<{ metin: string; geriAl?: () => void } | null>(null);
+  const toastTimer = useRef<number | null>(null);
+  const geriBolum = useRef<'bugun' | 'isletmeler' | 'odemeler'>('isletmeler');
+  const hash = useSyncExternalStore(subscribeHash, getHash);
 
-  const load = useCallback(async () => {
-    setError(null);
-    try {
-      setList(await listBusinesses());
-    } catch (e) {
-      if (e instanceof ApiError && e.status === 401) onLogout();
-      else setError(errorMessage(e));
-    }
-  }, [onLogout]);
+  const veriYukle = useCallback(() => Promise.all([listBusinesses(), getOverview()]), []);
 
   useEffect(() => {
-    void load();
-  }, [load]);
-
-  const replace = (b: AdminBusiness) => setList((l) => (l ? l.map((x) => (x.id === b.id ? b : x)) : l));
-
-  const shown = useMemo(() => {
-    const term = q.trim().toLocaleLowerCase('tr-TR');
-    return (list ?? []).filter(
-      (b) =>
-        matches(b, filter) &&
-        (!term || [b.name, b.slug, b.ownerName, b.ownerEmail, b.ownerPhone].some((x) => x?.toLocaleLowerCase('tr-TR').includes(term))),
-    );
-  }, [list, q, filter]);
-
-  const stats = useMemo(() => {
-    const l = list ?? [];
-    return {
-      total: l.length,
-      paid: l.filter((b) => b.active && b.subscriptionActive && !b.trial).length,
-      trial: l.filter((b) => matches(b, 'trial')).length,
-      ending: l.filter((b) => matches(b, 'ending')).length,
-      expired: l.filter((b) => matches(b, 'expired')).length,
+    let alive = true;
+    veriYukle()
+      .then(([l, o]) => {
+        if (!alive) return;
+        setListe(l);
+        setOzet(o);
+        setHata(null);
+      })
+      .catch((e: unknown) => {
+        if (!alive) return;
+        if (e instanceof ApiError && e.status === 401) {
+          onLogout();
+          return;
+        }
+        setHata(hataMetni(e));
+      });
+    return () => {
+      alive = false;
     };
-  }, [list]);
+  }, [veriYukle, onLogout]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (!hash.startsWith('#isletme-')) {
+      if (hash === '#odemeler') geriBolum.current = 'odemeler';
+      else if (hash === '#isletmeler') geriBolum.current = 'isletmeler';
+      else geriBolum.current = 'bugun';
+    }
+  }, [hash]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    };
+  }, []);
+
+  function bildir(metin: string, geriAl?: () => void) {
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    setToast({ metin, geriAl });
+    toastTimer.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimer.current = null;
+    }, 4200);
+  }
+
+  function ozetYenile() {
+    getOverview()
+      .then(setOzet)
+      .catch((e: unknown) => {
+        if (e instanceof ApiError && e.status === 401) onLogout();
+      });
+  }
+
+  function tekrarDene() {
+    setHata(null);
+    setListe(null);
+    veriYukle()
+      .then(([l, o]) => {
+        setListe(l);
+        setOzet(o);
+      })
+      .catch((e: unknown) => {
+        if (e instanceof ApiError && e.status === 401) {
+          onLogout();
+          return;
+        }
+        setHata(hataMetni(e));
+      });
+  }
+
+  function cikis() {
+    adminLogout();
+    onLogout();
+  }
+
+  function isletmeDegisti(b: AdminBusiness) {
+    setListe((l) => (l ? l.map((x) => (x.id === b.id ? b : x)) : l));
+    ozetYenile();
+  }
+
+  function isletmeSilindi(id: number) {
+    const ad = liste?.find((x) => x.id === id)?.name;
+    setListe((l) => (l ? l.filter((x) => x.id !== id) : l));
+    window.location.hash = '#isletmeler';
+    bildir(ad ? `${ad} silindi.` : 'İşletme silindi.');
+    ozetYenile();
+  }
+
+  function ilgilendim(b: AdminBusiness) {
+    updateBusiness(b.id, { followUpOn: gunEkle(bugunIso(), 7) })
+      .then((nb) => {
+        setListe((l) => (l ? l.map((x) => (x.id === nb.id ? nb : x)) : l));
+        ozetYenile();
+        bildir(`${b.name} 1 hafta sonra yine hatırlatılacak.`, () => {
+          const geri = b.followUpOn ? { followUpOn: b.followUpOn } : { clearFollowUp: true };
+          updateBusiness(b.id, geri)
+            .then((gb) => {
+              setListe((l) => (l ? l.map((x) => (x.id === gb.id ? gb : x)) : l));
+              ozetYenile();
+            })
+            .catch((e: unknown) => bildir(hataMetni(e)));
+        });
+      })
+      .catch((e: unknown) => bildir(hataMetni(e)));
+  }
+
+  const bolum: Bolum = hash.startsWith('#isletme-')
+    ? 'isletme'
+    : hash === '#isletmeler'
+      ? 'isletmeler'
+      : hash === '#odemeler'
+        ? 'odemeler'
+        : 'bugun';
+
+  const isletmeId = hash.startsWith('#isletme-') ? Number(hash.slice('#isletme-'.length)) : null;
+  const secili = isletmeId !== null && liste ? (liste.find((b) => b.id === isletmeId) ?? null) : null;
+  const navBolum = bolum === 'isletme' ? 'isletmeler' : bolum;
+
+  const attentionCount = useMemo(() => (liste ? ilgilenilecekler(liste).length : 0), [liste]);
+
+  const navItems: {
+    key: 'bugun' | 'isletmeler' | 'odemeler';
+    href: string;
+    label: string;
+    ikon: IkonAdi;
+    pill: number | null;
+    urgent: boolean;
+  }[] = [
+    { key: 'bugun', href: '#bugun', label: 'Bugün', ikon: 'sun', pill: attentionCount > 0 ? attentionCount : null, urgent: true },
+    { key: 'isletmeler', href: '#isletmeler', label: 'İşletmeler', ikon: 'store', pill: liste?.length ?? 0, urgent: false },
+    { key: 'odemeler', href: '#odemeler', label: 'Ödemeler', ikon: 'wallet', pill: null, urgent: false },
+  ];
 
   return (
-    <div className="container page admin">
-      <div className="spread" style={{ marginBottom: 16 }}>
-        <h1 className="page-title" style={{ margin: 0 }}>
-          Yönetim
-        </h1>
-        <div className="row">
-          <button className="btn btn-secondary" type="button" onClick={() => { setShowNew((v) => !v); setTab('isletmeler'); }}>
-            {showNew ? 'Kapat' : '+ Yeni işletme'}
+    <div className="yp-shell">
+      <aside className="yp-sidebar" aria-label="Ana menü">
+        <a href="#bugun" className="yp-brand-mark">
+          <div className="yp-brand-icon" aria-hidden="true">
+            H
+          </div>
+          <div className="yp-brand-text">
+            <div className="yp-brand-name">HadiBakıma</div>
+            <div className="yp-brand-sub">Yönetim</div>
+          </div>
+        </a>
+        <nav className="yp-nav-list">
+          {navItems.map((it) => {
+            const active = navBolum === it.key;
+            return (
+              <a
+                key={it.key}
+                href={it.href}
+                className={`yp-nav-item${active ? ' yp-active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+              >
+                <Ikon ad={it.ikon} />
+                <span>{it.label}</span>
+                {it.pill !== null ? (
+                  <span className={`yp-nav-pill${it.urgent ? ' yp-urgent' : ''}`}>{it.pill}</span>
+                ) : null}
+              </a>
+            );
+          })}
+        </nav>
+        <div className="yp-sidebar-foot">
+          <div className="yp-sidebar-date">{bugunUzun()}</div>
+          <button type="button" className="yp-link-btn" onClick={cikis}>
+            Çıkış yap
           </button>
-          <button
-            className="btn btn-ghost"
-            type="button"
-            onClick={() => {
-              adminLogout();
-              onLogout();
-            }}
-          >
+        </div>
+      </aside>
+
+      <header className="yp-mobile-header">
+        <a href="#bugun" className="yp-mobile-brand">
+          <div className="yp-brand-icon" aria-hidden="true">
+            H
+          </div>
+          <div className="yp-brand-name">HadiBakıma</div>
+        </a>
+        <div className="yp-mobile-date" style={{ display: 'flex', gap: 10 }}>
+          {tarihMetni(bugunIso(), true)}
+          <button type="button" className="yp-link-btn" onClick={cikis}>
             Çıkış
           </button>
         </div>
-      </div>
+      </header>
 
-      <div className="admin-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'ozet'} className={'chip' + (tab === 'ozet' ? ' chip-active' : '')} onClick={() => setTab('ozet')}>Özet</button>
-        <button type="button" role="tab" aria-selected={tab === 'isletmeler'} className={'chip' + (tab === 'isletmeler' ? ' chip-active' : '')} onClick={() => setTab('isletmeler')}>İşletmeler</button>
-        <button type="button" role="tab" aria-selected={tab === 'odemeler'} className={'chip' + (tab === 'odemeler' ? ' chip-active' : '')} onClick={() => setTab('odemeler')}>Ödemeler</button>
-        <button type="button" role="tab" aria-selected={tab === 'kayit'} className={'chip' + (tab === 'kayit' ? ' chip-active' : '')} onClick={() => setTab('kayit')}>İşlem kaydı</button>
-      </div>
-
-      {tab === 'ozet' && <AdminOverview onOpen={setDetail} />}
-      {tab === 'odemeler' && <AdminPayments />}
-      {tab === 'kayit' && <AdminAudit />}
-
-      {tab === 'isletmeler' && (
-        <>
-          {showNew ? (
-            <NewBusiness
-              onCreated={(b) => {
-                setList((l) => (l ? [b, ...l] : [b]));
-                setShowNew(false);
-              }}
-            />
-          ) : null}
-
-          <div className="admin-stats">
-            <Stat label="İşletme" value={stats.total} />
-            <Stat label="Ücretli aktif" value={stats.paid} />
-            <Stat label="Denemede" value={stats.trial} />
-            <Stat label="14 günde bitiyor" value={stats.ending} warn={stats.ending > 0} />
-            <Stat label="Süresi doldu" value={stats.expired} warn={stats.expired > 0} />
+      <main className="yp-main">
+        {hata ? (
+          <div className="yp-container">
+            <div className="yp-callout yp-callout-danger">{hata}</div>
+            <button type="button" className="yp-btn yp-btn-secondary" onClick={tekrarDene}>
+              Tekrar dene
+            </button>
           </div>
-
-          <div className="admin-tools">
-            <input className="input" placeholder="Ara: işletme, kısa ad, sahip, e-posta, telefon" value={q} onChange={(e) => setQ(e.target.value)} />
-            <div className="chips">
-              {FILTERS.map((f) => (
-                <button key={f.key} type="button" className={`chip ${filter === f.key ? 'chip-active' : ''}`} onClick={() => setFilter(f.key)}>
-                  {f.label}
-                </button>
-              ))}
-            </div>
+        ) : liste === null ? (
+          <div className="yp-container">
+            <p>Yükleniyor…</p>
           </div>
-
-          {error ? <div className="form-error">{error}</div> : null}
-          {list === null && !error ? <p className="muted">Yükleniyor…</p> : null}
-          {list !== null && shown.length === 0 ? <p className="muted">Bu filtrede işletme yok.</p> : null}
-
-          <div className="admin-list">
-            {shown.map((b) => (
-              <BusinessRow key={b.id} b={b} onChange={replace} onOpen={setDetail} />
-            ))}
+        ) : bolum === 'bugun' ? (
+          <PanelBugun
+            liste={liste}
+            ozet={ozet}
+            onIlgilendim={ilgilendim}
+            onFiltre={(f) => {
+              setFiltre(f);
+              window.location.hash = '#isletmeler';
+            }}
+            onAy={(ay) => {
+              setIlkAy(ay);
+              window.location.hash = '#odemeler';
+            }}
+          />
+        ) : bolum === 'isletmeler' ? (
+          <PanelIsletmeler
+            liste={liste}
+            arama={arama}
+            onArama={setArama}
+            filtre={filtre}
+            onFiltre={setFiltre}
+            onYeni={() => setYeniAcik(true)}
+          />
+        ) : bolum === 'odemeler' ? (
+          <PanelOdemeler key={ilkAy} liste={liste} ilkAy={ilkAy} />
+        ) : secili ? (
+          <PanelIsletme
+            key={secili.id}
+            b={secili}
+            geri={geriBolum.current}
+            onDegisti={isletmeDegisti}
+            onSilindi={isletmeSilindi}
+            bildir={bildir}
+          />
+        ) : (
+          <div className="yp-container">
+            <p>Bu işletme bulunamadı.</p>
+            <a href="#isletmeler" className="yp-link-btn">
+              İşletmelere dön
+            </a>
           </div>
-        </>
-      )}
+        )}
+      </main>
 
-      {detail ? <AdminBusinessDetail key={detail.id} b={detail} onClose={() => setDetail(null)} onChange={(nb) => { replace(nb); setDetail(nb); }} onDeleted={(id) => { setList((l) => (l ? l.filter((x) => x.id !== id) : l)); setDetail(null); }} /> : null}
-    </div>
-  );
-}
+      <nav className="yp-mobile-nav" aria-label="Alt menü">
+        {navItems.map((it) => {
+          const active = navBolum === it.key;
+          return (
+            <a
+              key={it.key}
+              href={it.href}
+              className={`yp-mobile-nav-item${active ? ' yp-active' : ''}`}
+              aria-current={active ? 'page' : undefined}
+            >
+              <Ikon ad={it.ikon} />
+              {it.key === 'bugun' && attentionCount > 0 ? <span className="yp-mobile-badge">{attentionCount}</span> : null}
+              <span>{it.label}</span>
+            </a>
+          );
+        })}
+      </nav>
 
-function Stat({ label, value, warn }: { label: string; value: number; warn?: boolean }) {
-  return (
-    <div className={`card admin-stat ${warn ? 'admin-stat-warn' : ''}`}>
-      <div className="admin-stat-value">{value}</div>
-      <div className="small muted">{label}</div>
-    </div>
-  );
-}
+      {yeniAcik ? (
+        <YeniIsletme
+          onKapat={() => setYeniAcik(false)}
+          onEklendi={(b) => {
+            setListe((l) => (l ? [b, ...l] : [b]));
+            ozetYenile();
+          }}
+        />
+      ) : null}
 
-function BusinessRow({ b, onChange, onOpen }: { b: AdminBusiness; onChange: (b: AdminBusiness) => void; onOpen: (b: AdminBusiness) => void }) {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [date, setDate] = useState(b.subscriptionEndsAt ?? '');
-  /** window.confirm yerine uygulama içi onay (webview'larda tarayıcı diyaloğu bastırılıyor). */
-  const [pending, setPending] = useState<{ p: UpdateBusiness; question: string } | null>(null);
-  const d = daysLeft(b);
-
-  async function run(p: UpdateBusiness) {
-    setBusy(true);
-    setError(null);
-    try {
-      onChange(await updateBusiness(b.id, p));
-    } catch (e) {
-      setError(errorMessage(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function apply(p: UpdateBusiness, question?: string) {
-    if (question) {
-      setPending({ p, question });
-      return;
-    }
-    await run(p);
-  }
-
-  const state = !b.active
-    ? { text: 'Durduruldu', cls: 'tag-danger' }
-    : !b.subscriptionActive
-      ? { text: 'Süresi doldu', cls: 'tag-danger' }
-      : b.trial
-        ? { text: 'Deneme', cls: 'tag-warn' }
-        : { text: 'Ücretli', cls: 'tag-ok' };
-
-  const sg = sonGorulmeMetin(b.lastSeenAt);
-
-  return (
-    <div className="card admin-row">
-      <div className="spread" style={{ alignItems: 'flex-start', gap: 12 }}>
-        <div style={{ minWidth: 0 }}>
-          <strong style={{ fontSize: '1.05rem' }}>{b.name}</strong>{' '}
-          <a className="small" href={b.publicUrl} target="_blank" rel="noopener">
-            /b/{b.slug}
-          </a>
-          <div className="small muted">
-            {b.ownerName ?? '—'} · {b.ownerEmail ?? '—'}
-            {b.ownerPhone ? (
-              <>
-                {' '}
-                · <a href={`tel:0${b.ownerPhone.replace(/^0/, '')}`}>{phoneText(b.ownerPhone)}</a>
-              </>
+      <div className="yp-toast-wrap" aria-live="polite">
+        {toast ? (
+          <div className="yp-toast" role="status">
+            <span>{toast.metin}</span>
+            {toast.geriAl ? (
+              <button
+                type="button"
+                className="yp-toast-undo"
+                onClick={() => {
+                  const f = toast.geriAl;
+                  setToast(null);
+                  if (toastTimer.current) {
+                    window.clearTimeout(toastTimer.current);
+                    toastTimer.current = null;
+                  }
+                  f?.();
+                }}
+              >
+                Geri al
+              </button>
             ) : null}
           </div>
-          <div className="small muted">
-            {b.staffCount} personel · son 30 günde {b.appointmentsLast30Days} randevu · kayıt {b.createdAt.slice(0, 10)} · son görülme {sg.danger ? <span className="text-danger">{sg.text}</span> : sg.text}
-          </div>
-        </div>
-        <div className="admin-tags">
-          <span className={`tag ${state.cls}`}>{state.text}</span>
-          {b.plan ? <span className="tag">{PLAN_LABELS[b.plan]}</span> : null}
-          {!b.published ? <span className="tag tag-warn">Yayında değil</span> : null}
-          {b.followUpOn && <span className="tag tag-warn">Ara: {b.followUpOn.slice(8, 10)}.{b.followUpOn.slice(5, 7)}</span>}
-        </div>
-      </div>
-
-      <div className="small" style={{ marginTop: 8 }}>
-        Bitiş: <strong>{b.subscriptionEndsAt ?? '—'}</strong>
-        {d !== null ? <span className={d < 0 ? 'text-danger' : d <= 14 ? 'text-warn' : 'muted'}> ({d < 0 ? `${-d} gün önce bitti` : `${d} gün kaldı`})</span> : null}
-      </div>
-
-      <div className="admin-actions">
-        <button className="btn btn-primary" type="button" disabled={busy} onClick={() => apply({ extendMonths: 1 }, `${b.name}: ödeme alındı, abonelik 1 ay uzatılsın mı?`)}>
-          +1 ay (ödeme alındı)
-        </button>
-        <button className="btn btn-secondary" type="button" disabled={busy} onClick={() => apply({ extendYears: 1 }, `${b.name}: ödeme alındı, abonelik 1 yıl uzatılsın mı?`)}>
-          +1 yıl (ödeme alındı)
-        </button>
-        <span className="row" style={{ gap: 6 }}>
-          <input className="input input-sm" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-          <button className="btn btn-secondary" type="button" disabled={busy || !date || date === b.subscriptionEndsAt} onClick={() => apply({ endsAt: date })}>
-            Tarihi kaydet
-          </button>
-        </span>
-        <button
-          className={`btn ${b.active ? 'btn-danger' : 'btn-secondary'}`}
-          type="button"
-          disabled={busy}
-          onClick={() =>
-            apply({ active: !b.active }, b.active ? `${b.name} durdurulsun mu? Sahibi ve personeli giriş yapamaz, sayfa kapanır.` : undefined)
-          }
-        >
-          {b.active ? 'Durdur' : 'Yeniden aç'}
-        </button>
-        <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => apply({ published: !b.published })}>
-          {b.published ? 'Yayından kaldır' : 'Yayına al'}
-        </button>
-        {b.plan ? (
-          <select
-            className="input input-sm"
-            aria-label="Paket"
-            value={b.plan}
-            disabled={busy}
-            onChange={(e) => {
-              const plan = e.target.value as Plan;
-              void apply({ plan }, `${b.name} ${PLAN_LABELS[plan]} paketine geçsin mi? Bitiş tarihi değişmez.`);
-            }}
-          >
-            {(Object.keys(PLAN_LABELS) as Plan[]).map((p) => (
-              <option key={p} value={p}>
-                {PLAN_LABELS[p]} paketi
-              </option>
-            ))}
-          </select>
         ) : null}
-        <button className="btn btn-secondary" type="button" onClick={() => onOpen(b)}>Detay</button>
       </div>
-      {error ? <div className="form-error" style={{ marginTop: 8 }}>{error}</div> : null}
-
-      <ConfirmDialog
-        open={pending !== null}
-        danger={pending?.p.active === false}
-        busy={busy}
-        title="Emin misin?"
-        message={pending?.question}
-        confirmLabel="Onayla"
-        onCancel={() => setPending(null)}
-        onConfirm={async () => {
-          const p = pending?.p;
-          setPending(null);
-          if (p) await run(p);
-        }}
-      />
     </div>
-  );
-}
-
-/** Sunucunun şifre kurallarına uyan rastgele geçici şifre (harf + rakam, sıralı/tekrarlı değil). */
-function randomPassword(): string {
-  const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  for (;;) {
-    const a = new Uint32Array(12);
-    crypto.getRandomValues(a);
-    const p = Array.from(a, (x) => chars[x % chars.length]).join('');
-    if (checkPassword(p).ok) return p;
-  }
-}
-
-function NewBusiness({ onCreated }: { onCreated: (b: AdminBusiness) => void }) {
-  const [f, setF] = useState({ businessName: '', slug: '', ownerFullName: '', ownerEmail: '', ownerPassword: randomPassword(), ownerPhone: '', years: '1' });
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [created, setCreated] = useState<string | null>(null);
-  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
-
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    try {
-      const b = await createBusiness({
-        businessName: f.businessName.trim(),
-        slug: f.slug.trim() || null,
-        ownerFullName: f.ownerFullName.trim(),
-        ownerEmail: f.ownerEmail.trim(),
-        ownerPassword: f.ownerPassword,
-        ownerPhone: f.ownerPhone.trim() || null,
-        subscriptionYears: Number(f.years) || 1,
-      });
-      setCreated(`${b.name} açıldı. Sahibe ilet: ${f.ownerEmail.trim()} / ${f.ownerPassword} (ilk girişte şifresini değiştirsin).`);
-      onCreated(b);
-    } catch (err) {
-      setError(errorMessage(err));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <form className="card stack" style={{ marginBottom: 16 }} onSubmit={submit}>
-      <strong>Yeni işletme (ödemesi alınmış, direkt yayında)</strong>
-      <div className="admin-grid">
-        <input className="input" placeholder="İşletme adı" value={f.businessName} onChange={set('businessName')} required />
-        <input className="input" placeholder="Kısa ad (boşsa addan üretilir)" value={f.slug} onChange={set('slug')} />
-        <input className="input" placeholder="Sahibin adı soyadı" value={f.ownerFullName} onChange={set('ownerFullName')} required />
-        <input className="input" type="email" placeholder="Sahibin e-postası" value={f.ownerEmail} onChange={set('ownerEmail')} required />
-        <input className="input" placeholder="Geçici şifre" value={f.ownerPassword} onChange={set('ownerPassword')} required minLength={8} />
-        <input className="input" placeholder="Sahibin telefonu" value={f.ownerPhone} onChange={set('ownerPhone')} />
-        <select className="input" value={f.years} onChange={set('years')}>
-          {[1, 2, 3].map((y) => (
-            <option key={y} value={y}>
-              {y} yıllık abonelik
-            </option>
-          ))}
-        </select>
-      </div>
-      {error ? <div className="form-error">{error}</div> : null}
-      {created ? <div className="notice notice-ok">{created}</div> : null}
-      <button className="btn btn-primary" type="submit" disabled={busy}>
-        {busy ? 'Açılıyor…' : 'İşletmeyi aç'}
-      </button>
-    </form>
   );
 }

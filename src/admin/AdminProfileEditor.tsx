@@ -3,8 +3,9 @@ import { CATEGORIES } from '../core/businessKind';
 import { mediaUrl } from '../core/api';
 import type { Business } from '../core/types';
 import { getProfile, updateProfile, uploadMedia, deleteMedia, type ProfileUpdate } from './adminApi';
+import { Ikon } from './PanelIkon';
 
-export function AdminProfileEditor({ businessId }: { businessId: number }) {
+export function AdminProfileEditor({ businessId, onKaydedildi }: { businessId: number; onKaydedildi?: () => void }) {
   const [business, setBusiness] = useState<Business | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -72,6 +73,7 @@ export function AdminProfileEditor({ businessId }: { businessId: number }) {
       setBusiness(updated);
       // If deleted image was the logo, clear avatarUrl
       if (avatarUrl === url) setAvatarUrl(null);
+      onKaydedildi?.();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Silinemedi.');
     }
@@ -85,6 +87,7 @@ export function AdminProfileEditor({ businessId }: { businessId: number }) {
     try {
       const updated = await uploadMedia(businessId, Array.from(files));
       setBusiness(updated);
+      onKaydedildi?.();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Yüklenemedi.');
     } finally {
@@ -133,6 +136,7 @@ export function AdminProfileEditor({ businessId }: { businessId: number }) {
       setWorkEndTime(updated.workEndTime?.slice(0, 5) ?? '');
       setClosedDays(updated.closedDays ?? []);
       setSaveMessage('Kaydedildi. Sahibe bildirim gitti.');
+      onKaydedildi?.();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Kaydedilemedi.');
     } finally {
@@ -140,31 +144,31 @@ export function AdminProfileEditor({ businessId }: { businessId: number }) {
     }
   }
 
-  if (loading) return <small className="muted">Yükleniyor…</small>;
-  if (error && !business) return <div className="text-danger small">{error}</div>;
+  if (loading) return <small className="yp-field-hint">Yükleniyor…</small>;
+  if (error && !business) return <div className="yp-callout yp-callout-danger">{error}</div>;
 
   return (
     <div>
-      <p className="small muted" style={{ marginBottom: 12 }}>
+      <p className="yp-field-hint" style={{ marginBottom: 12 }}>
         Değişiklikler işlem kaydına yazılır ve işletme sahibine bildirim gider. Hizmetler, fiyatlar ve personel buradan değişmez.
       </p>
-      <form onSubmit={handleSubmit} className="stack" style={{ gap: 10 }}>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          Ad
-          <input className="input" value={name} onChange={(e) => setName(e.target.value)} required />
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <label className="yp-field">
+          <span className="yp-field-label">Ad</span>
+          <input className="yp-field-input" value={name} onChange={(e) => setName(e.target.value)} required />
         </label>
 
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          Tür
-          <select className="input" value={category ?? ''} onChange={(e) => setCategory(e.target.value as Business['category'] || null)}>
+        <label className="yp-field">
+          <span className="yp-field-label">Tür</span>
+          <select className="yp-field-select" value={category ?? ''} onChange={(e) => setCategory(e.target.value as Business['category'] || null)}>
             <option value="">—</option>
             {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
           </select>
         </label>
 
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          Kitle
-          <select className="input" value={audience ?? ''} onChange={(e) => setAudience(e.target.value as Business['audience'] || null)}>
+        <label className="yp-field">
+          <span className="yp-field-label">Kitle</span>
+          <select className="yp-field-select" value={audience ?? ''} onChange={(e) => setAudience(e.target.value as Business['audience'] || null)}>
             <option value="">—</option>
             <option value="KADIN">Kadın</option>
             <option value="ERKEK">Erkek</option>
@@ -172,50 +176,50 @@ export function AdminProfileEditor({ businessId }: { businessId: number }) {
           </select>
         </label>
 
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          Telefon
-          <input className="input" type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} />
+        <label className="yp-field">
+          <span className="yp-field-label">Telefon</span>
+          <input className="yp-field-input" type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} />
         </label>
 
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          Adres
-          <textarea className="input" rows={2} value={address} onChange={(e) => setAddress(e.target.value)} />
+        <label className="yp-field">
+          <span className="yp-field-label">Adres</span>
+          <textarea className="yp-field-textarea" rows={2} value={address} onChange={(e) => setAddress(e.target.value)} />
         </label>
 
         <div className="row" style={{ gap: 8 }}>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
-            Enlem
-            <input className="input" type="number" step="any" value={latitude} onChange={(e) => setLatitude(e.target.value)} />
+          <label className="yp-field" style={{ flex: 1 }}>
+            <span className="yp-field-label">Enlem</span>
+            <input className="yp-field-input" type="number" step="any" value={latitude} onChange={(e) => setLatitude(e.target.value)} />
           </label>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
-            Boylam
-            <input className="input" type="number" step="any" value={longitude} onChange={(e) => setLongitude(e.target.value)} />
+          <label className="yp-field" style={{ flex: 1 }}>
+            <span className="yp-field-label">Boylam</span>
+            <input className="yp-field-input" type="number" step="any" value={longitude} onChange={(e) => setLongitude(e.target.value)} />
           </label>
         </div>
 
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          Hakkında
-          <textarea className="input" rows={4} maxLength={1000} value={bio} onChange={(e) => setBio(e.target.value)} />
+        <label className="yp-field">
+          <span className="yp-field-label">Hakkında</span>
+          <textarea className="yp-field-textarea" rows={4} maxLength={1000} value={bio} onChange={(e) => setBio(e.target.value)} />
         </label>
 
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          Instagram
-          <input className="input" type="url" value={instagramUrl} onChange={(e) => setInstagramUrl(e.target.value)} placeholder="https://instagram.com/..." />
+        <label className="yp-field">
+          <span className="yp-field-label">Instagram</span>
+          <input className="yp-field-input" type="url" value={instagramUrl} onChange={(e) => setInstagramUrl(e.target.value)} placeholder="https://instagram.com/..." />
         </label>
 
         <div className="row" style={{ gap: 8, alignItems: 'flex-end' }}>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
-            Açılış
-            <input className="input" type="time" value={workStartTime} onChange={(e) => setWorkStartTime(e.target.value)} />
+          <label className="yp-field" style={{ flex: 1 }}>
+            <span className="yp-field-label">Açılış</span>
+            <input className="yp-field-input" type="time" value={workStartTime} onChange={(e) => setWorkStartTime(e.target.value)} />
           </label>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
-            Kapanış
-            <input className="input" type="time" value={workEndTime} onChange={(e) => setWorkEndTime(e.target.value)} />
+          <label className="yp-field" style={{ flex: 1 }}>
+            <span className="yp-field-label">Kapanış</span>
+            <input className="yp-field-input" type="time" value={workEndTime} onChange={(e) => setWorkEndTime(e.target.value)} />
           </label>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <span>Kapalı günler</span>
+        <div className="yp-field">
+          <span className="yp-field-label">Kapalı günler</span>
           <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
             {[
               { value: 1, label: 'Pzt' },
@@ -234,35 +238,39 @@ export function AdminProfileEditor({ businessId }: { businessId: number }) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            {avatarUrl && (
-              <div style={{ position: 'relative' }}>
-                <img src={mediaUrl(avatarUrl)!} alt="Logo" style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover' }} />
+        <div className="yp-photo-edit-grid">
+          {avatarUrl && (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+              <div className="yp-photo-edit-item">
+                <img src={mediaUrl(avatarUrl)!} alt="Logo" />
               </div>
-            )}
-            {business?.galleryImages.map((img: string, idx: number) => (
-              <div key={img} style={{ position: 'relative', display: 'inline-flex', flexDirection: 'column', gap: 4, marginRight: 8 }}>
-                <img src={mediaUrl(img)!} alt={`Galeri ${idx + 1}`} style={{ width: 72, height: 72, objectFit: 'cover', borderRadius: 4 }} />
-                <div className="row" style={{ gap: 4 }}>
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => handleLogoClick(img)}>Logo yap</button>
-                  <button type="button" className="btn btn-ghost btn-sm text-danger" onClick={() => handleDeleteImage(img)}>Sil</button>
-                </div>
+              <span className="yp-field-hint">Logo</span>
+            </div>
+          )}
+          {business?.galleryImages.map((img: string, idx: number) => (
+            <div key={img} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+              <div className="yp-photo-edit-item">
+                <img src={mediaUrl(img)!} alt={`Galeri ${idx + 1}`} />
               </div>
-            ))}
-          </div>
+              <div className="row" style={{ gap: 4 }}>
+                <button type="button" className="yp-btn yp-btn-ghost yp-btn-sm" onClick={() => handleLogoClick(img)}>Logo yap</button>
+                <button type="button" className="yp-btn yp-btn-ghost yp-btn-sm" onClick={() => handleDeleteImage(img)}>Sil</button>
+              </div>
+            </div>
+          ))}
         </div>
 
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          Fotoğraf yükle
-          <input className="input" type="file" accept="image/*" multiple onChange={handleFileChange} disabled={uploading} />
-          {uploading && <small className="muted">Yükleniyor…</small>}
+        <label className="yp-btn yp-btn-secondary yp-btn-sm" style={{ cursor: 'pointer' }}>
+          <Ikon ad="plus" />
+          <span>Fotoğraf ekle</span>
+          <input type="file" accept="image/*" multiple onChange={handleFileChange} disabled={uploading} style={{ display: 'none' }} />
         </label>
+        {uploading && <small className="yp-field-hint">Yükleniyor…</small>}
 
-        {error && <div className="form-error">{error}</div>}
-        {saveMessage && <div className="notice-ok" role="status">{saveMessage}</div>}
+        {error && <div className="yp-callout yp-callout-danger">{error}</div>}
+        {saveMessage && <div className="yp-callout" role="status">{saveMessage}</div>}
 
-        <button className="btn btn-primary" type="submit" disabled={saving || !name.trim()}>
+        <button className="yp-btn yp-btn-primary" type="submit" disabled={saving || !name.trim()}>
           {saving ? 'Kaydediliyor…' : 'Profili kaydet'}
         </button>
       </form>
