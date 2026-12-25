@@ -39,6 +39,8 @@ export const PLAN_LABELS: Record<Plan, string> = { BASLANGIC: 'Başlangıç', PR
 
 export interface UpdateBusiness {
   extendYears?: number;
+  /** Verilirse abonelik bu kadar ay uzar (extendYears ile birlikte gönderilmez). */
+  extendMonths?: number;
   endsAt?: string;
   active?: boolean;
   trial?: boolean;
@@ -94,6 +96,8 @@ export interface AddPayment {
   note?: string | null;
   /** Verilirse abonelik bu kadar yıl uzar (ayrı PATCH gerekmez). */
   extendYears?: number;
+  /** Verilirse abonelik bu kadar ay uzar (extendYears ile birlikte gönderilmez). */
+  extendMonths?: number;
 }
 
 export interface Note {

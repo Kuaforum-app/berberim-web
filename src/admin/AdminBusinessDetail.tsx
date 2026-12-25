@@ -25,7 +25,7 @@ export function AdminBusinessDetail({ b, onClose, onChange, onDeleted }: { b: Ad
   const [payDate, setPayDate] = useState(bugunIso());
   const [payMethod, setPayMethod] = useState<PaymentMethod>('NAKIT');
   const [payNote, setPayNote] = useState('');
-  const [payExtend, setPayExtend] = useState(true);
+  const [payExtend, setPayExtend] = useState<'ay' | 'yil' | ''>('ay');
 
   const [followUpError, setFollowUpError] = useState<string | null>(null);
   const [followUpBusy, setFollowUpBusy] = useState(false);
@@ -129,12 +129,14 @@ export function AdminBusinessDetail({ b, onClose, onChange, onDeleted }: { b: Ad
         paidOn: payDate,
         method: payMethod,
         note: payNote.trim() || null,
-        extendYears: payExtend ? 1 : undefined,
+        extendMonths: payExtend === 'ay' ? 1 : undefined,
+        extendYears: payExtend === 'yil' ? 1 : undefined,
       });
       setPayments((prev) => [res, ...prev]);
       setPayAmount('');
       setPayNote('');
-      setPaySuccess(`Ödeme kaydedildi.${payExtend ? ' Abonelik 1 yıl uzatıldı; listeyi yenileyince yeni bitiş tarihi görünür.' : ''}`);
+      const uzatmaMetni = payExtend === 'ay' ? ' Abonelik 1 ay uzatıldı; listeyi yenileyince yeni bitiş tarihi görünür.' : payExtend === 'yil' ? ' Abonelik 1 yıl uzatıldı; listeyi yenileyince yeni bitiş tarihi görünür.' : '';
+      setPaySuccess(`Ödeme kaydedildi.${uzatmaMetni}`);
     } catch (e) {
       setPayError(msg(e));
     } finally {
@@ -274,9 +276,13 @@ export function AdminBusinessDetail({ b, onClose, onChange, onDeleted }: { b: Ad
             Not (isteğe bağlı)
             <input className="input" value={payNote} onChange={(e) => setPayNote(e.target.value)} />
           </label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <input type="checkbox" checked={payExtend} onChange={(e) => setPayExtend(e.target.checked)} />
-            Aboneliği 1 yıl uzat
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            Aboneliği uzat
+            <select className="input" value={payExtend} onChange={(e) => setPayExtend(e.target.value as 'ay' | 'yil' | '')}>
+              <option value="">Uzatma</option>
+              <option value="ay">1 ay</option>
+              <option value="yil">1 yıl</option>
+            </select>
           </label>
           {payError && <div className="form-error">{payError}</div>}
           {paySuccess && <div className="notice-ok">{paySuccess}</div>}
