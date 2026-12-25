@@ -19,7 +19,7 @@ const FAQ = [
   { q: 'Mevcut müşterilerimi aktarabilir miyim?', a: 'Elle randevu ekleyebilirsiniz; müşteri listesi geldikçe kendi oluşur.' },
   { q: 'İnternetim kesilirse?', a: 'Randevular sunucuda. Telefonunuz bağlanınca liste güncellenir.' },
   { q: 'Deneme bitince ne oluyor?', a: 'Vitrininiz açık kalır, yeni randevu alınamaz. Eski randevularınızı görmeye devam edersiniz.' },
-  { q: 'Taahhüt var mı?', a: 'Yok. İstediğiniz zaman bırakabilirsiniz.' },
+  { q: 'Taahhüt var mı?', a: 'Aylık ödemede yok, istediğiniz zaman bırakabilirsiniz. Yıllık ödemede 10 ay öder, 12 ay kullanırsınız; erken bırakırsanız ücret iadesi yapılmaz.' },
 ];
 
 // Geniş ekranda yapışkan telefonlu sahne; telefonda ve tablette ayrı sayfa düzeni (LandingTelefon).
@@ -143,7 +143,8 @@ export function LandingPage() {
         <div className="ak-container">
           <div className="ak-pricing-header" data-reveal>
             <h2 id="pricing-heading" className="ak-section-heading">Size uygun paketi seçin</h2>
-            <p className="ak-pricing-note">İlk ay ücretsiz. Taahhüt yok. Fiyatlara KDV dahildir.</p>
+            <p className="ak-pricing-note">İlk ay ücretsiz. Aylık ödemede taahhüt yok. Fiyatlara KDV dahildir.</p>
+            <p className="ak-pricing-note">Yıllık ödemede 10 ay öder, 12 ay kullanırsınız. Başlangıç 9.990&nbsp;₺, Pro 14.990&nbsp;₺. Yıllıkta ücret iadesi yapılmaz.</p>
           </div>
           <div className="ak-pricing-rows">
             <div className="ak-pricing-row" data-reveal>

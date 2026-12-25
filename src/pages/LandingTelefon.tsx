@@ -138,7 +138,8 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
         <div className="lp-in" data-reveal>
           <div className="lp-pricing-head">
             <h2 className="lp-h2">Size uygun paketi seçin</h2>
-            <p className="lp-section-lead">İlk ay ücretsiz. Taahhüt yok. Fiyatlara KDV dahildir.</p>
+            <p className="lp-section-lead">İlk ay ücretsiz. Aylık ödemede taahhüt yok. Fiyatlara KDV dahildir.</p>
+            <p className="lp-section-lead">Yıllık ödemede 10 ay öder, 12 ay kullanırsınız. Başlangıç 9.990&nbsp;₺, Pro 14.990&nbsp;₺. Yıllıkta ücret iadesi yapılmaz.</p>
           </div>
         </div>
         <div className="lp-in" data-reveal>

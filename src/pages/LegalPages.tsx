@@ -208,7 +208,12 @@ export function TermsPage() {
 
       <h2>3. Abonelik ve ödeme</h2>
       <ul>
-        <li>Hizmet aylık abonelikle sunulur. Ücret ve ödeme yöntemi taraflar arasında ayrıca bildirilir; ödeme uygulama dışında alınır.</li>
+        <li>Hizmet aylık ya da yıllık abonelikle sunulur. Ücret ve ödeme yöntemi taraflar arasında ayrıca bildirilir; ödeme uygulama dışında alınır.</li>
+        <li>Aylık abonelikte taahhüt yoktur; İşletme dilediği zaman bırakabilir.</li>
+        <li>
+          Yıllık abonelikte 10 aylık ücret peşin ödenir ve 12 ay kullanılır. İşletme süre dolmadan bırakırsa kalan süre için ücret iadesi yapılmaz; hizmet süre
+          sonuna kadar açık kalır.
+        </li>
         <li>Abonelik süresi dolduğunda yeni randevu alma kapanır; yenilendiğinde kaldığı yerden devam eder.</li>
       </ul>
 
