@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
 import { FeatureGrid } from './FeatureGrid';
+import { Kurulum } from './Kurulum';
 import { HeroDemo } from './HeroDemo';
 import { HeroMedia } from './HeroMedia';
 import { PhoneTabs, type PhoneTabScreen } from './PhoneTabs';
@@ -126,6 +127,11 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
 
       {/* ===== 4. ÖZELLİKLER (FeatureGrid) ===== */}
       <FeatureGrid />
+
+      {/* ===== 5. KURULUM (bilgisayarla ortak) ===== */}
+      <div className="ak">
+        <Kurulum />
+      </div>
 
       {/* ===== 6. FİYAT (lp-sec-pricing) ===== */}
       <section id="fiyat" className="lp-sec lp-deep lp-sec-pricing">
