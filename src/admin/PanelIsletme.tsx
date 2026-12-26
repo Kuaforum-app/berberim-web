@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import type { AdminBusiness, AuditEntry, Note, Payment } from './adminApi';
+import type { AdminBusiness, AuditEntry, InvoiceProfile, Note, Payment } from './adminApi';
 import {
   PLAN_LABELS,
   addNote,
   deleteNote,
   deletePayment,
+  getInvoiceProfile,
   getProfile,
   isletmeKayitlari,
   listBusinesses,
@@ -25,9 +26,14 @@ import {
   bugunIso,
   durum,
   durumMetni,
+  faturaMetni,
+  faturaSatirlari,
   gunEkle,
   hataMetni,
   islemMetni,
+  islemTonu,
+  kartDurumu,
+  kisaKayitlar,
   sonGorulme,
   tarihMetni,
   tarihNotu,
@@ -74,6 +80,8 @@ export function PanelIsletme({
   const [auditError, setAuditError] = useState<string | null>(null);
   const [profile, setProfile] = useState<Business | null>(null);
   const [profileError, setProfileError] = useState<string | null>(null);
+  const [fatura, setFatura] = useState<InvoiceProfile | null | undefined>(undefined);
+  const [faturaError, setFaturaError] = useState<string | null>(null);
 
   const [modal, setModal] = useState<ModalTuru>(null);
   const [confirmPayment, setConfirmPayment] = useState<Payment | null>(null);
@@ -116,6 +124,13 @@ export function PanelIsletme({
       })
       .catch((e) => {
         if (alive) setProfileError(hataMetni(e));
+      });
+    getInvoiceProfile(b.id)
+      .then((r) => {
+        if (alive) setFatura(r);
+      })
+      .catch((e) => {
+        if (alive) setFaturaError(hataMetni(e));
       });
     return () => {
       alive = false;
@@ -278,6 +293,8 @@ export function PanelIsletme({
   const geriMetin = geri === 'bugun' ? 'Bugün' : geri === 'odemeler' ? 'Ödemeler' : 'İşletmeler';
   const sortedPayments = payments ? [...payments].sort((a, c) => c.paidOn.localeCompare(a.paidOn) || c.id - a.id) : [];
   const fotograflar = profile ? (profile.galleryImages ?? []).slice(0, 6) : [];
+  const kart = kartDurumu(b);
+  const gosterilenKayitlar = audit ? (showAllAudit ? audit : kisaKayitlar(audit)) : [];
 
   let callbackText = 'Tekrar arama planlanmadı.';
   if (b.followUpOn === bugun) callbackText = `Bugün aranacak (${tarihMetni(b.followUpOn, true)})`;
@@ -331,6 +348,14 @@ export function PanelIsletme({
           </div>
         </div>
       )}
+      {d === 'odeme_hatasi' && (
+        <div className="yp-callout yp-callout-danger">
+          <Ikon ad="alert" />
+          <div>
+            <strong>Karttan ödeme alınamadı.</strong> {kart.alt}. İşletmeye haber verildi. Ödeme havale ya da nakit geldiyse aşağıdaki seyrek işlerden kaydedebilirsin.
+          </div>
+        </div>
+      )}
       {d === 'suresi_doldu' && (
         <div className="yp-callout yp-callout-clay">
           <Ikon ad="alert" />
@@ -339,7 +364,7 @@ export function PanelIsletme({
           </div>
         </div>
       )}
-      {d !== 'durduruldu' && d !== 'suresi_doldu' && takipBugun && (
+      {d !== 'durduruldu' && d !== 'suresi_doldu' && d !== 'odeme_hatasi' && takipBugun && (
         <div className="yp-callout yp-callout-warn">
           <Ikon ad="alert" />
           <div>
@@ -370,6 +395,11 @@ export function PanelIsletme({
               <div>
                 <div className="yp-info-item-label">Tarih</div>
                 <div className="yp-info-item-val">{tarihNotu(b)}</div>
+              </div>
+              <div>
+                <div className="yp-info-item-label">Kart</div>
+                <div className="yp-info-item-val">{kart.metin}</div>
+                {kart.alt && <div className="yp-info-item-sub yp-tnum">{kart.alt}</div>}
               </div>
               <div>
                 <div className="yp-info-item-label">Kayıt tarihi</div>
@@ -462,20 +492,30 @@ export function PanelIsletme({
             ) : (
               <>
                 <div className="yp-timeline">
-                  {audit.slice(0, showAllAudit ? audit.length : 8).map((a) => (
-                    <div className="yp-timeline-item" key={a.id}>
-                      <span
-                        className={`yp-timeline-dot${a.action === 'ODEME_EKLENDI' ? ' yp-ok' : ''}`}
-                        aria-hidden="true"
-                      ></span>
-                      <div>
-                        <div>{islemMetni(a)}</div>
-                        <div className="yp-timeline-date yp-tnum">{tarihMetni(a.createdAt, true)}</div>
+                  {gosterilenKayitlar.map((a) => {
+                    const ton = islemTonu(a);
+                    return (
+                      <div className="yp-timeline-item" key={a.id}>
+                        <span
+                          className={`yp-timeline-dot${ton ? ` ${ton}` : ''}`}
+                          aria-hidden="true"
+                        ></span>
+                        <div>
+                          {a.action === 'KART_FAZLA' ? (
+                            <div className="yp-callout yp-callout-danger" style={{ margin: 0 }}>
+                              <Ikon ad="alert" />
+                              <div>{islemMetni(a)}</div>
+                            </div>
+                          ) : (
+                            <div>{islemMetni(a)}</div>
+                          )}
+                          <div className="yp-timeline-date yp-tnum">{tarihMetni(a.createdAt, true)}</div>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
-                {!showAllAudit && audit.length > 8 && (
+                {gosterilenKayitlar.length < audit.length && (
                   <button type="button" className="yp-link-btn" onClick={() => setShowAllAudit(true)}>
                     Hepsini göster
                   </button>
@@ -684,6 +724,53 @@ export function PanelIsletme({
                 </>
               )}
             </div>
+          </section>
+
+          <section className="yp-card yp-card-pad">
+            <div className="yp-card-head">
+              <h2 className="yp-card-title">Fatura bilgisi</h2>
+              {fatura && (
+                <button
+                  type="button"
+                  className="yp-btn yp-btn-secondary yp-btn-sm"
+                  onClick={() => copy(faturaMetni(fatura), 'Fatura bilgisi kopyalandı')}
+                >
+                  Tümünü kopyala
+                </button>
+              )}
+            </div>
+            {faturaError ? (
+              <p style={{ margin: 0, fontSize: 14, color: 'var(--clay)' }}>
+                Fatura bilgisi yüklenemedi: {faturaError}
+              </p>
+            ) : fatura === undefined ? (
+              <p style={{ margin: 0, fontSize: 14, color: 'var(--ink-muted)' }}>Yükleniyor…</p>
+            ) : fatura === null ? (
+              <p style={{ margin: 0, fontSize: 14, color: 'var(--ink-muted)' }}>
+                Fatura bilgisi girilmemiş. İşletme kartla abonelik formunu doldurunca burada görünür.
+              </p>
+            ) : (
+              <div className="yp-contact-list">
+                {faturaSatirlari(fatura).map((s) => (
+                  <div className="yp-contact-row" key={s.ad}>
+                    <div>
+                      <div className="yp-contact-label">{s.ad}</div>
+                      <div className="yp-contact-val yp-tnum">{s.deger}</div>
+                    </div>
+                    {s.ad !== 'Fatura türü' && (
+                      <button
+                        type="button"
+                        className="yp-btn yp-btn-ghost yp-btn-icon-only"
+                        onClick={() => copy(s.deger, `${s.ad} kopyalandı`)}
+                        aria-label={`${s.ad} kopyala`}
+                      >
+                        <Ikon ad="copy" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
 
           <section className="yp-card yp-card-pad">

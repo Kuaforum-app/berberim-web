@@ -8,6 +8,7 @@ const FILTRELER: { key: Filtre; label: string }[] = [
   { key: 'tumu', label: 'Tümü' },
   { key: 'denemede', label: 'Denemede' },
   { key: 'ucretli', label: 'Ücretli' },
+  { key: 'odeme_hatasi', label: 'Ödemesi alınamadı' },
   { key: 'suresi_doldu', label: 'Süresi doldu' },
   { key: 'durduruldu', label: 'Durdurulmuş' },
   { key: 'yayinda_degil', label: 'Yayında değil' },
@@ -117,7 +118,7 @@ export function PanelIsletmeler({
             const d = durum(b);
             const takipBugun = !!b.followUpOn && b.followUpOn <= bugun;
             let dateCls = 'yp-biz-date';
-            if (d === 'suresi_doldu') dateCls += ' yp-flag';
+            if (d === 'suresi_doldu' || d === 'odeme_hatasi') dateCls += ' yp-flag';
             if (takipBugun) dateCls += ' yp-warn-txt';
             const dateNote = tarihNotu(b) + (takipBugun ? ' · bugün aranacak' : '');
             const paket = b.plan ? PLAN_LABELS[b.plan] : '—';

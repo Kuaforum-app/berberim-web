@@ -1,12 +1,12 @@
-import type { AdminBusiness, AuditEntry, PaymentMethod, Plan } from './adminApi';
+import type { AdminBusiness, AuditEntry, InvoiceProfile, PaymentMethod, Plan } from './adminApi';
 
-export type Durum = 'denemede' | 'ucretli' | 'suresi_doldu' | 'durduruldu';
+export type Durum = 'denemede' | 'ucretli' | 'suresi_doldu' | 'durduruldu' | 'odeme_hatasi';
 export type Filtre = 'tumu' | Durum | 'yayinda_degil';
 
 export interface Ilgi {
   isletme: AdminBusiness;
-  onem: 'warn' | 'clay';
-  rozetler: { sinif: 'yp-badge-warn' | 'yp-badge-denemede' | 'yp-badge-suresi_doldu'; metin: string }[];
+  onem: 'warn' | 'clay' | 'danger';
+  rozetler: { sinif: 'yp-badge-warn' | 'yp-badge-denemede' | 'yp-badge-suresi_doldu' | 'yp-badge-odeme_hatasi'; metin: string }[];
   sebep: string;
 }
 
@@ -111,7 +111,8 @@ export function sadelestir(s: string): string {
 export function telefonMetni(p: string | null): string {
   if (!p) return '—';
   let d = p.replace(/\D/g, '');
-  if (d.length === 10) d = '0' + d;
+  if (d.startsWith('90') && d.length === 12) d = '0' + d.slice(2);
+  else if (d.length === 10) d = '0' + d;
   if (d.length === 11) return `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7, 9)} ${d.slice(9, 11)}`;
   return p;
 }
@@ -133,6 +134,7 @@ export function waAdresi(p: string): string {
 export function durum(b: AdminBusiness): Durum {
   if (!b.active) return 'durduruldu';
   if (!b.subscriptionActive) return 'suresi_doldu';
+  if (b.card?.status === 'PAST_DUE') return 'odeme_hatasi';
   if (b.trial) return 'denemede';
   return 'ucretli';
 }
@@ -142,14 +144,30 @@ export function durumMetni(b: AdminBusiness): string {
   if (d === 'suresi_doldu') return b.trial ? 'Denemesi bitti' : 'Süresi doldu';
   if (d === 'denemede') return 'Denemede';
   if (d === 'ucretli') return 'Ücretli';
+  if (d === 'odeme_hatasi') return 'Ödemesi alınamadı';
   return 'Durduruldu';
 }
 
-export function tarihNotu(b: AdminBusiness): string {
+export function tarihNotu(b: AdminBusiness, bugun = bugunIso()): string {
+  const durumB = durum(b);
+  const buYil = parseInt(bugun.slice(0, 4), 10);
+
+  if (durumB === 'odeme_hatasi' && b.card?.graceEndsOn) {
+    const g = b.card.graceEndsOn.slice(0, 10);
+    const gYil = parseInt(g.slice(0, 4), 10);
+    return 'Ek süre sonu ' + tarihMetni(g, gYil !== buYil);
+  }
+
+  if ((durumB === 'denemede' || durumB === 'ucretli') && b.card && (b.card.status === 'SCHEDULED' || b.card.status === 'ACTIVE') && b.card.nextChargeOn) {
+    const n = b.card.nextChargeOn.slice(0, 10);
+    if (n >= bugun) {
+      const nYil = parseInt(n.slice(0, 4), 10);
+      return nYil === buYil ? tarihBulunma(n) + ' çekilecek' : tarihMetni(n, true) + ' çekim';
+    }
+  }
+
   if (!b.subscriptionEndsAt) return '—';
   const bitis = b.subscriptionEndsAt.slice(0, 10);
-  const bugun = bugunIso();
-  const buYil = parseInt(bugun.slice(0, 4), 10);
   const bitisYil = parseInt(bitis.slice(0, 4), 10);
   if (bitisYil !== buYil) return tarihMetni(bitis, true) + ' bitiş';
   const gun = gunFarki(bugun, bitis);
@@ -183,7 +201,7 @@ export function ara(liste: AdminBusiness[], metin: string): AdminBusiness[] {
 
 export function ilgilenilecekler(liste: AdminBusiness[], bugun?: string): Ilgi[] {
   const bugunStr = bugun ?? bugunIso();
-  const sonuc: { ilgi: Ilgi; bitis: string | null; grup: number }[] = [];
+  const sonuc: { ilgi: Ilgi; bitis: string | null; grup: number; grace: string | null }[] = [];
   for (const b of liste) {
     if (!b.active) continue;
     const followUp = b.followUpOn ?? null;
@@ -191,9 +209,13 @@ export function ilgilenilecekler(liste: AdminBusiness[], bugun?: string): Ilgi[]
     const bitis = b.subscriptionEndsAt ? b.subscriptionEndsAt.slice(0, 10) : null;
     const kalan = bitis ? gunFarki(bugunStr, bitis) : null;
     const arama = followUp != null && followUp <= bugunStr;
-    const suresiDoldu = durum(b) === 'suresi_doldu';
-    const bitmekUzere = kalan != null && kalan >= 0 && kalan <= 3;
-    if (!arama && !suresiDoldu && !bitmekUzere) continue;
+    const durumB = durum(b);
+    const suresiDoldu = durumB === 'suresi_doldu';
+    const odemeHatasi = durumB === 'odeme_hatasi';
+    const kartYenileniyor = b.card && (b.card.status === 'SCHEDULED' || b.card.status === 'ACTIVE' || b.card.status === 'PAST_DUE');
+    const bitmekUzere = kalan != null && kalan >= 0 && kalan <= 3 && !kartYenileniyor;
+
+    if (!arama && !suresiDoldu && !bitmekUzere && !odemeHatasi) continue;
 
     const rozetler: Ilgi['rozetler'] = [];
     if (arama && followUp) {
@@ -210,29 +232,53 @@ export function ilgilenilecekler(liste: AdminBusiness[], bugun?: string): Ilgi[]
         : (deneme ? `Denemesi ${kalan} gün sonra bitiyor` : `Süresi ${kalan} gün sonra bitiyor`);
       rozetler.push({ sinif: 'yp-badge-denemede', metin });
     }
+    if (odemeHatasi) {
+      rozetler.push({ sinif: 'yp-badge-odeme_hatasi', metin: 'Ödemesi alınamadı' });
+    }
 
-    const onem: Ilgi['onem'] = suresiDoldu && !arama ? 'clay' : 'warn';
+    let onem: Ilgi['onem'] = 'warn';
+    if (odemeHatasi) onem = 'danger';
+    else if (suresiDoldu && !arama) onem = 'clay';
 
     let sebep = '';
-    if (suresiDoldu) {
+    if (odemeHatasi) {
+      if (b.card?.graceEndsOn) {
+        const g = b.card.graceEndsOn.slice(0, 10);
+        sebep = `Karttan ödeme alınamadı, ek süre ${tarihBulunma(g)} bitiyor.`;
+      } else {
+        sebep = 'Karttan ödeme alınamadı.';
+      }
+    } else if (suresiDoldu) {
       const tarih = bitis ? tarihBulunma(bitis) : '';
       sebep = (b.trial ? 'Ücretsiz deneme' : 'Aboneliği') + (tarih ? ' ' + tarih : '') + ' bitti.';
     } else if (bitmekUzere) {
       const tarih = bitis ? tarihBulunma(bitis) : '';
       sebep = (b.trial ? 'Ücretsiz deneme' : 'Aboneliği') + (tarih ? ' ' + tarih : '') + ' bitiyor.';
     }
+
     if (arama && followUp) {
       const gecikmis = followUp < bugunStr;
       const aramaCumle = gecikmis ? `${tarihBulunma(followUp)} arayacaktın.` : 'Bugün için arama notun var.';
       sebep = sebep ? sebep + ' ' + aramaCumle : aramaCumle;
     }
 
-    const grup = (suresiDoldu || bitmekUzere) ? 0 : 1;
-    sonuc.push({ ilgi: { isletme: b, onem, rozetler, sebep }, bitis, grup });
+    let grup = 1;
+    if (odemeHatasi) grup = -1;
+    else if (suresiDoldu || bitmekUzere) grup = 0;
+
+    sonuc.push({
+      ilgi: { isletme: b, onem, rozetler, sebep },
+      bitis,
+      grup,
+      grace: odemeHatasi ? (b.card?.graceEndsOn?.slice(0, 10) ?? null) : null
+    });
   }
   sonuc.sort((a, b) => {
     if (a.grup !== b.grup) return a.grup - b.grup;
-    if (a.grup === 0) {
+    if (a.grup === -1) {
+      const cmp = (a.grace ?? '').localeCompare(b.grace ?? '');
+      if (cmp !== 0) return cmp;
+    } else if (a.grup === 0) {
       const cmp = (a.bitis ?? '').localeCompare(b.bitis ?? '');
       if (cmp !== 0) return cmp;
     }
@@ -318,9 +364,10 @@ function abonelikCumlesi(detail: string | null): string {
 }
 
 export function islemMetni(a: AuditEntry): string {
+  const d = a.detail;
   switch (a.action) {
     case 'ISLETME_ACILDI':
-      return a.detail === 'deneme' ? 'İşletme ücretsiz denemeyle açıldı' : 'İşletme açıldı';
+      return d === 'deneme' ? 'İşletme ücretsiz denemeyle açıldı' : 'İşletme açıldı';
     case 'ODEME_EKLENDI':
       return 'Ödeme kaydedildi';
     case 'ODEME_SILINDI':
@@ -330,13 +377,28 @@ export function islemMetni(a: AuditEntry): string {
     case 'NOT_SILINDI':
       return 'Not silindi';
     case 'PROFIL_DUZENLENDI':
-      return a.detail ? `Profil düzenlendi: ${a.detail}` : 'Profil düzenlendi';
+      return d ? `Profil düzenlendi: ${d}` : 'Profil düzenlendi';
     case 'FOTO_YUKLENDI':
       return 'Fotoğraf yüklendi';
     case 'MEDYA_SILINDI':
       return 'Fotoğraf silindi';
     case 'ABONELIK_GUNCELLENDI':
-      return abonelikCumlesi(a.detail);
+      return abonelikCumlesi(d);
+    case 'KART_FORMU':
+      return d ? `Kart formu açıldı: ${d}` : 'Kart formu açıldı';
+    case 'KART_BAGLANDI':
+      return d ? `Kart bağlandı: ${d}` : 'Kart bağlandı';
+    case 'KART_ODEMESI': {
+      const m = /^([\d.]+) TL (.+), son gün (\d{4}-\d{2}-\d{2})$/.exec(d ?? '');
+      if (m) return `Karttan ${tl(Number(m[1]))} çekildi: ${m[2]}, süre sonu ${tarihMetni(m[3], true)}`;
+      return d ? `Karttan ödeme alındı: ${d}` : 'Karttan ödeme alındı';
+    }
+    case 'KART_DURDU':
+      return d ? `Kart aboneliği durdu: ${d}` : 'Kart aboneliği durdu';
+    case 'KART_IPTAL':
+      return d ? `Kart aboneliği iptal edildi: ${d}` : 'Kart aboneliği iptal edildi';
+    case 'KART_FAZLA':
+      return 'İkinci bir kart aboneliği açıldı, elle iade gerekebilir' + (d ? `: ${d}` : '');
     default:
       return a.action;
   }
@@ -345,4 +407,109 @@ export function islemMetni(a: AuditEntry): string {
 export function hataMetni(e: unknown): string {
   if (e instanceof Error) return e.message;
   return 'Beklenmeyen hata.';
+}
+
+export function kartDurumu(b: AdminBusiness, bugun = bugunIso()): { metin: string; alt: string | null } {
+  const card = b.card;
+  if (card === undefined) return { metin: '—', alt: null };
+  if (card === null) return { metin: 'Kart yok', alt: null };
+
+  const status = card.status;
+  const next = card.nextChargeOn;
+  const grace = card.graceEndsOn;
+
+  if (status === 'SCHEDULED') {
+    return {
+      metin: 'Kart bağlı',
+      alt: next ? `İlk çekim ${tarihMetni(next, true)}` : null
+    };
+  }
+  if (status === 'ACTIVE') {
+    if (next && next >= bugun) {
+      return {
+        metin: 'Kart bağlı',
+        alt: `Sonraki çekim ${tarihMetni(next, true)}`
+      };
+    }
+    return {
+      metin: 'Kart bağlı',
+      alt: 'Çekimin sonucu bekleniyor'
+    };
+  }
+  if (status === 'PAST_DUE') {
+    if (grace) {
+      return {
+        metin: 'Ödemesi alınamadı',
+        alt: `Ek süre sonu ${tarihMetni(grace, true)}, her gün yeniden deneniyor`
+      };
+    }
+    return {
+      metin: 'Ödemesi alınamadı',
+      alt: 'Her gün yeniden deneniyor'
+    };
+  }
+  if (status === 'CANCELED') {
+    if (b.active && b.subscriptionActive && b.subscriptionEndsAt) {
+      return {
+        metin: 'Kart iptal edildi',
+        alt: `${tarihMetni(b.subscriptionEndsAt, true)} gününe kadar açık`
+      };
+    }
+    return {
+      metin: 'Kart iptal edildi',
+      alt: null
+    };
+  }
+  if (status === 'STOPPED') {
+    return {
+      metin: 'Kart aboneliği durdu',
+      alt: 'Ödeme alınamadığı için bitti'
+    };
+  }
+  return { metin: '—', alt: null };
+}
+
+export function islemTonu(a: AuditEntry): '' | 'yp-ok' | 'yp-danger' {
+  if (a.action === 'ODEME_EKLENDI' || a.action === 'KART_ODEMESI') return 'yp-ok';
+  if (a.action === 'KART_DURDU' || a.action === 'KART_FAZLA') return 'yp-danger';
+  return '';
+}
+
+export function kisaKayitlar(liste: AuditEntry[], n = 8): AuditEntry[] {
+  const ilk = liste.slice(0, n);
+  const kalan = liste.slice(n).filter(x => x.action === 'KART_FAZLA');
+  return [...ilk, ...kalan];
+}
+
+export function faturaSatirlari(p: InvoiceProfile): { ad: string; deger: string }[] {
+  const satirlar: { ad: string; deger: string }[] = [];
+  const add = (ad: string, deger: string | null | undefined) => {
+    if (deger && deger.trim() !== '') {
+      satirlar.push({ ad, deger: deger.trim() });
+    }
+  };
+
+  if (p.type === 'SIRKET') {
+    add('Fatura türü', 'Şirket');
+    add('Unvan', p.companyTitle);
+    add('Vergi no', p.taxNumber);
+    add('Vergi dairesi', p.taxOffice);
+    add('Yetkili', `${p.firstName} ${p.lastName}`.trim());
+    add('Telefon', telefonMetni(p.phone));
+    add('Adres', p.address);
+    add('Şehir', p.city);
+  } else {
+    add('Fatura türü', 'Şahıs');
+    add('Ad soyad', `${p.firstName} ${p.lastName}`.trim());
+    add('Vergi no', p.taxNumber);
+    add('Vergi dairesi', p.taxOffice);
+    add('Telefon', telefonMetni(p.phone));
+    add('Adres', p.address);
+    add('Şehir', p.city);
+  }
+  return satirlar;
+}
+
+export function faturaMetni(p: InvoiceProfile): string {
+  return faturaSatirlari(p).map(s => `${s.ad}: ${s.deger}`).join('\n');
 }

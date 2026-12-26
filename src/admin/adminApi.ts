@@ -10,6 +10,14 @@ import type { Business } from '../core/types';
 const KEY = 'berberim_admin_token';
 const REFRESH_KEY = 'berberim_admin_refresh';
 
+export interface AdminCard {
+  status: 'SCHEDULED' | 'ACTIVE' | 'PAST_DUE' | 'CANCELED' | 'STOPPED';
+  /** yyyy-MM-dd */
+  nextChargeOn: string | null;
+  /** yyyy-MM-dd */
+  graceEndsOn: string | null;
+}
+
 export interface AdminBusiness {
   id: number;
   name: string;
@@ -32,6 +40,8 @@ export interface AdminBusiness {
   lastSeenAt?: string | null;
   /** Abonelik paketi (9 Ara); eski sunucu göndermez. */
   plan?: Plan;
+  /** Kart aboneliği; hiç kart bağlanmamışsa null, eski sunucu göndermez. */
+  card?: AdminCard | null;
 }
 
 export type Plan = 'BASLANGIC' | 'PRO';
@@ -295,3 +305,19 @@ export const uploadMedia = (id: number, files: File[]) => {
   return callForm<Business>(`/api/admin/businesses/${id}/media`, f);
 };
 export const deleteMedia = (id: number, url: string) => call<Business>('DELETE', `/api/admin/businesses/${id}/media?url=${encodeURIComponent(url)}`);
+
+export interface InvoiceProfile {
+  type: 'SAHIS' | 'SIRKET';
+  firstName: string;
+  lastName: string;
+  companyTitle: string | null;
+  taxNumber: string | null;
+  taxOffice: string | null;
+  phone: string;
+  address: string;
+  city: string;
+  updatedAt: string;
+}
+
+/** Fatura bilgisi; hiç girilmemişse null (sunucu 204 döner). */
+export const getInvoiceProfile = (id: number) => call<InvoiceProfile | null>('GET', `/api/admin/businesses/${id}/invoice-profile`);
