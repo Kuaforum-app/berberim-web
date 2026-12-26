@@ -185,7 +185,8 @@ export function RefundPage() {
 
       <h2>Aboneliği iptal etmek</h2>
       <p>
-        Dilediğiniz an işletme adınızla <Mail /> adresine yazarak ya da <Phone /> numarasını arayarak iptal edebilirsiniz. İptalden sonra kartınızdan yeni ücret
+        Dilediğiniz an <a href="/abonelik">abonelik sayfasından</a> iptal edebilirsiniz. İsterseniz işletme adınızla <Mail /> adresine yazarak ya da <Phone />{' '}
+        numarasını arayarak da iptal edebilirsiniz. İptalden sonra kartınızdan yeni ücret
         çekilmez, ödediğiniz sürenin sonuna kadar kullanmaya devam edersiniz.
       </p>
 

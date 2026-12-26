@@ -17,6 +17,8 @@ import { ContactPage, RefundPage, SalesContractPage } from './pages/SalesTermsPa
 
 // Yönetici paneli ayrı parça olarak yüklenir (müşteri sayfası şişmesin)
 const AdminPage = lazy(() => import('./admin/AdminPage'));
+// Abonelik ve kart sayfası da ayrı parça: yalnız işletme sahibi açar
+const AbonelikPage = lazy(() => import('./pages/AbonelikPage'));
 import { MyAppointmentsPage } from './pages/MyAppointmentsPage';
 import { applyThemeFor } from './core/theme';
 
@@ -29,6 +31,7 @@ import { applyThemeFor } from './core/theme';
  *  /randevularim  Bu cihazdan gönderilen istekler
  *  /davet/:kod    Çalışan daveti (kodu ve uygulamada açma talimatını gösterir)
  *  /gizlilik, /kullanim-kosullari, /hesap-silme, /iletisim, /mesafeli-satis-sozlesmesi, /iptal-ve-iade  Yasal metinler
+ *  /abonelik      İşletme sahibi girişi, kartla abonelik, kart değiştirme ve iptal
  *  /yonetim       Platform yöneticisi paneli (bağlantı verilmez)
  * İşletme ve berber yönetimi mobil uygulamadadır.
  */
@@ -36,8 +39,8 @@ export default function App() {
   const shown = useTransitionLocation();
   // Gösterilen sayfa değişince tema da değişir (geçişle aynı anda)
   useLayoutEffect(() => applyThemeFor(shown.pathname), [shown.pathname]);
-  // Yönetim panelinin kendi menüsü var; sitenin üst ve alt bölümü orada görünmez
-  const panel = /^\/yonetim\/?$/.test(shown.pathname);
+  // Yönetim panelinin ve abonelik sayfasının kendi üst ve alt bölümü var
+  const panel = /^\/(yonetim|abonelik)\/?$/.test(shown.pathname);
   return (
     <>
       {panel ? null : <Header />}
@@ -55,6 +58,14 @@ export default function App() {
         <Route path="/iletisim" element={<ContactPage />} />
         <Route path="/mesafeli-satis-sozlesmesi" element={<SalesContractPage />} />
         <Route path="/iptal-ve-iade" element={<RefundPage />} />
+        <Route
+          path="/abonelik"
+          element={
+            <Suspense fallback={<div className="container page muted">Yükleniyor…</div>}>
+              <AbonelikPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/yonetim"
           element={
