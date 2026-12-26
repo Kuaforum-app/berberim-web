@@ -175,6 +175,10 @@ export function kartFormuAc(paket: Paket, donem: Donem, f: Fatura): Promise<Kart
     address: f.adres.trim(),
     city: f.il,
     termsAccepted: true,
+    invoiceType: f.tur,
+    companyTitle: f.tur === 'SIRKET' ? (f.unvan.trim() || null) : null,
+    taxNumber: f.tur === 'SIRKET' ? (rakamlar(f.vergiNo) || null) : null,
+    taxOffice: f.vergiDairesi.trim() || null,
   });
 }
 

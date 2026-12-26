@@ -12,6 +12,9 @@ import {
   sureyi,
   ILLER,
   BOS_FATURA,
+  vergiNoGecerli,
+  faturaSahibi,
+  yillikKazanc,
   type Fatura,
 } from '../src/abonelik/abonelikOrtak.ts';
 
@@ -56,6 +59,7 @@ test('telefonGecerli kısa numarayı reddeder', () => {
 
 test('faturaHatalari geçerli fatura + onay -> boş hata', () => {
   const f: Fatura = {
+    ...BOS_FATURA,
     ad: 'Ali',
     soyad: 'Veli',
     telefon: '05550000002',
@@ -73,6 +77,7 @@ test('faturaHatalari boş fatura + onaysız -> 7 anahtar', () => {
 
 test('faturaHatalari onaysız geçerli fatura -> yalnız onay', () => {
   const f: Fatura = {
+    ...BOS_FATURA,
     ad: 'Ali',
     soyad: 'Veli',
     telefon: '05550000002',
@@ -85,6 +90,7 @@ test('faturaHatalari onaysız geçerli fatura -> yalnız onay', () => {
 
 test('faturaHatalari uzun ad ve adresi reddeder', () => {
   const f: Fatura = {
+    ...BOS_FATURA,
     ad: 'a'.repeat(51),
     soyad: 'Veli',
     telefon: '05550000002',
@@ -110,4 +116,62 @@ test('sureyi saniyeyi mm:ss biçimler', () => {
 test('ILLER 81 il ve tekrarsız', () => {
   assert.equal(ILLER.length, 81);
   assert.equal(new Set(ILLER).size, 81);
+});
+
+test('vergiNoGecerli geçerli/geçersiz vergi numaraları', () => {
+  assert.equal(vergiNoGecerli('1234567890'), true);
+  assert.equal(vergiNoGecerli('123 456 78 90'), true);
+  assert.equal(vergiNoGecerli('1234567891'), false);
+  assert.equal(vergiNoGecerli('123456789'), false);
+});
+
+test('faturaHatalari SIRKET geçerli fatura + onay -> boş hata', () => {
+  const f: Fatura = {
+    ...BOS_FATURA,
+    tur: 'SIRKET',
+    unvan: 'ABC Ltd.',
+    vergiNo: '1234567890',
+    vergiDairesi: 'Kadıköy',
+    ad: 'Ali',
+    soyad: 'Veli',
+    telefon: '05550000002',
+    tckn: '10000000146',
+    adres: 'Mahalle Sokak No:1',
+    il: 'İstanbul',
+  };
+  assert.deepEqual(faturaHatalari(f, true), {});
+});
+
+test('faturaHatalari SIRKET boş fatura + onaysız -> 10 anahtar', () => {
+  const f: Fatura = { ...BOS_FATURA, tur: 'SIRKET' };
+  const h = faturaHatalari(f, false);
+  assert.equal(Object.keys(h).length, 10);
+});
+
+test('faturaHatalari SAHIS yanlış vergiNo hata vermez', () => {
+  const f: Fatura = {
+    ...BOS_FATURA,
+    tur: 'SAHIS',
+    ad: 'Ali',
+    soyad: 'Veli',
+    telefon: '05550000002',
+    tckn: '10000000146',
+    adres: 'Mahalle Sokak No:1',
+    il: 'İstanbul',
+    vergiNo: '1234567891',
+  };
+  const h = faturaHatalari(f, true);
+  assert.equal(h.vergiNo, undefined);
+});
+
+test('faturaSahibi iki tür', () => {
+  const s: Fatura = { ...BOS_FATURA, tur: 'SIRKET', unvan: 'ABC Ltd.' };
+  assert.equal(faturaSahibi(s), 'ABC Ltd.');
+  const a: Fatura = { ...BOS_FATURA, tur: 'SAHIS', ad: 'Ali', soyad: 'Veli' };
+  assert.equal(faturaSahibi(a), 'Ali Veli');
+});
+
+test('yillikKazanc BASLANGIC 1198, PRO 2398', () => {
+  assert.equal(yillikKazanc('BASLANGIC'), 1198);
+  assert.equal(yillikKazanc('PRO'), 2398);
 });

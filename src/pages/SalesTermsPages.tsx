@@ -141,7 +141,7 @@ export function SalesContractPage() {
 
       <h2>6. İptal ve iade</h2>
       <p>
-        Aylık abonelikte taahhüt yoktur. Yıllık abonelikte 10 aylık ücret peşin ödenir ve 12 ay kullanılır; süre dolmadan bırakılırsa kalan aylar için ücret iadesi
+        Aylık abonelikte taahhüt yoktur. Yıllık abonelikte 10 aylık ücret tek çekimle peşin ödenir ve 12 ay kullanılır; süre dolmadan bırakılırsa kalan aylar için ücret iadesi
         yapılmaz. İptalin nasıl yapılacağı ve ücretin iade edildiği durumlar <Link to="/iptal-ve-iade">Teslimat, İptal ve İade</Link> sayfasındadır.
       </p>
 
@@ -195,7 +195,7 @@ export function RefundPage() {
 
       <h2>Yıllık abonelik</h2>
       <p>
-        10 aylık ücret peşin ödenir ve 12 ay kullanılır. Süre dolmadan bırakırsanız kalan aylar için ücret iadesi yapılmaz, hizmet sürenin sonuna kadar açık kalır.
+        10 aylık ücret tek çekimle peşin ödenir ve 12 ay kullanılır. Süre dolmadan bırakırsanız kalan aylar için ücret iadesi yapılmaz, hizmet sürenin sonuna kadar açık kalır.
       </p>
 
       <h2>Ücretsiz süre</h2>

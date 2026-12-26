@@ -1,6 +1,7 @@
 export type Paket = 'BASLANGIC' | 'PRO';
 export type Donem = 'AYLIK' | 'YILLIK';
 export type KartDurumu = 'SCHEDULED' | 'ACTIVE' | 'PAST_DUE';
+export type FaturaTuru = 'SAHIS' | 'SIRKET';
 
 export interface Abonelik {
   available: boolean;
@@ -15,21 +16,26 @@ export interface Abonelik {
 }
 
 export interface Fatura {
+  tur: FaturaTuru;
   ad: string;
   soyad: string;
   telefon: string;
   tckn: string;
   adres: string;
   il: string;
+  unvan: string;
+  vergiNo: string;
+  vergiDairesi: string;
 }
 
 export type FaturaHatalari = Partial<Record<keyof Fatura | 'onay', string>>;
 
-export const PAKETLER: Record<Paket, { ad: string; ay: number; yil: number; ozellikler: { metin: string; var: boolean }[] }> = {
+export const PAKETLER: Record<Paket, { ad: string; ay: number; yil: number; kime: string; ozellikler: { metin: string; var: boolean }[] }> = {
   BASLANGIC: {
     ad: 'Başlangıç',
     ay: 599,
     yil: 5990,
+    kime: '1-2 kişilik işletmeler için',
     ozellikler: [
       { metin: '2 personele kadar', var: true },
       { metin: 'İstatistik yok', var: false },
@@ -41,6 +47,7 @@ export const PAKETLER: Record<Paket, { ad: string; ay: number; yil: number; ozel
     ad: 'Pro',
     ay: 1199,
     yil: 11990,
+    kime: 'Büyüyen ekipler için',
     ozellikler: [
       { metin: 'Sınırsız personel', var: true },
       { metin: 'İstatistik', var: true },
@@ -48,6 +55,11 @@ export const PAKETLER: Record<Paket, { ad: string; ay: number; yil: number; ozel
       { metin: 'Otomatik WhatsApp onay ve hatırlatma (yakında)', var: true },
     ],
   },
+};
+
+export const FATURA_ALANLARI: Record<FaturaTuru, (keyof Fatura)[]> = {
+  SAHIS: ['ad', 'soyad', 'telefon', 'tckn', 'vergiDairesi', 'adres', 'il'],
+  SIRKET: ['unvan', 'vergiNo', 'vergiDairesi', 'ad', 'soyad', 'tckn', 'telefon', 'adres', 'il'],
 };
 
 export const ORTAK_OZELLIKLER: string[] = [
@@ -72,12 +84,16 @@ export const ILLER: string[] = [
 ];
 
 export const BOS_FATURA: Fatura = {
+  tur: 'SAHIS',
   ad: '',
   soyad: '',
   telefon: '',
   tckn: '',
   adres: '',
   il: '',
+  unvan: '',
+  vergiNo: '',
+  vergiDairesi: '',
 };
 
 export function tutar(p: Paket, d: Donem): number {
@@ -142,16 +158,33 @@ export function tcknGecerli(s: string): boolean {
   return d[9] === onuncu && d[10] === onbirinci;
 }
 
+export function vergiNoGecerli(s: string): boolean {
+  const t = rakamlar(s);
+  if (t.length !== 10) return false;
+  const d: number[] = [];
+  for (let i = 0; i < 10; i++) d.push(Number(t.charAt(i)));
+  let toplam = 0;
+  for (let i = 0; i < 9; i++) {
+    const t2 = (d[i] + 9 - i) % 10;
+    if (t2 === 0) continue;
+    let v = (t2 * Math.pow(2, 9 - i)) % 9;
+    if (v === 0) v = 9;
+    toplam += v;
+  }
+  return (10 - (toplam % 10)) % 10 === d[9];
+}
+
 export function faturaHatalari(f: Fatura, onay: boolean): FaturaHatalari {
   const h: FaturaHatalari = {};
+  const sirket = f.tur === 'SIRKET';
 
   const ad = f.ad.trim();
-  if (!ad) h.ad = 'Adınızı yazın.';
+  if (!ad) h.ad = sirket ? 'Yetkilinin adını yazın.' : 'Adınızı yazın.';
   else if (ad.length < 2) h.ad = 'Adınız en az 2 harf olmalıdır.';
   else if (ad.length > 50) h.ad = 'En çok 50 karakter yazabilirsiniz.';
 
   const soyad = f.soyad.trim();
-  if (!soyad) h.soyad = 'Soyadınızı yazın.';
+  if (!soyad) h.soyad = sirket ? 'Yetkilinin soyadını yazın.' : 'Soyadınızı yazın.';
   else if (soyad.length < 2) h.soyad = 'Soyadınız en az 2 harf olmalıdır.';
   else if (soyad.length > 50) h.soyad = 'En çok 50 karakter yazabilirsiniz.';
 
@@ -161,7 +194,7 @@ export function faturaHatalari(f: Fatura, onay: boolean): FaturaHatalari {
 
   const tcRaw = f.tckn.trim();
   const tc = rakamlar(tcRaw);
-  if (!tcRaw || !tc) h.tckn = 'TC kimlik numaranızı yazın.';
+  if (!tcRaw || !tc) h.tckn = sirket ? 'Yetkilinin TC kimlik numarasını yazın.' : 'TC kimlik numaranızı yazın.';
   else if (tc.length !== 11) h.tckn = 'TC kimlik numarası 11 haneli olmalıdır.';
   else if (!tcknGecerli(tc)) h.tckn = 'TC kimlik numarası geçersiz görünüyor. Rakamları kontrol edin.';
 
@@ -172,9 +205,35 @@ export function faturaHatalari(f: Fatura, onay: boolean): FaturaHatalari {
 
   if (!f.il) h.il = 'İlinizi seçin.';
 
+  const vd = f.vergiDairesi.trim();
+  if (sirket && !vd) h.vergiDairesi = 'Vergi dairesini yazın.';
+  else if (vd.length > 100) h.vergiDairesi = 'En çok 100 karakter yazabilirsiniz.';
+
+  if (sirket) {
+    const unvan = f.unvan.trim();
+    if (!unvan) h.unvan = 'Şirket unvanını yazın.';
+    else if (unvan.length > 200) h.unvan = 'En çok 200 karakter yazabilirsiniz.';
+
+    const vnRaw = f.vergiNo.trim();
+    const vn = rakamlar(vnRaw);
+    if (!vnRaw || !vn) h.vergiNo = 'Vergi numarasını yazın.';
+    else if (vn.length !== 10) h.vergiNo = 'Vergi numarası 10 haneli olmalıdır.';
+    else if (!vergiNoGecerli(vn)) h.vergiNo = 'Vergi numarası geçersiz görünüyor. Rakamları kontrol edin.';
+  }
+
   if (!onay) h.onay = 'Devam etmek için sözleşme onay kutusunu işaretleyin.';
 
   return h;
+}
+
+export function faturaSahibi(f: Fatura): string {
+  if (f.tur === 'SIRKET') return f.unvan.trim();
+  return `${f.ad.trim()} ${f.soyad.trim()}`.trim();
+}
+
+export function yillikKazanc(p: Paket): number {
+  const paket = PAKETLER[p];
+  return paket.ay * 12 - paket.yil;
 }
 
 export function epostaGecerli(s: string): boolean {

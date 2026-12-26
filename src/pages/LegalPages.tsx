@@ -160,7 +160,7 @@ export function PrivacyPage() {
         <li>
           <strong>Kartla ödeme:</strong> aboneliğini kartla ödeyen kişinin adı soyadı, e-postası, telefonu, T.C. kimlik numarası ve fatura adresi, ödemenin alınması
           için ödeme kuruluşu iyzico'ya iletilir (sözleşmenin ifası, m.5/2-c). Kart bilgisi doğrudan iyzico'nun formuna yazılır; kart bilgisi ve T.C. kimlik numarası
-          bizde saklanmaz.
+          bizde saklanmaz. Ad soyad, telefon, fatura adresi ve verildiyse şirket unvanı, vergi numarası ve vergi dairesi fatura kesebilmek için saklanır (m.5/2-ç).
         </li>
         <li>
           <strong>Saklama süresi:</strong> üyelik boyunca; üyelik sona erdikten sonra ilgili mevzuatta öngörülen süreler (ör. ticari ve vergi kayıtları) kadar, ardından
