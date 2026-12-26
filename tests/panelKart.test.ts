@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  kartDurumu, durum, durumMetni, filtreyeUyar, tarihNotu, ilgilenilecekler,
+  gizlemeGunu, kartDurumu, durum, durumMetni, filtreyeUyar, tarihNotu, ilgilenilecekler,
   islemMetni, islemTonu, kisaKayitlar, faturaSatirlari, faturaMetni, telefonMetni,
 } from '../src/admin/panelOrtak.ts';
 import type { AdminBusiness, AuditEntry, InvoiceProfile } from '../src/admin/adminApi.ts';
@@ -32,6 +32,12 @@ test('kartDurumu: bütün hâller', () => {
   assert.deepEqual(kartDurumu(b({ active: true, subscriptionActive: true, subscriptionEndsAt: '2027-01-10', card: { status: 'CANCELED', nextChargeOn: null, graceEndsOn: null } }), '2026-12-25'), { metin: 'Kart iptal edildi', alt: '10 Ocak 2027 gününe kadar açık' });
   assert.deepEqual(kartDurumu(b({ active: false, subscriptionActive: false, subscriptionEndsAt: null, card: { status: 'CANCELED', nextChargeOn: null, graceEndsOn: null } }), '2026-12-25'), { metin: 'Kart iptal edildi', alt: null });
   assert.deepEqual(kartDurumu(b({ card: { status: 'STOPPED', nextChargeOn: null, graceEndsOn: null } }), '2026-12-25'), { metin: 'Kart aboneliği durdu', alt: 'Ödeme alınamadığı için bitti' });
+});
+
+test('gizlemeGunu: ödemesi alınamayan 1 gün, ötekiler 7 gün', () => {
+  assert.equal(gizlemeGunu(b({ card: { status: 'PAST_DUE', nextChargeOn: null, graceEndsOn: '2027-01-10' } })), 1);
+  assert.equal(gizlemeGunu(b({ card: { status: 'ACTIVE', nextChargeOn: '2027-01-10', graceEndsOn: null } })), 7);
+  assert.equal(gizlemeGunu(b({})), 7);
 });
 
 test('durum / durumMetni / filtreyeUyar: PAST_DUE', () => {

@@ -409,6 +409,11 @@ export function hataMetni(e: unknown): string {
   return 'Beklenmeyen hata.';
 }
 
+/** "İlgilendim" kaç gün gizler: ödemesi alınamayanda ek süre 3 gün olduğundan yalnız 1. */
+export function gizlemeGunu(b: AdminBusiness): number {
+  return durum(b) === 'odeme_hatasi' ? 1 : 7;
+}
+
 export function kartDurumu(b: AdminBusiness, bugun = bugunIso()): { metin: string; alt: string | null } {
   const card = b.card;
   if (card === undefined) return { metin: '—', alt: null };

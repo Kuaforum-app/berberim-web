@@ -11,7 +11,7 @@ import { PanelIsletme } from './PanelIsletme';
 import { PanelIsletmeler } from './PanelIsletmeler';
 import { PanelOdemeler } from './PanelOdemeler';
 import { YeniIsletme } from './PanelIsletmeModallari';
-import { bugunIso, bugunUzun, gunEkle, hataMetni, ilgilenilecekler, tarihMetni } from './panelOrtak';
+import { bugunIso, bugunUzun, gizlemeGunu, gunEkle, hataMetni, ilgilenilecekler, tarihMetni } from './panelOrtak';
 import type { Filtre } from './panelOrtak';
 import '../styles/panel.css';
 
@@ -238,11 +238,12 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   }
 
   function ilgilendim(b: AdminBusiness) {
-    updateBusiness(b.id, { followUpOn: gunEkle(bugunIso(), 7) })
+    const gun = gizlemeGunu(b);
+    updateBusiness(b.id, { followUpOn: gunEkle(bugunIso(), gun) })
       .then((nb) => {
         setListe((l) => (l ? l.map((x) => (x.id === nb.id ? nb : x)) : l));
         ozetYenile();
-        bildir(`${b.name} 1 hafta sonra yine hatırlatılacak.`, () => {
+        bildir(`${b.name} ${gun === 1 ? 'yarın' : '1 hafta sonra'} yine hatırlatılacak.`, () => {
           const geri = b.followUpOn ? { followUpOn: b.followUpOn } : { clearFollowUp: true };
           updateBusiness(b.id, geri)
             .then((gb) => {
