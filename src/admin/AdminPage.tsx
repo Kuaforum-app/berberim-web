@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 
 import { ApiError } from '../core/api';
 import type { AdminBusiness, AdminOverview } from './adminApi';
-import { adminLogin, adminLogout, adminToken, getOverview, listBusinesses, updateBusiness } from './adminApi';
+import { adminLogin, adminLogout, adminToken, getOverview, listBusinesses, resolveAudit, updateBusiness } from './adminApi';
 import { Ikon } from './PanelIkon';
 import type { IkonAdi } from './PanelIkon';
 import { PanelBugun } from './PanelBugun';
@@ -11,8 +11,8 @@ import { PanelIsletme } from './PanelIsletme';
 import { PanelIsletmeler } from './PanelIsletmeler';
 import { PanelOdemeler } from './PanelOdemeler';
 import { YeniIsletme } from './PanelIsletmeModallari';
-import { bugunIso, bugunUzun, gizlemeGunu, gunEkle, hataMetni, ilgilenilecekler, tarihMetni } from './panelOrtak';
-import type { Filtre } from './panelOrtak';
+import { bugunIso, bugunUzun, fazlaKartlar, gizlemeGunu, gunEkle, hataMetni, ilgilenilecekler, tarihMetni } from './panelOrtak';
+import type { FazlaKart, Filtre } from './panelOrtak';
 import '../styles/panel.css';
 
 function subscribeHash(cb: () => void) {
@@ -237,6 +237,19 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
     ozetYenile();
   }
 
+  function fazlaKapat(f: FazlaKart) {
+    resolveAudit(f.kayit.id, true)
+      .then(() => {
+        ozetYenile();
+        bildir(`${f.ad} için iade işi kapatıldı.`, () => {
+          resolveAudit(f.kayit.id, false)
+            .then(() => ozetYenile())
+            .catch((e: unknown) => bildir(hataMetni(e)));
+        });
+      })
+      .catch((e: unknown) => bildir(hataMetni(e)));
+  }
+
   function ilgilendim(b: AdminBusiness) {
     const gun = gizlemeGunu(b);
     updateBusiness(b.id, { followUpOn: gunEkle(bugunIso(), gun) })
@@ -268,7 +281,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   const secili = isletmeId !== null && liste ? (liste.find((b) => b.id === isletmeId) ?? null) : null;
   const navBolum = bolum === 'isletme' ? 'isletmeler' : bolum;
 
-  const attentionCount = useMemo(() => (liste ? ilgilenilecekler(liste).length : 0), [liste]);
+  const attentionCount = useMemo(() => (liste ? ilgilenilecekler(liste).length + fazlaKartlar(ozet?.cardDuplicates, liste).length : 0), [liste, ozet]);
 
   const navItems: {
     key: 'bugun' | 'isletmeler' | 'odemeler';
@@ -354,6 +367,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
             liste={liste}
             ozet={ozet}
             onIlgilendim={ilgilendim}
+            onFazlaKapat={fazlaKapat}
             onFiltre={(f) => {
               setFiltre(f);
               window.location.hash = '#isletmeler';

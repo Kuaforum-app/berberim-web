@@ -1,8 +1,8 @@
 import type { AdminBusiness, AdminOverview } from './adminApi';
 import { PLAN_LABELS } from './adminApi';
 import { Ikon } from './PanelIkon';
-import type { Filtre } from './panelOrtak';
-import { ayMetni, bugunIso, bugunUzun, ilgilenilecekler, telAdresi, telefonMetni, tl, waAdresi } from './panelOrtak';
+import type { FazlaKart, Filtre } from './panelOrtak';
+import { ayMetni, bugunIso, bugunUzun, fazlaKartlar, ilgilenilecekler, telAdresi, telefonMetni, tl, waAdresi } from './panelOrtak';
 
 function ayEksi(ay: string): string {
   const [y, m] = ay.split('-').map(Number);
@@ -14,16 +14,19 @@ export function PanelBugun({
   liste,
   ozet,
   onIlgilendim,
+  onFazlaKapat,
   onFiltre,
   onAy,
 }: {
   liste: AdminBusiness[];
   ozet: AdminOverview | null;
   onIlgilendim: (b: AdminBusiness) => void;
+  onFazlaKapat: (f: FazlaKart) => void;
   onFiltre: (f: Filtre) => void;
   onAy: (ay: string) => void;
 }) {
   const items = ilgilenilecekler(liste);
+  const fazla = fazlaKartlar(ozet?.cardDuplicates, liste);
   const bugun = bugunIso();
   const buAy = bugun.slice(0, 7);
   const gecenAy = ayEksi(buAy);
@@ -32,7 +35,9 @@ export function PanelBugun({
   const saat = new Date().getHours();
   const selam = saat < 12 ? 'Günaydın' : saat < 18 ? 'İyi günler' : 'İyi akşamlar';
   const subtitle =
-    items.length > 0 ? `Bugün ilgilenmen gereken ${items.length} işletme var.` : 'Bugün ilgilenmen gereken kimse yok.';
+    fazla.length > 0
+      ? `Bugün ilgilenmen gereken ${items.length + fazla.length} iş var.`
+      : items.length > 0 ? `Bugün ilgilenmen gereken ${items.length} işletme var.` : 'Bugün ilgilenmen gereken kimse yok.';
 
   return (
     <div className="yp-container">
@@ -47,7 +52,7 @@ export function PanelBugun({
       <div className="yp-today-grid">
         <section aria-label="İlgilenmen gereken işletmeler">
           <h2 className="yp-section-label">İlgilenmen gerekenler</h2>
-          {items.length === 0 ? (
+          {items.length === 0 && fazla.length === 0 ? (
             <div className="yp-empty-today">
               <div className="yp-empty-icon" aria-hidden="true">
                 <Ikon ad="check" />
@@ -62,6 +67,62 @@ export function PanelBugun({
             </div>
           ) : (
             <div className="yp-attention-stack">
+              {fazla.map((f) => {
+                const k = f.kayit;
+                const isletme = f.isletme;
+                return (
+                  <article key={`fazla-${k.id}`} className="yp-attention-card yp-sev-danger">
+                    <div className="yp-attention-top">
+                      <div>
+                        {isletme ? (
+                          <a href={`#isletme-${isletme.id}`} className="yp-attention-name">{f.ad}</a>
+                        ) : (
+                          <span className="yp-attention-name">{f.ad}</span>
+                        )}
+                        <div className="yp-attention-owner">
+                          {isletme ? (
+                            <>{isletme.ownerName ?? '—'} · <span className="yp-tnum">{telefonMetni(isletme.ownerPhone)}</span></>
+                          ) : 'İşletme silinmiş'}
+                        </div>
+                      </div>
+                      <div className="yp-attention-badges">
+                        <span className="yp-badge yp-badge-odeme_hatasi">
+                          <span className="yp-badge-dot" />
+                          Fazladan kart aboneliği
+                        </span>
+                      </div>
+                    </div>
+                    <p className="yp-attention-reason">{f.sebep}</p>
+                    {k.detail ? (
+                      <div className="yp-attention-meta">
+                        <span>{k.detail}</span>
+                      </div>
+                    ) : null}
+                    <div className="yp-attention-actions">
+                      {isletme && isletme.ownerPhone ? (
+                        <>
+                          <a href={telAdresi(isletme.ownerPhone)} className="yp-btn yp-btn-primary yp-btn-sm">
+                            <Ikon ad="phone" />
+                            <span>Ara</span>
+                          </a>
+                          <a href={waAdresi(isletme.ownerPhone)} className="yp-btn yp-btn-secondary yp-btn-sm" target="_blank" rel="noopener">
+                            <span>WhatsApp</span>
+                          </a>
+                        </>
+                      ) : null}
+                      {isletme ? (
+                        <a href={`#isletme-${isletme.id}`} className="yp-btn yp-btn-secondary yp-btn-sm">
+                          <span>Sayfayı aç</span>
+                        </a>
+                      ) : null}
+                      <button type="button" className="yp-btn yp-btn-ghost yp-btn-sm yp-btn-done" onClick={() => onFazlaKapat(f)}>
+                        <Ikon ad="check" />
+                        <span>İade işi bitti</span>
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
               {items.map((item) => {
                 const b = item.isletme;
                 const paket = b.plan ? PLAN_LABELS[b.plan] : '—';

@@ -76,6 +76,8 @@ export interface AdminOverview {
   revenueLastMonth: number;
   /** Takip tarihi bugün ya da geçmiş olanlar, tarihe göre sıralı. */
   followUpsDue: AdminBusiness[];
+  /** Kapatılmamış KART_FAZLA kayıtları, eskiden yeniye; eski sunucu göndermez. */
+  cardDuplicates?: AuditEntry[];
 }
 
 export type PaymentMethod = 'HAVALE' | 'NAKIT' | 'KART' | 'DIGER';
@@ -135,6 +137,10 @@ export interface AuditEntry {
   action: AuditAction | string;
   detail: string | null;
   createdAt: string;
+  /** Yalnız KART_FAZLA'da; kapatılma zamanı (ISO), eski sunucu göndermez. */
+  resolvedAt?: string | null;
+  /** Yalnız KART_FAZLA'da; kapatan yönetici, eski sunucu göndermez. */
+  resolvedBy?: string | null;
 }
 
 export interface CreateBusiness {
@@ -296,6 +302,7 @@ export const deleteNote = (noteId: number) => call<void>('DELETE', `/api/admin/n
 export const listAudit = (limit = 100) => call<AuditEntry[]>('GET', `/api/admin/audit?limit=${limit}`);
 /** Tek işletmenin işlem kaydı, yeniden eskiye. */
 export const isletmeKayitlari = (businessId: number, limit = 50) => call<AuditEntry[]>('GET', `/api/admin/audit?limit=${limit}&businessId=${businessId}`);
+export const resolveAudit = (id: number, resolved: boolean) => call<AuditEntry>('PATCH', `/api/admin/audit/${id}`, { resolved });
 
 export const getProfile =(id: number) => call<Business>('GET', `/api/admin/businesses/${id}/profile`);
 export const updateProfile = (id: number, p: ProfileUpdate) => call<Business>('PUT', `/api/admin/businesses/${id}/profile`, p);

@@ -501,7 +501,7 @@ export function PanelIsletme({
                           aria-hidden="true"
                         ></span>
                         <div>
-                          {a.action === 'KART_FAZLA' ? (
+                          {a.action === 'KART_FAZLA' && !a.resolvedAt ? (
                             <div className="yp-callout yp-callout-danger" style={{ margin: 0 }}>
                               <Ikon ad="alert" />
                               <div>{islemMetni(a)}</div>

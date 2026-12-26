@@ -1,5 +1,7 @@
 import type { AdminBusiness, AuditEntry, InvoiceProfile, PaymentMethod, Plan } from './adminApi';
 
+export interface FazlaKart { kayit: AuditEntry; isletme: AdminBusiness | null; ad: string; sebep: string }
+
 export type Durum = 'denemede' | 'ucretli' | 'suresi_doldu' | 'durduruldu' | 'odeme_hatasi';
 export type Filtre = 'tumu' | Durum | 'yayinda_degil';
 
@@ -398,6 +400,7 @@ export function islemMetni(a: AuditEntry): string {
     case 'KART_IPTAL':
       return d ? `Kart aboneliği iptal edildi: ${d}` : 'Kart aboneliği iptal edildi';
     case 'KART_FAZLA':
+      if (a.resolvedAt) return 'İkinci bir kart aboneliği açıldı, ilgilenildi' + (d ? `: ${d}` : '');
       return 'İkinci bir kart aboneliği açıldı, elle iade gerekebilir' + (d ? `: ${d}` : '');
     default:
       return a.action;
@@ -476,14 +479,28 @@ export function kartDurumu(b: AdminBusiness, bugun = bugunIso()): { metin: strin
 
 export function islemTonu(a: AuditEntry): '' | 'yp-ok' | 'yp-danger' {
   if (a.action === 'ODEME_EKLENDI' || a.action === 'KART_ODEMESI') return 'yp-ok';
-  if (a.action === 'KART_DURDU' || a.action === 'KART_FAZLA') return 'yp-danger';
+  if (a.action === 'KART_DURDU') return 'yp-danger';
+  if (a.action === 'KART_FAZLA' && !a.resolvedAt) return 'yp-danger';
   return '';
 }
 
 export function kisaKayitlar(liste: AuditEntry[], n = 8): AuditEntry[] {
   const ilk = liste.slice(0, n);
-  const kalan = liste.slice(n).filter(x => x.action === 'KART_FAZLA');
+  const kalan = liste.slice(n).filter(x => x.action === 'KART_FAZLA' && !x.resolvedAt);
   return [...ilk, ...kalan];
+}
+
+export function fazlaKartlar(kayitlar: AuditEntry[] | undefined, liste: AdminBusiness[]): FazlaKart[] {
+  if (!kayitlar) return [];
+  const sonuc: FazlaKart[] = [];
+  for (const kayit of kayitlar) {
+    if (kayit.resolvedAt) continue;
+    const isletme = liste.find((b) => b.id === kayit.businessId) ?? null;
+    const ad = isletme?.name ?? kayit.businessName ?? 'Silinmiş işletme';
+    const sebep = `${tarihBulunma(kayit.createdAt)} ikinci bir kart aboneliği açıldı. iyzico panelinde çekim var mı bak, varsa elle iade et.`;
+    sonuc.push({ kayit, isletme, ad, sebep });
+  }
+  return sonuc;
 }
 
 export function faturaSatirlari(p: InvoiceProfile): { ad: string; deger: string }[] {
