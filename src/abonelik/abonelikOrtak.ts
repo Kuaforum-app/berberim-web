@@ -28,8 +28,8 @@ export type FaturaHatalari = Partial<Record<keyof Fatura | 'onay', string>>;
 export const PAKETLER: Record<Paket, { ad: string; ay: number; yil: number; ozellikler: { metin: string; var: boolean }[] }> = {
   BASLANGIC: {
     ad: 'Başlangıç',
-    ay: 999,
-    yil: 9990,
+    ay: 599,
+    yil: 5990,
     ozellikler: [
       { metin: '2 personele kadar', var: true },
       { metin: 'İstatistik yok', var: false },
@@ -39,8 +39,8 @@ export const PAKETLER: Record<Paket, { ad: string; ay: number; yil: number; ozel
   },
   PRO: {
     ad: 'Pro',
-    ay: 1499,
-    yil: 14990,
+    ay: 1199,
+    yil: 11990,
     ozellikler: [
       { metin: 'Sınırsız personel', var: true },
       { metin: 'İstatistik', var: true },

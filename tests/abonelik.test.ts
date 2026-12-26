@@ -16,10 +16,10 @@ import {
 } from '../src/abonelik/abonelikOrtak.ts';
 
 test('tutar dört fiyatı döndürür', () => {
-  assert.equal(tutar('BASLANGIC', 'AYLIK'), 999);
-  assert.equal(tutar('BASLANGIC', 'YILLIK'), 9990);
-  assert.equal(tutar('PRO', 'AYLIK'), 1499);
-  assert.equal(tutar('PRO', 'YILLIK'), 14990);
+  assert.equal(tutar('BASLANGIC', 'AYLIK'), 599);
+  assert.equal(tutar('BASLANGIC', 'YILLIK'), 5990);
+  assert.equal(tutar('PRO', 'AYLIK'), 1199);
+  assert.equal(tutar('PRO', 'YILLIK'), 11990);
 });
 
 test('tl binlik ayraçlı biçimler', () => {

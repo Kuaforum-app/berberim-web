@@ -144,18 +144,18 @@ export function LandingPage() {
           <div className="ak-pricing-header" data-reveal>
             <h2 id="pricing-heading" className="ak-section-heading">Size uygun paketi seçin</h2>
             <p className="ak-pricing-note">İlk ay ücretsiz. Aylık ödemede taahhüt yok. Fiyatlara KDV dahildir.</p>
-            <p className="ak-pricing-note">Yıllık ödemede 10 ay öder, 12 ay kullanırsınız. Başlangıç 9.990&nbsp;₺, Pro 14.990&nbsp;₺. Yıllıkta ücret iadesi yapılmaz.</p>
+            <p className="ak-pricing-note">Yıllık ödemede 10 ay öder, 12 ay kullanırsınız. Başlangıç 5.990&nbsp;₺, Pro 11.990&nbsp;₺. Yıllıkta ücret iadesi yapılmaz.</p>
           </div>
           <div className="ak-pricing-rows">
             <div className="ak-pricing-row" data-reveal>
               <h3 className="ak-plan-name">Başlangıç</h3>
               <p className="ak-plan-scope">2 personele kadar</p>
-              <p className="ak-plan-price">999 ₺<span className="ak-plan-period">/ ay</span></p>
+              <p className="ak-plan-price">599 ₺<span className="ak-plan-period">/ ay</span></p>
             </div>
             <div className="ak-pricing-row" data-reveal>
               <h3 className="ak-plan-name">Pro</h3>
               <p className="ak-plan-scope">Sınırsız personel, istatistik, sesle randevu, otomatik WhatsApp onay ve hatırlatma (yakında)</p>
-              <p className="ak-plan-price">1.499 ₺<span className="ak-plan-period">/ ay</span></p>
+              <p className="ak-plan-price">1.199 ₺<span className="ak-plan-period">/ ay</span></p>
             </div>
           </div>
           <div className="ak-shared-features" data-reveal>

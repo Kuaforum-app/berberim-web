@@ -76,7 +76,7 @@ export function SalesContractPage() {
           <Link to="/#fiyat">fiyat bölümünde</Link> yazar.
         </li>
         <li>
-          <strong>Fiyat:</strong> Başlangıç ayda 999&nbsp;₺ ya da yılda 9.990&nbsp;₺, Pro ayda 1.499&nbsp;₺ ya da yılda 14.990&nbsp;₺. Fiyatlara KDV dahildir, başka
+          <strong>Fiyat:</strong> Başlangıç ayda 599&nbsp;₺ ya da yılda 5.990&nbsp;₺, Pro ayda 1.199&nbsp;₺ ya da yılda 11.990&nbsp;₺. Fiyatlara KDV dahildir, başka
           masraf yoktur.
         </li>
         <li>

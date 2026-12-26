@@ -11,8 +11,8 @@ export interface Ilgi {
 }
 
 export const FIYATLAR: Record<Plan, { ay: number; yil: number }> = {
-  BASLANGIC: { ay: 999, yil: 9990 },
-  PRO: { ay: 1499, yil: 14990 },
+  BASLANGIC: { ay: 599, yil: 5990 },
+  PRO: { ay: 1199, yil: 11990 },
 };
 
 const MONTHS_TR = [

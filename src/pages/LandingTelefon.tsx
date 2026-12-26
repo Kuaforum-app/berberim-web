@@ -139,7 +139,7 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
           <div className="lp-pricing-head">
             <h2 className="lp-h2">Size uygun paketi seçin</h2>
             <p className="lp-section-lead">İlk ay ücretsiz. Aylık ödemede taahhüt yok. Fiyatlara KDV dahildir.</p>
-            <p className="lp-section-lead">Yıllık ödemede 10 ay öder, 12 ay kullanırsınız. Başlangıç 9.990&nbsp;₺, Pro 14.990&nbsp;₺. Yıllıkta ücret iadesi yapılmaz.</p>
+            <p className="lp-section-lead">Yıllık ödemede 10 ay öder, 12 ay kullanırsınız. Başlangıç 5.990&nbsp;₺, Pro 11.990&nbsp;₺. Yıllıkta ücret iadesi yapılmaz.</p>
           </div>
         </div>
         <div className="lp-in" data-reveal>
@@ -148,7 +148,7 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
               <div className="lp-plan-top">
                 <h3 className="lp-plan-name">Başlangıç</h3>
               </div>
-              <p className="lp-plan-price">999 ₺ <span>/ ay</span></p>
+              <p className="lp-plan-price">599 ₺ <span>/ ay</span></p>
               <ul className="lp-plan-features">
                 <li>
                   <Icon name="check" size={16} />
@@ -189,7 +189,7 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
                 <h3 className="lp-plan-name">Pro</h3>
                 <span className="lp-plan-badge">Önerilen</span>
               </div>
-              <p className="lp-plan-price">1.499 ₺ <span>/ ay</span></p>
+              <p className="lp-plan-price">1.199 ₺ <span>/ ay</span></p>
               <ul className="lp-plan-features">
                 <li>
                   <Icon name="check" size={16} />
@@ -239,8 +239,8 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
               <thead>
                 <tr>
                   <td />
-                  <th scope="col" className="lp-compare-plan">Başlangıç <span className="lp-compare-price">999 ₺<small>/ay</small></span></th>
-                  <th scope="col" className="lp-compare-plan lp-compare-plan--pro">Pro <span className="lp-plan-badge">Önerilen</span> <span className="lp-compare-price">1.499 ₺<small>/ay</small></span></th>
+                  <th scope="col" className="lp-compare-plan">Başlangıç <span className="lp-compare-price">599 ₺<small>/ay</small></span></th>
+                  <th scope="col" className="lp-compare-plan lp-compare-plan--pro">Pro <span className="lp-plan-badge">Önerilen</span> <span className="lp-compare-price">1.199 ₺<small>/ay</small></span></th>
                 </tr>
               </thead>
               <tbody>
