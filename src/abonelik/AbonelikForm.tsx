@@ -573,6 +573,13 @@ export function AbonelikForm({ oturum, a, onHata }: Props) {
                   </dl>
                 </div>
 
+                {/* iyzico'nun formu, para bugün çekilmese de "abonelik bedeli bu karttan çekilecektir" yazar; metin değiştirilemiyor */}
+                {!chargeToday && (
+                  <p className="ab-iyzico-note">
+                    <strong>Bugün abonelik ücreti çekilmez.</strong> Aşağıdaki iyzico formunda yazan {tl(fiyat)},
+                    aboneliğinizin tutarıdır; ilk kez {firstChargeDate} tarihinde çekilir.
+                  </p>
+                )}
                 {hataKutusu}
                 {kartYaniti && (
                   <KartFormu
