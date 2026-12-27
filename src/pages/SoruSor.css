@@ -1,0 +1,67 @@
+.gv-satir {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: #e2d3ca;
+}
+
+.gv-satir li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gv-satir svg {
+  color: #ecbc9f;
+  flex-shrink: 0;
+}
+
+.soru-sor {
+  margin-top: clamp(32px, 4vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.soru-sor p {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: #cdb8ac;
+}
+
+.soru-sor-dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 1px solid rgba(236, 188, 159, 0.5);
+  border-radius: 999px;
+  color: #ecbc9f;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.soru-sor-dugme:hover {
+  border-color: #ecbc9f;
+  background-color: rgba(236, 188, 159, 0.08);
+}
+
+.soru-sor-dugme:focus-visible {
+  outline: 2px solid #ecbc9f;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soru-sor-dugme {
+    transition: none;
+  }
+}

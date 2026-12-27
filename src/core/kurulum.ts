@@ -1,3 +1,5 @@
+const WHATSAPP = 'https://wa.me/905531804187?text=';
+
 export function kurulumHref(ad = '', tur = ''): string {
   // Yarım kalmış emoji (karakter sınırında bölünen) encodeURIComponent'i hata verdirir; önce atılır.
   const temizAd = ad.replace(/\p{Surrogate}/gu, '').trim().replace(/\s+/g, ' ');
@@ -8,7 +10,11 @@ export function kurulumHref(ad = '', tur = ''): string {
   if (tur) {
     mesaj += ` Tür: ${tur}.`;
   }
-  return 'https://wa.me/905531804187?text=' + encodeURIComponent(mesaj);
+  return WHATSAPP + encodeURIComponent(mesaj);
+}
+
+export function soruHref(): string {
+  return WHATSAPP + encodeURIComponent('Merhaba, HadiBakıma hakkında bir sorum var.');
 }
 
 export function basHarfler(ad: string): string {

@@ -10,6 +10,7 @@ import { PhoneTabs, type PhoneTabScreen } from './PhoneTabs';
 import './LandingPricing.css';
 import './PriceCompare.css';
 import './LandingSon.css';
+import { GuvenSatiri, SoruSor } from './SoruSor';
 
 const CUSTOMER_SCREENS: PhoneTabScreen[] = [
   { label: 'Hakkında', img: '/media/app/vitrin-ust.webp', width: 780, height: 1688, alt: 'Müşterinin gördüğü işletme sayfası: Hakkında bölümü' },
@@ -86,6 +87,7 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
                 <span className="lp-btn-link-arrow" aria-hidden="true">↓</span>
               </Link>
             </div>
+            <GuvenSatiri />
           </div>
           <div className="lp-hero-stage">
             <HeroDemo />
@@ -261,6 +263,7 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
               <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="tablo-pro">Pro ile deneyin</a>
             </div>
           </div>
+          <SoruSor metin="Hangi paket olsun diye kararsız mısınız?" yer="fiyat-soru" />
         </div>
       </section>
 
@@ -288,6 +291,7 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
               ))}
             </div>
           </div>
+          <SoruSor metin="Başka bir sorunuz mu var?" yer="sss-soru" />
         </div>
       </section>
 

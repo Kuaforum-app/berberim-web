@@ -13,6 +13,7 @@ import { Kurulum } from './Kurulum';
 import { QrKod } from '../components/QrKod';
 import { TekTelefon } from './TekTelefon';
 import { LandingTelefon } from './LandingTelefon';
+import { GuvenSatiri, SoruSor } from './SoruSor';
 
 const FAQ = [
   { q: 'Müşterim uygulama indirmek zorunda mı?', a: 'Hayır. QR kodu okutması ya da linke dokunması yeter.' },
@@ -119,6 +120,7 @@ export function LandingPage() {
                 </svg>
               </Link>
             </div>
+            <GuvenSatiri />
             <p className="ak-hero-customer-entry">
               <span>Randevu almaya mı geldiniz?</span>
               <Link to="/ara" className="ak-hero-customer-link">Randevu alın</Link>
@@ -168,6 +170,7 @@ export function LandingPage() {
               <li>Portföyde video</li>
             </ul>
           </div>
+          <SoruSor metin="Hangi paket olsun diye kararsız mısınız?" yer="fiyat-soru" />
         </div>
       </section>
 
@@ -188,6 +191,7 @@ export function LandingPage() {
                   <p className="ak-faq-answer">{item.a}</p>
                 </details>
               ))}
+              <SoruSor metin="Başka bir sorunuz mu var?" yer="sss-soru" />
             </div>
           </div>
         </div>

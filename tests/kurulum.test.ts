@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { kurulumHref, basHarfler } from '../src/core/kurulum.ts';
+import { kurulumHref, basHarfler, soruHref } from '../src/core/kurulum.ts';
 
 test('kurulumHref: ad ve tur ile decodeURIComponent edilen mesaj birebir', () => {
   const href = kurulumHref('Hadi Kuaför', 'kuafor');
@@ -44,4 +44,11 @@ test('basHarfler: tek kelimelik ad ilk iki harf', () => {
 test('kurulumHref: bölünmüş emoji hata vermez, sağlam emoji kalır', () => {
   assert.equal(new URL(kurulumHref('Ada\uD83D')).searchParams.get('text')?.endsWith('İşletme adı: Ada.'), true);
   assert.equal(new URL(kurulumHref('Ada 💇')).searchParams.get('text')?.endsWith('İşletme adı: Ada 💇.'), true);
+});
+
+test('soruHref: wa.me adresi ve mesaj doğru', () => {
+  const href = soruHref();
+  assert.ok(href.startsWith('https://wa.me/905531804187'));
+  const url = new URL(href);
+  assert.equal(url.searchParams.get('text'), 'Merhaba, HadiBakıma hakkında bir sorum var.');
 });
