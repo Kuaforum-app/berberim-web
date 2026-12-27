@@ -8,6 +8,7 @@ import {
   BOS_FATURA,
   ORTAK_OZELLIKLER,
   PAKETLER,
+  baslangicKilitli,
   bugunIso,
   donemAdi,
   donemBirimi,
@@ -60,7 +61,7 @@ function gunFarki(iso: string): number {
 export function AbonelikForm({ oturum, a, onHata }: Props) {
   const [adim, setAdim] = useState<AdimNo>(1);
   const [paketTamam, setPaketTamam] = useState(false);
-  const [paket, setPaket] = useState<Paket>('PRO');
+  const [paket, setPaket] = useState<Paket>(!a.trial && a.currentPlan ? a.currentPlan : 'PRO');
   const [donem, setDonem] = useState<Donem>('AYLIK');
   const [fatura, setFatura] = useState<Fatura>(BOS_FATURA);
   const [onay, setOnay] = useState(false);
@@ -109,10 +110,11 @@ export function AbonelikForm({ oturum, a, onHata }: Props) {
       ? `Süreniz ${tarih(a.endsAt)} tarihinde bitti. Devam etmek için paketinizi seçip kartınızı kaydedin; ilk ücret bugün hemen çekilir.`
       : 'Devam etmek için paketinizi seçip kartınızı kaydedin; ilk ücret bugün hemen çekilir.';
   } else if (a.trial) {
-    bannerText = `Ücretsiz süreniz ${tarih(a.endsAt)} tarihinde bitiyor. Kartınızı şimdi kaydederseniz bugün abonelik ücreti alınmaz; ilk ücret ${tarih(a.nextChargeOn)} tarihinde çekilir.`;
+    bannerText = `Şu an deneme sürümündesiniz. Ücretsiz süreniz ${tarih(a.endsAt)} tarihinde bitiyor. Kartınızı şimdi kaydederseniz bugün abonelik ücreti alınmaz; ilk ücret ${tarih(a.nextChargeOn)} tarihinde çekilir.`;
   } else {
     bannerClass = 'ab-status-line ab-status-line-sage';
-    bannerText = `Mevcut süreniz ${tarih(a.endsAt)} tarihinde bitiyor. Yeni paketiniz bu süre bitince başlar; bugün abonelik ücreti alınmaz.`;
+    const mevcutOnEk = a.currentPlan ? `Şu an ${PAKETLER[a.currentPlan].ad} paketini kullanıyorsunuz. ` : '';
+    bannerText = `${mevcutOnEk}Mevcut süreniz ${tarih(a.endsAt)} tarihinde bitiyor. Yeni paketiniz bu süre bitince başlar; bugün abonelik ücreti alınmaz.`;
   }
 
   function git(n: AdimNo) {
@@ -349,18 +351,28 @@ export function AbonelikForm({ oturum, a, onHata }: Props) {
                         const info = PAKETLER[p];
                         const pAmount = tutar(p, donem);
                         const checked = paket === p;
+                        const kilitli = p === 'BASLANGIC' && baslangicKilitli(a);
+                        const mevcut = p === a.currentPlan && !a.chargesNow;
                         return (
-                          <label key={p} className="ab-plan-option">
+                          <label key={p} className={`ab-plan-option${kilitli ? ' ab-plan-option-locked' : ''}`}>
                             <input
                               type="radio"
                               name="plan"
                               className="sr-only"
                               checked={checked}
+                              disabled={kilitli}
                               onChange={() => paketDegis(p)}
                             />
                             <span className="ab-plan-top">
-                              <span className="ab-plan-name">{info.ad}</span>
-                              <span className="ab-radio-indicator" aria-hidden="true" />
+                              <span className="ab-plan-name-wrap">
+                                <span className="ab-plan-name">{info.ad}</span>
+                                {mevcut && (
+                                  <span className="ab-plan-current-pill">
+                                    {a.trial ? 'Şu an deniyorsunuz' : 'Mevcut paketiniz'}
+                                  </span>
+                                )}
+                              </span>
+                              {!kilitli && <span className="ab-radio-indicator" aria-hidden="true" />}
                             </span>
                             <span className="ab-plan-audience">{info.kime}</span>
                             <span className="ab-plan-price-row">
@@ -375,6 +387,11 @@ export function AbonelikForm({ oturum, a, onHata }: Props) {
                             {donem === 'YILLIK' && (
                               <span className="ab-plan-yearly-note ab-tnum">
                                 {`Aylık ödemeye göre yılda ${tl(yillikKazanc(p))} daha az ödersiniz`}
+                              </span>
+                            )}
+                            {kilitli && (
+                              <span className="ab-plan-lock-note">
+                                {`Pro paketiniz ${tarih(a.endsAt)} tarihine kadar geçerli. Başlangıç paketini bu tarihten sonra seçebilirsiniz.`}
                               </span>
                             )}
                             <ul className="ab-plan-features">

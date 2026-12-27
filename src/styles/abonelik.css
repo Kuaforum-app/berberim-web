@@ -592,6 +592,24 @@
   font-weight: 600;
 }
 
+.ab-plan-option-locked {
+  cursor: not-allowed;
+  background-color: var(--ab-paper-100);
+}
+
+.ab-plan-option-locked:hover {
+  border-color: var(--ab-paper-border);
+}
+
+.ab-plan-lock-note {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ab-ink-body);
+}
+
 .ab-radio-indicator {
   width: 20px;
   height: 20px;

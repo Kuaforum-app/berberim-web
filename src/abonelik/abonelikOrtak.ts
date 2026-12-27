@@ -13,6 +13,7 @@ export interface Abonelik {
   endsAt: string | null;
   trial: boolean;
   chargesNow: boolean;
+  currentPlan?: Paket | null;
 }
 
 export interface Fatura {
@@ -99,6 +100,11 @@ export const BOS_FATURA: Fatura = {
 export function tutar(p: Paket, d: Donem): number {
   const paket = PAKETLER[p];
   return d === 'YILLIK' ? paket.yil : paket.ay;
+}
+
+/** Ödenmiş Pro sürerken Başlangıç paketi seçilemez. */
+export function baslangicKilitli(a: Pick<Abonelik, 'currentPlan' | 'trial' | 'chargesNow'>): boolean {
+  return a.currentPlan === 'PRO' && !a.trial && !a.chargesNow;
 }
 
 export function tl(n: number): string {

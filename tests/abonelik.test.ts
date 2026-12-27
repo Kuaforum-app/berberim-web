@@ -15,6 +15,7 @@ import {
   vergiNoGecerli,
   faturaSahibi,
   yillikKazanc,
+  baslangicKilitli,
   type Fatura,
 } from '../src/abonelik/abonelikOrtak.ts';
 
@@ -174,4 +175,12 @@ test('faturaSahibi iki tür', () => {
 test('yillikKazanc BASLANGIC 1198, PRO 2398', () => {
   assert.equal(yillikKazanc('BASLANGIC'), 1198);
   assert.equal(yillikKazanc('PRO'), 2398);
+});
+
+test('baslangicKilitli ödenmiş Pro sürerken true', () => {
+  assert.equal(baslangicKilitli({ currentPlan: 'PRO', trial: false, chargesNow: false }), true);
+  assert.equal(baslangicKilitli({ currentPlan: 'PRO', trial: true, chargesNow: false }), false);
+  assert.equal(baslangicKilitli({ currentPlan: 'PRO', trial: false, chargesNow: true }), false);
+  assert.equal(baslangicKilitli({ currentPlan: 'BASLANGIC', trial: false, chargesNow: false }), false);
+  assert.equal(baslangicKilitli({ currentPlan: null, trial: false, chargesNow: false }), false);
 });

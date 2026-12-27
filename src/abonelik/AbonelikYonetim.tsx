@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ApiError, errorMessage } from '../core/api';
-import { PAKETLER, tutar, tl, donemAdi, yenileme, tarih, bugunIso } from './abonelikOrtak';
+import { PAKETLER, tutar, tl, donemAdi, yenileme, tarih, bugunIso, baslangicKilitli } from './abonelikOrtak';
 import type { Abonelik } from './abonelikOrtak';
 import { kartDegistir, abonelikIptal } from './abonelikApi';
 import type { Oturum, KartFormuYaniti } from './abonelikApi';
@@ -100,7 +100,7 @@ export function AbonelikYonetim({
     introText = a.endsAt && a.endsAt < bugunIso()
       ? 'Süreniz bitti. Ücret bugün kartınızdan çekilir.'
       : a.trial
-      ? `Ücretsiz süreniz ${tarih(a.endsAt)} tarihinde bitiyor. İlk ücret ${tarih(a.nextChargeOn)} tarihinde kartınızdan çekilir.`
+      ? `Şu an deneme sürümündesiniz. Ücretsiz süreniz ${tarih(a.endsAt)} tarihinde bitiyor. İlk ücret ${tarih(a.nextChargeOn)} tarihinde kartınızdan çekilir.`
       : `Mevcut süreniz ${tarih(a.endsAt)} tarihinde bitiyor. İlk ücret ${tarih(a.nextChargeOn)} tarihinde kartınızdan çekilir.`;
     dateLabel = 'İlk çekim günü';
     dateValue = tarih(a.nextChargeOn);
@@ -305,8 +305,9 @@ export function AbonelikYonetim({
         <section className="ab-change-plan-note" aria-label="Paket ya da dönem değişikliği bilgisi">
           <h2>Paket ya da dönem değiştirmek isterseniz</h2>
           <p>
-            Paket ya da dönem değiştirmek için önce mevcut aboneliğinizi iptal edin, sonra yeni paket seçip
-            kartınızı girin. Yeni paketiniz mevcut süreniz bitince ({tarih(a.endsAt)}) başlar.
+            {baslangicKilitli(a)
+              ? `Dönem değiştirmek için önce mevcut aboneliğinizi iptal edin, sonra yeni dönemi seçip kartınızı girin; mevcut süreniz bitince (${tarih(a.endsAt)}) başlar. Başlangıç paketine geçmek için aboneliğinizi iptal edin ve süreniz bitince Başlangıç paketini seçin.`
+              : `Paket ya da dönem değiştirmek için önce mevcut aboneliğinizi iptal edin, sonra yeni paket seçip kartınızı girin. Yeni paketiniz mevcut süreniz bitince (${tarih(a.endsAt)}) başlar.`}
           </p>
         </section>
       </div>
