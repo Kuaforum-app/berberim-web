@@ -99,7 +99,7 @@ input {
   inset: 0;
   z-index: -1;
   background:
-  linear-gradient(180deg, rgba(31, 21, 18, 0.62) 0%, rgba(31, 21, 18, 0.34) 36%, rgba(31, 21, 18, 0.88) 100%),
+  linear-gradient(180deg, rgba(31, 21, 18, 0.62) 0%, rgba(31, 21, 18, 0.34) 36%, rgba(31, 21, 18, 0.84) 80%, var(--bg-deep) 100%),
   linear-gradient(90deg, rgba(31, 21, 18, 0.90) 0%, rgba(31, 21, 18, 0.68) 46%, rgba(31, 21, 18, 0.24) 100%);
 }
 
@@ -595,6 +595,30 @@ input {
   inset: 0;
   z-index: -1;
   background: linear-gradient(180deg, rgba(31, 21, 18, 0.74) 0%, rgba(31, 21, 18, 0.70) 80%, rgba(31, 21, 18, 0.22) 100%);
+}
+
+/* Fotoğraflı bölümler komşu bölümün rengine erir; düz çizgiyle kesilmez (28 Ara 2026) */
+.ak-sec-preview::after,
+.ak-sec-setup::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--bg-deep) 0%, rgba(31, 21, 18, 0) 26%, rgba(31, 21, 18, 0) 74%, var(--gecis-alt, var(--bg-deep)) 100%);
+}
+
+.ak-sec-setup {
+  --gecis-alt: #241915;
+}
+
+@media (min-width: 1024px) {
+  .ak-sec-setup {
+    --gecis-alt: var(--bg-warm);
+  }
+  .ak-sec-pricing {
+    background-image: linear-gradient(180deg, transparent 72%, var(--bg-deep) 100%);
+  }
 }
 
 .ak-beat-grid {
