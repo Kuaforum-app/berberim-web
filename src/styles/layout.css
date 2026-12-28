@@ -192,6 +192,33 @@
   margin-left: auto;
 }
 
+.nav-main .nav-link {
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .nav-main {
+    gap: 0;
+  }
+  .nav-main .nav-link {
+    padding-inline: 8px;
+  }
+}
+
+.nav-ayrac {
+  width: 1px;
+  height: 18px;
+  margin-inline: 8px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.nav-grup {
+  margin: 10px 12px 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
 .nav-cta {
   margin-left: 12px;
   white-space: nowrap;

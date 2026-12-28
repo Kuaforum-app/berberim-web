@@ -51,12 +51,15 @@ export function Footer() {
           </div>
 
           <div className="lp-footer-col">
-            <h2 className="lp-footer-heading">Ürün</h2>
+            <h2 className="lp-footer-heading">Ana sayfada</h2>
             <ul className="lp-footer-list">
-              <li><Link to="/ara">Randevu alın</Link></li>
               <li className="yalniz-genis"><Link to="/#kendi-sayfaniz">Kendi sayfanız</Link></li>
               <li><Link to="/#nasil">Nasıl çalışır</Link></li>
               <li><Link to="/#fiyat">Fiyat</Link></li>
+            </ul>
+            <h2 className="lp-footer-heading lp-footer-heading-alt">Sayfalar</h2>
+            <ul className="lp-footer-list">
+              <li><Link to="/ara">Randevu alın</Link></li>
               {TURLER.map((t) => (
                 <li key={t.anahtar}><Link to={t.yol}>{t.ad}</Link></li>
               ))}

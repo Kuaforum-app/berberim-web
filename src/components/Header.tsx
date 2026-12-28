@@ -106,6 +106,8 @@ export function Header() {
           <Link to="/#fiyat" className="nav-link">
             Fiyat
           </Link>
+          {/* Soldakiler ana sayfanın bölümleri, sağdaki ayrı sayfa */}
+          <span className="nav-ayrac" aria-hidden="true" />
           <Link to="/hakkimizda" className={`nav-link${location.pathname === '/hakkimizda' ? ' active' : ''}`}>
             Hakkımızda
           </Link>
@@ -132,12 +134,14 @@ export function Header() {
       </div>
       {open ? (
         <div id="nav-drawer" className="nav-drawer">
+          <p className="nav-grup">Ana sayfada</p>
           <Link to="/#nasil" className="nav-link" onClick={closeMenu}>
             Nasıl çalışır
           </Link>
           <Link to="/#fiyat" className="nav-link" onClick={closeMenu}>
             Fiyat
           </Link>
+          <p className="nav-grup">Sayfalar</p>
           <Link
             to="/ara"
             className={`nav-link${location.pathname === '/ara' ? ' active' : ''}`}
