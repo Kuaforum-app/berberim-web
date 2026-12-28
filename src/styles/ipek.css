@@ -100,6 +100,10 @@
   object-position: 45% 38%;
 }
 
+.ipek-foto[data-id="nail-art"] {
+  object-position: 46% 42%;
+}
+
 .ipek.is-secildi .ipek-foto {
   transform: translateY(-10%);
 }
@@ -179,6 +183,7 @@
 .ipek.is-entered .ipek-reveal-d4 { transition-delay: 0.44s; }
 .ipek.is-entered .ipek-reveal-d5 { transition-delay: 0.54s; }
 .ipek.is-entered .ipek-reveal-d6 { transition-delay: 0.64s; }
+.ipek.is-entered .ipek-reveal-d7 { transition-delay: 0.74s; }
 
 .ipek-baslik {
   margin: 0;
@@ -312,6 +317,10 @@
 
 .ipek-kucuk[data-id="spa"] {
   object-position: 45% 38%;
+}
+
+.ipek-kucuk[data-id="nail-art"] {
+  object-position: 46% 42%;
 }
 
 /* Autoplay control ("Durdur") */

@@ -74,13 +74,13 @@ export function PrivacyPage() {
   return (
     <LegalLayout title="Gizlilik ve Aydınlatma Metni">
       <p>
-        HadiBakıma, berber ve kişisel bakım işletmelerinin online randevu almasını sağlayan bir yazılım hizmetidir. Bu metin, hizmeti kullanırken
+        HadiBakıma, kuaför ve kişisel bakım işletmelerinin online randevu almasını sağlayan bir yazılım hizmetidir. Bu metin, hizmeti kullanırken
         kişisel verilerinizin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında açıklar.
       </p>
 
       <h2>1. Kim sorumlu?</h2>
       <p>
-        <strong>Randevu alan müşteriler için:</strong> Randevu isteği gönderdiğiniz işletme (sayfasında adı ve adresi yazan berber/kuaför)
+        <strong>Randevu alan müşteriler için:</strong> Randevu isteği gönderdiğiniz işletme (sayfasında adı ve adresi yazan kuaför, güzellik salonu, spa ya da nail art stüdyosu)
         <strong> veri sorumlusudur</strong>. HadiBakıma platformunu işleten <Operator /> ise bu işletmeler adına sistemi barındıran ve çalıştıran
         <strong> veri işleyendir</strong>.
       </p>

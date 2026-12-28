@@ -40,7 +40,7 @@ export function HomePage() {
   useLayoutEffect(() => (pageRef.current ? startPageMotion(pageRef.current) : undefined), []);
   useSeo({
     title: 'Randevu alın · HadiBakıma',
-    description: 'Anlaşmalı kuaför, güzellik salonu, masaj ve spa işletmelerinden hesap açmadan online randevu al.',
+    description: 'Anlaşmalı kuaför, güzellik salonu, masaj, spa ve nail art işletmelerinden hesap açmadan online randevu al.',
     path: '/ara',
   });
 

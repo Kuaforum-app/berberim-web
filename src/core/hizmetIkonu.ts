@@ -5,7 +5,7 @@ export type HizmetIkonu = 'scissors' | 'droplet' | 'wind' | 'eye' | 'hand' | 'fa
 
 const KURALLAR: [RegExp, HizmetIkonu][] = [
   [/masaj|spa|aroma|refleks|hamam|kese|sıcak taş/, 'leaf'],
-  [/manikür|pedikür|tırnak|oje/, 'hand'],
+  [/manikür|pedikür|tırnak|oje|nail/, 'hand'],
   [/kaş|kirpik/, 'eye'],
   [/boya|röfle|ombre|balyaj|renk/, 'palette'],
   [/yıka|keratin|saç bakım|saç maske/, 'droplet'],
@@ -26,6 +26,9 @@ export function hizmetIkonu(ad: string, kategori?: BusinessCategory | null): Hiz
   }
   if (kategori === 'MASAJ_SPA') {
     return 'leaf';
+  }
+  if (kategori === 'NAIL_ART') {
+    return 'hand';
   }
   return 'sparkle';
 }

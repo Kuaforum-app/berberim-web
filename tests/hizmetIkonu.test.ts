@@ -50,3 +50,11 @@ test('hizmetIkonu: Özel paket MASAJ_SPA ile leaf dondurur', () => {
 test('hizmetIkonu: Özel paket kategorisiz sparkle dondurur', () => {
   assert.equal(hizmetIkonu('Özel paket'), 'sparkle');
 });
+
+test('hizmetIkonu: Özel paket NAIL_ART ile hand dondurur', () => {
+  assert.equal(hizmetIkonu('Özel paket', 'NAIL_ART'), 'hand');
+});
+
+test('hizmetIkonu: Nail art tasarım hand dondurur', () => {
+  assert.equal(hizmetIkonu('Nail art tasarım'), 'hand');
+});

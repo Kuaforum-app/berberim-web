@@ -10,7 +10,7 @@ export function AboutPage() {
   useSeo({
     title: 'Hakkımızda · HadiBakıma',
     description:
-      'HadiBakıma; kuaför, güzellik salonu, masaj ve spa işletmeleri için online randevu uygulaması. Müşteri uygulama indirmeden randevu ister, işletme randevu, personel ve profilini tek uygulamadan yönetir.',
+      'HadiBakıma; kuaför, güzellik salonu, masaj, spa ve nail art işletmeleri için online randevu uygulaması. Müşteri uygulama indirmeden randevu ister, işletme randevu, personel ve profilini tek uygulamadan yönetir.',
     path: '/hakkimizda',
   });
   useEffect(() => {
@@ -22,7 +22,7 @@ export function AboutPage() {
       <h1 className="page-title">Hakkımızda</h1>
       <p className="about-lead">
         HadiBakıma, kişisel bakım işletmeleri için yapılmış bir online randevu uygulamasıdır: kuaför, güzellik salonu,
-        masaj ve spa. İki tarafı var. Müşteri, işletmenin sayfasından hiçbir şey indirmeden randevu ister. İşletme sahibi ve
+        masaj, spa ve nail art. İki tarafı var. Müşteri, işletmenin sayfasından hiçbir şey indirmeden randevu ister. İşletme sahibi ve
         personeli de randevuları, ekibi, hizmetleri ve işletme profilini telefonlarındaki HadiBakıma uygulamasından yönetir.
       </p>
 
@@ -45,7 +45,7 @@ export function AboutPage() {
       <ol>
         <li>
           İşletmedeki QR kodu okutur, işletmenin paylaştığı linke dokunur ya da sitemizdeki{' '}
-          <Link to="/ara">Randevu alın</Link> bölümünden türü (kuaför, güzellik salonu, masaj ve spa) seçip anlaşmalı işletmeleri
+          <Link to="/ara">Randevu alın</Link> bölümünden türü (kuaför, güzellik salonu, masaj ve spa, nail art) seçip anlaşmalı işletmeleri
           bulur.
         </li>
         <li>İşletmenin sayfasında hizmetleri, fiyatları, çalışma saatlerini, fotoğraflarını ve adresini görür.</li>

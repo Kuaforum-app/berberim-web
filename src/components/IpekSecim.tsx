@@ -10,6 +10,7 @@ const FOTOLAR: IpekFoto[] = [
   { src: '/media/tur-kuafor.webp', odakGenis: [0.66, 0.41], odakDar: [0.66, 0.39], bantGenis: [0.66, 0.39], bantDar: [0.66, 0.40] },
   { src: '/media/tur-guzellik.webp', odakGenis: [0.30, 0.36], odakDar: [0.34, 0.36], bantGenis: [0.34, 0.42], bantDar: [0.34, 0.36] },
   { src: '/media/tur-spa.webp', odakGenis: [0.44, 0.36], odakDar: [0.45, 0.38], bantGenis: [0.45, 0.38], bantDar: [0.45, 0.38] },
+  { src: '/media/tur-tirnak.webp', odakGenis: [0.46, 0.42], odakDar: [0.46, 0.42], bantGenis: [0.46, 0.40], bantDar: [0.46, 0.42] },
 ];
 
 function dataId(slug: string): string {
@@ -200,7 +201,7 @@ export function IpekSecim({ onSec }: { onSec: (slug: string) => void }) {
           {!reducedMotion && (
             <div className="ipek-alt">
               <div className="ipek-maske">
-                <div className="ipek-satir-ic ipek-reveal-d6">
+                <div className="ipek-satir-ic ipek-reveal-d7">
                   <button
                     type="button"
                     className="ipek-durdur"

@@ -50,7 +50,7 @@ export interface Staff {
 }
 
 /** İşletme türü ve kitlesi (backend ile aynı değerler). */
-export type BusinessCategory = 'KUAFOR' | 'GUZELLIK' | 'MASAJ_SPA';
+export type BusinessCategory = 'KUAFOR' | 'GUZELLIK' | 'MASAJ_SPA' | 'NAIL_ART';
 export type BusinessAudience = 'KADIN' | 'ERKEK' | 'KARMA';
 
 export interface Business {

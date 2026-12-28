@@ -54,7 +54,7 @@ function describe(b: Business): string {
 }
 
 /** schema.org türü; türü girilmemiş işletme genel sınıfta kalır. */
-const SCHEMA_TYPE = { KUAFOR: 'HairSalon', GUZELLIK: 'BeautySalon', MASAJ_SPA: 'DaySpa' } as const;
+const SCHEMA_TYPE = { KUAFOR: 'HairSalon', GUZELLIK: 'BeautySalon', MASAJ_SPA: 'DaySpa', NAIL_ART: 'NailSalon' } as const;
 
 /** Google için işletme bilgisi (schema.org). */
 function salonJsonLd(b: Business): object {

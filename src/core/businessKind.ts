@@ -5,6 +5,7 @@ export const CATEGORIES: { value: BusinessCategory; label: string; slug: string;
   { value: 'KUAFOR', label: 'Kuaför', slug: 'kuafor', image: '/media/tur-kuafor.webp' },
   { value: 'GUZELLIK', label: 'Güzellik salonu', slug: 'guzellik', image: '/media/tur-guzellik.webp' },
   { value: 'MASAJ_SPA', label: 'Masaj ve spa', slug: 'masaj', image: '/media/tur-spa.webp' },
+  { value: 'NAIL_ART', label: 'Nail art', slug: 'nail-art', image: '/media/tur-tirnak.webp' },
 ];
 
 /** Müşterinin cinsiyet cevabı (?cinsiyet=kadin). */

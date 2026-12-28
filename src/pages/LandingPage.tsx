@@ -50,7 +50,7 @@ export function LandingPage() {
 
   useSeo({
     title: `${SITE_NAME} — Kuaför, güzellik salonu ve spa için online randevu`,
-    description: "Müşteriniz QR kodunu okutup uygulama indirmeden randevu alsın. Siz telefonunuzdan onaylayın. Kuaför, güzellik salonu, masaj ve spa için.",
+    description: "Müşteriniz QR kodunu okutup uygulama indirmeden randevu alsın. Siz telefonunuzdan onaylayın. Kuaför, güzellik salonu, masaj, spa ve nail art için.",
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -74,7 +74,7 @@ export function LandingPage() {
           name: `${SITE_NAME} İşletme`,
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Android',
-          description: 'Kuaför, güzellik salonu, masaj ve spa işletmeleri için randevu, personel ve işletme profili yönetimi.',
+          description: 'Kuaför, güzellik salonu, masaj, spa ve nail art işletmeleri için randevu, personel ve işletme profili yönetimi.',
           url: `${window.location.origin}/`,
           publisher: { '@id': `${window.location.origin}/#org` },
         },
