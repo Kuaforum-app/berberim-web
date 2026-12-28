@@ -19,8 +19,10 @@ import { ContactPage, RefundPage, SalesContractPage } from './pages/SalesTermsPa
 const AdminPage = lazy(() => import('./admin/AdminPage'));
 // Abonelik ve kart sayfası da ayrı parça: yalnız işletme sahibi açar
 const AbonelikPage = lazy(() => import('./pages/AbonelikPage'));
+const TurSayfasi = lazy(() => import('./pages/TurSayfasi'));
 import { MyAppointmentsPage } from './pages/MyAppointmentsPage';
 import { applyThemeFor } from './core/theme';
+import { TURLER } from './core/turVeri';
 
 /**
  * Müşteri PWA'sı (giriş yok):
@@ -32,6 +34,7 @@ import { applyThemeFor } from './core/theme';
  *  /davet/:kod    Çalışan daveti (kodu ve uygulamada açma talimatını gösterir)
  *  /gizlilik, /kullanim-kosullari, /hesap-silme, /iletisim, /mesafeli-satis-sozlesmesi, /iptal-ve-iade  Yasal metinler
  *  /abonelik      İşletme sahibi girişi, kartla abonelik, kart değiştirme ve iptal
+ *  /kuafor, /guzellik-salonu, /spa-masaj, /nail-art  İşletme türü tanıtım sayfaları
  *  /yonetim       Platform yöneticisi paneli (bağlantı verilmez)
  * İşletme ve berber yönetimi mobil uygulamadadır.
  */
@@ -39,8 +42,8 @@ export default function App() {
   const shown = useTransitionLocation();
   // Gösterilen sayfa değişince tema da değişir (geçişle aynı anda)
   useLayoutEffect(() => applyThemeFor(shown.pathname), [shown.pathname]);
-  // Yönetim panelinin ve abonelik sayfasının kendi üst ve alt bölümü var
-  const panel = /^\/(yonetim|abonelik)\/?$/.test(shown.pathname);
+  // Yönetim panelinin, abonelik sayfasının ve işletme türü sayfalarının kendi üst ve alt bölümü var
+  const panel = /^\/(yonetim|abonelik)\/?$/.test(shown.pathname) || TURLER.some((t) => t.yol === shown.pathname.replace(/\/$/, ''));
   return (
     <>
       {panel ? null : <Header />}
@@ -66,6 +69,17 @@ export default function App() {
             </Suspense>
           }
         />
+        {TURLER.map((t) => (
+          <Route
+            key={t.anahtar}
+            path={t.yol}
+            element={
+              <Suspense fallback={<div style={{ minHeight: '100svh' }} />}>
+                <TurSayfasi key={t.anahtar} tur={t.anahtar} />
+              </Suspense>
+            }
+          />
+        ))}
         <Route
           path="/yonetim"
           element={

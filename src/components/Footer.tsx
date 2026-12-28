@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { legal } from '../core/legal';
+import { TURLER } from '../core/turVeri';
 import './Footer.css';
 
 /** Telif yılı: sayfa yüklenirken bir kez (render içinde Date çağrısı lint uyarısı veriyor). */
@@ -56,6 +57,9 @@ export function Footer() {
               <li className="yalniz-genis"><Link to="/#kendi-sayfaniz">Kendi sayfanız</Link></li>
               <li><Link to="/#nasil">Nasıl çalışır</Link></li>
               <li><Link to="/#fiyat">Fiyat</Link></li>
+              {TURLER.map((t) => (
+                <li key={t.anahtar}><Link to={t.yol}>{t.ad}</Link></li>
+              ))}
             </ul>
           </div>
 

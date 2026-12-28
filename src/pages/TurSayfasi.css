@@ -1,0 +1,1923 @@
+/* İşletme türü sayfaları (/kuafor, /guzellik-salonu, /spa-masaj, /nail-art). Tasarım: Neon 8. Bütün sınıflar ts- önekli, yalnız .ts-sayfa içinde. */
+.ts-sayfa {
+  --font-serif: var(--font-display);
+  --font-sans: var(--font);
+
+  /* Default theme: Kuaför — Warm Espresso & Copper Walnut */
+  --bg: #150F0C;
+  --bg-glow-1: rgba(182, 106, 68, 0.24);
+  --bg-glow-2: rgba(126, 68, 44, 0.16);
+  --ink: #FAF4EE;
+  --ink-muted: rgba(250, 244, 238, 0.76);
+  --ink-subtle: rgba(250, 244, 238, 0.54);
+  --accent: #E6AE8C;
+  --accent-strong: #C98561;
+  --hairline: rgba(250, 244, 238, 0.12);
+  --hairline-strong: rgba(250, 244, 238, 0.22);
+
+  --cta-bg: #FAF4EE;
+  --cta-ink: #1A120E;
+  --cta-hover: #FFFDFB;
+  --cta-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+
+  --stage-bg: #1E1511;
+  --stage-border: rgba(230, 174, 140, 0.22);
+  --stage-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  --stage-fade: linear-gradient(180deg, rgba(21, 15, 12, 0.16) 0%, rgba(21, 15, 12, 0.10) 36%, rgba(21, 15, 12, 0.72) 100%);
+
+  --pill-bg: rgba(26, 19, 15, 0.90);
+  --pill-border: rgba(230, 174, 140, 0.30);
+  --pill-ink: #FAF4EE;
+  --pill-sub: rgba(250, 244, 238, 0.70);
+  --pill-dot: #E6AE8C;
+  --pill-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+
+  --closing-bg: #110C0A;
+  --focus-ring: #E6AE8C;
+}
+
+/* Güzellik Salonu — Warm Clay-Blush & Deep Terracotta Espresso */
+.ts-sayfa[data-page="guzellik"] {
+  --bg: #EFE0D5;
+  --bg-glow-1: rgba(196, 122, 92, 0.24);
+  --bg-glow-2: rgba(154, 76, 56, 0.10);
+  --ink: #22140F;
+  --ink-muted: rgba(34, 20, 15, 0.76);
+  --ink-subtle: rgba(34, 20, 15, 0.56);
+  --accent: #954533;
+  --accent-strong: #7B3525;
+  --hairline: rgba(34, 20, 15, 0.13);
+  --hairline-strong: rgba(34, 20, 15, 0.28);
+
+  --cta-bg: #23140F;
+  --cta-ink: #FCF6F1;
+  --cta-hover: #351F17;
+  --cta-shadow: 0 14px 34px rgba(45, 22, 14, 0.28), 0 1px 0 rgba(255, 255, 255, 0.14) inset;
+
+  --stage-bg: #241611;
+  --stage-border: rgba(34, 20, 15, 0.16);
+  --stage-shadow: 0 28px 64px rgba(58, 28, 18, 0.24);
+  --stage-fade: linear-gradient(180deg, rgba(32, 18, 13, 0.10) 0%, rgba(32, 18, 13, 0.18) 44%, rgba(28, 16, 11, 0.78) 100%);
+
+  --pill-bg: rgba(252, 246, 241, 0.96);
+  --pill-border: rgba(149, 69, 51, 0.24);
+  --pill-ink: #22140F;
+  --pill-sub: rgba(34, 20, 15, 0.68);
+  --pill-dot: #954533;
+  --pill-shadow: 0 16px 36px rgba(32, 16, 11, 0.28);
+
+  --closing-bg: #E7D4C7;
+  --focus-ring: #954533;
+}
+
+/* Spa ve Masaj — Deep Botanical Cedar & Warm Candlelight */
+.ts-sayfa[data-page="spa"] {
+  --bg: #111714;
+  --bg-glow-1: rgba(214, 177, 122, 0.18);
+  --bg-glow-2: rgba(94, 124, 96, 0.16);
+  --ink: #F6F0E6;
+  --ink-muted: rgba(246, 240, 230, 0.76);
+  --ink-subtle: rgba(246, 240, 230, 0.54);
+  --accent: #E2C191;
+  --accent-strong: #C9A26B;
+  --hairline: rgba(246, 240, 230, 0.12);
+  --hairline-strong: rgba(246, 240, 230, 0.24);
+
+  --cta-bg: #F6F0E6;
+  --cta-ink: #121814;
+  --cta-hover: #FFFDF9;
+  --cta-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+
+  --stage-bg: #18201B;
+  --stage-border: rgba(226, 193, 145, 0.22);
+  --stage-shadow: 0 28px 70px rgba(0, 0, 0, 0.56);
+  --stage-fade: linear-gradient(180deg, rgba(17, 23, 20, 0.14) 0%, rgba(17, 23, 20, 0.20) 42%, rgba(14, 19, 16, 0.80) 100%);
+
+  --pill-bg: rgba(20, 27, 23, 0.92);
+  --pill-border: rgba(226, 193, 145, 0.30);
+  --pill-ink: #F6F0E6;
+  --pill-sub: rgba(246, 240, 230, 0.70);
+  --pill-dot: #E2C191;
+  --pill-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+
+  --closing-bg: #0D120F;
+  --focus-ring: #E2C191;
+}
+
+/* Nail Art — Deep Velvet Fig-Espresso & Rose Champagne */
+.ts-sayfa[data-page="nail"] {
+  --bg: #191014;
+  --bg-glow-1: rgba(214, 128, 122, 0.22);
+  --bg-glow-2: rgba(144, 72, 86, 0.18);
+  --ink: #FCF5F1;
+  --ink-muted: rgba(252, 245, 241, 0.78);
+  --ink-subtle: rgba(252, 245, 241, 0.54);
+  --accent: #F0B6AA;
+  --accent-strong: #D98F82;
+  --hairline: rgba(252, 245, 241, 0.12);
+  --hairline-strong: rgba(252, 245, 241, 0.24);
+
+  --cta-bg: #FCF5F1;
+  --cta-ink: #1B1015;
+  --cta-hover: #FFFFFF;
+  --cta-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 1px 0 rgba(255, 255, 255, 0.75) inset;
+
+  --stage-bg: #23151B;
+  --stage-border: rgba(240, 182, 170, 0.24);
+  --stage-shadow: 0 28px 70px rgba(0, 0, 0, 0.54);
+  --stage-fade: linear-gradient(180deg, rgba(25, 16, 20, 0.08) 0%, rgba(25, 16, 20, 0.16) 45%, rgba(22, 13, 17, 0.74) 100%);
+
+  --pill-bg: rgba(31, 19, 25, 0.92);
+  --pill-border: rgba(240, 182, 170, 0.32);
+  --pill-ink: #FCF5F1;
+  --pill-sub: rgba(252, 245, 241, 0.72);
+  --pill-dot: #F0B6AA;
+  --pill-shadow: 0 16px 38px rgba(0, 0, 0, 0.50);
+
+  --closing-bg: #130C0F;
+  --focus-ring: #F0B6AA;
+}
+
+:where(.ts-sayfa) *, :where(.ts-sayfa) *::before, :where(.ts-sayfa) *::after {
+  box-sizing: border-box;
+}
+
+.ts-sayfa {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+.ts-sayfa {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(85% 55% at 50% -6%, var(--bg-glow-1), transparent 72%),
+    radial-gradient(65% 45% at 88% 36%, var(--bg-glow-2), transparent 74%);
+  color: var(--ink);
+  overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+:where(.ts-sayfa) img {
+  display: block;
+  max-width: 100%;
+}
+
+:where(.ts-sayfa) a {
+  color: inherit;
+}
+
+:where(.ts-sayfa) a:focus-visible,
+:where(.ts-sayfa) button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ==================== TOP BRAND BAR ==================== */
+.ts-topbar {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 15px 18px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 10;
+}
+
+.ts-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.ts-brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+}
+
+.ts-brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ts-brand-wordmark em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.ts-trade-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ts-trade-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ==================== HERO SHELL ==================== */
+.ts-page-shell {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.ts-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px 0 0;
+}
+
+.ts-hero-copy {
+  padding: 4px 20px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+.ts-hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.92rem, 8.9vw, 2.52rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  max-width: 15.5ch;
+  text-wrap: balance;
+}
+
+.ts-hero-title .ts-hl-accent {
+  color: var(--accent);
+}
+
+.ts-hero-lead {
+  margin: 12px 0 0;
+  font-size: clamp(0.92rem, 3.85vw, 1.02rem);
+  line-height: 1.44;
+  color: var(--ink-muted);
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+.ts-cta-btn {
+  margin-top: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: var(--cta-shadow);
+  transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  max-width: 100%;
+}
+
+.ts-cta-btn:hover {
+  background: var(--cta-hover);
+  transform: translateY(-1px);
+}
+
+.ts-cta-btn:active {
+  transform: scale(0.985);
+}
+
+.ts-cta-wa {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: currentColor;
+  opacity: 0.88;
+}
+
+.ts-cta-arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.ts-cta-btn:hover .ts-cta-arrow {
+  transform: translateX(3px);
+}
+
+/* ==================== HERO VISUAL STAGE ==================== */
+.ts-hero-stage-wrap {
+  padding: 0 10px;
+}
+
+.ts-hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: 584px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--stage-bg);
+  border: 1px solid var(--stage-border);
+  box-shadow: var(--stage-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 174px 14px 0;
+  isolation: isolate;
+}
+
+/* Atmospheric Photo Backdrops — sized to keep 16:9 faces fully clear on mobile */
+.ts-stage-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 236px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+}
+
+.ts-stage-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--stage-fade);
+  z-index: 2;
+}
+
+.ts-stage-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Kuaför Dual-Station Walnut Seamless Blend */
+.ts-stage-bg--kuafor .ts-kuafor-split-left,
+.ts-stage-bg--kuafor .ts-kuafor-split-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.ts-stage-bg--kuafor .ts-kuafor-split-left {
+  left: 0;
+  object-position: 69% 18%;
+  filter: brightness(0.95) contrast(1.04);
+  -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 62%, transparent 100%);
+}
+
+.ts-stage-bg--kuafor .ts-kuafor-split-right {
+  right: 0;
+  object-position: 69% 18%;
+  filter: brightness(0.96) contrast(1.04);
+  -webkit-mask-image: linear-gradient(to left, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 62%, transparent 100%);
+}
+
+.ts-stage-bg--guzellik .ts-stage-photo {
+  object-position: 70% 18%;
+  filter: brightness(0.96) contrast(1.03);
+}
+
+.ts-stage-bg--spa .ts-stage-photo {
+  object-position: 50% 18%;
+  filter: brightness(0.94) contrast(1.04);
+}
+
+/* Nail Art Bespoke Studio Backdrop (No external images) */
+.ts-stage-bg--nail {
+  height: 100%;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background:
+    radial-gradient(70% 56% at 22% 16%, rgba(232, 162, 146, 0.34), transparent 66%),
+    radial-gradient(64% 54% at 84% 22%, rgba(180, 96, 108, 0.32), transparent 68%),
+    radial-gradient(90% 60% at 50% 100%, rgba(44, 22, 30, 0.92), transparent 70%),
+    linear-gradient(155deg, #2B1820 0%, #1C1015 56%, #140B0F 100%);
+}
+
+.ts-nail-atelier-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ts-atelier-plate {
+  position: absolute;
+  width: 158px;
+  height: 196px;
+  border-radius: 18px;
+  padding: 7px;
+  background: linear-gradient(160deg, rgba(252, 245, 241, 0.22), rgba(252, 245, 241, 0.06));
+  border: 1px solid rgba(252, 245, 241, 0.20);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.44);
+  backdrop-filter: blur(4px);
+}
+
+.ts-atelier-plate svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 12px;
+}
+
+.ts-atelier-plate--left {
+  top: 20px;
+  left: -24px;
+  transform: rotate(-10deg);
+  opacity: 0.92;
+}
+
+.ts-atelier-plate--right {
+  top: 26px;
+  right: -24px;
+  transform: rotate(9deg);
+  opacity: 0.92;
+}
+
+/* ==================== ANDROID PHONE FRAME ==================== */
+.ts-phone-anchor {
+  position: relative;
+  z-index: 4;
+  width: min(274px, 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.ts-phone {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(165deg, #2E2926 0%, #151210 48%, #0E0C0B 100%);
+  border-radius: 34px 34px 0 0;
+  padding: 9px 9px 0;
+  box-shadow:
+    0 -2px 0 rgba(255, 255, 255, 0.14) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 26px 64px rgba(0, 0, 0, 0.62);
+}
+
+.ts-phone-camera {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #141110;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.08), inset 0 1px 2px rgba(96, 130, 170, 0.35);
+  z-index: 12;
+  pointer-events: none;
+}
+
+.ts-phone-screen {
+  position: relative;
+  width: 100%;
+  border-radius: 26px 26px 0 0;
+  overflow: hidden;
+  background: #EAE2DA;
+  color: #2A201B;
+}
+
+/* ==================== FLOATING NOTIFICATION PILLS ==================== */
+.ts-float-pill {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 15px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  box-shadow: var(--pill-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: min(274px, 100%);
+  max-width: 100%;
+  text-align: left;
+}
+
+.ts-float-pill--primary {
+  margin-bottom: 12px;
+}
+
+.ts-float-pill--secondary {
+  display: none;
+}
+
+.ts-float-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pill-dot);
+  margin-top: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(230, 174, 140, 0.16);
+}
+
+.ts-float-pill-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ts-float-pill-eyebrow {
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--pill-dot);
+  line-height: 1.2;
+}
+
+.ts-float-pill-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pill-ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ts-float-pill-meta {
+  font-size: 0.70rem;
+  color: var(--pill-sub);
+  line-height: 1.25;
+}
+
+@keyframes ts-gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ==================== HADIBAKIMA DRAWN APP SCREENS ==================== */
+.ts-hb-app {
+  background: #EAE2DA;
+  color: #2B211B;
+  padding: 26px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 434px;
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+.ts-hb-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.ts-hb-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #F4EFEA;
+  border: 1px solid rgba(43, 33, 27, 0.08);
+  display: grid;
+  place-items: center;
+  color: #3A2E27;
+  flex-shrink: 0;
+}
+
+.ts-hb-ico {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Kuaför Bright Confirmation Sheet (matches istek-onaylama.webp bottom sheet) */
+.ts-hb-app--confirm {
+  background: #F2EBE4;
+  padding: 28px 16px 18px;
+  gap: 17px;
+  min-height: 396px;
+}
+
+.ts-hb-confirm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ts-hb-confirm-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #2B211B;
+}
+
+.ts-hb-confirm-close {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #3A2E27;
+  flex-shrink: 0;
+}
+
+.ts-hb-confirm-client {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.ts-hb-confirm-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #2B211B;
+}
+
+.ts-hb-confirm-meta {
+  font-size: 0.72rem;
+  color: #6B5C53;
+  line-height: 1.35;
+}
+
+.ts-hb-confirm-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+}
+
+.ts-hb-confirm-label {
+  font-size: 0.60rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #6E5F56;
+}
+
+.ts-hb-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ts-hb-person-pill {
+  appearance: none;
+  height: 31px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(43, 33, 27, 0.14);
+  background: #F8F4F0;
+  color: #2B211B;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.ts-hb-person-pill:hover {
+  border-color: rgba(142, 84, 62, 0.45);
+}
+
+.ts-hb-person-pill.ts-is-selected {
+  background: #8E543E;
+  border-color: #8E543E;
+  color: #FAF4EE;
+}
+
+.ts-hb-duration-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0 2px;
+}
+
+.ts-hb-duration-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.ts-hb-step-circle {
+  appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: #E4D8CC;
+  color: #2B211B;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.ts-hb-step-circle:hover {
+  background: #D9C9BA;
+}
+
+.ts-hb-step-circle:active {
+  transform: scale(0.94);
+}
+
+.ts-hb-duration-readout {
+  min-width: 58px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+}
+
+.ts-hb-duration-num {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #2B211B;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-hb-duration-unit {
+  font-size: 0.68rem;
+  color: #6E5F56;
+  margin-top: 2px;
+}
+
+.ts-hb-duration-range {
+  font-size: 0.68rem;
+  color: #6B5C53;
+  text-align: center;
+}
+
+.ts-hb-confirm-cta {
+  margin-top: auto;
+  width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  background: #8E543E;
+  color: #FAF4EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(142, 84, 62, 0.24);
+}
+
+.ts-hb-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ts-hb-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.56rem;
+  color: #8E7F75;
+}
+
+.ts-hb-step-dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #DDD3C9;
+  color: #7D6F66;
+  display: grid;
+  place-items: center;
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.ts-hb-step.ts-is-done .ts-hb-step-dot,
+.ts-hb-step.ts-is-active .ts-hb-step-dot {
+  background: #3B2E28;
+  color: #FAF4EE;
+}
+
+.ts-hb-step.ts-is-active {
+  color: #2B211B;
+  font-weight: 700;
+}
+
+.ts-hb-step-line {
+  width: 12px;
+  height: 1px;
+  background: rgba(43, 33, 27, 0.22);
+  margin-bottom: 10px;
+}
+
+.ts-hb-screen-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ts-hb-service-chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #DFD2C6;
+  color: #6B3C2B;
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+
+.ts-hb-screen-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #2B211B;
+}
+
+/* Güzellik Staff Grid (matches adim-2-personel.webp) */
+.ts-hb-staff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ts-hb-staff-card {
+  position: relative;
+  appearance: none;
+  border: 1.5px solid rgba(43, 33, 27, 0.08);
+  background: #F4EFEA;
+  border-radius: 15px;
+  padding: 11px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  cursor: pointer;
+  color: #2B211B;
+  font-family: inherit;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+}
+
+.ts-hb-staff-card:hover {
+  border-color: rgba(59, 46, 40, 0.35);
+}
+
+.ts-hb-staff-card.ts-is-selected {
+  border-color: #3B2E28;
+  background: #FAF6F2;
+  box-shadow: 0 4px 12px rgba(59, 46, 40, 0.08);
+}
+
+.ts-hb-check {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #3B2E28;
+  color: #FAF4EE;
+  display: grid;
+  place-items: center;
+  font-size: 0.56rem;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.ts-hb-staff-card.ts-is-selected .ts-hb-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ts-hb-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #E2D4C8;
+  display: grid;
+  place-items: center;
+  color: #8E543E;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+.ts-hb-avatar--seda {
+  background-image: url('/media/tur-guzellik.webp');
+  background-size: 260px auto;
+  background-position: -91px -11px;
+  background-repeat: no-repeat;
+}
+
+.ts-hb-avatar--derya {
+  background-image: url('/media/sayfa-guzellik.webp');
+  background-size: 280px auto;
+  background-position: -160px -15px;
+  background-repeat: no-repeat;
+}
+
+.ts-hb-staff-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2B211B;
+}
+
+.ts-hb-staff-role {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #E4D7CC;
+  color: #6B4436;
+  font-size: 0.59rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ts-hb-staff-sub {
+  font-size: 0.61rem;
+  color: #77685F;
+  line-height: 1.2;
+}
+
+.ts-hb-info-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(244, 239, 234, 0.75);
+  border: 1px solid rgba(43, 33, 27, 0.10);
+  font-size: 0.65rem;
+  line-height: 1.32;
+  color: #5E5048;
+  text-align: left;
+}
+
+.ts-hb-app-cta {
+  margin-top: auto;
+  width: 100%;
+  height: 38px;
+  border-radius: 12px;
+  background: #3B2E28;
+  color: #FAF4EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* Spa Date & Slot Screen (matches adim-3-gun-ve-saat.webp) */
+.ts-hb-nearest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #F4EFEA;
+  border: 1px solid rgba(43, 33, 27, 0.08);
+}
+
+.ts-hb-nearest-kicker {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #8E543E;
+}
+
+.ts-hb-nearest-val {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #2B211B;
+}
+
+.ts-hb-nearest-btn {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #55463E;
+  padding-left: 9px;
+  border-left: 1px solid rgba(43, 33, 27, 0.12);
+  white-space: nowrap;
+}
+
+.ts-hb-days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ts-hb-day {
+  padding: 7px 4px;
+  border-radius: 12px;
+  background: #F4EFEA;
+  border: 1px solid rgba(43, 33, 27, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.ts-hb-day.ts-is-selected {
+  background: #3B2E28;
+  color: #FAF4EE;
+  border-color: #3B2E28;
+}
+
+.ts-hb-day.ts-is-closed {
+  opacity: 0.54;
+}
+
+.ts-hb-day-w {
+  font-size: 0.56rem;
+  opacity: 0.78;
+}
+
+.ts-hb-day-n {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ts-hb-day-s {
+  font-size: 0.54rem;
+  color: #8E543E;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 13px;
+}
+
+.ts-hb-day.ts-is-selected .ts-hb-day-s {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FAF4EE;
+  color: #3B2E28;
+  margin-top: 1px;
+}
+
+.ts-hb-day.ts-is-closed .ts-hb-day-s {
+  color: #7D6F66;
+}
+
+.ts-hb-slots-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ts-hb-slots-title {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #2B211B;
+}
+
+.ts-hb-slots-count {
+  font-size: 0.62rem;
+  color: #7D6F66;
+}
+
+.ts-hb-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ts-hb-slot {
+  appearance: none;
+  border: 1px solid rgba(43, 33, 27, 0.10);
+  background: #F4EFEA;
+  color: #2B211B;
+  border-radius: 10px;
+  height: 31px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.ts-hb-slot-check {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-hb-slot.ts-is-selected .ts-hb-slot-check {
+  display: inline-flex;
+}
+
+.ts-hb-slot:hover {
+  border-color: rgba(59, 46, 40, 0.36);
+}
+
+.ts-hb-slot.ts-is-selected {
+  background: #3B2E28;
+  color: #FAF4EE;
+  border-color: #3B2E28;
+}
+
+.ts-hb-summary {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #F4EFEA;
+  border: 1px solid rgba(43, 33, 27, 0.09);
+  text-align: left;
+}
+
+.ts-hb-summary-kicker {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #8E543E;
+}
+
+.ts-hb-summary-main {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2B211B;
+  margin-top: 1px;
+}
+
+.ts-hb-summary-sub {
+  font-size: 0.62rem;
+  color: #72635A;
+  margin-top: 1px;
+}
+
+/* Nail Art Portfolio-to-Booking Screen */
+.ts-hb-studio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ts-hb-studio-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: #2B211B;
+}
+
+.ts-hb-studio-badge {
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  background: #8E543E;
+  color: #FAF4EE;
+  display: grid;
+  place-items: center;
+  font-size: 0.56rem;
+  font-weight: 700;
+}
+
+.ts-hb-studio-tab {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #8E543E;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #DFD2C6;
+}
+
+.ts-hb-nail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.ts-hb-nail-card {
+  position: relative;
+  appearance: none;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #DFD2C6;
+  cursor: pointer;
+  aspect-ratio: 1 / 0.94;
+  display: block;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ts-hb-nail-card svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ts-hb-nail-card:hover {
+  transform: translateY(-1px);
+}
+
+.ts-hb-nail-card.ts-is-selected {
+  border-color: #3B2E28;
+  box-shadow: 0 6px 16px rgba(43, 33, 27, 0.20);
+}
+
+.ts-hb-nail-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 7px 5px;
+  background: linear-gradient(180deg, transparent 0%, rgba(28, 18, 16, 0.74) 100%);
+  color: #FCF6F1;
+  font-size: 0.60rem;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.ts-hb-nail-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #3B2E28;
+  color: #FAF4EE;
+  display: grid;
+  place-items: center;
+  font-size: 0.58rem;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.ts-hb-nail-card.ts-is-selected .ts-hb-nail-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ts-hb-nail-sheet {
+  margin-top: auto;
+  padding: 9px 10px 10px;
+  border-radius: 15px;
+  background: #FAF6F2;
+  border: 1px solid rgba(43, 33, 27, 0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 -4px 16px rgba(43, 33, 27, 0.06);
+}
+
+.ts-hb-nail-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.ts-hb-nail-sheet-kicker {
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #8E543E;
+}
+
+.ts-hb-nail-sheet-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #2B211B;
+  line-height: 1.2;
+}
+
+.ts-hb-nail-sheet-meta {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #6B5B52;
+  white-space: nowrap;
+}
+
+/* ==================== PANEL VISIBILITY ==================== */
+.ts-visual-panel {
+  display: none;
+  width: 100%;
+}
+
+.ts-sayfa[data-page="kuafor"] .ts-visual-panel[data-for="kuafor"],
+.ts-sayfa[data-page="guzellik"] .ts-visual-panel[data-for="guzellik"],
+.ts-sayfa[data-page="spa"] .ts-visual-panel[data-for="spa"],
+.ts-sayfa[data-page="nail"] .ts-visual-panel[data-for="nail"] {
+  display: block;
+  animation: ts-panelEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ts-panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== MINIMAL CLOSING STRIP (NO CARDS / NO TABS) ==================== */
+.ts-closing {
+  margin-top: 32px;
+  background: var(--closing-bg);
+  border-top: 1px solid var(--hairline);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.ts-closing-inner {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 20px 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ts-facts-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ts-facts-list li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.94rem;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.ts-facts-list li:first-child {
+  padding-top: 2px;
+}
+
+.ts-price-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.18s ease;
+}
+
+.ts-price-link:hover {
+  color: var(--accent);
+}
+
+.ts-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.8125rem;
+  line-height: 1.48;
+  color: var(--ink-subtle);
+}
+
+.ts-notes p {
+  margin: 0;
+}
+
+.ts-closing-links {
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ts-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.ts-link-row-label {
+  color: var(--ink-subtle);
+  font-size: 0.8125rem;
+}
+
+.ts-text-link {
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.ts-text-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.ts-customer-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline-strong);
+  padding-bottom: 1px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.ts-customer-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ==================== 320px ULTRA-NARROW SAFETY ==================== */
+@media (max-width: 359px) {
+  .ts-topbar {
+    padding: 13px 14px 6px;
+  }
+
+  .ts-brand-logo {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ts-brand-wordmark {
+    font-size: 1.12rem;
+  }
+
+  .ts-trade-label {
+    font-size: 0.75rem;
+  }
+
+  .ts-hero-copy {
+    padding: 2px 14px 18px;
+  }
+
+  .ts-hero-title {
+    font-size: 1.72rem;
+  }
+
+  .ts-hero-lead {
+    font-size: 0.88rem;
+  }
+
+  .ts-cta-btn {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 0.9rem;
+  }
+
+  .ts-hero-stage-wrap {
+    padding: 0 6px;
+  }
+
+  .ts-hero-stage {
+    min-height: 540px;
+    border-radius: 22px;
+    padding: 150px 10px 0;
+  }
+
+  .ts-stage-bg {
+    height: 204px;
+  }
+
+  .ts-stage-bg--nail {
+    height: 100%;
+  }
+
+  .ts-float-pill--primary {
+    margin-bottom: 10px;
+    padding: 8px 11px;
+  }
+
+  .ts-hb-app {
+    padding: 24px 10px 11px;
+  }
+
+  .ts-hb-app--confirm {
+    padding: 24px 12px 13px;
+  }
+}
+
+/* ==================== TABLET (680px+) ==================== */
+@media (min-width: 680px) {
+  .ts-topbar {
+    padding: 20px 32px 10px;
+  }
+
+  .ts-hero-copy {
+    padding: 14px 32px 28px;
+  }
+
+  .ts-hero-title {
+    font-size: clamp(2.55rem, 5.4vw, 3.35rem);
+  }
+
+  .ts-hero-lead {
+    font-size: 1.08rem;
+  }
+
+  .ts-hero-stage-wrap {
+    padding: 0 28px;
+  }
+
+  .ts-hero-stage {
+    min-height: 680px;
+    padding: 244px 28px 0;
+    border-radius: 32px;
+  }
+
+  .ts-stage-bg {
+    height: 340px;
+  }
+
+  .ts-stage-bg--nail {
+    height: 100%;
+  }
+
+  .ts-phone-anchor {
+    width: 314px;
+  }
+
+  .ts-float-pill--primary {
+    width: 314px;
+    margin-bottom: 14px;
+    padding: 11px 14px;
+  }
+
+  .ts-atelier-plate {
+    width: 210px;
+    height: 260px;
+  }
+
+  .ts-atelier-plate--left {
+    top: 34px;
+    left: 24px;
+  }
+
+  .ts-atelier-plate--right {
+    top: 40px;
+    right: 24px;
+  }
+
+  .ts-closing-inner {
+    padding: 36px 32px 44px;
+  }
+}
+
+/* ==================== DESKTOP (1024px–1440px+) ==================== */
+@media (min-width: 1024px) {
+  .ts-topbar {
+    padding: 26px 48px 12px;
+  }
+
+  .ts-brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .ts-brand-wordmark {
+    font-size: 1.42rem;
+  }
+
+  .ts-trade-label {
+    font-size: 0.9rem;
+  }
+
+  .ts-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: 48px;
+    padding: 16px 48px 28px;
+    min-height: calc(100svh - 92px);
+    max-height: 820px;
+  }
+
+  .ts-hero-copy {
+    padding: 0;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .ts-hero-title {
+    font-size: clamp(3.15rem, 4.35vw, 4.3rem);
+    line-height: 1.03;
+    max-width: 13ch;
+  }
+
+  .ts-hero-lead {
+    margin-top: 20px;
+    font-size: clamp(1.06rem, 1.25vw, 1.18rem);
+    line-height: 1.5;
+    max-width: 38ch;
+  }
+
+  .ts-cta-btn {
+    margin-top: 30px;
+    min-height: 58px;
+    padding: 0 32px;
+    font-size: 1.02rem;
+  }
+
+  .ts-hero-stage-wrap {
+    padding: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .ts-hero-stage {
+    min-height: 620px;
+    height: min(675px, calc(100svh - 146px));
+    border-radius: 34px;
+    padding: 36px 36px 0;
+  }
+
+  .ts-stage-bg {
+    height: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Desktop framing matched to each photograph's focal subject */
+  .ts-sayfa[data-page="kuafor"] .ts-hero-stage {
+    align-items: center;
+    padding-top: 200px;
+  }
+
+  .ts-sayfa[data-page="kuafor"] .ts-stage-bg--kuafor {
+    height: 340px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+  }
+
+  .ts-sayfa[data-page="kuafor"] .ts-stage-bg--kuafor .ts-kuafor-split-left {
+    width: 55%;
+    object-position: 90% 20%;
+    -webkit-mask-image: linear-gradient(to right, #000 74%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 74%, transparent 100%);
+  }
+
+  .ts-sayfa[data-page="kuafor"] .ts-stage-bg--kuafor .ts-kuafor-split-right {
+    width: 55%;
+    object-position: 68% 20%;
+    -webkit-mask-image: linear-gradient(to left, #000 74%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 74%, transparent 100%);
+  }
+
+  .ts-sayfa[data-page="kuafor"] .ts-float-pill--primary {
+    margin-bottom: 12px;
+    padding: 9px 13px;
+  }
+
+  .ts-sayfa[data-page="kuafor"] .ts-hb-app--confirm {
+    padding: 22px 18px 16px;
+    gap: 11px;
+    min-height: 332px;
+  }
+
+  .ts-sayfa[data-page="guzellik"] .ts-hero-stage {
+    align-items: flex-start;
+    padding-left: 44px;
+  }
+
+  .ts-sayfa[data-page="guzellik"] .ts-stage-bg--guzellik .ts-stage-photo {
+    object-position: 78% 24%;
+  }
+
+  .ts-sayfa[data-page="spa"] .ts-hero-stage {
+    align-items: flex-end;
+    padding-right: 44px;
+  }
+
+  .ts-sayfa[data-page="spa"] .ts-stage-bg--spa .ts-stage-photo {
+    object-position: 36% 24%;
+  }
+
+  .ts-phone-anchor {
+    width: 306px;
+  }
+
+  .ts-hb-app {
+    min-height: 486px;
+    padding: 28px 16px 16px;
+    gap: 11px;
+  }
+
+  .ts-hb-app--confirm {
+    padding: 32px 18px 20px;
+    gap: 20px;
+    min-height: 444px;
+  }
+
+  .ts-hb-screen-title {
+    font-size: 1.16rem;
+  }
+
+  /* On centered desktop stages (Kuaför & Nail), keep pill stacked cleanly above phone so faces & art plates stay open */
+  .ts-float-pill--primary {
+    width: 306px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+  }
+
+  /* On asymmetric desktop stages (Güzellik & Spa), dock pills in open wood/linen corners away from faces */
+  .ts-sayfa[data-page="guzellik"] .ts-float-pill--primary {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    left: auto;
+    width: auto;
+    max-width: 256px;
+    margin-bottom: 0;
+    animation: ts-gentleFloat 6.5s ease-in-out infinite;
+  }
+
+  .ts-sayfa[data-page="spa"] .ts-float-pill--primary {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: auto;
+    width: auto;
+    max-width: 256px;
+    margin-bottom: 0;
+    animation: ts-gentleFloat 6.5s ease-in-out infinite;
+  }
+
+  .ts-sayfa[data-page="guzellik"] .ts-float-pill--secondary {
+    display: flex;
+    position: absolute;
+    bottom: 28px;
+    right: 24px;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-width: 244px;
+    animation: ts-gentleFloat 6.5s ease-in-out infinite;
+    animation-delay: -3.2s;
+  }
+
+  .ts-sayfa[data-page="spa"] .ts-float-pill--secondary {
+    display: flex;
+    position: absolute;
+    bottom: 28px;
+    left: 24px;
+    top: auto;
+    right: auto;
+    width: auto;
+    max-width: 244px;
+    animation: ts-gentleFloat 6.5s ease-in-out infinite;
+    animation-delay: -3.2s;
+  }
+
+  .ts-atelier-plate {
+    width: 224px;
+    height: 278px;
+  }
+
+  .ts-atelier-plate--left {
+    top: 56px;
+    left: 20px;
+    transform: rotate(-8deg);
+  }
+
+  .ts-atelier-plate--right {
+    top: 72px;
+    right: 20px;
+    transform: rotate(8deg);
+  }
+
+  .ts-closing {
+    margin-top: 24px;
+  }
+
+  .ts-closing-inner {
+    padding: 36px 48px 46px;
+    gap: 24px;
+  }
+
+  .ts-facts-list {
+    flex-direction: row;
+    align-items: stretch;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .ts-facts-list li {
+    flex: 1;
+    padding: 6px 24px 22px 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--hairline);
+    font-size: 0.98rem;
+  }
+
+  .ts-facts-list li:not(:first-child) {
+    padding-left: 24px;
+  }
+
+  .ts-facts-list li:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .ts-notes {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+
+  .ts-closing-links {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+  :where(.ts-sayfa) *, :where(.ts-sayfa) *::before, :where(.ts-sayfa) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
