@@ -32,7 +32,7 @@ export default function TurSayfasi({ tur }: { tur: TurAnahtar }) {
     <div className="ts-sayfa" data-page={tur}>
       <header className="ts-topbar">
         <Link className="ts-brand" to="/" aria-label="HadiBakıma ana sayfa">
-          <img className="ts-brand-logo" src="/brand-mark.png" alt="" width={30} height={30} />
+          <img className="ts-brand-logo" src="/brand-mark-dark.png" alt="" width={30} height={30} />
           <span className="ts-brand-wordmark">
             <em>Hadi</em>Bakıma
           </span>
