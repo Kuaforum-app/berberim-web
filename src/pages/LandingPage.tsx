@@ -13,6 +13,7 @@ import { Kurulum } from './Kurulum';
 import { QrKod } from '../components/QrKod';
 import { TekTelefon } from './TekTelefon';
 import { LandingTelefon } from './LandingTelefon';
+import { FiyatBolumu } from './FiyatBolumu';
 import { GuvenSatiri, SoruSor } from './SoruSor';
 
 const FAQ = [
@@ -141,38 +142,7 @@ export function LandingPage() {
 
       <Kurulum />
 
-      <section id="fiyat" className="ak-sec-pricing" aria-labelledby="pricing-heading">
-        <div className="ak-container">
-          <div className="ak-pricing-header" data-reveal>
-            <h2 id="pricing-heading" className="ak-section-heading">Size uygun paketi seçin</h2>
-            <p className="ak-pricing-note">İlk ay ücretsiz. Aylık ödemede taahhüt yok. Fiyatlara KDV dahildir.</p>
-            <p className="ak-pricing-note">Yıllık ödeme tek çekimdir, 2 ay bedavaya gelir. Başlangıç 5.990&nbsp;₺, Pro 11.990&nbsp;₺. Yıllıkta ücret iadesi yapılmaz.</p>
-          </div>
-          <div className="ak-pricing-rows">
-            <div className="ak-pricing-row" data-reveal>
-              <h3 className="ak-plan-name">Başlangıç</h3>
-              <p className="ak-plan-scope">2 personele kadar</p>
-              <p className="ak-plan-price">599 ₺<span className="ak-plan-period">/ ay</span></p>
-            </div>
-            <div className="ak-pricing-row" data-reveal>
-              <h3 className="ak-plan-name">Pro</h3>
-              <p className="ak-plan-scope">Sınırsız personel, istatistik, sesle randevu, otomatik WhatsApp onay ve hatırlatma (yakında)</p>
-              <p className="ak-plan-price">1.199 ₺<span className="ak-plan-period">/ ay</span></p>
-            </div>
-          </div>
-          <div className="ak-shared-features" data-reveal>
-            <h3 className="ak-shared-title">İki pakette de</h3>
-            <ul className="ak-shared-list">
-              <li>Sınırsız randevu</li>
-              <li>QR ve randevu sayfası</li>
-              <li>İstekler ve takvim</li>
-              <li>Mola ve mesai</li>
-              <li>Portföyde video</li>
-            </ul>
-          </div>
-          <SoruSor metin="Hangi paket olsun diye kararsız mısınız?" yer="fiyat-soru" />
-        </div>
-      </section>
+      <FiyatBolumu />
 
       <section id="iletisim" className="ak-sec-closing" aria-labelledby="closing-heading">
         <div className="ak-container">

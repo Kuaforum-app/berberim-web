@@ -614,7 +614,7 @@ input {
 
 @media (min-width: 1024px) {
   .ak-sec-setup {
-    --gecis-alt: var(--bg-warm);
+    --gecis-alt: #241a15;
   }
   .ak-sec-pricing {
     background-image: linear-gradient(180deg, transparent 72%, var(--bg-deep) 100%);
@@ -812,104 +812,9 @@ input {
 }
 
 .ak-sec-pricing {
-  background-color: var(--bg-warm);
+  background-color: #241a15;
   padding-block: clamp(76px, 10vw, 144px);
   scroll-margin-top: var(--header-h);
-}
-
-.ak-pricing-header {
-  max-width: 640px;
-}
-
-.ak-pricing-note {
-  margin-top: 16px;
-  font-size: 1.0625rem;
-  color: var(--text-muted);
-}
-
-.ak-pricing-rows {
-  margin-top: clamp(40px, 5vw, 64px);
-  border-top: 1px solid var(--line);
-}
-
-.ak-pricing-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px 36px;
-  padding-block: clamp(32px, 4.5vw, 52px);
-  border-bottom: 1px solid var(--line);
-  align-items: baseline;
-}
-
-.ak-plan-name {
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 4.4vw, 2.75rem);
-  line-height: 1.1;
-  color: var(--text-main);
-}
-
-.ak-plan-scope {
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  line-height: 1.6;
-  color: var(--text-muted);
-  max-width: 480px;
-}
-
-.ak-plan-price {
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 5vw, 3.1rem);
-  line-height: 1.05;
-  color: var(--accent);
-  font-variant-numeric: lining-nums tabular-nums;
-  white-space: nowrap;
-}
-
-.ak-plan-period {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--text-muted);
-  margin-left: 4px;
-}
-
-.ak-shared-features {
-  margin-top: clamp(36px, 5vw, 56px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px 36px;
-  align-items: baseline;
-}
-
-.ak-shared-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-  color: var(--text-main);
-}
-
-.ak-shared-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-}
-
-.ak-shared-list li {
-  position: relative;
-  padding-left: 16px;
-  font-size: 1rem;
-  color: var(--text-main);
-}
-
-.ak-shared-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 6px;
-  height: 1px;
-  background-color: var(--accent);
 }
 
 .ak-sec-closing {
@@ -1037,12 +942,6 @@ input {
   .ak-hero-qr-aside {
     display: block;
     justify-self: end;
-  }
-  .ak-pricing-row {
-    grid-template-columns: minmax(180px, 0.9fr) minmax(0, 1.5fr) auto;
-  }
-  .ak-shared-features {
-    grid-template-columns: minmax(180px, 0.9fr) minmax(0, 2.2fr);
   }
 }
 
@@ -1252,16 +1151,6 @@ input {
 
 .ak-journey-stage {
   overflow-anchor: none;
-}
-
-@media (min-width: 768px) {
-  .ak-pricing-row {
-    grid-template-columns: minmax(180px, 0.9fr) minmax(0, 1.5fr) 210px;
-  }
-
-  .ak-plan-price {
-    text-align: right;
-  }
 }
 
 /* Telefonda: kapak kısalır, ad + tür + hizmetler kırpılmadan görünür; her adım ekranda tek başına durur */

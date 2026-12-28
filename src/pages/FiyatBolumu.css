@@ -1,0 +1,297 @@
+.fb {
+  --fb-bg-card: #2b201a;
+  --fb-bg-card-pro: #30241c;
+  --fb-bg-pill: #362921;
+  --fb-border-subtle: rgba(245, 237, 230, 0.11);
+  --fb-border-soft: rgba(245, 237, 230, 0.16);
+  --fb-border-accent: rgba(232, 188, 158, 0.32);
+  --fb-border-accent-strong: rgba(232, 188, 158, 0.54);
+  --fb-text-primary: #f5ede6;
+  --fb-text-body: #e6d9ce;
+  --fb-text-muted: #c9b8aa;
+  --fb-accent: #e8bc9e;
+  --fb-accent-hover: #f1cbb0;
+  --fb-accent-active: #dda986;
+  --fb-accent-text: #eec3a6;
+  --fb-text-on-accent: #1e140f;
+
+  position: relative;
+  padding-block: clamp(76px, 6.8vw, 108px);
+}
+
+.fb-layout {
+  display: grid;
+  grid-template-columns: minmax(252px, 0.92fr) minmax(0, 2fr);
+  gap: clamp(32px, 3.8vw, 56px);
+  align-items: stretch;
+}
+
+.fb-aside {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.fb-header {
+  max-width: 340px;
+}
+
+.fb-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(2.35rem, 3.25vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--fb-text-primary);
+}
+
+.fb-lead {
+  margin: 18px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--fb-text-body);
+}
+
+.fb-shared {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--fb-border-subtle);
+}
+
+.fb-shared-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.3rem, 1.65vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--fb-text-primary);
+}
+
+.fb-feature-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.fb-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.96875rem;
+  line-height: 1.45;
+  color: var(--fb-text-body);
+}
+
+.fb-feature-item .icon {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--fb-accent);
+}
+
+.fb-feature-note {
+  color: var(--fb-accent-text);
+  font-size: 0.91em;
+  white-space: nowrap;
+}
+
+.fb-plans {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 28px);
+  align-items: stretch;
+}
+
+.fb-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 2.7vw, 38px) clamp(24px, 2.5vw, 34px) clamp(28px, 2.6vw, 36px);
+  border-radius: 18px;
+  background-color: var(--fb-bg-card);
+  border: 1px solid var(--fb-border-subtle);
+  box-shadow: inset 0 1px 0 rgba(245, 237, 230, 0.05);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.fb-card:hover {
+  border-color: var(--fb-border-soft);
+}
+
+.fb-card-pro {
+  background:
+    radial-gradient(120% 56% at 50% 0%, rgba(232, 188, 158, 0.085) 0%, rgba(232, 188, 158, 0) 100%),
+    var(--fb-bg-card-pro);
+  border-color: var(--fb-border-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 188, 158, 0.24),
+    0 18px 40px -28px rgba(0, 0, 0, 0.55);
+}
+
+.fb-card-pro:hover {
+  border-color: var(--fb-border-accent-strong);
+}
+
+.fb-card-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.75rem, 2.25vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fb-text-primary);
+}
+
+.fb-pricing {
+  margin-top: 24px;
+}
+
+.fb-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.fb-price {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(2.5rem, 3.5vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--fb-accent-text);
+}
+
+.fb-period {
+  font-size: 0.96875rem;
+  font-weight: 400;
+  color: var(--fb-text-muted);
+}
+
+.fb-annual {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background-color: var(--fb-bg-pill);
+  border: 1px solid rgba(245, 237, 230, 0.09);
+  font-size: 0.90625rem;
+  line-height: 1.3;
+  color: var(--fb-text-muted);
+  white-space: nowrap;
+}
+
+.fb-annual strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fb-text-primary);
+}
+
+.fb-cta {
+  margin-top: 26px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fb-accent);
+  color: var(--fb-text-on-accent);
+  font-family: var(--font-body);
+  font-size: 0.96875rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.fb-cta:hover {
+  background-color: var(--fb-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.65);
+}
+
+.fb-cta:active {
+  background-color: var(--fb-accent-active);
+  transform: translateY(0);
+}
+
+.fb-cta:focus-visible {
+  outline: 2px solid var(--fb-text-primary);
+  outline-offset: 3px;
+}
+
+.fb-divider {
+  height: 1px;
+  margin: 26px 0 22px;
+  background-color: var(--fb-border-subtle);
+  border: 0;
+}
+
+.fb-card-pro .fb-divider {
+  background-color: rgba(232, 188, 158, 0.18);
+}
+
+.fb-card-features {
+  flex: 1 1 auto;
+}
+
+.fb-card-features .fb-feature-item {
+  color: var(--fb-text-primary);
+}
+
+.fb-footer {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--fb-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 36px;
+  flex-wrap: wrap;
+}
+
+.fb-terms {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.55;
+  color: var(--fb-text-muted);
+}
+
+.fb-terms span {
+  display: block;
+}
+
+.fb .soru-sor {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-card,
+  .fb-cta {
+    transition: none;
+  }
+
+  .fb-cta:hover {
+    transform: none;
+  }
+}
