@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '../components/Icon';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
 import { FeatureGrid } from './FeatureGrid';
-import { KurulumKarti } from './KurulumKarti';
+import { FiyatBolumu } from './FiyatBolumu';
 import { HeroDemo } from './HeroDemo';
 import { KendiSayfanizBanner } from './KendiSayfanizBanner';
 import { PhoneTabs, type PhoneTabScreen } from './PhoneTabs';
 import './LandingPricing.css';
-import './PriceCompare.css';
 import './LandingSon.css';
 import { GuvenSatiri, SoruSor } from './SoruSor';
 
@@ -25,41 +23,6 @@ const BUSINESS_SCREENS: PhoneTabScreen[] = [
   { label: 'Takvim', img: '/media/app/takvim.webp', width: 432, height: 960, alt: 'İşletme uygulamasının Takvim ekranı' },
   { label: 'İstatistik', img: '/media/app/istatistik.webp', width: 432, height: 960, alt: 'İşletme uygulamasının İstatistik ekranı' },
 ];
-
-type CompareValue = string | boolean;
-
-const COMPARE_ROWS: Array<{ label: string; soon?: boolean; basic: CompareValue; pro: CompareValue }> = [
-  { label: 'Personel', basic: '2 kişiye kadar', pro: 'Sınırsız' },
-  { label: 'Randevu', basic: 'Sınırsız', pro: 'Sınırsız' },
-  { label: 'QR ve randevu sayfası', basic: true, pro: true },
-  { label: 'İstekler ve takvim', basic: true, pro: true },
-  { label: 'Mola ve mesai', basic: true, pro: true },
-  { label: 'İstatistik', basic: false, pro: true },
-  { label: 'Portföyde video', basic: true, pro: true },
-  { label: 'Ücretsiz kurulum hizmeti', basic: true, pro: true },
-  { label: 'Sesle randevu', basic: false, pro: true },
-  { label: 'WhatsApp onay ve hatırlatma', basic: 'Siz atarsınız', pro: 'Otomatik (yakında)' },
-];
-
-function CompareCell({ value }: { value: CompareValue }) {
-  if (value === true) {
-    return (
-      <>
-        <Icon name="check" size={18} />
-        <span className="sr-only">var</span>
-      </>
-    );
-  }
-  if (value === false) {
-    return (
-      <>
-        <span className="lp-compare-no" aria-hidden="true">–</span>
-        <span className="sr-only">yok</span>
-      </>
-    );
-  }
-  return <>{value}</>;
-}
 
 /** Satış sayfasının telefon ve tablet hali (<1024px). Bilgisayar hali LandingPage.tsx içinde. */
 export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
@@ -131,146 +94,10 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
       {/* ===== 4. ÖZELLİKLER (FeatureGrid) ===== */}
       <FeatureGrid />
 
-      {/* ===== 5. FİYAT (lp-sec-pricing) ===== */}
-      <section id="fiyat" className="lp-sec lp-deep lp-sec-pricing">
-        <div className="lp-in" data-reveal>
-          <div className="lp-pricing-head">
-            <h2 className="lp-h2">Size uygun paketi seçin</h2>
-            <p className="lp-section-lead">İlk ay ücretsiz. Aylık ödemede taahhüt yok. Fiyatlara KDV dahildir.</p>
-            <p className="lp-section-lead">Yıllık ödeme tek çekimdir, 2 ay bedavaya gelir. Başlangıç 5.990&nbsp;₺, Pro 11.990&nbsp;₺. Yıllıkta ücret iadesi yapılmaz.</p>
-          </div>
-        </div>
-        <div className="lp-in" data-reveal>
-          <div className="lp-pricing-grid">
-            <article className="lp-plan">
-              <div className="lp-plan-top">
-                <h3 className="lp-plan-name">Başlangıç</h3>
-              </div>
-              <p className="lp-plan-price">599 ₺ <span>/ ay</span></p>
-              <ul className="lp-plan-features">
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>2 personele kadar (sahip dahil)</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Sınırsız randevu</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>QR ve randevu sayfası</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>İstekler ve takvim</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Mola ve mesai</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Portföyde video</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>WhatsApp onay ve hatırlatma, tek dokunuşla siz gönderirsiniz</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Ücretsiz kurulum hizmeti</span>
-                </li>
-              </ul>
-              <a className="btn btn-secondary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="fiyat-baslangic">
-                {CTA_TEXT}
-              </a>
-            </article>
-
-            <article className="lp-plan lp-plan--pro">
-              <div className="lp-plan-top">
-                <h3 className="lp-plan-name">Pro</h3>
-                <span className="lp-plan-badge">Önerilen</span>
-              </div>
-              <p className="lp-plan-price">1.199 ₺ <span>/ ay</span></p>
-              <ul className="lp-plan-features">
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Sınırsız personel</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Sınırsız randevu</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>QR ve randevu sayfası</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>İstekler ve takvim</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Mola ve mesai</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>İstatistik</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Portföyde video</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Sesle randevu</span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Otomatik WhatsApp onay ve hatırlatma <span className="lp-tag-soon">yakında</span></span>
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  <span>Ücretsiz kurulum hizmeti</span>
-                </li>
-              </ul>
-              <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="fiyat-pro">
-                {CTA_TEXT}
-              </a>
-            </article>
-          </div>
-          <div className="lp-compare">
-            <table className="lp-compare-table">
-              <caption className="sr-only">Paket karşılaştırması</caption>
-              <thead>
-                <tr>
-                  <td />
-                  <th scope="col" className="lp-compare-plan">Başlangıç <span className="lp-compare-price">599 ₺<small>/ay</small></span></th>
-                  <th scope="col" className="lp-compare-plan lp-compare-plan--pro">Pro <span className="lp-plan-badge">Önerilen</span> <span className="lp-compare-price">1.199 ₺<small>/ay</small></span></th>
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARE_ROWS.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">
-                      {row.label}
-                      {row.soon && <span className="lp-tag-soon">yakında</span>}
-                    </th>
-                    <td><CompareCell value={row.basic} /></td>
-                    <td className="lp-compare-pro"><CompareCell value={row.pro} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="lp-compare-actions">
-              <a className="btn btn-secondary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="tablo-baslangic">Başlangıç ile deneyin</a>
-              <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="tablo-pro">Pro ile deneyin</a>
-            </div>
-          </div>
-          <KurulumKarti />
-          <SoruSor metin="Hangi paket olsun diye kararsız mısınız?" yer="fiyat-soru" />
-        </div>
-      </section>
+      {/* ===== 5. FİYAT (Öneri 4 Bento — bilgisayarla ortak) ===== */}
+      <div className="ak">
+        <FiyatBolumu />
+      </div>
 
       {/* ===== 7. SIK SORULAN SORULAR (lp-sec-faq) ===== */}
       <section id="sss" className="lp-sec lp-night lp-sec-faq">

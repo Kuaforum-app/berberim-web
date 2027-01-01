@@ -142,29 +142,7 @@
   border: 1px solid rgba(59, 42, 36, 0.1);
 }
 
-/* ── 5) Fiyat & KurulumKarti & Güven/Soru ──────────────────── */
-:root[data-theme='light'] .fb {
-  --fb-bg-card: #fffbf8;
-  --fb-bg-card-pro: #fffaf5;
-  --fb-bg-pill: #f3e6dc;
-  --fb-border-subtle: rgba(59, 42, 36, 0.12);
-  --fb-border-soft: rgba(59, 42, 36, 0.22);
-  --fb-border-accent: rgba(154, 90, 68, 0.38);
-  --fb-border-accent-strong: rgba(154, 90, 68, 0.62);
-  --fb-text-primary: #2b201c;
-  --fb-text-body: #4a3b35;
-  --fb-text-muted: #6e5d56;
-  --fb-accent: #3b2a24;
-  --fb-accent-hover: #241915;
-  --fb-accent-active: #1a120e;
-  --fb-accent-text: #9a5a44;
-  --fb-text-on-accent: #fbf3ee;
-}
-
-:root[data-theme='light'] .fb-card-pro {
-  background: radial-gradient(120% 56% at 50% 0%, rgba(197, 139, 110, 0.12) 0%, rgba(197, 139, 110, 0) 100%), #fffbf8;
-  box-shadow: 0 18px 40px -24px rgba(59, 42, 36, 0.18);
-}
+/* ── 5) Güven/Soru (Fiyat Bento açık teması FiyatBolumu.css içinde) ── */
 
 :root[data-theme='light'] .kk-card {
   background: radial-gradient(90% 100% at 100% 0%, rgba(197, 139, 110, 0.12) 0%, transparent 70%), #fffbf8;

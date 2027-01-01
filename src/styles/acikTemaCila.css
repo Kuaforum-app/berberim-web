@@ -48,7 +48,8 @@
 }
 
 /* ── 2) Porselen Kart Derinliği + Gül Altın Üst Çizgi ─────── */
-:root[data-theme='light'] .fb-card,
+:root[data-theme='light'] .fb-card:not(.fb-card-pro),
+:root[data-theme='light'] .fb-side-card,
 :root[data-theme='light'] .kk-card,
 :root[data-theme='light'] .ab-story-card,
 :root[data-theme='light'] .ab-dual-card,
@@ -63,13 +64,11 @@
     0 18px 42px -20px rgba(120, 76, 56, 0.18);
 }
 
-:root[data-theme='light'] .fb-card-pro,
 :root[data-theme='light'] .kk-card {
   overflow: hidden;
   position: relative;
 }
 
-:root[data-theme='light'] .fb-card-pro::before,
 :root[data-theme='light'] .kk-card::before {
   content: '';
   position: absolute;
@@ -90,7 +89,7 @@
 
 /* ── 3) Derin Espresso-Bronz Düğme Cilası ─────────────────── */
 :root[data-theme='light'] .ak-btn-primary,
-:root[data-theme='light'] .fb-cta,
+:root[data-theme='light'] .fb-cta:not(.fb-cta-pro),
 :root[data-theme='light'] .um-header-cta,
 :root[data-theme='light'] .lp-hero .lp-btn-pill,
 :root[data-theme='light'] .ab-btn-primary {
@@ -101,7 +100,7 @@
 }
 
 :root[data-theme='light'] .ak-btn-primary:hover,
-:root[data-theme='light'] .fb-cta:hover,
+:root[data-theme='light'] .fb-cta:not(.fb-cta-pro):hover,
 :root[data-theme='light'] .um-header-cta:hover,
 :root[data-theme='light'] .lp-hero .lp-btn-pill:hover,
 :root[data-theme='light'] .ab-btn-primary:hover {
@@ -114,7 +113,7 @@
 /* ── 4) Sıcak Bakır Yaldız Tipografi Vurgusu ──────────────── */
 :root[data-theme='light'] .ak-accent-line,
 :root[data-theme='light'] .lp-hero-title-accent,
-:root[data-theme='light'] .fb-price,
+:root[data-theme='light'] .fb-card:not(.fb-card-pro) .fb-price,
 :root[data-theme='light'] .kk-price {
   background: linear-gradient(125deg, #8a4934 0%, #b87356 48%, #7d402c 100%);
   -webkit-background-clip: text;
