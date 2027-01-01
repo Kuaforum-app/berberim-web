@@ -6,6 +6,7 @@ import { FeatureGrid } from './FeatureGrid';
 import { Kurulum } from './Kurulum';
 import { HeroDemo } from './HeroDemo';
 import { HeroMedia } from './HeroMedia';
+import { KendiSayfanizBanner } from './KendiSayfanizBanner';
 import { PhoneTabs, type PhoneTabScreen } from './PhoneTabs';
 import './LandingPricing.css';
 import './PriceCompare.css';
@@ -95,6 +96,9 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
         </div>
         <div className="lp-hero-bottom-fade" aria-hidden="true" />
       </header>
+
+      {/* ===== 1.5 KENDİ SAYFANIZI GÖRÜN YÖNLENDİRME (Neon 3) ===== */}
+      <KendiSayfanizBanner />
 
       {/* ===== 2. NASIL ÇALIŞIR: İKİ TARAF TEK SİSTEM (lp-sec-dual) ===== */}
       <section id="nasil" className="lp-sec lp-night lp-sec-dual">
