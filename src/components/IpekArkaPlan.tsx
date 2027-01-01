@@ -27,6 +27,7 @@ export function IpekArkaPlan() {
 
         {/* Saten dalga bandı 1 */}
         <path
+          className="hb-silk-wave hb-silk-wave--1"
           d="M-160 320 C180 240, 420 420, 640 340 C860 260, 1080 400, 1440 310 L1440 520 C1080 600, 860 460, 640 540 C420 620, 180 480, -160 560 Z"
           fill="url(#hb-silk-g1)"
           filter="url(#hb-silk-blur)"
@@ -34,6 +35,7 @@ export function IpekArkaPlan() {
 
         {/* Saten dalga bandı 2 */}
         <path
+          className="hb-silk-wave hb-silk-wave--2"
           d="M-160 520 C160 440, 400 620, 640 530 C880 440, 1100 580, 1440 500 L1440 720 C1100 800, 880 660, 640 750 C400 840, 160 680, -160 760 Z"
           fill="url(#hb-silk-g2)"
           filter="url(#hb-silk-blur)"
@@ -41,6 +43,7 @@ export function IpekArkaPlan() {
 
         {/* Gül altın ipek kontur çizgisi 1 */}
         <path
+          className="hb-silk-line hb-silk-line--1"
           d="M-120 280 C220 200, 460 380, 700 300 C940 220, 1140 360, 1420 270"
           stroke="rgba(236,188,159,0.22)"
           strokeWidth="1.2"
@@ -49,6 +52,7 @@ export function IpekArkaPlan() {
 
         {/* Gül altın ipek kontur çizgisi 2 */}
         <path
+          className="hb-silk-line hb-silk-line--2"
           d="M-120 460 C240 380, 480 540, 720 460 C960 380, 1160 500, 1420 430"
           stroke="rgba(236,188,159,0.10)"
           strokeWidth="0.8"
@@ -57,6 +61,7 @@ export function IpekArkaPlan() {
 
         {/* Gül altın ipek kontur çizgisi 3 */}
         <path
+          className="hb-silk-line hb-silk-line--3"
           d="M-120 640 C200 560, 440 720, 680 640 C920 560, 1120 680, 1420 610"
           stroke="rgba(236,188,159,0.16)"
           strokeWidth="1"

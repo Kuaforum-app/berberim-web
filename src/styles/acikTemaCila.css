@@ -1,0 +1,134 @@
+/* ============================================================
+   HadiBakıma — Açık Tema Premium Cila
+   Porselen kart derinliği · Şampanya ipek çizgileri · Sıcak bakır yaldız
+   ============================================================ */
+
+/* ── 1) Şampanya İpek Dalgaları Netliği ───────────────────── */
+:root[data-theme='light'] .hb-silk-bg {
+  background:
+    radial-gradient(90% 70% at 15% 10%, #fffaf5 0%, transparent 60%),
+    radial-gradient(80% 60% at 85% 90%, #ead5c5 0%, transparent 60%),
+    linear-gradient(160deg, #faf2ea 0%, #f2e2d4 52%, #ebdacb 100%);
+}
+
+:root[data-theme='light'] .hb-silk-svg {
+  opacity: 0.78;
+}
+
+:root[data-theme='light'] .hb-silk-wave--1 {
+  fill: rgba(197, 139, 110, 0.22);
+}
+
+:root[data-theme='light'] .hb-silk-wave--2 {
+  fill: rgba(154, 90, 68, 0.14);
+}
+
+:root[data-theme='light'] .hb-silk-line--1 {
+  stroke: rgba(154, 90, 68, 0.28);
+  stroke-width: 1.25;
+}
+
+:root[data-theme='light'] .hb-silk-line--2 {
+  stroke: rgba(176, 116, 88, 0.18);
+  stroke-width: 0.9;
+}
+
+:root[data-theme='light'] .hb-silk-line--3 {
+  stroke: rgba(154, 90, 68, 0.22);
+  stroke-width: 1.1;
+}
+
+:root[data-theme='light'] .hb-silk-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── 2) Porselen Kart Derinliği + Gül Altın Üst Çizgi ─────── */
+:root[data-theme='light'] .fb-card,
+:root[data-theme='light'] .kk-card,
+:root[data-theme='light'] .ab-story-card,
+:root[data-theme='light'] .ab-dual-card,
+:root[data-theme='light'] .ab-pillar,
+:root[data-theme='light'] .nf-card,
+:root[data-theme='light'] .ct-action-card,
+:root[data-theme='light'] .ct-legal-card,
+:root[data-theme='light'] .lp-plan {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 4px rgba(59, 42, 36, 0.03),
+    0 18px 42px -20px rgba(120, 76, 56, 0.18);
+}
+
+:root[data-theme='light'] .fb-card-pro,
+:root[data-theme='light'] .kk-card {
+  overflow: hidden;
+  position: relative;
+}
+
+:root[data-theme='light'] .fb-card-pro::before,
+:root[data-theme='light'] .kk-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 139, 110, 0.7) 35%,
+    rgba(154, 90, 68, 0.85) 50%,
+    rgba(197, 139, 110, 0.7) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ── 3) Derin Espresso-Bronz Düğme Cilası ─────────────────── */
+:root[data-theme='light'] .ak-btn-primary,
+:root[data-theme='light'] .fb-cta,
+:root[data-theme='light'] .um-header-cta,
+:root[data-theme='light'] .lp-hero .lp-btn-pill,
+:root[data-theme='light'] .ab-btn-primary {
+  background: linear-gradient(180deg, #433029 0%, #2a1d18 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 188, 159, 0.28),
+    0 8px 20px -10px rgba(59, 42, 36, 0.45);
+}
+
+:root[data-theme='light'] .ak-btn-primary:hover,
+:root[data-theme='light'] .fb-cta:hover,
+:root[data-theme='light'] .um-header-cta:hover,
+:root[data-theme='light'] .lp-hero .lp-btn-pill:hover,
+:root[data-theme='light'] .ab-btn-primary:hover {
+  background: linear-gradient(180deg, #4f3931 0%, #241814 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 188, 159, 0.36),
+    0 14px 28px -10px rgba(59, 42, 36, 0.52);
+}
+
+/* ── 4) Sıcak Bakır Yaldız Tipografi Vurgusu ──────────────── */
+:root[data-theme='light'] .ak-accent-line,
+:root[data-theme='light'] .lp-hero-title-accent,
+:root[data-theme='light'] .fb-price,
+:root[data-theme='light'] .kk-price {
+  background: linear-gradient(125deg, #8a4934 0%, #b87356 48%, #7d402c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em;
+}
+
+:root[data-theme='light'] .ak-qr-card {
+  background: rgba(255, 251, 248, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(154, 90, 68, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 22px 46px -18px rgba(90, 56, 42, 0.22);
+}

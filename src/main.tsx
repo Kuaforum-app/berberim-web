@@ -7,6 +7,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { applyThemeFor } from './core/theme';
 import './index.css';
 import './styles/acikTema.css';
+import './styles/acikTemaCila.css';
 
 // Yenilemede (F5) tarayıcı eski kaydırma yerine dönmesin; sayfa en baştan açılır.
 if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
