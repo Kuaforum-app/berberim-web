@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 
 import { Button, EmptyState, PageSpinner, StatusBadge } from '../components/ui';
+import { AnimatedCheck } from '../components/BusinessSkeleton';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ApiError, errorMessage } from '../core/api';
 import { forgetToken, rememberToken } from '../core/storage';
@@ -206,7 +207,13 @@ export function AppointmentPage() {
   return (
     <div className="container narrow page">
       <div className={`status-hero tone-${hero.tone}`}>
-        <div className="status-icon"><Icon name={hero.icon} size={40} /></div>
+        <div className="status-icon">
+          {!proposal && (appt.status === 'CONFIRMED' || appt.status === 'COMPLETED') ? (
+            <AnimatedCheck size={40} />
+          ) : (
+            <Icon name={hero.icon} size={40} />
+          )}
+        </div>
         <h1>{proposal ? 'Saat değişikliği isteği' : hero.title}</h1>
         {proposal ? (
           <p>{appt.businessName} randevunuzun saatini değiştirmek istiyor. Önerilen saati aşağıdan kabul edebilirsiniz.</p>

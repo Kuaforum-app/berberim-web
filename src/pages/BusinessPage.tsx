@@ -4,7 +4,8 @@ import { useParams, useSearchParams, useNavigate, useLocation } from 'react-rout
 import { BookingSheet } from '../components/BookingSheet';
 import { MediaViewer } from '../components/MediaViewer';
 import type { MediaItem } from '../components/MediaViewer';
-import { Avatar, Button, EmptyState, PageSpinner } from '../components/ui';
+import { Avatar, Button, EmptyState } from '../components/ui';
+import { BusinessSkeleton } from '../components/BusinessSkeleton';
 import { ApiError, errorMessage, fallbackToOriginal, imageSrcSet, mediaUrl, thumbUrl } from '../core/api';
 import { kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
@@ -216,7 +217,7 @@ export function BusinessPage() {
       </div>
     );
   }
-  if (!business) return <PageSpinner />;
+  if (!business) return <BusinessSkeleton />;
 
   const b = business;
   const mapsUrl = directionsUrl(b.latitude, b.longitude, b.address);

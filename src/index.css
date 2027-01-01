@@ -15,3 +15,4 @@
 @import './styles/reveal.css'; /* İşletme sayfası bölüm girişleri, hareket azaltma */
 @import './styles/invite.css'; /* Çalışan davet sayfası */
 @import './styles/misc.css'; /* Telefon alanı, SSS, ikonlar, odak, dokunma alanları, sayfa hareketi */
+@import './styles/motion.css'; /* İskelet yükleme, form titremesi, onay tiki, dokunsal geri bildirim */

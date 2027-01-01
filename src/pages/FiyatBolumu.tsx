@@ -1,5 +1,6 @@
 import { Icon } from '../components/Icon';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
+import { KurulumKarti } from './KurulumKarti';
 import { SoruSor } from './SoruSor';
 import './FiyatBolumu.css';
 
@@ -9,6 +10,7 @@ const ORTAK: string[] = [
   'İstekler ve takvim',
   'Mola ve mesai',
   'Portföyde video',
+  'Ücretsiz kurulum hizmeti',
 ];
 
 const BASLANGIC: string[] = ['2 personele kadar'];
@@ -103,6 +105,8 @@ export function FiyatBolumu() {
                 ))}
               </ul>
             </article>
+
+            <KurulumKarti />
           </div>
         </div>
 

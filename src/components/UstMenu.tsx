@@ -1,4 +1,5 @@
 import './UstMenu.css';
+import './UstMenuMasaustu.css';
 
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -172,6 +173,13 @@ export function UstMenu() {
               <span className="um-brand-wordmark-accent">Hadi</span><span className="um-brand-wordmark-main">Bakıma</span>
             </span>
           </Link>
+
+          <nav className="um-desktop-nav" aria-label="Ana gezinme">
+            <Link to="/#nasil" className="um-desktop-link" onClick={closeMenu}>Nasıl çalışır</Link>
+            <Link to="/#kendi-sayfaniz" className="um-desktop-link" onClick={closeMenu}>Kendi sayfanızı görün</Link>
+            <Link to="/#fiyat" className="um-desktop-link" onClick={closeMenu}>Fiyatlar</Link>
+            <Link to="/ara" className="um-desktop-link" onClick={closeMenu} aria-current={isCurrent('/ara') ? 'page' : undefined}>Randevu alın</Link>
+          </nav>
 
           <a href={CTA_HREF} target="_blank" rel="noopener" className="um-header-cta" aria-label={CTA_TEXT}>
             <span className="um-header-cta-full">{CTA_TEXT}</span>

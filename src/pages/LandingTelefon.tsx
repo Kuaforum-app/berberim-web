@@ -3,9 +3,8 @@ import { Icon } from '../components/Icon';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
 import { FeatureGrid } from './FeatureGrid';
-import { Kurulum } from './Kurulum';
+import { KurulumKarti } from './KurulumKarti';
 import { HeroDemo } from './HeroDemo';
-import { HeroMedia } from './HeroMedia';
 import { KendiSayfanizBanner } from './KendiSayfanizBanner';
 import { PhoneTabs, type PhoneTabScreen } from './PhoneTabs';
 import './LandingPricing.css';
@@ -37,6 +36,7 @@ const COMPARE_ROWS: Array<{ label: string; soon?: boolean; basic: CompareValue; 
   { label: 'Mola ve mesai', basic: true, pro: true },
   { label: 'İstatistik', basic: false, pro: true },
   { label: 'Portföyde video', basic: true, pro: true },
+  { label: 'Ücretsiz kurulum hizmeti', basic: true, pro: true },
   { label: 'Sesle randevu', basic: false, pro: true },
   { label: 'WhatsApp onay ve hatırlatma', basic: 'Siz atarsınız', pro: 'Otomatik (yakında)' },
 ];
@@ -67,8 +67,6 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
     <>
       {/* ===== HERO ===== */}
       <header className="lp-hero" id="hero">
-        <HeroMedia />
-        <div className="lp-hero-scrim" aria-hidden="true" />
         <div className="lp-hero-inner">
           <div className="lp-hero-copy">
             <h1 className="lp-hero-title">
@@ -94,7 +92,6 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
             <HeroDemo />
           </div>
         </div>
-        <div className="lp-hero-bottom-fade" aria-hidden="true" />
       </header>
 
       {/* ===== 1.5 KENDİ SAYFANIZI GÖRÜN YÖNLENDİRME (Neon 3) ===== */}
@@ -134,12 +131,7 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
       {/* ===== 4. ÖZELLİKLER (FeatureGrid) ===== */}
       <FeatureGrid />
 
-      {/* ===== 5. KURULUM (bilgisayarla ortak) ===== */}
-      <div className="ak">
-        <Kurulum />
-      </div>
-
-      {/* ===== 6. FİYAT (lp-sec-pricing) ===== */}
+      {/* ===== 5. FİYAT (lp-sec-pricing) ===== */}
       <section id="fiyat" className="lp-sec lp-deep lp-sec-pricing">
         <div className="lp-in" data-reveal>
           <div className="lp-pricing-head">
@@ -183,6 +175,10 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
                 <li>
                   <Icon name="check" size={16} />
                   <span>WhatsApp onay ve hatırlatma, tek dokunuşla siz gönderirsiniz</span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Ücretsiz kurulum hizmeti</span>
                 </li>
               </ul>
               <a className="btn btn-secondary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="fiyat-baslangic">
@@ -233,6 +229,10 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
                   <Icon name="check" size={16} />
                   <span>Otomatik WhatsApp onay ve hatırlatma <span className="lp-tag-soon">yakında</span></span>
                 </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>Ücretsiz kurulum hizmeti</span>
+                </li>
               </ul>
               <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="fiyat-pro">
                 {CTA_TEXT}
@@ -267,6 +267,7 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
               <a className="btn btn-primary btn-lg lp-cta" href={CTA_HREF} target="_blank" rel="noopener" data-cta="tablo-pro">Pro ile deneyin</a>
             </div>
           </div>
+          <KurulumKarti />
           <SoruSor metin="Hangi paket olsun diye kararsız mısınız?" yer="fiyat-soru" />
         </div>
       </section>

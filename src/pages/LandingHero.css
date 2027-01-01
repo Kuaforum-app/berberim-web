@@ -48,7 +48,7 @@ button {
   width: 100%;
   display: flex;
   align-items: center;
-  background-color: var(--hero-dark);
+  background-color: transparent;
   color: var(--hero-on-dark);
   overflow: hidden;
   isolation: isolate;

@@ -654,11 +654,32 @@
   }
 }
 
+.ks-banner-cta,
+.ks-btn-next,
+.ks-cta-dark {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+}
+
+.ks-banner-cta:active,
+.ks-btn-next:active,
+.ks-cta-dark:active {
+  transform: scale(0.985);
+}
+
 /* ── Hareket azaltma ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .ks-live-header,
   .ks-live-header-bg,
-  .ks-kind-tile {
+  .ks-kind-tile,
+  .ks-banner-cta,
+  .ks-btn-next,
+  .ks-cta-dark {
     transition: none;
+  }
+
+  .ks-banner-cta:active,
+  .ks-btn-next:active,
+  .ks-cta-dark:active {
+    transform: none;
   }
 }

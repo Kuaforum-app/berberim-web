@@ -8,8 +8,7 @@ import './AnaAkis.css';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { FeatureGrid } from './FeatureGrid';
-import { HeroMedia } from './HeroMedia';
-import { Kurulum } from './Kurulum';
+import { IpekArkaPlan } from '../components/IpekArkaPlan';
 import { QrKod } from '../components/QrKod';
 import { TekTelefon } from './TekTelefon';
 import { LandingTelefon } from './LandingTelefon';
@@ -94,6 +93,7 @@ export function LandingPage() {
   if (!genis) {
     return (
       <div className="lp" ref={pageRef} key="telefon">
+        <IpekArkaPlan />
         <LandingTelefon faq={FAQ} />
       </div>
     );
@@ -101,9 +101,8 @@ export function LandingPage() {
 
   return (
     <div className="lp ak" ref={pageRef} key="genis">
+      <IpekArkaPlan />
       <header className="ak-sec-hero" id="hero" aria-labelledby="hero-heading">
-        <HeroMedia />
-        <div className="ak-hero-scrim" aria-hidden="true" />
         <div className="ak-container ak-hero-grid">
           <div className="ak-hero-copy">
             <h1 id="hero-heading" className="ak-hero-title">
@@ -139,8 +138,6 @@ export function LandingPage() {
       <TekTelefon />
 
       <FeatureGrid />
-
-      <Kurulum />
 
       <FiyatBolumu />
 

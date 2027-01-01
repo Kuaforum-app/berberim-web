@@ -12,8 +12,15 @@
 }
 
 .lp {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   overflow-x: clip;
+}
+
+.lp > :not(.hb-silk-bg) {
+  position: relative;
+  z-index: 1;
 }
 
 .lp-in {
@@ -50,11 +57,12 @@
   --lp-bg-2: #241915;
   --lp-footer-bg: #140e0b;
   color: var(--ink);
-  background: var(--cream);
+  background: transparent;
 }
 
 .lp-deep {
   --cream: #241915;
+  background: rgba(20, 14, 12, 0.34);
 }
 
 /* ===== ORTAK TİPOGRAFİ ===== */

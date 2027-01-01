@@ -1,0 +1,148 @@
+/* ============================================================
+   HadiBakıma — mikro-geçişler (HB-128)
+   Emil Kowalski tarzı: sade, kısa, prefers-reduced-motion uyumlu.
+   ============================================================ */
+
+/* ---------- İskelet (skeleton) ---------- */
+
+.hb-skel {
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--border) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: hb-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes hb-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.hb-skel-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hb-skel-cover {
+  height: 150px;
+  border-radius: 18px;
+}
+
+.hb-skel-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hb-skel-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hb-skel-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hb-skel-line {
+  height: 14px;
+  border-radius: 8px;
+}
+
+.hb-skel-line.w-lg {
+  width: 65%;
+  height: 22px;
+}
+
+.hb-skel-line.w-md {
+  width: 48%;
+}
+
+.hb-skel-line.w-sm {
+  width: 32%;
+}
+
+.hb-skel-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.hb-skel-btn {
+  height: 44px;
+  flex: 1;
+  border-radius: 12px;
+}
+
+.hb-skel-card {
+  height: 76px;
+  border-radius: 14px;
+}
+
+/* ---------- Form titremesi ---------- */
+
+.hb-shake {
+  animation: hb-shake 280ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes hb-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}
+
+/* ---------- Onay tiki (self-drawing check) ---------- */
+
+.hb-check-svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hb-check-path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: hb-check-draw 380ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+}
+
+@keyframes hb-check-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- Dokunsal geri bildirim ---------- */
+
+.hb-tactile {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hb-tactile:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ---------- prefers-reduced-motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-skel {
+    animation: none;
+    background: var(--surface);
+  }
+
+  .hb-shake {
+    animation: none;
+  }
+
+  .hb-check-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .hb-tactile:active:not(:disabled) {
+    transform: none;
+  }
+}

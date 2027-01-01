@@ -819,7 +819,7 @@ export function BookingSheet({
           ) : null}
 
           </div>
-          {error ? <div className="form-error" style={{ marginTop: 12 }}>{error}</div> : null}
+          {error ? <div key={error} className="form-error hb-shake" role="alert" style={{ marginTop: 12 }}>{error}</div> : null}
         </div>
 
         <div className="sheet-foot">
