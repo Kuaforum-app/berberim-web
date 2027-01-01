@@ -168,7 +168,7 @@ export function UstMenu() {
             aria-label="HadiBakıma ana sayfa"
             onClick={() => { closeMenu(); toTop(); }}
           >
-            <img src="/brand-mark-dark.png" alt="" width={29} height={29} className="um-brand-badge" />
+            <img src="/brand-mark-dark.png?v=3" alt="" width={29} height={29} className="um-brand-badge" />
             <span className="um-brand-wordmark">
               <span className="um-brand-wordmark-accent">Hadi</span><span className="um-brand-wordmark-main">Bakıma</span>
             </span>

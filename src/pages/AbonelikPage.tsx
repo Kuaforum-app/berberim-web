@@ -119,7 +119,7 @@ export default function AbonelikPage() {
         <div className="ab-site-header-inner">
           <a href="/" className="brand" aria-label="HadiBakıma ana sayfa">
             <span className="brand-dot" aria-hidden="true">
-              <img className="brand-img-dark" src="/brand-mark-dark.png" alt="" width={34} height={34} />
+              <img className="brand-img-dark" src="/brand-mark-dark.png?v=3" alt="" width={34} height={34} />
             </span>
             <span>
               <span className="brand-hadi">Hadi</span>Bakıma

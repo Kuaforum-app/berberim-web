@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 
-import { Button, EmptyState, PageSpinner, StatusBadge } from '../components/ui';
+import { Button, EmptyState, StatusBadge } from '../components/ui';
 import { AnimatedCheck } from '../components/BusinessSkeleton';
+import { AppointmentDetailSkeleton } from '../components/PageSkeletons';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ApiError, errorMessage } from '../core/api';
 import { forgetToken, rememberToken } from '../core/storage';
@@ -181,7 +182,7 @@ export function AppointmentPage() {
       </div>
     );
   }
-  if (!appt) return <PageSpinner />;
+  if (!appt) return <AppointmentDetailSkeleton />;
 
   const hero = HERO[appt.status];
   const pageUrl = window.location.origin + `/r/${token}`;

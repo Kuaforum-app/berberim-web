@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { EmptyState, PageSpinner, StatusBadge } from '../components/ui';
+import { EmptyState, StatusBadge } from '../components/ui';
+import { AppointmentsListSkeleton } from '../components/PageSkeletons';
 import { ApiError, errorMessage } from '../core/api';
 import { pickVisible } from '../core/myAppointments';
 import { forgetToken, savedTokens } from '../core/storage';
@@ -65,7 +66,7 @@ export function MyAppointmentsPage() {
     };
   }, [reloadKey]);
 
-  if (!items) return <PageSpinner />;
+  if (!items) return <AppointmentsListSkeleton />;
 
   return (
     <div className="container narrow page">
@@ -88,11 +89,16 @@ export function MyAppointmentsPage() {
       ) : null}
 
       {items.length === 0 && failed === 0 ? (
-        <EmptyState
-          icon={<Icon name="calendar" size={40} />}
-          title="Henüz randevunuz yok"
-          subtitle="İşletmenin QR kodunu okutun veya paylaştığı linki açın, oradan randevu isteyin."
-        />
+        <div className="stack" style={{ alignItems: 'center' }}>
+          <EmptyState
+            icon={<Icon name="calendar" size={40} />}
+            title="Henüz randevunuz yok"
+            subtitle="İşletmenin QR kodunu okutun, paylaştığı linki açın ya da anlaşmalı işletmelere göz atın."
+          />
+          <Link to="/ara" className="btn btn-primary" style={{ marginTop: 8 }}>
+            İşletmelere göz atın
+          </Link>
+        </div>
       ) : items.length === 0 ? (
         // Yükleme başarısız: "randevun yok" demek yanıltıcı olur (kayıtlar duruyor, sadece görülemedi).
         <p className="muted">Bağlantı düzelince randevularınız burada görünecek.</p>
@@ -114,7 +120,7 @@ export function MyAppointmentsPage() {
                 // Aynı hizmet ve personelle işletme sayfası; randevu penceresi doğrudan gün/saat adımında açılır
                 <Link to={a.rebookPath ?? `/b/${a.businessSlug}`} className="btn btn-secondary btn-sm appt-rebook">
                   <Icon name="calendar" size={16} />
-                  Tekrar randevu al
+                  Tekrar randevu alın
                 </Link>
               ) : null}
             </div>

@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 
+import { Icon } from '../components/Icon';
+import { soruHref } from '../core/kurulum';
 import { legal } from '../core/legal';
 import { LegalLayout, Operator } from './LegalPages';
+import './ContactPolish.css';
 
 function Mail() {
   return <a href={`mailto:${legal.email}`}>{legal.email}</a>;
@@ -15,44 +18,74 @@ export function ContactPage() {
   return (
     <LegalLayout title="İletişim">
       <p>HadiBakıma ile ilgili her konuda bize yazabilir ya da bizi arayabilirsiniz.</p>
-      <dl className="contact-list">
-        <div>
-          <dt>Satıcı</dt>
-          <dd>{legal.company}</dd>
-        </div>
-        <div>
-          <dt>Vergi dairesi ve numarası</dt>
-          <dd>{legal.taxInfo}</dd>
-        </div>
-        <div>
-          <dt>Adres</dt>
-          <dd>{legal.address}</dd>
-        </div>
-        <div>
-          <dt>Telefon</dt>
-          <dd>
-            <Phone />
-          </dd>
-        </div>
-        <div>
-          <dt>E-posta</dt>
-          <dd>
-            <Mail />
-          </dd>
-        </div>
-        {legal.kep ? (
+      <div className="ct-actions">
+        <a className="ct-action-card" href={soruHref()} target="_blank" rel="noopener">
+          <span className="ct-icon" aria-hidden="true">
+            <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </span>
+          <span className="ct-label">WhatsApp'tan yazın</span>
+          <span className="ct-val">Hızlı yanıt</span>
+        </a>
+        <a className="ct-action-card" href={legal.phoneHref}>
+          <span className="ct-icon" aria-hidden="true">
+            <Icon name="phone" size={18} />
+          </span>
+          <span className="ct-label">Arayın</span>
+          <span className="ct-val">{legal.phone}</span>
+        </a>
+        <a className="ct-action-card" href={`mailto:${legal.email}`}>
+          <span className="ct-icon" aria-hidden="true">
+            <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+              <rect x={2} y={4} width={20} height={16} rx={2} />
+              <path d="m22 7-10 7L2 7" />
+            </svg>
+          </span>
+          <span className="ct-label">E-posta gönderin</span>
+          <span className="ct-val">{legal.email}</span>
+        </a>
+      </div>
+      <div className="ct-legal-card">
+        <dl className="contact-list">
           <div>
-            <dt>KEP adresi</dt>
-            <dd>{legal.kep}</dd>
+            <dt>Satıcı</dt>
+            <dd>{legal.company}</dd>
           </div>
-        ) : null}
-        {legal.chamber ? (
           <div>
-            <dt>Meslek odası</dt>
-            <dd>{legal.chamber}</dd>
+            <dt>Vergi dairesi ve numarası</dt>
+            <dd>{legal.taxInfo}</dd>
           </div>
-        ) : null}
-      </dl>
+          <div>
+            <dt>Adres</dt>
+            <dd>{legal.address}</dd>
+          </div>
+          <div>
+            <dt>Telefon</dt>
+            <dd>
+              <Phone />
+            </dd>
+          </div>
+          <div>
+            <dt>E-posta</dt>
+            <dd>
+              <Mail />
+            </dd>
+          </div>
+          {legal.kep ? (
+            <div>
+              <dt>KEP adresi</dt>
+              <dd>{legal.kep}</dd>
+            </div>
+          ) : null}
+          {legal.chamber ? (
+            <div>
+              <dt>Meslek odası</dt>
+              <dd>{legal.chamber}</dd>
+            </div>
+          ) : null}
+        </dl>
+      </div>
       <p>Randevunuzla ilgili bir sorunuz varsa randevu aldığınız işletmeyi arayın; telefonu işletmenin sayfasında yazar.</p>
       <p>
         Abonelikle ilgili: <Link to="/iptal-ve-iade">İptal ve iade</Link>, <Link to="/mesafeli-satis-sozlesmesi">Mesafeli satış sözleşmesi</Link>.

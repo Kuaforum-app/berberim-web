@@ -1,0 +1,163 @@
+/* ── 404 Card ─────────────────────────────────────────────────── */
+
+.nf-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62vh;
+  padding: 2rem 1rem;
+}
+
+.nf-card {
+  background: #2b201a;
+  border: 1px solid rgba(232, 188, 158, 0.26);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: inset 0 1px 0 rgba(232, 188, 158, 0.16);
+}
+
+.nf-logo {
+  border-radius: 12px;
+  margin-bottom: 0.25rem;
+}
+
+.nf-code {
+  font-family: var(--font-display, 'Bodoni Moda', serif);
+  font-size: 3.75rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #eec3a6;
+  letter-spacing: -0.02em;
+}
+
+.nf-title {
+  font-family: var(--font-display, 'Bodoni Moda', serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: #f5efe8;
+  margin: 0;
+}
+
+.nf-sub {
+  font-size: 0.925rem;
+  color: rgba(245, 239, 232, 0.76);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.nf-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.nf-actions .btn {
+  width: 100%;
+}
+
+.nf-sublink {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #eec3a6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.2s ease;
+}
+
+.nf-sublink:hover {
+  opacity: 0.8;
+}
+
+/* ── Contact Action Cards ─────────────────────────────────────── */
+
+.ct-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.ct-action-card {
+  background: #2b201a;
+  border: 1px solid rgba(232, 188, 158, 0.22);
+  border-radius: 16px;
+  padding: 1.15rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ct-action-card:hover {
+  border-color: rgba(238, 195, 166, 0.55);
+  transform: translateY(-2px);
+}
+
+.ct-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(238, 195, 166, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #eec3a6;
+}
+
+.ct-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f5efe8;
+}
+
+.ct-val {
+  font-size: 0.8rem;
+  color: rgba(245, 239, 232, 0.68);
+  word-break: break-word;
+}
+
+.ct-legal-card {
+  background: #2b201a;
+  border: 1px solid rgba(232, 188, 158, 0.2);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.ct-legal-card .contact-list {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .ct-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .nf-card {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-action-card,
+  .nf-sublink {
+    transition: none;
+  }
+
+  .ct-action-card:hover {
+    transform: none;
+  }
+}

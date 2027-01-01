@@ -1,0 +1,230 @@
+.ab-page {
+  position: relative;
+  isolation: isolate;
+  color: #f5ede6;
+  padding: clamp(44px, 6vw, 80px) 20px clamp(64px, 8vw, 108px);
+}
+
+.ab-page > :not(.hb-silk-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.ab-in {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.5vw, 38px);
+}
+
+.ab-hero {
+  text-align: center;
+}
+
+.ab-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #eec3a6;
+  background: rgba(232, 188, 158, 0.1);
+  border: 1px solid rgba(232, 188, 158, 0.3);
+  border-radius: 999px;
+  padding: 5px 14px;
+  margin-bottom: 16px;
+}
+
+.ab-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+}
+
+.ab-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 640px;
+  margin: 0 auto;
+  color: #e6d9ce;
+}
+
+.ab-story-card {
+  background: rgba(36, 26, 22, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 188, 158, 0.22);
+  border-radius: 18px;
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.ab-story-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin: 0 0 14px;
+  color: #eec3a6;
+}
+
+.ab-story-card p {
+  margin: 0 0 12px;
+  line-height: 1.65;
+  color: #e6d9ce;
+}
+
+.ab-story-card p:last-child {
+  margin-bottom: 0;
+}
+
+.ab-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ab-dual-card {
+  background: rgba(43, 32, 26, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 188, 158, 0.22);
+  border-radius: 18px;
+  padding: clamp(22px, 3vw, 30px);
+}
+
+.ab-dual-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin: 0 0 14px;
+  color: #eec3a6;
+}
+
+.ab-dual-card ul {
+  margin: 0;
+  padding: 0 0 0 18px;
+  line-height: 1.65;
+  font-size: 0.95rem;
+  color: #f5ede6;
+}
+
+.ab-dual-card li {
+  margin-bottom: 8px;
+}
+
+.ab-dual-card a {
+  color: #eec3a6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ab-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.ab-pillar {
+  background: rgba(43, 32, 26, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 188, 158, 0.18);
+  border-radius: 18px;
+  padding: 22px 22px;
+}
+
+.ab-pillar h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin: 0 0 8px;
+  color: #eec3a6;
+}
+
+.ab-pillar p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #e6d9ce;
+}
+
+.ab-pillar a {
+  color: #eec3a6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ab-closing {
+  text-align: center;
+  padding-top: 8px;
+}
+
+.ab-closing-btns {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms ease, opacity 160ms ease, border-color 160ms ease;
+}
+
+.ab-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.ab-btn-primary {
+  background: #eec3a6;
+  color: #17110f;
+}
+
+.ab-btn-secondary {
+  background: rgba(43, 32, 26, 0.7);
+  color: #eec3a6;
+  border: 1px solid rgba(232, 188, 158, 0.4);
+}
+
+.ab-company {
+  font-size: 0.88rem;
+  color: #c9b8aa;
+  line-height: 1.6;
+}
+
+.ab-company a {
+  color: #eec3a6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .ab-dual,
+  .ab-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-btn {
+    transition: none;
+  }
+
+  .ab-btn:hover {
+    transform: none;
+  }
+}
