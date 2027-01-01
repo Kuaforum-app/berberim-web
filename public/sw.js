@@ -5,8 +5,8 @@
  *    randevu durumu her zaman canlı gelir.
  * Yeni sürüm yayınlarken CACHE adını değiştirmek eski önbelleği temizler.
  */
-const CACHE = 'hadibakima-shell-v4';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/favicon-64.png?v=2', '/icons/icon-192.png?v=2', '/icons/icon-512.png?v=2'];
+const CACHE = 'hadibakima-shell-v5';
+const SHELL = ['/', '/manifest.webmanifest', '/icons/favicon-64.png?v=3', '/icons/icon-192.png?v=3', '/icons/icon-512.png?v=3'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
