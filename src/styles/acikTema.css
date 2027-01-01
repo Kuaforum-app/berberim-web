@@ -1,0 +1,380 @@
+/* ============================================================
+   HadiBakıma — Şampanya & Nude Açık Tema
+   Sıcak atölye kremi hissi: #F7EDE6 zemin, #FFFBF8 kartlar,
+   #2B201C espresso yazı, #9A5A44 sıcak bakır vurgu.
+   ============================================================ */
+
+/* ── 1) Tema düğmesi (iki modda da çalışır) ────────────────── */
+.hb-theme-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(234, 184, 150, 0.24);
+  background: rgba(250, 246, 242, 0.06);
+  color: #eec3a6;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.hb-theme-btn.is-labeled {
+  width: auto;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.hb-theme-btn:hover {
+  background: rgba(234, 184, 150, 0.14);
+  border-color: rgba(234, 184, 150, 0.45);
+}
+
+:root[data-theme='light'] .hb-theme-btn {
+  border-color: rgba(59, 42, 36, 0.18);
+  background: rgba(59, 42, 36, 0.05);
+  color: #3b2a24;
+}
+
+:root[data-theme='light'] .hb-theme-btn:hover {
+  background: rgba(59, 42, 36, 0.1);
+  border-color: rgba(154, 90, 68, 0.45);
+  color: #9a5a44;
+}
+
+/* ── 2) Canlı İpek Dalgaları (açık şampanya) ───────────────── */
+:root[data-theme='light'] .hb-silk-bg {
+  background: linear-gradient(160deg, #faf3ed 0%, #f3e4d8 52%, #efe0d3 100%);
+}
+
+:root[data-theme='light'] .hb-silk-svg {
+  opacity: 0.52;
+}
+
+:root[data-theme='light'] .hb-silk-vignette {
+  background: radial-gradient(70% 60% at 50% 18%, rgba(255, 251, 248, 0.6), transparent 72%),
+    linear-gradient(180deg, rgba(247, 237, 230, 0.28) 0%, transparent 28%, rgba(235, 217, 203, 0.34) 100%);
+}
+
+/* ── 3) Üst çubuk & açılır menü ────────────────────────────── */
+:root[data-theme='light'] .um,
+:root[data-theme='light'] .um-perde,
+:root[data-theme='light'] .um-panel {
+  --um-bg-page: #f7ede6;
+  --um-bg-surface: #faf3ed;
+  --um-bg-surface-elevated: #fffbf8;
+  --um-bg-tile: rgba(59, 42, 36, 0.04);
+  --um-bg-tile-hover: rgba(154, 90, 68, 0.09);
+  --um-peach: #3b2a24;
+  --um-peach-bright: #241915;
+  --um-peach-ink: #fbf3ee;
+  --um-ink-primary: #2b201c;
+  --um-ink-secondary: #5a4840;
+  --um-ink-muted: #7a665d;
+  --um-border-subtle: rgba(59, 42, 36, 0.12);
+  --um-border-hover: rgba(154, 90, 68, 0.36);
+  --um-border-spotlight: rgba(154, 90, 68, 0.45);
+}
+
+:root[data-theme='light'] .navbar.um.navbar-overlay,
+:root[data-theme='light'] .navbar.um.navbar-overlay:not(.is-solid) {
+  background: rgba(247, 237, 230, 0.84);
+  border-bottom: 1px solid rgba(59, 42, 36, 0.12);
+}
+
+:root[data-theme='light'] .navbar.um.is-solid,
+:root[data-theme='light'] .navbar.um.navbar-overlay.is-solid {
+  background: rgba(250, 243, 237, 0.94);
+  border-bottom-color: rgba(59, 42, 36, 0.14);
+  box-shadow: 0 8px 24px rgba(59, 42, 36, 0.08);
+}
+
+:root[data-theme='light'] .um-panel {
+  background: linear-gradient(180deg, #faf3ed 0%, #f4e7dd 100%);
+  box-shadow: 0 24px 64px rgba(59, 42, 36, 0.18);
+}
+
+:root[data-theme='light'] .um-brand-wordmark-accent {
+  color: #9a5a44;
+}
+
+/* ── 4) Masaüstü Ana Akış ──────────────────────────────────── */
+:root[data-theme='light'] .ak {
+  --bg-deep: #f7ede6;
+  --bg-warm: #efe1d6;
+  --text-main: #2b201c;
+  --text-muted: #5f4e46;
+  --accent: #3b2a24;
+  --accent-ink: #fbf3ee;
+  --line: rgba(59, 42, 36, 0.14);
+  --line-soft: rgba(59, 42, 36, 0.08);
+}
+
+:root[data-theme='light'] .ak-accent-line {
+  color: #9a5a44;
+}
+
+:root[data-theme='light'] .ak-hero-lead,
+:root[data-theme='light'] .ak-hero-customer-entry,
+:root[data-theme='light'] .ak-faq-answer {
+  color: #5f4e46;
+}
+
+:root[data-theme='light'] .ak-hero-secondary-link {
+  color: #2b201c;
+  border-color: rgba(59, 42, 36, 0.28);
+}
+
+:root[data-theme='light'] .ak-hero-customer-link {
+  color: #9a5a44;
+  border-bottom-color: rgba(154, 90, 68, 0.45);
+}
+
+:root[data-theme='light'] .ak-sec-pricing {
+  background-color: rgba(239, 225, 214, 0.72);
+  background-image: none;
+}
+
+:root[data-theme='light'] .ak-qr-card {
+  box-shadow: 0 18px 40px -16px rgba(59, 42, 36, 0.18);
+  border: 1px solid rgba(59, 42, 36, 0.1);
+}
+
+/* ── 5) Fiyat & KurulumKarti & Güven/Soru ──────────────────── */
+:root[data-theme='light'] .fb {
+  --fb-bg-card: #fffbf8;
+  --fb-bg-card-pro: #fffaf5;
+  --fb-bg-pill: #f3e6dc;
+  --fb-border-subtle: rgba(59, 42, 36, 0.12);
+  --fb-border-soft: rgba(59, 42, 36, 0.22);
+  --fb-border-accent: rgba(154, 90, 68, 0.38);
+  --fb-border-accent-strong: rgba(154, 90, 68, 0.62);
+  --fb-text-primary: #2b201c;
+  --fb-text-body: #4a3b35;
+  --fb-text-muted: #6e5d56;
+  --fb-accent: #3b2a24;
+  --fb-accent-hover: #241915;
+  --fb-accent-active: #1a120e;
+  --fb-accent-text: #9a5a44;
+  --fb-text-on-accent: #fbf3ee;
+}
+
+:root[data-theme='light'] .fb-card-pro {
+  background: radial-gradient(120% 56% at 50% 0%, rgba(197, 139, 110, 0.12) 0%, rgba(197, 139, 110, 0) 100%), #fffbf8;
+  box-shadow: 0 18px 40px -24px rgba(59, 42, 36, 0.18);
+}
+
+:root[data-theme='light'] .kk-card {
+  background: radial-gradient(90% 100% at 100% 0%, rgba(197, 139, 110, 0.12) 0%, transparent 70%), #fffbf8;
+  border-color: rgba(154, 90, 68, 0.28);
+  box-shadow: 0 10px 28px -18px rgba(59, 42, 36, 0.14);
+}
+
+:root[data-theme='light'] .kk-title {
+  color: #2b201c;
+}
+
+:root[data-theme='light'] .kk-badge {
+  background: rgba(154, 90, 68, 0.1);
+  border-color: rgba(154, 90, 68, 0.28);
+  color: #9a5a44;
+}
+
+:root[data-theme='light'] .kk-price,
+:root[data-theme='light'] .kk-num {
+  color: #9a5a44;
+}
+
+:root[data-theme='light'] .kk-steps {
+  border-top-color: rgba(59, 42, 36, 0.1);
+}
+
+:root[data-theme='light'] .kk-steps li {
+  color: #4a3b35;
+}
+
+:root[data-theme='light'] .gv-satir {
+  color: #4a3b35;
+}
+
+:root[data-theme='light'] .gv-satir svg {
+  color: #9a5a44;
+}
+
+:root[data-theme='light'] .soru-sor p {
+  color: #5f4e46;
+}
+
+:root[data-theme='light'] .soru-sor-dugme {
+  color: #3b2a24;
+  border-color: rgba(59, 42, 36, 0.35);
+}
+
+:root[data-theme='light'] .soru-sor-dugme:hover {
+  border-color: #3b2a24;
+  background-color: rgba(59, 42, 36, 0.06);
+}
+
+/* ── 6) Özellikler, Mobil Ana Sayfa, Alt Bilgi, Hakkımızda, İletişim & 404 ── */
+:root[data-theme='light'] .ft-section {
+  --ft-bg-top: #f7ede6;
+  --ft-bg-mid: #f2e4d9;
+  --ft-bg-bottom: #f7ede6;
+  --ft-surface: #fffbf8;
+  --ft-border: rgba(59, 42, 36, 0.14);
+  --ft-border-strong: rgba(154, 90, 68, 0.36);
+  --ft-text: #2b201c;
+  --ft-text-muted: #5f4e46;
+  --ft-accent: #9a5a44;
+  --ft-rose: #b07458;
+}
+
+:root[data-theme='light'] .ft-step.ft-is-active .ft-step-desc {
+  color: #4a3b35;
+}
+
+@media (max-width: 899px) {
+  :root[data-theme='light'] .ft-step {
+    background: #fffbf8;
+  }
+}
+
+:root[data-theme='light'] .lp-hero {
+  --hero-on-dark: #2b201c;
+  --hero-accent: #9a5a44;
+  color: #2b201c;
+}
+
+:root[data-theme='light'] .lp-hero-subtext {
+  color: #4a3b35;
+}
+
+@media (max-width: 479px) {
+  .hb-theme-btn:not(.is-labeled) {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+:root[data-theme='light'] .lp-hero .lp-btn-pill {
+  background: #3b2a24;
+  color: #fbf3ee;
+}
+
+:root[data-theme='light'] .lp-night,
+:root[data-theme='light'] .lp-deep {
+  --ink: #2b201c;
+  --ink-2: #4a3b35;
+  --muted: #6e5d56;
+  --brand: #3b2a24;
+  --brand-dark: #241915;
+  --brand-2: #9a5a44;
+  --gold: #b07458;
+  --on-brand: #fbf3ee;
+  --cream: #f7ede6;
+  --surface: #fffbf8;
+  --border: #e3d1c5;
+  --soft: #f1e1d6;
+}
+
+:root[data-theme='light'] .lp-deep {
+  background: rgba(239, 225, 214, 0.56);
+}
+
+:root[data-theme='light'] .lp-plan--pro {
+  background: linear-gradient(165deg, rgba(197, 139, 110, 0.14) 0%, #fffbf8 55%);
+  box-shadow: 0 20px 44px -24px rgba(59, 42, 36, 0.22);
+}
+
+:root[data-theme='light'] .lp-footer {
+  --ink: #2b201c;
+  --ink-2: #4a3b35;
+  --muted: #6e5d56;
+  --brand-2: #9a5a44;
+  --border: #e0cbbd;
+  background: #efe1d6;
+}
+
+:root[data-theme='light'] .ab-page {
+  color: #2b201c;
+}
+
+:root[data-theme='light'] .ab-badge {
+  color: #9a5a44;
+  background: rgba(154, 90, 68, 0.1);
+  border-color: rgba(154, 90, 68, 0.28);
+}
+
+:root[data-theme='light'] .ab-lead,
+:root[data-theme='light'] .ab-story-card p,
+:root[data-theme='light'] .ab-pillar p {
+  color: #4a3b35;
+}
+
+:root[data-theme='light'] .ab-story-card,
+:root[data-theme='light'] .ab-dual-card,
+:root[data-theme='light'] .ab-pillar {
+  background: rgba(255, 251, 248, 0.88);
+  border-color: rgba(59, 42, 36, 0.14);
+}
+
+:root[data-theme='light'] .ab-dual-card ul {
+  color: #2b201c;
+}
+
+:root[data-theme='light'] .ab-story-card h2,
+:root[data-theme='light'] .ab-dual-card h3,
+:root[data-theme='light'] .ab-pillar h4,
+:root[data-theme='light'] .ab-dual-card a,
+:root[data-theme='light'] .ab-pillar a,
+:root[data-theme='light'] .ab-company a {
+  color: #9a5a44;
+}
+
+:root[data-theme='light'] .ab-btn-primary {
+  background: #3b2a24;
+  color: #fbf3ee;
+}
+
+:root[data-theme='light'] .ab-btn-secondary {
+  background: #fffbf8;
+  color: #3b2a24;
+  border-color: rgba(59, 42, 36, 0.26);
+}
+
+:root[data-theme='light'] .ab-company {
+  color: #6e5d56;
+}
+
+:root[data-theme='light'] .nf-card,
+:root[data-theme='light'] .ct-action-card,
+:root[data-theme='light'] .ct-legal-card {
+  background: #fffbf8;
+  border-color: rgba(59, 42, 36, 0.14);
+  box-shadow: 0 14px 32px -20px rgba(59, 42, 36, 0.16);
+}
+
+:root[data-theme='light'] .nf-code,
+:root[data-theme='light'] .nf-sublink,
+:root[data-theme='light'] .ct-icon {
+  color: #9a5a44;
+}
+
+:root[data-theme='light'] .nf-title,
+:root[data-theme='light'] .ct-label {
+  color: #2b201c;
+}
+
+:root[data-theme='light'] .nf-sub,
+:root[data-theme='light'] .ct-val {
+  color: #5f4e46;
+}
+
+/* ── Erişilebilirlik: azaltılmış hareket ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hb-theme-btn {
+    transition: none;
+  }
+}

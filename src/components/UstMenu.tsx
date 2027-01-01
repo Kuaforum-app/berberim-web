@@ -7,6 +7,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { prefersReducedMotion } from '../core/motion';
 import { TURLER } from '../core/turVeri';
+import { TemaDugmesi } from './TemaDugmesi';
 
 /* ── Sabit SVG bileşenleri ── */
 
@@ -181,10 +182,13 @@ export function UstMenu() {
             <Link to="/ara" className="um-desktop-link" onClick={closeMenu} aria-current={isCurrent('/ara') ? 'page' : undefined}>Randevu alın</Link>
           </nav>
 
-          <a href={CTA_HREF} target="_blank" rel="noopener" className="um-header-cta" aria-label={CTA_TEXT}>
-            <span className="um-header-cta-full">{CTA_TEXT}</span>
-            <span className="um-header-cta-short"><span>Ücretsiz</span> <span>deneyin</span></span>
-          </a>
+          <div className="um-right-actions">
+            <TemaDugmesi className="um-desktop-theme" />
+            <a href={CTA_HREF} target="_blank" rel="noopener" className="um-header-cta" aria-label={CTA_TEXT}>
+              <span className="um-header-cta-full">{CTA_TEXT}</span>
+              <span className="um-header-cta-short"><span>Ücretsiz</span> <span>deneyin</span></span>
+            </a>
+          </div>
         </div>
       </header>
 
@@ -292,6 +296,7 @@ export function UstMenu() {
               </div>
 
               <div className="um-menu-cta-block">
+                <TemaDugmesi showLabel className="um-menu-theme-btn" />
                 <a href={CTA_HREF} target="_blank" rel="noopener" className="um-cta-button">
                   {CTA_TEXT}
                 </a>

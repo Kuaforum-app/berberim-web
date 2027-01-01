@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 
 import { prefersReducedMotion } from '../core/motion';
 import { savedTokens } from '../core/storage';
+import { TemaDugmesi } from './TemaDugmesi';
 import { UstMenu } from './UstMenu';
 
 const CUSTOMER_PREFIXES = ['/ara', '/b/', '/r/', '/randevularim'];
@@ -48,6 +49,7 @@ export function Header() {
           <NavLink to="/randevularim" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             Randevularım{count > 0 ? <span className="nav-count">{count}</span> : null}
           </NavLink>
+          <TemaDugmesi />
         </div>
       </div>
     </header>

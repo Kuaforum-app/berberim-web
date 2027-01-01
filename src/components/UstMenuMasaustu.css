@@ -1,5 +1,23 @@
 /* Masaüstü üst çubuk gezinme (≥ 1024 px) */
 
+.um-right-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.um-desktop-theme {
+  display: none;
+}
+
+.um-menu-theme-btn {
+  width: 100%;
+  min-height: 42px;
+  margin-bottom: 10px;
+}
+
 .um-desktop-nav {
   display: none;
 }
@@ -49,9 +67,18 @@
     gap: 28px;
   }
 
-  .um-header-cta {
+  .um-right-actions {
     grid-column: 3;
     justify-self: end;
+  }
+
+  .um-desktop-theme {
+    display: inline-flex;
+  }
+
+  .um-header-cta {
+    grid-column: auto;
+    justify-self: auto;
   }
 }
 
