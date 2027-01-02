@@ -361,11 +361,19 @@ export function TekTelefon() {
 
             <div className="ak-moment-list">
               <article
-                className="ak-moment-beat"
+                className={`ak-moment-beat ${adim === 'istekler' ? 'is-active' : ''}`}
                 data-phone-step="istekler"
                 data-side="right"
               >
-                <div className="ak-moment-copy" data-reveal>
+                <div
+                  className="ak-moment-copy"
+                  data-reveal
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setAdim('istekler')}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAdim('istekler'); } }}
+                >
+                  <span className="ak-moment-step">01 · İstek</span>
                   <h3 className="ak-moment-title">İstek gelir</h3>
                   <p className="ak-moment-text">
                     Müşteri hizmeti ve saati seçer, istek telefonunuza düşer.
@@ -373,8 +381,20 @@ export function TekTelefon() {
                 </div>
               </article>
 
-              <article className="ak-moment-beat" data-phone-step="onay" data-side="left">
-                <div className="ak-moment-copy" data-reveal>
+              <article
+                className={`ak-moment-beat ${adim === 'onay' ? 'is-active' : ''}`}
+                data-phone-step="onay"
+                data-side="left"
+              >
+                <div
+                  className="ak-moment-copy"
+                  data-reveal
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setAdim('onay')}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAdim('onay'); } }}
+                >
+                  <span className="ak-moment-step">02 · Onay</span>
                   <h3 className="ak-moment-title">Onaylarsınız</h3>
                   <p className="ak-moment-text">
                     Süreyi siz belirlersiniz, tek dokunuş yeter.
@@ -382,8 +402,20 @@ export function TekTelefon() {
                 </div>
               </article>
 
-              <article className="ak-moment-beat" data-phone-step="bugun" data-side="right">
-                <div className="ak-moment-copy" data-reveal>
+              <article
+                className={`ak-moment-beat ${adim === 'bugun' ? 'is-active' : ''}`}
+                data-phone-step="bugun"
+                data-side="right"
+              >
+                <div
+                  className="ak-moment-copy"
+                  data-reveal
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setAdim('bugun')}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAdim('bugun'); } }}
+                >
+                  <span className="ak-moment-step">03 · Akış</span>
                   <h3 className="ak-moment-title">Gününüz dolar</h3>
                   <p className="ak-moment-text">
                     Sıradaki müşteri, molalar ve ekip aynı ekranda.
