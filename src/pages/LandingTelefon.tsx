@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
 import { FeatureGrid } from './FeatureGrid';
+import { UygulamaTuru } from './UygulamaTuru';
 import { FiyatBolumu } from './FiyatBolumu';
 import { KendiSayfanizBanner } from './KendiSayfanizBanner';
 import { PhoneTabs, type PhoneTabScreen } from './PhoneTabs';
@@ -89,6 +90,9 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
 
       {/* ===== 4. ÖZELLİKLER (FeatureGrid) ===== */}
       <FeatureGrid />
+
+      {/* ===== 4.5 SEKMELİ CANLI UYGULAMA TURU (Öneri 2) ===== */}
+      <UygulamaTuru />
 
       {/* ===== 5. FİYAT (Öneri 4 Bento — bilgisayarla ortak) ===== */}
       <div className="ak">

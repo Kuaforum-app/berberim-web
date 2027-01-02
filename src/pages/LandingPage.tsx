@@ -8,6 +8,7 @@ import './AnaAkis.css';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { FeatureGrid } from './FeatureGrid';
+import { UygulamaTuru } from './UygulamaTuru';
 import { HeroDemo } from './HeroDemo';
 import { IpekArkaPlan } from '../components/IpekArkaPlan';
 import { TekTelefon } from './TekTelefon';
@@ -74,7 +75,7 @@ export function LandingPage() {
           name: `${SITE_NAME} İşletme`,
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Android',
-          description: 'Kuaför, güzellik salonu, masaj, spa ve nail art işletmeleri için randevu, personel ve işletme profili yönetimi.',
+          description: 'Kuaför, güzellik salonu, masaj, spa ve nail art işletmeleri için randevu, kasa, seans paketleri, müşteri analizi ve toplu duyuru yönetimi.',
           url: `${window.location.origin}/`,
           publisher: { '@id': `${window.location.origin}/#org` },
         },
@@ -135,6 +136,8 @@ export function LandingPage() {
       <TekTelefon />
 
       <FeatureGrid />
+
+      <UygulamaTuru />
 
       <FiyatBolumu />
 

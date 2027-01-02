@@ -1,0 +1,399 @@
+/* ============================================================
+   Öneri 2 — Sekmeli Canlı Uygulama Turu (UygulamaTuru.tsx)
+   Şeffaf zemin: IpekArkaPlan kesintisiz akar; koyu (Espresso) ve
+   açık (Şampanya-Nude) temalarla birebir uyumludur.
+   ============================================================ */
+
+.ut-sec {
+  position: relative;
+  z-index: 1;
+  padding: clamp(56px, 7vw, 96px) 0;
+  background: transparent;
+}
+
+.ut-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 32px);
+}
+
+.ut-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+
+.ut-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(236, 188, 159, 0.14);
+  border: 1px solid rgba(236, 188, 159, 0.24);
+  color: #ecbc9f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.ut-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.2vw, 48px);
+  line-height: 1.08;
+  font-weight: 600;
+  color: #fbf3ee;
+  margin: 0 0 12px;
+}
+
+.ut-title em {
+  font-style: normal;
+  color: #ecbc9f;
+}
+
+.ut-lead {
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.55;
+  color: rgba(251, 243, 238, 0.74);
+  margin: 0;
+}
+
+/* 3'lü güven / fark şeridi */
+.ut-proof {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.ut-proof-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 18px;
+  background: rgba(36, 25, 21, 0.64);
+  border: 1px solid rgba(236, 188, 159, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.ut-proof-num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  color: #ecbc9f;
+  white-space: nowrap;
+  min-width: 44px;
+  text-align: center;
+}
+
+.ut-proof-item strong {
+  display: block;
+  font-size: 14px;
+  color: #fbf3ee;
+}
+
+.ut-proof-item span {
+  display: block;
+  font-size: 12.5px;
+  color: rgba(251, 243, 238, 0.66);
+  margin-top: 2px;
+}
+
+/* Ana etkileşimli tur kutusu */
+.ut-box {
+  background: rgba(34, 24, 20, 0.72);
+  border: 1px solid rgba(236, 188, 159, 0.2);
+  border-radius: 28px;
+  padding: clamp(18px, 3vw, 30px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+}
+
+.ut-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.ut-tab {
+  border: 1px solid rgba(236, 188, 159, 0.22);
+  background: rgba(255, 245, 238, 0.04);
+  color: rgba(251, 243, 238, 0.8);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 17px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.ut-tab:hover {
+  border-color: rgba(236, 188, 159, 0.5);
+  color: #fbf3ee;
+}
+
+.ut-tab.on {
+  background: #ecbc9f;
+  color: #1f1410;
+  border-color: #ecbc9f;
+  font-weight: 700;
+}
+
+.ut-stage {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(24px, 4vw, 44px);
+  align-items: center;
+  padding: 4px 10px 6px;
+}
+
+.ut-badge {
+  display: inline-flex;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(236, 188, 159, 0.14);
+  color: #ecbc9f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.ut-mod-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.1vw, 36px);
+  line-height: 1.12;
+  font-weight: 600;
+  color: #fbf3ee;
+  margin: 0 0 12px;
+}
+
+.ut-mod-desc {
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: rgba(251, 243, 238, 0.78);
+  margin: 0 0 20px;
+}
+
+.ut-bullets {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ut-bullets li {
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: rgba(236, 188, 159, 0.09);
+  border: 1px solid rgba(236, 188, 159, 0.16);
+  font-size: 14px;
+  line-height: 1.48;
+  color: rgba(251, 243, 238, 0.9);
+}
+
+.ut-bullets strong {
+  color: #ecbc9f;
+}
+
+.ut-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ut-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #ecbc9f;
+  color: #1f1410;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.ut-cta-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.ut-cta-note {
+  font-size: 13px;
+  color: rgba(251, 243, 238, 0.62);
+}
+
+/* Gerçek ekranlı telefon çerçevesi */
+.ut-phone-col {
+  display: flex;
+  justify-content: center;
+}
+
+.ut-phone {
+  width: min(300px, 100%);
+  background: #140d0a;
+  border-radius: 38px;
+  padding: 10px;
+  border: 1.5px solid rgba(236, 188, 159, 0.32);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.5);
+}
+
+.ut-phone-screen {
+  border-radius: 29px;
+  overflow: hidden;
+  aspect-ratio: 780 / 1520;
+  background: #f5ede6;
+}
+
+.ut-phone-screen img {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: utFade 0.24s ease;
+}
+
+@keyframes utFade {
+  from { opacity: 0.35; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== AÇIK TEMA (Şampanya-Nude) ========== */
+:root[data-theme='light'] .ut-eyebrow {
+  background: rgba(140, 77, 52, 0.1);
+  border-color: rgba(140, 77, 52, 0.2);
+  color: #8c4d34;
+}
+
+:root[data-theme='light'] .ut-title,
+:root[data-theme='light'] .ut-mod-title,
+:root[data-theme='light'] .ut-proof-item strong {
+  color: #231814;
+}
+
+:root[data-theme='light'] .ut-title em,
+:root[data-theme='light'] .ut-proof-num,
+:root[data-theme='light'] .ut-badge,
+:root[data-theme='light'] .ut-bullets strong {
+  color: #8c4d34;
+}
+
+:root[data-theme='light'] .ut-lead,
+:root[data-theme='light'] .ut-mod-desc {
+  color: #513e36;
+}
+
+:root[data-theme='light'] .ut-proof-item {
+  background: rgba(255, 251, 248, 0.86);
+  border-color: rgba(74, 48, 37, 0.12);
+}
+
+:root[data-theme='light'] .ut-proof-item span,
+:root[data-theme='light'] .ut-cta-note {
+  color: #6e5a52;
+}
+
+:root[data-theme='light'] .ut-box {
+  background: rgba(255, 252, 249, 0.88);
+  border-color: rgba(74, 48, 37, 0.13);
+  box-shadow: 0 18px 46px rgba(68, 42, 30, 0.1);
+}
+
+:root[data-theme='light'] .ut-tab {
+  border-color: rgba(74, 48, 37, 0.16);
+  background: rgba(74, 48, 37, 0.03);
+  color: #4a3730;
+}
+
+:root[data-theme='light'] .ut-tab:hover {
+  border-color: rgba(140, 77, 52, 0.45);
+  color: #231814;
+}
+
+:root[data-theme='light'] .ut-tab.on {
+  background: #231814;
+  border-color: #231814;
+  color: #fbf3ee;
+}
+
+:root[data-theme='light'] .ut-badge {
+  background: rgba(140, 77, 52, 0.1);
+}
+
+:root[data-theme='light'] .ut-bullets li {
+  background: rgba(241, 225, 214, 0.55);
+  border-color: rgba(140, 77, 52, 0.14);
+  color: #2b201c;
+}
+
+:root[data-theme='light'] .ut-cta-btn {
+  background: #231814;
+  color: #fbf3ee;
+}
+
+:root[data-theme='light'] .ut-phone {
+  box-shadow: 0 22px 46px rgba(54, 34, 24, 0.2);
+}
+
+/* ========== MOBİL / TABLET ========== */
+@media (max-width: 900px) {
+  .ut-proof {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ut-stage {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0;
+  }
+
+  .ut-phone-col {
+    order: -1;
+  }
+
+  .ut-phone {
+    width: min(268px, 86vw);
+  }
+
+  .ut-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 20px;
+    scrollbar-width: none;
+  }
+
+  .ut-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ut-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .ut-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ut-cta-note {
+    text-align: center;
+  }
+}
