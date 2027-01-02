@@ -90,7 +90,18 @@ export function TekTelefon() {
       let bestStep: Adim = adimRef.current;
       let bestDist = Infinity;
 
-      stepElements.forEach((el) => {
+      if (isDesktop) {
+        const lastEl = stepElements[stepElements.length - 1];
+        const lastCopy = lastEl.querySelector<HTMLElement>('.ak-moment-copy') || lastEl;
+        const lastRect = lastCopy.getBoundingClientRect();
+        // Son adım (Gününüz dolar) ekrana tam oturduğunda telefon yukarı kaçmadan aktifleşsin
+        if (lastRect.bottom <= window.innerHeight - 36 && lastRect.top < window.innerHeight * 0.72) {
+          bestStep = lastEl.dataset.phoneStep as Adim;
+          bestDist = 0;
+        }
+      }
+
+      if (bestDist > 0) stepElements.forEach((el) => {
         if (isDesktop) {
           const copyEl = el.querySelector<HTMLElement>('.ak-moment-copy, .ak-preview-col') || el;
           const cRect = copyEl.getBoundingClientRect();

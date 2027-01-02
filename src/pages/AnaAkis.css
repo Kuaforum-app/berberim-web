@@ -1011,12 +1011,14 @@ input {
     pointer-events: none;
   }
   .ak-journey-phone-sticky {
+    --phone-screen-h: clamp(420px, calc(100vh - 230px), 540px);
+    --phone-screen-w: calc(var(--phone-screen-h) * 432 / 960);
     position: sticky;
-    top: max(calc(var(--header-h) + 20px), calc(50vh - 332px));
+    top: max(calc(var(--header-h) + 18px), calc(50vh - var(--phone-screen-h) / 2 - 28px));
     width: auto;
     padding: 0;
-    margin-top: 112px;
-    margin-bottom: 112px;
+    margin-top: 36px;
+    margin-bottom: 36px;
     background: transparent;
     border-bottom: 0;
     overflow: visible;
@@ -1026,10 +1028,10 @@ input {
     display: none;
   }
   .ak-phone-frame {
-    --phone-screen-w: 270px;
-    --phone-screen-h: 600px;
+    --phone-screen-h: clamp(420px, calc(100vh - 230px), 540px);
+    --phone-screen-w: calc(var(--phone-screen-h) * 432 / 960);
     --phone-bezel: 9px;
-    border-radius: 42px;
+    border-radius: 40px;
     box-shadow: 0 38px 92px rgba(0, 0, 0, 0.66);
   }
   .ak-phone-screen {
@@ -1067,7 +1069,7 @@ input {
   }
   .ak-sec-journey {
     padding-top: 48px;
-    padding-bottom: 68px;
+    padding-bottom: clamp(160px, 22svh, 220px);
     scroll-margin-top: var(--header-h);
   }
   .ak-journey-intro {
@@ -1084,16 +1086,16 @@ input {
     grid-column: 1;
   }
   .ak-moment-list {
-    gap: 16px;
+    gap: 18px;
   }
   .ak-moment-beat {
-    min-height: clamp(210px, 28svh, 260px);
+    min-height: clamp(270px, 38svh, 350px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) 316px minmax(0, 1fr);
     gap: 0 32px;
     align-items: center;
     border-top: 0;
-    padding-block: 10px;
+    padding-block: 14px;
   }
   .ak-moment-beat[data-side="right"] .ak-moment-copy {
     grid-column: 3;

@@ -168,7 +168,17 @@ export function FeatureGrid() {
       }
 
       const viewportH = window.innerHeight;
-      const focusY = viewportH * 0.45;
+      const lastStep = steps[steps.length - 1];
+      const lastRect = lastStep.getBoundingClientRect();
+      // Son kart ekrana tam yerleştiğinde telefon henüz yukarı kaçmadan 4. adım aktif olsun
+      if (lastRect.bottom <= viewportH - 28 && lastRect.top < viewportH * 0.78) {
+        if (steps.length - 1 !== activeIndex) {
+          setActive(steps.length - 1);
+        }
+        return;
+      }
+
+      const focusY = viewportH * 0.52;
       let closestIndex = 0;
       let closestDistance = Infinity;
 
@@ -204,10 +214,6 @@ export function FeatureGrid() {
           return;
         }
         setActive(index);
-        steps[index].scrollIntoView({
-          behavior: reducedMotionMQ.matches ? 'auto' : 'smooth',
-          block: 'center',
-        });
       };
       trigger.addEventListener('click', handler);
       return { trigger, handler };

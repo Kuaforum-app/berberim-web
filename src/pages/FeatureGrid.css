@@ -14,7 +14,7 @@
   --ft-font-display: var(--font-display);
   --ft-font-sans: var(--font);
   --ft-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ft-screen-w: clamp(250px, calc((100vh - 168px) * 9 / 20), 304px);
+  --ft-screen-w: clamp(210px, calc((100vh - 210px) * 9 / 20), 270px);
   --ft-bezel: 9px;
   --ft-phone-h: calc(var(--ft-screen-w) * 20 / 9 + var(--ft-bezel) * 2);
   font-family: var(--ft-font-sans);
@@ -364,7 +364,8 @@
   }
 
   .ft-steps {
-    gap: 18px;
+    gap: 22px;
+    padding-bottom: 56px;
   }
 
   .ft-step {
@@ -500,6 +501,7 @@
   .ft-sticky {
     position: sticky;
     top: max(76px, calc(50vh - var(--ft-phone-h) / 2));
+    padding-bottom: 16px;
     display: flex;
     justify-content: center;
     align-items: center;
