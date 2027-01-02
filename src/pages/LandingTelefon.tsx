@@ -3,7 +3,6 @@ import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
 import { FeatureGrid } from './FeatureGrid';
 import { FiyatBolumu } from './FiyatBolumu';
-import { HeroDemo } from './HeroDemo';
 import { KendiSayfanizBanner } from './KendiSayfanizBanner';
 import { PhoneTabs, type PhoneTabScreen } from './PhoneTabs';
 import './LandingPricing.css';
@@ -50,9 +49,6 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
               </Link>
             </div>
             <GuvenSatiri />
-          </div>
-          <div className="lp-hero-stage">
-            <HeroDemo />
           </div>
         </div>
       </header>

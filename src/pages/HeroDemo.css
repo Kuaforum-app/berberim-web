@@ -1,7 +1,49 @@
 .lp-stage-cluster {
+  --hero-dark: #241915;
+  --hero-main: #3b2a24;
+  --hero-ink: #2b201c;
+  --hero-line: #e0cbbd;
+  --hero-on-dark: #fbf3ee;
+  --hero-accent: #ecbc9f;
+  --hero-decor: #c58b6e;
+  --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hero-dur: 420ms;
+  --hero-demo-interval: 3000ms;
+
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: center;
   gap: 20px;
+}
+
+:root[data-theme='light'] .lp-demo-card {
+  background-color: rgba(255, 251, 248, 0.9);
+  border-color: rgba(59, 42, 36, 0.14);
+  box-shadow: 0 14px 32px -18px rgba(59, 42, 36, 0.22);
+}
+
+:root[data-theme='light'] .lp-demo-bar-track {
+  background-color: rgba(59, 42, 36, 0.14);
+}
+
+:root[data-theme='light'] .lp-demo-bar-fill {
+  background-color: #9a5a44;
+}
+
+:root[data-theme='light'] .lp-demo-step-name {
+  color: #2b201c;
+}
+
+:root[data-theme='light'] .lp-demo-role {
+  background-color: rgba(154, 90, 68, 0.12);
+  color: #9a5a44;
+  border-color: rgba(154, 90, 68, 0.3);
+}
+
+:root[data-theme='light'] .lp-demo-role[data-role="business"] {
+  background-color: rgba(59, 42, 36, 0.08);
+  color: #2b201c;
+  border-color: rgba(59, 42, 36, 0.22);
 }
 
 .lp-qr-stand {
@@ -70,11 +112,11 @@
 }
 
 .lp-phone-frame {
-  width: clamp(228px, 28vh, 272px);
+  width: clamp(238px, 30vh, 286px);
   padding: 9px;
-  border-radius: 38px;
+  border-radius: 40px;
   background: linear-gradient(160deg, rgba(51, 36, 30, 1) 0%, var(--hero-dark) 55%, rgba(28, 19, 16, 1) 100%);
-  border: 1px solid rgba(236, 188, 159, 0.24);
+  border: 1px solid rgba(236, 188, 159, 0.28);
   box-shadow:
   0 34px 76px rgba(18, 11, 8, 0.58),
   0 10px 24px rgba(18, 11, 8, 0.34),
@@ -84,11 +126,21 @@
 
 .lp-phone-screen {
   width: 100%;
-  aspect-ratio: 432 / 940;
-  border-radius: 30px;
+  aspect-ratio: 432 / 960;
+  border-radius: 31px;
   overflow: hidden;
   background-color: var(--hero-dark);
   position: relative;
+}
+
+.lp-phone-still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .lp-phone-track {

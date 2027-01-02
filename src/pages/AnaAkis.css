@@ -973,6 +973,7 @@ input {
   .ak-hero-grid {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 48px;
+    align-items: center;
   }
   .ak-hero-qr-aside {
     display: block;

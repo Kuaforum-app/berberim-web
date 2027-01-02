@@ -8,8 +8,8 @@ import './AnaAkis.css';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { FeatureGrid } from './FeatureGrid';
+import { HeroDemo } from './HeroDemo';
 import { IpekArkaPlan } from '../components/IpekArkaPlan';
-import { QrKod } from '../components/QrKod';
 import { TekTelefon } from './TekTelefon';
 import { LandingTelefon } from './LandingTelefon';
 import { FiyatBolumu } from './FiyatBolumu';
@@ -126,11 +126,8 @@ export function LandingPage() {
               <Link to="/ara" className="ak-hero-customer-link">Randevu alın</Link>
             </p>
           </div>
-          <aside className="ak-hero-qr-aside" aria-hidden="true">
-            <div className="ak-qr-card">
-              <div className="ak-qr-slot"><QrKod /></div>
-              <p className="ak-qr-caption">Randevu için okutun</p>
-            </div>
+          <aside className="ak-hero-qr-aside">
+            <HeroDemo />
           </aside>
         </div>
       </header>
