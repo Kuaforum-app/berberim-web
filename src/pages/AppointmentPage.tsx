@@ -9,7 +9,7 @@ import { ApiError, errorMessage } from '../core/api';
 import { forgetToken, rememberToken } from '../core/storage';
 import { formatLong, formatPrice, hm, monthShort, parseDateTime, tidyAddress } from '../core/types';
 import type { AppointmentStatus, PublicAppointment } from '../core/types';
-import { cancelAppointment, getAppointment, acceptProposal } from '../services/publicService';
+import { cancelAppointment, getAppointment, acceptProposal, submitReview } from '../services/publicService';
 import { useSeo } from '../core/seo';
 import { Icon } from '../components/Icon';
 import { MapCard } from '../components/MapCard';
@@ -139,6 +139,10 @@ export function AppointmentPage() {
   const [proposalLoading, setProposalLoading] = useState(false);
   const [proposalMessage, setProposalMessage] = useState<string | null>(null);
   const [choosing, setChoosing] = useState(false);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewSaving, setReviewSaving] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
 
   const load = useCallback(async (silent = false) => {
     try {
@@ -216,6 +220,20 @@ export function AppointmentPage() {
       void load();
     } finally {
       setProposalLoading(false);
+    }
+  }
+
+  async function handleReviewSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setReviewSaving(true);
+    setReviewError(null);
+    try {
+      const saved = await submitReview(token, reviewRating, reviewComment);
+      setAppt((prev) => (prev ? { ...prev, review: saved } : prev));
+    } catch (err) {
+      setReviewError(errorMessage(err));
+    } finally {
+      setReviewSaving(false);
     }
   }
 
@@ -479,6 +497,67 @@ export function AppointmentPage() {
 
       {/* 3. Yeni randevu için bağlantıyı WhatsApp'ta sakla şeridi */}
       {isNew && upcoming ? <SaveLinkNotice url={pageUrl} /> : null}
+
+      {/* 3b. Tamamlanan randevuda doğrulanmış müşteri değerlendirmesi */}
+      {appt.status === 'COMPLETED' ? (
+        <section className="appt-review-card" aria-label="Randevu değerlendirmesi">
+          {appt.review ? (
+            <>
+              <div className="appt-review-head">
+                <h2>Değerlendirmeniz</h2>
+                <span className="appt-stars-inline" aria-label={`${appt.review.rating} üzerinden 5 yıldız`}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <span key={n} className={n <= appt.review!.rating ? 'appt-star on' : 'appt-star'}>★</span>
+                  ))}
+                </span>
+              </div>
+              {appt.review.comment ? <p className="appt-review-body">“{appt.review.comment}”</p> : null}
+              {appt.review.ownerReply ? (
+                <div className="appt-review-reply">
+                  <strong>{appt.businessName} yanıtı</strong>
+                  <p>{appt.review.ownerReply}</p>
+                </div>
+              ) : null}
+            </>
+          ) : (
+            <form className="appt-review-form" onSubmit={handleReviewSubmit}>
+              <div className="appt-review-head">
+                <div>
+                  <h2>Deneyiminizi değerlendirin</h2>
+                  <p className="appt-review-sub">Yorumunuz yalnız adınız ve soyadınızın baş harfiyle yayınlanır.</p>
+                </div>
+              </div>
+              <div className="appt-star-picker" role="radiogroup" aria-label="Puanınız">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    role="radio"
+                    aria-checked={reviewRating === n}
+                    aria-label={`${n} yıldız`}
+                    className={n <= reviewRating ? 'appt-star-btn on' : 'appt-star-btn'}
+                    onClick={() => setReviewRating(n)}
+                  >
+                    ★
+                  </button>
+                ))}
+              </div>
+              <textarea
+                className="input appt-review-input"
+                rows={3}
+                maxLength={500}
+                placeholder="Hizmet, ilgi veya ortam hakkında kısa bir not (isteğe bağlı)"
+                value={reviewComment}
+                onChange={(e) => setReviewComment(e.target.value)}
+              />
+              {reviewError ? <p className="appt-review-err" role="alert">{reviewError}</p> : null}
+              <Button type="submit" variant="primary" loading={reviewSaving} disabled={reviewSaving}>
+                Değerlendirmeyi gönderin
+              </Button>
+            </form>
+          )}
+        </section>
+      ) : null}
 
       {showLink ? (
         <div className="notice">

@@ -10,9 +10,9 @@ import { ApiError, errorMessage, fallbackToOriginal, imageSrcSet, mediaUrl, thum
 import { kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { isPackage, partsTotal } from '../core/combo';
-import { formatDuration, formatPrice, hm, tidyAddress } from '../core/types';
-import type { Business, MediaTag, Staff } from '../core/types';
-import { getBusiness } from '../services/publicService';
+import { formatDuration, formatPrice, formatShortDate, hm, tidyAddress } from '../core/types';
+import type { Business, BusinessReviews, MediaTag, Staff } from '../core/types';
+import { getBusiness, getBusinessReviews } from '../services/publicService';
 import { Icon } from '../components/Icon';
 import { directionsUrl } from '../core/maps';
 import { soonest, useEarliest } from '../core/earliest';
@@ -103,6 +103,16 @@ function salonJsonLd(b: Business): object {
       priceCurrency: 'TRY',
       itemOffered: { '@type': 'Service', name: sv.name },
     })),
+    aggregateRating:
+      (b.reviewCount ?? 0) > 0 && b.averageRating != null
+        ? {
+            '@type': 'AggregateRating',
+            ratingValue: Number(b.averageRating.toFixed(1)),
+            reviewCount: b.reviewCount,
+            bestRating: 5,
+            worstRating: 1,
+          }
+        : undefined,
   };
 }
 
@@ -136,11 +146,16 @@ export function BusinessPage() {
   const [activeTab, setActiveTab] = useState('hakkinda');
   // Telefonda açıklama 2 satırda kısalır; uzunsa "Devamını okuyun" ile tamamı açılır
   const [bioOpen, setBioOpen] = useState(false);
+  const [reviewsData, setReviewsData] = useState<BusinessReviews | null>(null);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [reviewsError, setReviewsError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
     setBusiness(null);
     setError(null);
+    setReviewsData(null);
+    setReviewsError(null);
     getBusiness(slug)
       .then((b) => {
         if (!active) return;
@@ -158,6 +173,26 @@ export function BusinessPage() {
       active = false;
     };
   }, [slug]);
+
+  useEffect(() => {
+    if (activeTab !== 'yorumlar' || !business || reviewsData || reviewsLoading) return;
+    let active = true;
+    setReviewsLoading(true);
+    setReviewsError(null);
+    getBusinessReviews(business.slug)
+      .then((data) => {
+        if (active) setReviewsData(data);
+      })
+      .catch((e) => {
+        if (active) setReviewsError(errorMessage(e));
+      })
+      .finally(() => {
+        if (active) setReviewsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeTab, business, reviewsData, reviewsLoading]);
 
   // URL parametrelerini işle (s ve p)
   useEffect(() => {
@@ -254,11 +289,19 @@ export function BusinessPage() {
     if (navigator.share) navigator.share({ title: b.name, url }).catch(() => undefined);
     else navigator.clipboard?.writeText(url);
   };
+  const hasReviews = (b.reviewCount ?? 0) > 0 && b.averageRating != null;
+  const openReviewsTab = () => {
+    setActiveTab('yorumlar');
+    requestAnimationFrame(() => {
+      document.getElementById('tab-yorumlar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
   const tabs = [
     { id: 'hakkinda', label: 'Hakkında' },
     b.staff.length > 0 ? { id: 'ekip', label: 'Ekibimiz' } : null,
     { id: 'hizmetler', label: 'Hizmetler' },
     works.length > 0 ? { id: 'calismalar', label: 'Çalışmalar' } : null,
+    hasReviews ? { id: 'yorumlar', label: 'Değerlendirmeler' } : null,
   ].filter((x): x is { id: string; label: string } => x !== null);
 
   return (
@@ -296,6 +339,13 @@ export function BusinessPage() {
           <Avatar src={mediaUrl(b.avatarUrl)} name={b.name} size={104} className="avatar-biz biz-logo" />
           <h1 className="biz-name">{b.name}</h1>
           {kindLabel(b.category, b.audience) ? <p className="biz-kind">{kindLabel(b.category, b.audience)}</p> : null}
+          {hasReviews ? (
+            <button type="button" className="biz-rating-pill" onClick={openReviewsTab} aria-label={`${b.averageRating!.toFixed(1)} puan, ${b.reviewCount} doğrulanmış değerlendirme`}>
+              <span className="biz-rating-star" aria-hidden="true">★</span>
+              <strong>{b.averageRating!.toFixed(1).replace('.', ',')}</strong>
+              <span className="biz-rating-count">· {b.reviewCount} değerlendirme</span>
+            </button>
+          ) : null}
           {b.address ? (
             <p className="muted with-icon biz-address">
               <Icon name="mapPin" size={16} />
@@ -605,6 +655,70 @@ export function BusinessPage() {
                 ) : null}
               </>
             )}
+          </section>
+        ) : null}
+
+        {activeTab === 'yorumlar' && hasReviews ? (
+          <section className="section biz-panel" id="yorumlar" role="tabpanel" aria-labelledby="tab-yorumlar">
+            <div className="biz-card biz-rev-summary">
+              <div className="biz-rev-score">
+                <strong>{(reviewsData?.averageRating ?? b.averageRating)!.toFixed(1).replace('.', ',')}</strong>
+                <div className="biz-rev-stars" aria-hidden="true">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <span key={n} className={n <= Math.round((reviewsData?.averageRating ?? b.averageRating) ?? 0) ? 'on' : ''}>★</span>
+                  ))}
+                </div>
+                <span className="muted small">{reviewsData?.reviewCount ?? b.reviewCount} doğrulanmış değerlendirme</span>
+              </div>
+              {reviewsData ? (
+                <div className="biz-rev-bars" aria-label="Yıldız dağılımı">
+                  {[5, 4, 3, 2, 1].map((star) => {
+                    const count = reviewsData.distribution[star - 1] ?? 0;
+                    const pct = reviewsData.reviewCount > 0 ? Math.round((count / reviewsData.reviewCount) * 100) : 0;
+                    return (
+                      <div key={star} className="biz-rev-bar-row">
+                        <span className="biz-rev-bar-lbl">{star} ★</span>
+                        <span className="biz-rev-bar-track"><span className="biz-rev-bar-fill" style={{ width: `${pct}%` }} /></span>
+                        <span className="biz-rev-bar-cnt">{count}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
+
+            {reviewsLoading ? (
+              <p className="muted biz-rev-state">Değerlendirmeler yükleniyor…</p>
+            ) : reviewsError ? (
+              <p className="muted biz-rev-state">{reviewsError}</p>
+            ) : reviewsData && reviewsData.reviews.length > 0 ? (
+              <div className="biz-rev-list">
+                {reviewsData.reviews.map((rev) => (
+                  <article key={rev.id} className="biz-rev-card">
+                    <div className="biz-rev-card-top">
+                      <div>
+                        <strong className="biz-rev-author">{rev.customerDisplayName}</strong>
+                        <span className="biz-rev-meta">
+                          {[rev.serviceSummary, rev.staffName, formatShortDate(rev.createdAt)].filter(Boolean).join(' · ')}
+                        </span>
+                      </div>
+                      <div className="biz-rev-stars biz-rev-stars-sm" aria-label={`5 üzerinden ${rev.rating} yıldız`}>
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <span key={n} className={n <= rev.rating ? 'on' : ''}>★</span>
+                        ))}
+                      </div>
+                    </div>
+                    {rev.comment ? <p className="biz-rev-comment">{rev.comment}</p> : null}
+                    {rev.ownerReply ? (
+                      <div className="biz-rev-reply">
+                        <span className="biz-rev-reply-label">{b.name} yanıtı</span>
+                        <p>{rev.ownerReply}</p>
+                      </div>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+            ) : null}
           </section>
         ) : null}
 

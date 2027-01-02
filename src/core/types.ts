@@ -79,6 +79,31 @@ export interface Business {
   staff: Staff[];
   /** Müşteriye otomatik WhatsApp onay/hatırlatma gidiyor mu (hat açık ve paket Pro). Kapatma kutusu yok (22 Ara). */
   whatsappMessages?: boolean;
+  /** Doğrulanmış müşteri değerlendirmelerinin ortalama puanı (yorum yoksa null). */
+  averageRating?: number | null;
+  /** Doğrulanmış değerlendirme sayısı. */
+  reviewCount?: number;
+}
+
+export interface ReviewItem {
+  id: number;
+  appointmentId: number;
+  rating: number;
+  comment: string | null;
+  customerDisplayName: string;
+  staffName: string | null;
+  serviceSummary: string | null;
+  ownerReply: string | null;
+  ownerRepliedAt: string | null;
+  createdAt: string;
+}
+
+export interface BusinessReviews {
+  averageRating: number | null;
+  reviewCount: number;
+  /** 1..5 yıldız dağılımı (indeks 0 = 1 yıldız, indeks 4 = 5 yıldız). */
+  distribution: number[];
+  reviews: ReviewItem[];
 }
 
 /** Ana sayfada listelenen yayındaki işletmeler için özet bilgi. */
@@ -147,6 +172,8 @@ export interface PublicAppointment {
   proposedStaffName?: string | null;
   /** Önerinin geçerlilik sona erme zamanı (varsa). */
   proposalExpiresAt?: string | null;
+  /** Tamamlanan randevu için müşteri değerlendirmesi (varsa). */
+  review?: ReviewItem | null;
 }
 
 /* ---------- Biçimlendirme yardımcıları ---------- */
@@ -199,6 +226,12 @@ export function formatLong(iso: string): string {
   const d = parseDateTime(iso);
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${DAY_LONG[d.getDay()]} · ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/** "2026-11-05T14:30:00" -> "5 Kasım 2026" */
+export function formatShortDate(iso: string): string {
+  const d = parseDate(iso);
+  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 }
 
 export function dayShort(d: Date): string {

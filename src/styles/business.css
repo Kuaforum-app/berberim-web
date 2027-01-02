@@ -938,3 +938,132 @@ button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px sol
 .svc-chip::after { content: ''; position: absolute; inset: -6px 0; }
 .work-filter { padding-block: 8px; margin: -8px 0 4px; }
 .work-filter-people .svc-chip::after { inset: -9px 0; }
+
+/* ---------- Müşteri Değerlendirmeleri (V33) ---------- */
+.biz-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.biz-rating-pill:hover { border-color: var(--brand); }
+.biz-rating-star { color: #d9822b; font-size: 14px; line-height: 1; }
+.biz-rating-count { color: var(--muted); }
+
+.biz-rev-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: center;
+}
+@media (max-width: 520px) {
+  .biz-rev-summary { grid-template-columns: 1fr; gap: 14px; }
+}
+.biz-rev-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.biz-rev-score strong {
+  font-size: 2.2rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.biz-rev-stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--border);
+}
+.biz-rev-stars .on { color: #d9822b; }
+.biz-rev-stars-sm { font-size: 14px; flex: none; }
+
+.biz-rev-bars { display: grid; gap: 6px; }
+.biz-rev-bar-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 24px;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.biz-rev-bar-lbl { color: var(--muted); font-weight: 600; }
+.biz-rev-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.biz-rev-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #d9822b;
+}
+.biz-rev-bar-cnt { text-align: right; color: var(--muted); }
+
+.biz-rev-state { text-align: center; padding: 20px 0; }
+.biz-rev-list { display: grid; gap: 12px; margin-top: 14px; }
+.biz-rev-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.biz-rev-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.biz-rev-author { display: block; font-size: var(--fs-md); }
+.biz-rev-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.biz-rev-comment {
+  margin: 10px 0 0;
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-line;
+}
+.biz-rev-reply {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--soft);
+  border-left: 3px solid var(--brand);
+}
+.biz-rev-reply-label {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--brand-2);
+  margin-bottom: 4px;
+}
+.biz-rev-reply p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+
+/* 5 sekme telefonda taşmasın: yatay kaydırma açık, sekme küçülmeden sığar */
+.biz-tabs { overflow-x: auto; }
+.biz-tabs::-webkit-scrollbar { display: none; }
+.biz-tab { flex: 1 0 auto; padding: 10px 10px; }

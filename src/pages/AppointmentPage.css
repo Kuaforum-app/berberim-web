@@ -502,6 +502,125 @@
   margin-top: 2px;
 }
 
+/* ---------- 5. Tamamlanan Randevu Değerlendirme Kartı ---------- */
+
+.appt-review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+
+.appt-review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.appt-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.appt-review-head h2 {
+  font-size: var(--fs-lg);
+  color: var(--ink);
+}
+
+.appt-review-sub {
+  margin-top: 3px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.appt-star-picker {
+  display: flex;
+  gap: 6px;
+}
+
+.appt-star-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.appt-star-btn.on {
+  color: var(--warning);
+  border-color: var(--warning-border);
+  background: var(--warning-soft);
+}
+
+.appt-star-btn:active {
+  transform: scale(0.95);
+}
+
+.appt-review-input {
+  width: 100%;
+  resize: vertical;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-md);
+}
+
+.appt-review-err {
+  font-size: var(--fs-sm);
+  color: var(--danger);
+}
+
+.appt-stars-inline {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 16px;
+}
+
+.appt-star {
+  color: var(--border);
+}
+
+.appt-star.on {
+  color: var(--warning);
+}
+
+.appt-review-body {
+  margin-top: 10px;
+  font-size: var(--fs-md);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.appt-review-reply {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--soft);
+  border-left: 3px solid var(--brand-2);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.appt-review-reply strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+
 /* ---------- Mobil İnce Ayar ---------- */
 
 @media (max-width: 520px) {

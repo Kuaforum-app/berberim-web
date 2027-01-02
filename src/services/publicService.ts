@@ -1,5 +1,5 @@
 import { request } from '../core/api';
-import type { BookingPayload, Business, BusinessBrief, DayAvailability, PublicAppointment, Slot } from '../core/types';
+import type { BookingPayload, Business, BusinessBrief, BusinessReviews, DayAvailability, PublicAppointment, ReviewItem, Slot } from '../core/types';
 import { DAY_STEP, collectDays } from '../core/dayRange';
 
 /** Ana sayfada listelenen yayındaki işletmeler. */
@@ -50,4 +50,17 @@ export function acceptProposal(token: string): Promise<PublicAppointment> {
 /** Saat değişikliği istendiğinde müşteri istediği boş saati seçer (aynı personel ve süre; işletme yeniden onaylar). */
 export function rescheduleAppointment(token: string, startTime: string): Promise<PublicAppointment> {
   return request('POST', `/api/public/appointments/${encodeURIComponent(token)}/reschedule`, { startTime });
+}
+
+/** İşletmenin doğrulanmış müşteri değerlendirmeleri. */
+export function getBusinessReviews(slug: string, limit = 20): Promise<BusinessReviews> {
+  return request('GET', `/api/public/businesses/${encodeURIComponent(slug)}/reviews?limit=${limit}`);
+}
+
+/** Tamamlanan randevuya 1–5 yıldız değerlendirme gönder. */
+export function submitReview(token: string, rating: number, comment?: string): Promise<ReviewItem> {
+  return request('POST', `/api/public/appointments/${encodeURIComponent(token)}/review`, {
+    rating,
+    comment: comment?.trim() ? comment.trim() : null,
+  });
 }
