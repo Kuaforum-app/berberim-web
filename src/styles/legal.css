@@ -32,6 +32,8 @@
   border: 1px solid var(--warning-border);
 }
 .site-footer {
+  position: relative;
+  z-index: 2;
   padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
   font-size: var(--fs-md);
   color: var(--muted);
