@@ -1,0 +1,77 @@
+/* Sahne 4 — Kendi Sayfanızı Görün (TekTelefon'dan ayrılmış bağımsız canlı önizleme) */
+
+.ks-onizleme-sec {
+  position: relative;
+  z-index: 1;
+}
+
+.ks-onizleme-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.ks-onizleme-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(236, 188, 159, 0.16);
+  border: 1px solid rgba(236, 188, 159, 0.34);
+  color: #ecbc9f;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.ks-onizleme-lead {
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: rgba(251, 243, 238, 0.84);
+  max-width: 460px;
+}
+
+.ks-onizleme-phone-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Arka plan her iki temada da koyu salon fotoğrafı + koyu perde olduğu için
+   açık temada da başlık, etiket, girdi ve düğmeler yüksek kontrastlı krem kalır. */
+:root[data-theme='light'] .ks-onizleme-sec .ak-section-heading,
+:root[data-theme='light'] .ks-onizleme-sec .ak-field-label,
+:root[data-theme='light'] .ks-onizleme-sec .ak-field-input {
+  color: #fbf3ee;
+}
+
+:root[data-theme='light'] .ks-onizleme-sec .ak-field-input {
+  background: rgba(26, 17, 14, 0.72);
+  border-color: rgba(236, 188, 159, 0.45);
+}
+
+:root[data-theme='light'] .ks-onizleme-sec .ak-field-input::placeholder {
+  color: rgba(251, 243, 238, 0.56);
+}
+
+:root[data-theme='light'] .ks-onizleme-sec .ak-type-btn {
+  background: rgba(26, 17, 14, 0.68);
+  border-color: rgba(236, 188, 159, 0.34);
+  color: #fbf3ee;
+}
+
+:root[data-theme='light'] .ks-onizleme-sec .ak-type-btn[aria-pressed='true'] {
+  background: #ecbc9f;
+  border-color: #ecbc9f;
+  color: #1f1410;
+}
+
+:root[data-theme='light'] .ks-onizleme-sec .ak-phone-caption {
+  color: rgba(251, 243, 238, 0.82);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}

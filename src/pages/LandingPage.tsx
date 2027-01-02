@@ -7,11 +7,11 @@ import './LandingPage.css';
 import './AnaAkis.css';
 
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
-import { FeatureGrid } from './FeatureGrid';
 import { UygulamaTuru } from './UygulamaTuru';
 import { HeroDemo } from './HeroDemo';
 import { IpekArkaPlan } from '../components/IpekArkaPlan';
 import { TekTelefon } from './TekTelefon';
+import { KendiSayfanizOnizleme } from './KendiSayfanizOnizleme';
 import { LandingTelefon } from './LandingTelefon';
 import { FiyatBolumu } from './FiyatBolumu';
 import { GuvenSatiri, SoruSor } from './SoruSor';
@@ -133,12 +133,16 @@ export function LandingPage() {
         </div>
       </header>
 
-      <TekTelefon />
-
-      <FeatureGrid />
-
+      {/* Sahne 2: Ürünün gücü — 6 modüllü sekmeli canlı tur */}
       <UygulamaTuru />
 
+      {/* Sahne 3: Bir randevu böyle geçer (3 adım) */}
+      <TekTelefon />
+
+      {/* Sahne 4: Kişisel bağ — kendi sayfanızı görün (fiyattan hemen önce) */}
+      <KendiSayfanizOnizleme />
+
+      {/* Sahne 5: Net fiyatlar */}
       <FiyatBolumu />
 
       <section id="iletisim" className="ak-sec-closing" aria-labelledby="closing-heading">

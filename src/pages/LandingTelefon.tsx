@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CTA_HREF, CTA_TEXT } from '../core/cta';
 import { legal } from '../core/legal';
-import { FeatureGrid } from './FeatureGrid';
 import { UygulamaTuru } from './UygulamaTuru';
 import { FiyatBolumu } from './FiyatBolumu';
 import { KendiSayfanizBanner } from './KendiSayfanizBanner';
@@ -54,10 +53,10 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
         </div>
       </header>
 
-      {/* ===== 1.5 KENDİ SAYFANIZI GÖRÜN YÖNLENDİRME (Neon 3) ===== */}
-      <KendiSayfanizBanner />
+      {/* ===== SAHNE 2: SEKMELİ CANLI UYGULAMA TURU (6 Modül) ===== */}
+      <UygulamaTuru />
 
-      {/* ===== 2. NASIL ÇALIŞIR: İKİ TARAF TEK SİSTEM (lp-sec-dual) ===== */}
+      {/* ===== SAHNE 3: İKİ TARAF TEK SİSTEM (lp-sec-dual) ===== */}
       <section id="nasil" className="lp-sec lp-night lp-sec-dual">
         <div className="lp-in">
           <div className="lp-dual-head" data-reveal>
@@ -88,13 +87,10 @@ export function LandingTelefon({ faq }: { faq: { q: string; a: string }[] }) {
         </div>
       </section>
 
-      {/* ===== 4. ÖZELLİKLER (FeatureGrid) ===== */}
-      <FeatureGrid />
+      {/* ===== SAHNE 4: KENDİ SAYFANIZI GÖRÜN (fiyattan hemen önce) ===== */}
+      <KendiSayfanizBanner />
 
-      {/* ===== 4.5 SEKMELİ CANLI UYGULAMA TURU (Öneri 2) ===== */}
-      <UygulamaTuru />
-
-      {/* ===== 5. FİYAT (Öneri 4 Bento — bilgisayarla ortak) ===== */}
+      {/* ===== SAHNE 5: FİYAT (Öneri 4 Bento — bilgisayarla ortak) ===== */}
       <div className="ak">
         <FiyatBolumu />
       </div>
