@@ -83,6 +83,33 @@ export interface Business {
   averageRating?: number | null;
   /** Doğrulanmış değerlendirme sayısı. */
   reviewCount?: number;
+  /** İşletmenin vitrinde yayınladığı aktif duyurular. */
+  announcements?: PublicAnnouncement[];
+}
+
+/** Değerlendirme ve puan arayüzü şimdilik rafa kaldırıldı; açmak için true yapın. */
+export const SHOW_REVIEWS = false;
+
+export type AnnouncementKind = 'HOLIDAY' | 'HOURS' | 'CAMPAIGN' | 'GENERAL';
+
+export interface PublicAnnouncement {
+  id: number;
+  title: string;
+  message: string;
+  kind: AnnouncementKind;
+  expiresAt: string | null;
+  createdAt: string;
+}
+
+const ANNOUNCEMENT_KIND_LABELS: Record<AnnouncementKind, string> = {
+  HOLIDAY: 'Tatil / Bayram',
+  HOURS: 'Çalışma saatleri',
+  CAMPAIGN: 'Duyuru & Yenilik',
+  GENERAL: 'Bilgilendirme',
+};
+
+export function announcementKindLabel(kind: AnnouncementKind): string {
+  return ANNOUNCEMENT_KIND_LABELS[kind] ?? 'Duyuru';
 }
 
 export interface ReviewItem {
@@ -174,6 +201,8 @@ export interface PublicAppointment {
   proposalExpiresAt?: string | null;
   /** Tamamlanan randevu için müşteri değerlendirmesi (varsa). */
   review?: ReviewItem | null;
+  /** Aktif randevuda işletmenin vitrindeki güncel duyurusu (varsa). */
+  activeAnnouncement?: PublicAnnouncement | null;
 }
 
 /* ---------- Biçimlendirme yardımcıları ---------- */

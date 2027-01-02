@@ -10,7 +10,7 @@ import { ApiError, errorMessage, fallbackToOriginal, imageSrcSet, mediaUrl, thum
 import { kindLabel } from '../core/businessKind';
 import { DEFAULT_DESCRIPTION, SITE_NAME, useSeo } from '../core/seo';
 import { isPackage, partsTotal } from '../core/combo';
-import { formatDuration, formatPrice, formatShortDate, hm, tidyAddress } from '../core/types';
+import { announcementKindLabel, formatDuration, formatPrice, formatShortDate, hm, SHOW_REVIEWS, tidyAddress } from '../core/types';
 import type { Business, BusinessReviews, MediaTag, Staff } from '../core/types';
 import { getBusiness, getBusinessReviews } from '../services/publicService';
 import { Icon } from '../components/Icon';
@@ -104,7 +104,7 @@ function salonJsonLd(b: Business): object {
       itemOffered: { '@type': 'Service', name: sv.name },
     })),
     aggregateRating:
-      (b.reviewCount ?? 0) > 0 && b.averageRating != null
+      SHOW_REVIEWS && (b.reviewCount ?? 0) > 0 && b.averageRating != null
         ? {
             '@type': 'AggregateRating',
             ratingValue: Number(b.averageRating.toFixed(1)),
@@ -289,7 +289,8 @@ export function BusinessPage() {
     if (navigator.share) navigator.share({ title: b.name, url }).catch(() => undefined);
     else navigator.clipboard?.writeText(url);
   };
-  const hasReviews = (b.reviewCount ?? 0) > 0 && b.averageRating != null;
+  const hasReviews = SHOW_REVIEWS && (b.reviewCount ?? 0) > 0 && b.averageRating != null;
+  const announcements = b.announcements ?? [];
   const openReviewsTab = () => {
     setActiveTab('yorumlar');
     requestAnimationFrame(() => {
@@ -380,6 +381,23 @@ export function BusinessPage() {
             ) : null}
           </div>
         </div>
+
+        {announcements.length > 0 ? (
+          <section className="biz-announcements" aria-label="İşletme duyuruları">
+            {announcements.map((ann) => (
+              <article key={ann.id} className={`biz-ann-card kind-${ann.kind.toLowerCase()}`}>
+                <div className="biz-ann-top">
+                  <span className="biz-ann-badge">{announcementKindLabel(ann.kind)}</span>
+                  {ann.expiresAt ? (
+                    <span className="biz-ann-date">{formatShortDate(ann.expiresAt)} tarihine kadar</span>
+                  ) : null}
+                </div>
+                <strong className="biz-ann-title">{ann.title}</strong>
+                <p className="biz-ann-msg">{ann.message}</p>
+              </article>
+            ))}
+          </section>
+        ) : null}
 
 
         {specialties.length > 0 ? (

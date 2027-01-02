@@ -1067,3 +1067,57 @@ button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px sol
 .biz-tabs { overflow-x: auto; }
 .biz-tabs::-webkit-scrollbar { display: none; }
 .biz-tab { flex: 1 0 auto; padding: 10px 10px; }
+
+/* ---------- Vitrin Duyuru Panosu (V34) ---------- */
+.biz-announcements {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.biz-ann-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--brand);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 5px;
+}
+.biz-ann-card.kind-holiday { border-left-color: #c86d3b; }
+.biz-ann-card.kind-hours { border-left-color: #b5832d; }
+.biz-ann-card.kind-campaign { border-left-color: var(--brand); }
+.biz-ann-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.biz-ann-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--brand-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.biz-ann-date {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.biz-ann-title {
+  font-size: var(--fs-md);
+  color: var(--ink);
+  line-height: 1.3;
+}
+.biz-ann-msg {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.5;
+  white-space: pre-line;
+}

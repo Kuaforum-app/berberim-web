@@ -7,7 +7,7 @@ import { AppointmentDetailSkeleton } from '../components/PageSkeletons';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ApiError, errorMessage } from '../core/api';
 import { forgetToken, rememberToken } from '../core/storage';
-import { formatLong, formatPrice, hm, monthShort, parseDateTime, tidyAddress } from '../core/types';
+import { announcementKindLabel, formatLong, formatPrice, hm, monthShort, parseDateTime, SHOW_REVIEWS, tidyAddress } from '../core/types';
 import type { AppointmentStatus, PublicAppointment } from '../core/types';
 import { cancelAppointment, getAppointment, acceptProposal, submitReview } from '../services/publicService';
 import { useSeo } from '../core/seo';
@@ -360,6 +360,17 @@ export function AppointmentPage() {
         </div>
       ) : null}
 
+      {/* 1b. Aktif randevuda işletme duyurusu (varsa) */}
+      {upcoming && appt.activeAnnouncement ? (
+        <section className="appt-announce" aria-label="İşletme duyurusu">
+          <div className="appt-announce-top">
+            <span className="appt-announce-badge">{announcementKindLabel(appt.activeAnnouncement.kind)}</span>
+            <strong>{appt.activeAnnouncement.title}</strong>
+          </div>
+          <p className="appt-announce-msg">{appt.activeAnnouncement.message}</p>
+        </section>
+      ) : null}
+
       {/* 2. Birleşik akıllı özet kartı: tarih, tutar, hizmet/personel, hızlı eylemler ve adres + mini harita */}
       <section className="appt-card">
         <div className="appt-summary">
@@ -498,8 +509,8 @@ export function AppointmentPage() {
       {/* 3. Yeni randevu için bağlantıyı WhatsApp'ta sakla şeridi */}
       {isNew && upcoming ? <SaveLinkNotice url={pageUrl} /> : null}
 
-      {/* 3b. Tamamlanan randevuda doğrulanmış müşteri değerlendirmesi */}
-      {appt.status === 'COMPLETED' ? (
+      {/* 3b. Tamamlanan randevuda doğrulanmış müşteri değerlendirmesi (rafa kaldırıldı) */}
+      {SHOW_REVIEWS && appt.status === 'COMPLETED' ? (
         <section className="appt-review-card" aria-label="Randevu değerlendirmesi">
           {appt.review ? (
             <>

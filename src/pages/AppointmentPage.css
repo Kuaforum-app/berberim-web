@@ -663,3 +663,41 @@
     font-size: 11px;
   }
 }
+
+/* ---------- Aktif Randevu Duyuru Şeridi (V34) ---------- */
+.appt-announce {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--brand);
+  border-radius: var(--radius-lg);
+  padding: 13px 15px;
+  display: grid;
+  gap: 5px;
+}
+.appt-announce-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.appt-announce-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--brand-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.appt-announce-top strong {
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+.appt-announce-msg {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.5;
+  white-space: pre-line;
+}
