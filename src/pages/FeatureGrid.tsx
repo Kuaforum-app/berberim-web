@@ -168,32 +168,16 @@ export function FeatureGrid() {
       }
 
       const viewportH = window.innerHeight;
-      const lastStep = steps[steps.length - 1];
-      const lastRect = lastStep.getBoundingClientRect();
-      // Son kart ekrana tam yerleştiğinde telefon henüz yukarı kaçmadan 4. adım aktif olsun
-      if (lastRect.bottom <= viewportH - 28 && lastRect.top < viewportH * 0.78) {
-        if (steps.length - 1 !== activeIndex) {
-          setActive(steps.length - 1);
-        }
-        return;
-      }
+      const colRect = colEl.getBoundingClientRect();
+      // 4 adımı bölüm boyunca eşit 4 kaydırma dilimine böl: 01 → 02 → 03 → 04 hiç atlamadan geçer
+      const startTop = viewportH * 0.34;
+      const endTop = viewportH * 0.88 - colRect.height;
+      const span = Math.max(1, startTop - endTop);
+      const progress = Math.min(1, Math.max(0, (startTop - colRect.top) / span));
+      const nextIndex = Math.min(steps.length - 1, Math.floor(progress * steps.length));
 
-      const focusY = viewportH * 0.52;
-      let closestIndex = 0;
-      let closestDistance = Infinity;
-
-      steps.forEach((step, i) => {
-        const rect = step.getBoundingClientRect();
-        const centerY = rect.top + rect.height / 2;
-        const dist = Math.abs(centerY - focusY);
-        if (dist < closestDistance) {
-          closestDistance = dist;
-          closestIndex = i;
-        }
-      });
-
-      if (closestIndex !== activeIndex) {
-        setActive(closestIndex);
+      if (nextIndex !== activeIndex) {
+        setActive(nextIndex);
       }
     }
 
