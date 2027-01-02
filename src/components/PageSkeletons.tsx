@@ -39,11 +39,10 @@ export function AppointmentsListSkeleton() {
 
 export function AppointmentDetailSkeleton() {
   return (
-    <div className="container narrow page" aria-busy="true" aria-label="Randevu detayı yükleniyor">
-      {skel({ width: '100%', height: 64, borderRadius: 12, marginBottom: 16 })}
-      {skel({ width: '100%', height: 180, borderRadius: 12, marginBottom: 16 })}
-      {skel({ width: '100%', height: 140, borderRadius: 12, marginBottom: 16 })}
-      {skel({ width: '100%', height: 48, borderRadius: 8 })}
+    <div className="container narrow page appt-page" aria-busy="true" aria-label="Randevu detayı yükleniyor">
+      {skel({ width: '100%', height: 112, borderRadius: 20 })}
+      {skel({ width: '100%', height: 248, borderRadius: 20 })}
+      {skel({ width: '100%', height: 48, borderRadius: 14 })}
     </div>
   );
 }

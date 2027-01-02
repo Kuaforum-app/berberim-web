@@ -14,37 +14,65 @@ function toTile(lat: number, lng: number) {
   };
 }
 
+interface MapCardProps {
+  lat: number;
+  lng: number;
+  href: string;
+  label: string;
+  /** Satır içi mini harita önizlemesi (Randevu sayfası); alt çubuk gösterilmez, karta dokununca yol tarifi açılır. */
+  compact?: boolean;
+}
+
 /**
- * Hafif harita kartı: etkileşimli harita kütüphanesi yerine 3x3 sabit harita karosu + konum iğnesi.
- * Karta dokununca telefonun harita uygulamasında yol tarifi açılır.
+ * Hafif harita kartı: etkileşimli harita kütüphanesi yerine sabit harita karoları + konum iğnesi.
+ * Geniş kartlarda sağ/sol boşluk kalmasın diye yatayda 5 karo (5×3), mini önizlemede 3×3 kullanılır.
  */
-export function MapCard({ lat, lng, href, label }: { lat: number; lng: number; href: string; label: string }) {
+export function MapCard({ lat, lng, href, label, compact = false }: MapCardProps) {
   const t = toTile(lat, lng);
   const cx = Math.floor(t.x);
   const cy = Math.floor(t.y);
-  // İğnenin karolar içindeki yeri; ızgarayı kaydırıp iğneyi kartın ortasına getiririz
-  const px = (t.x - cx + 1) * TILE;
+  const rx = compact ? 1 : 2;
+  const cols = rx * 2 + 1;
+  // İğnenin karolar içindeki yeri; ızgarayı kaydırıp iğneyi kartın tam ortasına getiririz
+  const px = (t.x - cx + rx) * TILE;
   const py = (t.y - cy + 1) * TILE;
   const tiles = [];
   for (let dy = -1; dy <= 1; dy++) {
-    for (let dx = -1; dx <= 1; dx++) {
+    for (let dx = -rx; dx <= rx; dx++) {
       const sub = 'abc'[(((cx + dx + cy + dy) % 3) + 3) % 3];
       const src = TILE_URL.replace('{s}', sub).replace('{z}', String(ZOOM)).replace('{x}', String(cx + dx)).replace('{y}', String(cy + dy));
       tiles.push(<img key={`${dx},${dy}`} src={src} alt="" width={TILE} height={TILE} loading="lazy" decoding="async" draggable={false} />);
     }
   }
   return (
-    <a className="map-card" href={href} target="_blank" rel="noreferrer" aria-label={`${label}: haritada yol tarifi alın`}>
-      <div className="map-card-tiles" aria-hidden="true" style={{ marginLeft: -px, marginTop: -py }}>
+    <a
+      className={compact ? 'map-card map-card-compact' : 'map-card'}
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${label}: haritada yol tarifi alın`}
+    >
+      <div
+        className="map-card-tiles"
+        aria-hidden="true"
+        style={{
+          gridTemplateColumns: `repeat(${cols}, ${TILE}px)`,
+          width: cols * TILE,
+          marginLeft: -px,
+          marginTop: -py,
+        }}
+      >
         {tiles}
       </div>
       <span className="map-card-pin" aria-hidden="true">
-        <Icon name="mapPin" size={30} />
+        <Icon name="mapPin" size={compact ? 22 : 30} />
       </span>
-      <span className="map-card-bar">
-        <Icon name="navigation" size={16} /> Yol tarifi alın
-      </span>
-      <small className="map-card-credit">© OpenStreetMap</small>
+      {compact ? null : (
+        <span className="map-card-bar">
+          <Icon name="navigation" size={16} /> Yol tarifi alın
+        </span>
+      )}
+      <small className="map-card-credit">{compact ? '© OSM' : '© OpenStreetMap'}</small>
     </a>
   );
 }

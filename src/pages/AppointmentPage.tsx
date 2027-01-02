@@ -7,7 +7,7 @@ import { AppointmentDetailSkeleton } from '../components/PageSkeletons';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ApiError, errorMessage } from '../core/api';
 import { forgetToken, rememberToken } from '../core/storage';
-import { formatLong, formatPrice, hm, tidyAddress } from '../core/types';
+import { formatLong, formatPrice, hm, monthShort, parseDateTime, tidyAddress } from '../core/types';
 import type { AppointmentStatus, PublicAppointment } from '../core/types';
 import { cancelAppointment, getAppointment, acceptProposal } from '../services/publicService';
 import { useSeo } from '../core/seo';
@@ -19,6 +19,7 @@ import { hizmetIkonu } from '../core/hizmetIkonu';
 import { directionsUrl } from '../core/maps';
 import { downloadIcs } from '../core/ics';
 import type { IconName } from '../components/Icon';
+import './AppointmentPage.css';
 
 const HERO: Record<AppointmentStatus, { icon: IconName; title: string; tone: string }> = {
   PENDING: { icon: 'hourglass', title: 'İsteğiniz iletildi', tone: 'pending' },
@@ -28,6 +29,93 @@ const HERO: Record<AppointmentStatus, { icon: IconName; title: string; tone: str
   REJECTED: { icon: 'calendarX', title: 'Bu saat uygun değil', tone: 'rejected' },
   NO_SHOW: { icon: 'info', title: 'Randevuya gelinmedi', tone: 'completed' },
 };
+
+type StepState = 'done' | 'now' | 'bad' | 'idle';
+
+function getSteps(appt: PublicAppointment, proposal: boolean): Array<{ state: StepState; label: string }> {
+  if (proposal) {
+    return [
+      { state: 'done', label: '1. İstek alındı' },
+      { state: 'now', label: '2. Yeni saat yanıtı' },
+      { state: 'idle', label: '3. Randevu saati' },
+    ];
+  }
+  if (appt.status === 'PENDING') {
+    return [
+      { state: 'done', label: '1. İstek alındı' },
+      { state: 'now', label: '2. Onay bekleniyor' },
+      { state: 'idle', label: '3. Randevu saati' },
+    ];
+  }
+  if (appt.status === 'CONFIRMED') {
+    const d = parseDateTime(appt.startTime);
+    const shortSlot = `${d.getDate()} ${monthShort(d)} · ${hm(appt.startTime.split('T')[1] ?? '00:00')}`;
+    return [
+      { state: 'done', label: '1. İstek alındı' },
+      { state: 'done', label: '2. Onaylandı' },
+      { state: 'now', label: `3. ${shortSlot}` },
+    ];
+  }
+  if (appt.status === 'COMPLETED') {
+    return [
+      { state: 'done', label: '1. İstek alındı' },
+      { state: 'done', label: '2. Onaylandı' },
+      { state: 'done', label: '3. Tamamlandı' },
+    ];
+  }
+  if (appt.status === 'REJECTED') {
+    return [
+      { state: 'done', label: '1. İstek alındı' },
+      { state: 'bad', label: '2. Saat uygun değil' },
+      { state: 'idle', label: '3. Yeni saat seçin' },
+    ];
+  }
+  if (appt.status === 'CANCELED') {
+    return [
+      { state: 'done', label: '1. İstek alındı' },
+      { state: 'bad', label: '2. İptal edildi' },
+      { state: 'idle', label: '3. Yeni saat seçin' },
+    ];
+  }
+  return [
+    { state: 'done', label: '1. İstek alındı' },
+    { state: 'done', label: '2. Onaylandı' },
+    { state: 'bad', label: '3. Gelinmedi' },
+  ];
+}
+
+function getStatusSubtitle(appt: PublicAppointment, proposal: boolean): string | null {
+  if (proposal) {
+    return `${appt.businessName} randevunuz için yeni bir saat önerdi.`;
+  }
+  if (appt.status === 'PENDING') {
+    return `${appt.businessName} isteğinizi aldı. Onaylandığında bu sayfa kendiliğinden güncellenir.`;
+  }
+  if (appt.status === 'CONFIRMED') {
+    return `Saatiniz kesinleşti. Sizi ${appt.businessName}’de bekliyoruz.`;
+  }
+  if (appt.status === 'REJECTED') {
+    return appt.rejectReason ? `“${appt.rejectReason}”` : 'İşletme bu saat için isteğinizi kabul edemedi.';
+  }
+  if (appt.status === 'CANCELED') {
+    return appt.rejectReason ? `${appt.rejectReason}.` : 'Bu randevu iptal edildi.';
+  }
+  return null;
+}
+
+function getTimeNote(appt: PublicAppointment, proposal: boolean): string {
+  if (proposal) return 'Önerilen yeni saat · Yanıtınız bekleniyor';
+  if (appt.status === 'PENDING') return 'İstenen saat · Süre onayda kesinleşir';
+  if (appt.status === 'CONFIRMED') {
+    const startHm = hm(appt.startTime.split('T')[1] ?? '00:00');
+    const endHm = hm(appt.endTime.split('T')[1] ?? '00:00');
+    return `${startHm} – ${endHm} · Kesinleşmiş saat`;
+  }
+  if (appt.status === 'REJECTED') return 'İstenen saat karşılanamadı';
+  if (appt.status === 'CANCELED') return 'İptal edilen saat';
+  if (appt.status === 'COMPLETED') return 'Tamamlanan randevu';
+  return 'Randevuya gelinmedi';
+}
 
 /** Müşterinin randevu linki: /r/{token}. Onay bekleyen istekte durumu kendiliğinden yeniler. */
 export function AppointmentPage() {
@@ -52,11 +140,6 @@ export function AppointmentPage() {
   const [proposalMessage, setProposalMessage] = useState<string | null>(null);
   const [choosing, setChoosing] = useState(false);
 
-  /**
-   * @param silent yoklama çağrısı: hata sayfayı kilitlemez, yalnız şerit gösterir.
-   * İlk yüklemede hata varsa tam sayfa "bulunamadı" gösterilir; sonraki başarılı çağrı
-   * bu hatayı TEMİZLER (eskiden temizlemiyordu ve sayfa sonsuza kadar kilitli kalıyordu).
-   */
   const load = useCallback(async (silent = false) => {
     try {
       const a = await getAppointment(token);
@@ -74,7 +157,6 @@ export function AppointmentPage() {
       }
       const message = errorMessage(e);
       if (silent) {
-        // Elimizde gösterilecek veri var: sayfayı düşürme, yalnız uyar
         setRefreshError(message);
       } else {
         setError(message);
@@ -87,7 +169,7 @@ export function AppointmentPage() {
   }, [load]);
 
   // Personel onaylayınca sayfa kendiliğinden güncellensin.
-  // Sekme gizliyken istek atılmaz (pilde ve veride boşa yük); görünür olunca hemen bir kez tazelenir.
+  // Sekme gizliyken istek atılmaz; görünür olunca hemen bir kez tazelenir.
   useEffect(() => {
     if (appt?.status !== 'PENDING') return;
     const tick = () => {
@@ -131,13 +213,11 @@ export function AppointmentPage() {
     } catch (e) {
       const msg = errorMessage(e);
       setActionError(msg);
-      // Saat dolduysa (409) ya da süre geçtiyse öneri sunucuda silinmiş olabilir: güncel hâli göster
       void load();
     } finally {
       setProposalLoading(false);
     }
   }
-
 
   async function share() {
     const url = window.location.origin + `/r/${token}`;
@@ -150,7 +230,6 @@ export function AppointmentPage() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Pano izni yok: adresi seçilebilir bir alanda göster (tarayıcı prompt'u yerine)
       setShowLink(true);
     }
   }
@@ -170,7 +249,6 @@ export function AppointmentPage() {
       </div>
     );
   }
-  // Tam sayfa hata yalnız elimizde gösterilecek veri yokken: veri varsa sayfa açık kalır.
   if (error && !appt) {
     return (
       <div className="container narrow page">
@@ -187,8 +265,15 @@ export function AppointmentPage() {
   const hero = HERO[appt.status];
   const pageUrl = window.location.origin + `/r/${token}`;
   const upcoming = appt.status === 'PENDING' || appt.status === 'CONFIRMED';
-  // İşletme yeni saat istedi: müşteri yanıtı bekleniyor (sunucu bu durumda randevuyu PENDING'e alır)
   const proposal = upcoming && !!appt.proposedStartTime;
+  const tone = proposal ? 'proposal' : hero.tone;
+  const subtitle = getStatusSubtitle(appt, proposal);
+  const steps = getSteps(appt, proposal);
+  const mapsHref = directionsUrl(appt.businessLatitude, appt.businessLongitude, appt.businessAddress);
+  const hasMapCoords = upcoming && mapsHref && appt.businessLatitude != null && appt.businessLongitude != null;
+  const displayWhen = formatLong(proposal ? appt.proposedStartTime! : appt.startTime);
+  const timeNote = getTimeNote(appt, proposal);
+
   const addToCalendar = () =>
     downloadIcs({
       uid: appt.manageToken,
@@ -199,37 +284,41 @@ export function AppointmentPage() {
       description: `Randevunuzu buradan takip edin ya da iptal edin: ${pageUrl}`,
       url: pageUrl,
     });
-  const mapsHref = directionsUrl(appt.businessLatitude, appt.businessLongitude, appt.businessAddress);
-  const time =
-    appt.status === 'PENDING'
-      ? `${formatLong(appt.startTime)} (istenen saat)`
-      : `${formatLong(appt.startTime)} – ${hm(appt.endTime.split('T')[1])}`;
 
   return (
-    <div className="container narrow page">
-      <div className={`status-hero tone-${hero.tone}`}>
-        <div className="status-icon">
-          {!proposal && (appt.status === 'CONFIRMED' || appt.status === 'COMPLETED') ? (
-            <AnimatedCheck size={40} />
+    <div className="container narrow page appt-page">
+      {/* 1. Durum başlığı + 3 adımlı canlı ilerleme çubuğu */}
+      <section className={`appt-head tone-${tone}`}>
+        <div className="appt-head-row">
+          <div className="appt-head-main">
+            <div className="appt-title-line">
+              <span className="appt-title-icon" aria-hidden="true">
+                {!proposal && (appt.status === 'CONFIRMED' || appt.status === 'COMPLETED') ? (
+                  <AnimatedCheck size={22} />
+                ) : (
+                  <Icon name={proposal ? 'clock' : hero.icon} size={20} />
+                )}
+              </span>
+              <h1>{proposal ? 'Saat değişikliği önerisi' : hero.title}</h1>
+            </div>
+            {subtitle ? <p className="appt-head-sub">{subtitle}</p> : null}
+          </div>
+          {proposal ? (
+            <span className="appt-proposal-badge">Yanıt bekleniyor</span>
           ) : (
-            <Icon name={hero.icon} size={40} />
+            <StatusBadge status={appt.status} />
           )}
         </div>
-        <h1>{proposal ? 'Saat değişikliği isteği' : hero.title}</h1>
-        {proposal ? (
-          <p>{appt.businessName} randevunuzun saatini değiştirmek istiyor. Önerilen saati aşağıdan kabul edebilirsiniz.</p>
-        ) : appt.status === 'PENDING' ? (
-          <p>
-            {appt.businessName} isteğinizi aldı. Personel onayladığında saat ve süre kesinleşecek; bu sayfa kendiliğinden
-            güncellenir.
-          </p>
-        ) : null}
-        {appt.status === 'CONFIRMED' && !proposal ? <p>Randevu saatiniz: {formatLong(appt.startTime)}. Sizi bekliyoruz!</p> : null}
-        {appt.status === 'REJECTED' ? (
-          <p>{appt.rejectReason ? `“${appt.rejectReason}”` : 'İşletme bu saat için isteğinizi kabul edemedi.'}</p>
-        ) : null}
-        {appt.status === 'CANCELED' && appt.rejectReason ? <p>{appt.rejectReason}.</p> : null}
-      </div>
+
+        <ol className="appt-stepper" aria-label="Randevu aşamaları">
+          {steps.map((s) => (
+            <li key={s.label} className={`appt-step ${s.state}`} aria-current={s.state === 'now' ? 'step' : undefined}>
+              <div className="appt-step-bar" aria-hidden="true" />
+              <span className="appt-step-lbl">{s.label}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {refreshError ? (
         <div className="notice notice-warning" role="status" aria-live="polite">
@@ -239,151 +328,10 @@ export function AppointmentPage() {
         </div>
       ) : null}
 
-      {/* Öneri kartı: onaylı randevuda işletme yeni saat önerdiğinde */}
-      {proposal ? (
-        <div className="card stack" style={{ gap: 10, marginBottom: 16 }}>
-          <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>İşletme saatini değiştirmek istiyor</h2>
-          <p style={{ margin: 0, color: 'var(--muted)' }}>Şu anki saat: {formatLong(appt.startTime)}</p>
-          <p style={{ margin: 0 }}>
-            Önerilen saat: <strong>{formatLong(appt.proposedStartTime!)}</strong>
-          </p>
-          {appt.proposedStaffName && appt.proposedStaffName !== appt.staffName ? (
-            <p style={{ margin: 0 }}>Personel: {appt.proposedStaffName}</p>
-          ) : null}
-          {appt.proposalExpiresAt ? (
-            <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>Yanıt için son: {formatLong(appt.proposalExpiresAt)}</p>
-          ) : null}
-          <div className="row" style={{ marginTop: 8 }}>
-            <Button
-              variant="primary"
-              style={{ flex: 1 }}
-              loading={proposalLoading}
-              onClick={handleAcceptProposal}
-              disabled={proposalLoading}
-            >
-              Yeni saati kabul edin
-            </Button>
-          </div>
-          {choosing ? (
-            <RescheduleChooser
-              appt={appt}
-              token={token}
-              onDone={(updated) => {
-                setAppt(updated);
-                setChoosing(false);
-                setProposalMessage('Seçtiğiniz saat işletmeye iletildi; onaylayınca bu sayfa güncellenir.');
-              }}
-            />
-          ) : (
-            <Button variant="secondary" onClick={() => setChoosing(true)} disabled={proposalLoading}>
-              İstediğiniz bir saati seçin
-            </Button>
-          )}
-        </div>
-      ) : null}
       {proposalMessage ? (
-        <div className="notice notice-soft" role="status" aria-live="polite" style={{ marginBottom: 16 }}>
+        <div className="notice notice-soft" role="status" aria-live="polite">
           <Icon name="checkCircle" size={16} />
           <span>{proposalMessage}</span>
-        </div>
-      ) : null}
-
-      <div className="card stack" style={{ gap: 10 }}>
-        <div className="spread">
-          <strong style={{ fontSize: 18 }}>{appt.businessName}</strong>
-          <StatusBadge status={appt.status} />
-        </div>
-        <div className="detail">
-          <Icon name="calendar" size={18} />
-          {time}
-        </div>
-        <div className="detail">
-          <Icon name="user" size={18} />
-          {appt.staffName ?? 'Personeli işletme seçecek'}
-        </div>
-        <div className="detail">
-          <Icon name={hizmetIkonu(appt.serviceNames[0] ?? '')} size={18} />
-          {appt.serviceNames.join(', ')}
-        </div>
-        <div className="detail">
-          <Icon name="banknote" size={18} />
-          <span className="amount">{formatPrice(appt.totalPrice)}</span>
-        </div>
-        {appt.businessAddress ? (
-          <div className="detail">
-            <Icon name="mapPin" size={18} />
-            {tidyAddress(appt.businessAddress)}
-          </div>
-        ) : null}
-      </div>
-
-      {/* Gidilecek randevuda (bekleyen/onaylı) harita kartı: dokununca telefonun harita uygulaması yol tarifi açar */}
-      {(appt.status === 'PENDING' || appt.status === 'CONFIRMED') && mapsHref ? (
-        appt.businessLatitude != null && appt.businessLongitude != null ? (
-          <MapCard lat={appt.businessLatitude} lng={appt.businessLongitude} href={mapsHref} label={appt.businessName} />
-        ) : (
-          <a className="btn btn-secondary btn-block" style={{ marginTop: 16 }} href={mapsHref} target="_blank" rel="noreferrer">
-            <Icon name="navigation" size={18} /> Yol tarifi alın
-          </a>
-        )
-      ) : null}
-
-      {isNew && (appt.status === 'PENDING' || appt.status === 'CONFIRMED') ? (
-        <SaveLinkNotice url={window.location.origin + `/r/${token}`} />
-      ) : null}
-
-      <div className="stack" style={{ marginTop: 16 }}>
-        {upcoming ? (
-          <div className="row">
-            <Button variant="primary" style={{ flex: 1 }} onClick={addToCalendar}>
-              <Icon name="calendar" size={18} /> Takvime ekleyin
-            </Button>
-          </div>
-        ) : null}
-        {appt.status === 'REJECTED' || appt.status === 'CANCELED' ? (
-          <Link to={appt.rebookPath ?? `/b/${appt.businessSlug}`} className="btn btn-primary btn-block">
-            Başka saat seçin
-          </Link>
-        ) : null}
-        <div className="row">
-          {appt.businessPhone ? (
-            <a className="btn btn-secondary" style={{ flex: 1 }} href={`tel:${appt.businessPhone.replace(/\s/g, '')}`}>
-              <Icon name="phone" size={18} /> Arayın
-            </a>
-          ) : null}
-          <Button variant="secondary" style={{ flex: 1 }} onClick={share}>
-            {copied ? <><Icon name="check" size={18} /> Kopyalandı</> : <><Icon name="share" size={18} /> Paylaşın</>}
-          </Button>
-        </div>
-        {/* Ekran okuyucu "Kopyalandı" geri bildirimini duysun (görsel değişiklik tek başına yeterli değil) */}
-        <span className="sr-only" role="status" aria-live="polite">
-          {copied ? 'Bağlantı panoya kopyalandı' : ''}
-        </span>
-        {appt.cancellable && (appt.status === 'PENDING' || appt.status === 'CONFIRMED') ? (
-          <Button variant="danger" loading={canceling} onClick={() => setConfirmOpen(true)}>
-            {appt.status === 'PENDING' ? 'İsteği iptal edin' : 'Randevuyu iptal edin'}
-          </Button>
-        ) : appt.status === 'CONFIRMED' ? (
-          <p className="muted small" style={{ textAlign: 'center' }}>
-            Randevuya az kaldığı için online iptal edilemez; değişiklik için işletmeyi arayın.
-          </p>
-        ) : null}
-        <Link to={`/b/${appt.businessSlug}`} className="btn btn-ghost">
-          İşletme sayfasına dönün
-        </Link>
-      </div>
-
-      {showLink ? (
-        <div className="notice" style={{ marginTop: 12 }}>
-          <span>Bağlantıyı elle kopyalayın:</span>
-          <input
-            type="text"
-            readOnly
-            value={window.location.origin + `/r/${token}`}
-            onFocus={(e) => e.currentTarget.select()}
-            aria-label="Randevu bağlantısı"
-            style={{ flex: '1 1 100%', minHeight: 44, padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)' }}
-          />
         </div>
       ) : null}
 
@@ -393,6 +341,180 @@ export function AppointmentPage() {
           <span>{actionError}</span>
         </div>
       ) : null}
+
+      {/* 2. Birleşik akıllı özet kartı: tarih, tutar, hizmet/personel, hızlı eylemler ve adres + mini harita */}
+      <section className="appt-card">
+        <div className="appt-summary">
+          <div className="appt-summary-main">
+            <div className="appt-biz-name">{appt.businessName}</div>
+            <div className="appt-when">{displayWhen}</div>
+            <div className="appt-when-note">{timeNote}</div>
+          </div>
+          <div className="appt-price-pill">{formatPrice(appt.totalPrice)}</div>
+        </div>
+
+        <div className="appt-chips">
+          <span className="appt-chip">
+            <Icon name={hizmetIkonu(appt.serviceNames[0] ?? '')} size={15} />
+            <span>{appt.serviceNames.join(', ')}</span>
+          </span>
+          <span className="appt-chip">
+            <Icon name="user" size={15} />
+            <span>{appt.staffName ?? 'Personeli işletme seçecek'}</span>
+          </span>
+        </div>
+
+        {/* İşletme saat değişikliği önerdiyse kartın içinde doğrudan karar alanı */}
+        {proposal ? (
+          <div className="appt-proposal">
+            <div className="appt-proposal-compare">
+              <span className="appt-proposal-old">Eski: {formatLong(appt.startTime)}</span>
+              <Icon name="arrowRight" size={15} />
+              <span className="appt-proposal-new">Önerilen: {formatLong(appt.proposedStartTime!)}</span>
+            </div>
+            {(appt.proposedStaffName && appt.proposedStaffName !== appt.staffName) || appt.proposalExpiresAt ? (
+              <div className="appt-proposal-meta">
+                {appt.proposedStaffName && appt.proposedStaffName !== appt.staffName ? (
+                  <span>Personel: {appt.proposedStaffName}</span>
+                ) : null}
+                {appt.proposalExpiresAt ? (
+                  <span>Yanıt için son: {formatLong(appt.proposalExpiresAt)}</span>
+                ) : null}
+              </div>
+            ) : null}
+            <div className="appt-proposal-actions">
+              <Button
+                variant="primary"
+                loading={proposalLoading}
+                onClick={handleAcceptProposal}
+                disabled={proposalLoading}
+              >
+                Yeni saati kabul edin
+              </Button>
+              {!choosing ? (
+                <Button variant="secondary" onClick={() => setChoosing(true)} disabled={proposalLoading}>
+                  Başka saat seçin
+                </Button>
+              ) : null}
+            </div>
+            {choosing ? (
+              <RescheduleChooser
+                appt={appt}
+                token={token}
+                onDone={(updated) => {
+                  setAppt(updated);
+                  setChoosing(false);
+                  setProposalMessage('Seçtiğiniz saat işletmeye iletildi; onaylayınca bu sayfa güncellenir.');
+                }}
+              />
+            ) : null}
+          </div>
+        ) : null}
+
+        {/* Reddedildi / iptal edildi ise birincil tekrar randevu düğmesi */}
+        {appt.status === 'REJECTED' || appt.status === 'CANCELED' ? (
+          <div className="appt-rebook-bar">
+            <Link to={appt.rebookPath ?? `/b/${appt.businessSlug}`} className="btn btn-primary btn-block">
+              <Icon name="calendar" size={18} /> Başka saat seçin
+            </Link>
+          </div>
+        ) : null}
+
+        {/* Yatay hızlı eylem şeridi */}
+        <div className="appt-actions-bar">
+          {upcoming ? (
+            <button type="button" className="appt-act" onClick={addToCalendar}>
+              <Icon name="calendar" size={18} />
+              <span>Takvim</span>
+            </button>
+          ) : null}
+          {upcoming && mapsHref ? (
+            <a className="appt-act" href={mapsHref} target="_blank" rel="noreferrer">
+              <Icon name="navigation" size={18} />
+              <span>Yol tarifi</span>
+            </a>
+          ) : null}
+          {appt.businessPhone ? (
+            <a className="appt-act" href={`tel:${appt.businessPhone.replace(/\s/g, '')}`}>
+              <Icon name="phone" size={18} />
+              <span>Arayın</span>
+            </a>
+          ) : null}
+          <button type="button" className={`appt-act${copied ? ' is-done' : ''}`} onClick={share}>
+            <Icon name={copied ? 'check' : 'share'} size={18} />
+            <span>{copied ? 'Kopyalandı' : 'Paylaşın'}</span>
+          </button>
+        </div>
+
+        <span className="sr-only" role="status" aria-live="polite">
+          {copied ? 'Bağlantı panoya kopyalandı' : ''}
+        </span>
+
+        {/* Adres + satır içi mini harita önizlemesi */}
+        {appt.businessAddress || hasMapCoords ? (
+          <div className="appt-loc-strip">
+            <div className="appt-loc-text">
+              <div className="appt-loc-label">Adres</div>
+              {appt.businessAddress ? (
+                <div className="appt-loc-addr">{tidyAddress(appt.businessAddress)}</div>
+              ) : null}
+              {!hasMapCoords && upcoming && mapsHref ? (
+                <a className="appt-loc-dir" href={mapsHref} target="_blank" rel="noreferrer">
+                  <Icon name="navigation" size={14} /> Yol tarifi alın
+                </a>
+              ) : null}
+            </div>
+            {hasMapCoords ? (
+              <MapCard
+                compact
+                lat={appt.businessLatitude!}
+                lng={appt.businessLongitude!}
+                href={mapsHref}
+                label={appt.businessName}
+              />
+            ) : null}
+          </div>
+        ) : null}
+      </section>
+
+      {/* 3. Yeni randevu için bağlantıyı WhatsApp'ta sakla şeridi */}
+      {isNew && upcoming ? <SaveLinkNotice url={pageUrl} /> : null}
+
+      {showLink ? (
+        <div className="notice">
+          <span>Bağlantıyı elle kopyalayın:</span>
+          <input
+            type="text"
+            readOnly
+            value={pageUrl}
+            onFocus={(e) => e.currentTarget.select()}
+            aria-label="Randevu bağlantısı"
+            style={{ flex: '1 1 100%', minHeight: 44, padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)' }}
+          />
+        </div>
+      ) : null}
+
+      {/* 4. Sessiz alt bağlantılar: işletme sayfasına dönüş ve iptal */}
+      <div className="appt-foot">
+        <Link to={`/b/${appt.businessSlug}`} className="appt-foot-link">
+          <Icon name="arrowLeft" size={16} /> İşletme sayfasına dönün
+        </Link>
+        {appt.cancellable && upcoming ? (
+          <button
+            type="button"
+            className="appt-foot-cancel"
+            disabled={canceling}
+            onClick={() => setConfirmOpen(true)}
+          >
+            {canceling ? 'İptal ediliyor…' : appt.status === 'PENDING' ? 'İsteği iptal edin' : 'Randevuyu iptal edin'}
+          </button>
+        ) : null}
+        {!appt.cancellable && appt.status === 'CONFIRMED' ? (
+          <p className="appt-cancel-note">
+            Randevuya az kaldığı için online iptal edilemez; değişiklik için işletmeyi arayın.
+          </p>
+        ) : null}
+      </div>
 
       <ConfirmDialog
         open={confirmOpen}

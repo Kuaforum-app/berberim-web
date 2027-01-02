@@ -393,7 +393,7 @@ html.motion-on [data-reveal] {
   padding: 0 24px;
   border-radius: 999px;
   background: var(--ink);
-  color: #fff;
+  color: var(--cream);
   font-weight: 700;
   text-decoration: none;
 }
@@ -671,7 +671,7 @@ html.motion-on [data-reveal] {
   content: '✓';
   background: var(--gold-soft);
   border-color: var(--gold-soft);
-  color: var(--ink);
+  color: #2b201c;
 }
 
 .ara-steps li.now {
@@ -681,7 +681,7 @@ html.motion-on [data-reveal] {
 .ara-steps li.now::before {
   background: #fff;
   border-color: #fff;
-  color: var(--ink);
+  color: #2b201c;
 }
 
 .ara-chips {
@@ -706,5 +706,5 @@ html.motion-on [data-reveal] {
 .ara-chip.on {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--cream);
 }

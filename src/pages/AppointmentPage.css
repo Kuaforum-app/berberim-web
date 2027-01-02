@@ -1,0 +1,546 @@
+/* ==========================================================================
+   Randevu Durum Sayfası (/r/:token) — Adım Adım Durum & Akıllı Özet
+   Açık (Şampanya-Nude) ve Koyu (Espresso) temaların ikisiyle uyumlu.
+   ========================================================================== */
+
+.appt-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 20px;
+  padding-bottom: 48px;
+}
+
+/* ---------- 1. Durum Başlığı & 3 Adımlı Çubuk ---------- */
+
+.appt-head {
+  --tone: var(--brand-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+
+.appt-head.tone-pending {
+  --tone: var(--warning);
+}
+
+.appt-head.tone-confirmed {
+  --tone: var(--success);
+}
+
+.appt-head.tone-proposal {
+  --tone: var(--brand-2);
+}
+
+.appt-head.tone-rejected,
+.appt-head.tone-canceled {
+  --tone: var(--danger);
+}
+
+.appt-head.tone-completed {
+  --tone: var(--muted);
+}
+
+.appt-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.appt-head-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.appt-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.appt-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tone);
+  flex-shrink: 0;
+}
+
+.appt-head h1 {
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.appt-head-sub {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* 3 adımlı ilerleme göstergesi */
+.appt-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.appt-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.appt-step-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.appt-step.done .appt-step-bar {
+  background: var(--success);
+}
+
+.appt-step.now .appt-step-bar {
+  background: var(--tone);
+}
+
+.appt-step.bad .appt-step-bar {
+  background: var(--danger);
+}
+
+.appt-step-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appt-step.done .appt-step-lbl {
+  color: var(--ink-2);
+}
+
+.appt-step.now .appt-step-lbl {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.appt-step.bad .appt-step-lbl {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* Öneri rozeti (PENDING ama öneri var) */
+.appt-proposal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface));
+  color: var(--brand-2);
+  border: 1px solid color-mix(in srgb, var(--brand) 32%, var(--border));
+}
+
+/* ---------- 2. Birleşik Randevu Özet Kartı ---------- */
+
+.appt-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.appt-summary {
+  padding: 18px 20px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.appt-summary-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.appt-biz-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand-2);
+  margin-bottom: 5px;
+}
+
+.appt-when {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.appt-when-note {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.appt-price-pill {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Hizmet ve personel çipleri */
+.appt-chips {
+  padding: 0 20px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.appt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--neutral-soft);
+  border: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+  max-width: 100%;
+}
+
+.appt-chip .icon {
+  color: var(--brand-2);
+}
+
+/* Saat değişikliği önerisi (kart içi) */
+.appt-proposal {
+  margin: 0 20px 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--brand) 32%, var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.appt-proposal-compare {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: var(--fs-md);
+}
+
+.appt-proposal-old {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.appt-proposal-new {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.appt-proposal-meta {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.appt-proposal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.appt-proposal-actions .btn {
+  flex: 1 1 180px;
+}
+
+/* Yatay 4'lü eylem şeridi */
+.appt-actions-bar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--soft) 45%, var(--surface));
+}
+
+.appt-act {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink);
+  min-height: 60px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.appt-act:last-child {
+  border-right: 0;
+}
+
+.appt-act:hover {
+  background: var(--soft);
+}
+
+.appt-act .icon {
+  color: var(--brand-2);
+}
+
+.appt-act.is-done {
+  color: var(--success);
+}
+
+.appt-act.is-done .icon {
+  color: var(--success);
+}
+
+/* İptal / reddedilmiş / tamamlanmış randevuda birincil tekrar randevu şeridi */
+.appt-rebook-bar {
+  padding: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Adres + Mini Harita satırı */
+.appt-loc-strip {
+  padding: 14px 16px 14px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.appt-loc-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.appt-loc-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.appt-loc-addr {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.42;
+}
+
+.appt-loc-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--brand-2);
+}
+
+/* ---------- 3. Bağlantıyı Sakla Kompakt Şeridi ---------- */
+
+.appt-save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.appt-save-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.appt-save-text .icon {
+  color: var(--brand-2);
+  margin-top: 2px;
+}
+
+.appt-save-text strong {
+  color: var(--ink);
+}
+
+.appt-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.appt-save-btn:hover {
+  border-color: var(--gold);
+  background: var(--surface);
+}
+
+/* ---------- 4. Sessiz Alt Bağlantılar ---------- */
+
+.appt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 2px 4px;
+}
+
+.appt-foot-link,
+.appt-foot-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.appt-foot-link {
+  color: var(--muted);
+}
+
+.appt-foot-link:hover {
+  color: var(--ink);
+}
+
+.appt-foot-cancel {
+  color: var(--danger);
+}
+
+.appt-foot-cancel:hover {
+  background: var(--danger-soft);
+}
+
+.appt-foot-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.appt-cancel-note {
+  width: 100%;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- Mobil İnce Ayar ---------- */
+
+@media (max-width: 520px) {
+  .appt-page {
+    padding-top: 14px;
+    gap: 12px;
+  }
+
+  .appt-head {
+    padding: 15px 16px;
+  }
+
+  .appt-head-row {
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .appt-summary {
+    padding: 16px 16px 12px;
+  }
+
+  .appt-when {
+    font-size: 19px;
+  }
+
+  .appt-chips {
+    padding: 0 16px 14px;
+  }
+
+  .appt-proposal {
+    margin: 0 16px 14px;
+  }
+
+  .appt-loc-strip {
+    padding: 12px 14px 12px 16px;
+    gap: 10px;
+  }
+
+  .appt-step-lbl {
+    font-size: 11px;
+  }
+}

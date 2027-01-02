@@ -505,6 +505,30 @@ body:has(.cta-bar) .site-footer {
   color: rgba(255, 255, 255, 0.7);
 }
 
+/* Randevu sayfasında satır içi mini harita önizlemesi */
+.map-card.map-card-compact {
+  width: 132px;
+  height: 78px;
+  margin-top: 0;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.map-card.map-card-compact .map-card-credit {
+  top: auto;
+  bottom: 3px;
+  right: 5px;
+  font-size: 9px;
+  opacity: 0.75;
+}
+
+@media (max-width: 520px) {
+  .map-card.map-card-compact {
+    width: 102px;
+    height: 72px;
+  }
+}
+
 .map-card:focus-visible {
   outline: 3px solid var(--brand, #e0a37f);
   outline-offset: 3px;
@@ -731,8 +755,15 @@ body:has(.cta-bar) .site-footer {
 
 .biz-head-actions .cover-btn {
   background: var(--surface);
-  border: 1px solid var(--line);
+  color: var(--ink);
+  border: 1px solid var(--border);
   box-shadow: none;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.biz-head-actions .cover-btn:hover {
+  border-color: var(--brand-2);
+  color: var(--brand-2);
 }
 
 /* İşletme sayfası Hizmetler sekmesi: önce avantajlı paketler (kart), sonra tekli hizmetler (liste) */
@@ -887,7 +918,8 @@ button.pkg-card:focus-visible, .service-row-btn:focus-visible { outline: 2px sol
 .cta-text { display: grid; gap: 1px; }
 .cta-sub { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 500; opacity: .85; }
 .cta-sub .open-dot { background: #7bd88f; }
-.cta-arrow { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); }
+:root:not([data-theme='light']) .cta-sub .open-dot { background: #2d7a44; }
+.cta-arrow { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, currentColor 14%, transparent); }
 
 /* Telefonda ilk ekran (7 Ara): kapak daha kısa; hizmet etiketleri Hizmetler sekmesini tekrar ettiği için gizli */
 @media (max-width: 639px) {
